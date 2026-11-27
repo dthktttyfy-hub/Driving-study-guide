@@ -349,9 +349,9 @@
       "practice": {
         "prompt": "Can alcohol affect your driving below 0.08% BAC?",
         "options": [
-          "Yes, impairment can occur below that level",
-          "No, that level is when impairment starts",
-          "Only if they are sleepy"
+          "Impairment can occur below 0.08% BAC",
+          "Impairment starts only at 0.08% BAC",
+          "Alcohol affects driving only when the driver is sleepy"
         ]
       },
       "variant": {
