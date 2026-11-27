@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict'
+import { chromium, webkit, devices } from '@playwright/test'
+
+const url = new URL(process.argv[2])
+if (url.protocol !== 'https:' || !url.hostname.endsWith('.pages.dev')) throw new Error('Expected a Cloudflare Pages HTTPS URL')
+for (const [name, type, device] of [['Chromium', chromium, devices['Desktop Chrome']], ['iPhone WebKit', webkit, devices['iPhone 13']]]) {
+  const browser = await type.launch()
+  try {
+    const context = await browser.newContext(device)
+    const page = await context.newPage()
+    await page.goto(url.href)
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller)
+    await page.getByRole('button', { name: 'Start studying' }).click()
+    await page.getByRole('button', { name: 'Check what I learned' }).click()
+    await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
+    await page.getByText('Correct!', { exact: true }).waitFor()
+    await page.reload()
+    assert.ok(await page.getByRole('heading', { level: 1 }).isVisible())
+    await context.setOffline(true)
+    const relaunched = await context.newPage()
+    await relaunched.goto(url.href)
+    await relaunched.getByRole('button', { name: 'Resume activity' }).click()
+    await relaunched.getByText('Correct!', { exact: true }).waitFor()
+    console.log(`${name}: hosted controlled reload and offline relaunch preserved the saved answer at ${url.origin}`)
+  } finally {
+    await browser.close()
+  }
+}

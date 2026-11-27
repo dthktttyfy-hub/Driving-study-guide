@@ -17,6 +17,10 @@ Use **Actions → Release to Cloudflare Pages → Run workflow** and select work
 - **Backup check on a sample install.** Record an answer and complete a practice activity. Export backups to both iCloud Drive and On My iPhone. Verify both files from the Files app. Clear the sample installation’s website data, reopen it, and import the backup. Check the history, score and rewards against the snapshot, and resume a saved lesson or exam. Repeat the import while offline with the locally available file. A damaged backup must leave restored progress intact.
 - **Source review.** Verify the curriculum explanations, distractors, practice forms and instructional art against the page references in the supplied manual. Record any excluded administrative topics and resolve material gaps before launch.
 
+The release workflow also opens the actual hosted URL in fresh Chromium and iPhone-profile WebKit sessions, waits for service worker control, reloads online, and relaunches offline with a saved lesson answer. Run the same check manually with `node scripts/verify-hosted.mjs https://device-qa.road-ready-sd.pages.dev`. HTTP checks alone cannot verify navigation through a service worker.
+
+When upgrading the preview from the worker deployed before #30, keep an existing preview tab open with a saved answer, deploy the new verified build, and trigger an update by focusing the tab or reopening online. Verify reload works while the update waits, apply the update between activities, then relaunch offline and resume the saved answer. Record the old and new SHAs and both browser results. The automated redirect-host regression reproduces that old worker, but does not replace this real-preview upgrade check or the physical iPhone sessions.
+
 Record checks and the tested SHA in issue #14. Keep production gated on those checks.
 
 ## Publish or roll back
