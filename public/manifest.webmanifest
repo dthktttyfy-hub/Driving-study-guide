@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Road Ready SD",
+  "short_name": "Road Ready",
+  "description": "South Dakota driver knowledge study",
+  "lang": "en",
+  "start_url": "./#today",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#151026",
+  "theme_color": "#151026",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

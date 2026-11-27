@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { OfflineStatus } from './offline/OfflineStatus'
 import { useProgress } from './state/storage'
 import type { StudyRun } from './state/model'
 import { Learn, Today } from './study/Screens'
@@ -101,6 +102,7 @@ export function App() {
   const leave = () => { location.hash = screen; setActive(''); focusMain() }
   const tools: Tools | undefined = progress ? { progress, update, start, leave } : undefined
   return <Shell screen={screen}>
+    <OfflineStatus busy={playing || !!active} settings={screen === 'settings'} />
     {problem && <div className="notice" role="alert">{problem} <button className="action secondary" onClick={refresh}>Retry</button></div>}
     {!progress ? <h1>Road Ready SD</h1> :
       playing && progress.run ? <ActiveSession key={progress.run.id + '/' + progress.run.cursor} run={progress.run} update={update}
