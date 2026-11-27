@@ -1,0 +1,4 @@
+.sign-art{display:block;width:min(100%,8rem);height:auto;filter:drop-shadow(0 .35rem .3rem #140d24a0)}
+.sign-stage,.sign-strip{display:flex;align-items:center;justify-content:center;gap:.6rem;background:#1d1530;border:1px solid var(--border);border-radius:1rem;padding:1rem}
+.sign-strip .sign-art{width:min(30%,7rem)}
+.match-card .sign-art{width:min(100%,3.75rem)}
