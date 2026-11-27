@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { citation, displayOptions } from '../curriculum'
+import { citation, displayOptions, itemContent } from '../curriculum'
 import { advance, recordAnswer } from '../state/model'
 import type { StudyRun, Update } from '../state/model'
 import { currentConcept } from './session'
@@ -13,6 +13,9 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
 
   const item = run.items[run.cursor]
   const answer = run.answers[run.cursor]
+  const prompt = itemContent(concept, item.kind)
+  const retryWillBeAdded = (run.mode === 'quiz' || run.mode === 'daily' || run.mode === 'review') && !item.retry && answer !== null && answer !== 0
+  const last = run.cursor === run.items.length - 1 && !retryWillBeAdded
   const options = displayOptions(concept, item.kind, run.id)
   async function save(action: () => Promise<void>) {
     setSaving(true)
@@ -26,7 +29,7 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
       <p className="eyebrow">{run.title}</p><h1>{concept.title}</h1><p>{concept.lesson}</p><p className="source">{citation(concept)}</p>
       <button className="action" onClick={() => setShowPrompt(true)}>Check what I learned</button>
     </section> : <section className="panel lesson-card stack">
-      <div><p className="eyebrow">{run.title}</p><h1>{concept[item.kind].prompt}</h1></div>
+      <div><p className="eyebrow">{item.retry ? 'TRY A NEW ANGLE' : run.title}</p><h1>{prompt.prompt}</h1></div>
       <div className="answers">{options.map(({ index, text }, position) =>
         <button key={index} className={'answer ' + (answer !== null && run.mode !== 'exam' && index === 0 ? 'correct' : answer === index ? 'selected' : '')} disabled={answer !== null || saving}
           onClick={() => void save(async () => {
@@ -37,11 +40,11 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
         </button>
       )}</div>
       {answer !== null && <div ref={feedback} tabIndex={-1} className={'feedback ' + (answer === 0 && run.mode !== 'exam' ? 'positive' : '')}>
-        {run.mode !== 'exam' && <><h2>{answer === 0 ? 'Correct!' : 'Here’s what to do'}</h2><p>{answer !== 0 && <><strong>Your choice:</strong> {concept[item.kind].options[answer]}<br /><strong>Correct:</strong> {concept[item.kind].options[0]}<br /></>}{concept.lesson}</p><p className="source">{citation(concept)}</p></>}
+        {run.mode !== 'exam' && <><h2>{answer === 0 ? 'Correct!' : 'Here’s what to do'}</h2><p>{answer !== 0 && <><strong>Your choice:</strong> {prompt.options[answer]}<br /><strong>Correct:</strong> {prompt.options[0]}<br /></>}{concept.lesson}</p><p className="source">{citation(concept)}</p></>}
         <button className="action" disabled={saving} onClick={() => void save(async () => {
           await update(previous => advance(previous, run.id, run.cursor, Date.now()))
-          if (run.cursor === run.items.length - 1) finished()
-        })}>{run.cursor === run.items.length - 1 ? 'Finish activity' : 'Continue'}</button>
+          if (last) finished()
+        })}>{last ? 'Finish activity' : 'Continue'}</button>
       </div>}
     </section>}
   </article>
