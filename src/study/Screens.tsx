@@ -1,0 +1,35 @@
+import hero from '../assets/badlands.webp'
+import { curriculum } from '../curriculum'
+import type { Progress, StudyRun } from '../state/model'
+import { createRun, lessonFor, nextLesson, studied } from './session'
+
+export function Today({ progress, start, resume }: { progress: Progress; start: (run: StudyRun) => void; resume: () => void }) {
+  const next = nextLesson(progress)
+  const completed = curriculum.concepts.filter(c => studied(progress, c)).length
+  return <div className="stack home">
+    <section className="hero home-hero">
+      <div className="hero-copy"><p className="eyebrow">SOUTH DAKOTA DRIVER PREP</p>
+        <h1>Road Ready <em>SD</em></h1>
+        <p>Build the skills for your test and the road ahead.</p>
+        <button className="action" onClick={() => progress.run ? resume() : start(next)}>{progress.run ? 'Resume activity' : 'Start studying'}</button>
+      </div>
+      <img className="hero-art" src={hero} alt="" />
+    </section>
+    <div className="home-grid">
+      <section className="panel"><p className="eyebrow">NEXT LESSON</p><h2>{next.title}</h2><p className="muted">Up to four short questions, with guidance as you go.</p><button className="action secondary" onClick={() => start(next)}>Open lesson</button></section>
+      <section className="panel"><p className="eyebrow">YOUR ROUTE</p><h2>{completed} of {curriculum.concepts.length} concepts</h2><progress value={completed} max={curriculum.concepts.length} aria-label="Concepts answered correctly" /><a className="action secondary" href="#learn">View study route</a></section>
+    </div>
+  </div>
+}
+
+export function Learn({ progress, start }: { progress: Progress; start: (run: StudyRun) => void }) {
+  return <div className="stack"><header><p className="eyebrow">YOUR STUDY ROUTE</p><h1>Learn</h1><p className="muted">Explore the South Dakota manual one short lesson at a time.</p></header>
+    <div className="route">{curriculum.sections.map((section, index) => {
+      const concepts = curriculum.concepts.filter(c => c.section === section.id)
+      const correct = concepts.filter(c => studied(progress, c)).length
+      return <section key={section.id} className="panel route-stop"><span className="route-number" aria-hidden="true">{index + 1}</span><div><h2>{section.title}</h2><p className="muted">{section.summary}</p><p className="source">{correct} / {concepts.length} answered correctly</p></div>
+        <button className="action secondary" onClick={() => start(createRun('lesson', section.title, lessonFor(section.id, progress)))}>Study</button>
+      </section>
+    })}</div>
+  </div>
+}

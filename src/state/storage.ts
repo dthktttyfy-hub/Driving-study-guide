@@ -1,0 +1,71 @@
+import { useCallback, useEffect, useState } from 'react'
+import { emptyProgress } from './model'
+import type { Progress, Update } from './model'
+
+const dbName = 'road-ready-sd'
+let connection: Promise<IDBDatabase> | undefined
+
+function getDatabase() {
+  if (!connection) connection = new Promise<IDBDatabase>((resolve, reject) => {
+    const request = indexedDB.open(dbName, 1)
+    request.onupgradeneeded = () => request.result.createObjectStore('progress')
+    request.onerror = () => reject(request.error)
+    request.onsuccess = () => {
+      const database = request.result
+      database.onversionchange = () => { database.close(); connection = undefined }
+      resolve(database)
+    }
+  }).catch(error => { connection = undefined; throw error })
+  return connection
+}
+
+async function transact(update?: (value: Progress) => Progress) {
+  const database = await getDatabase()
+  return new Promise<Progress>((resolve, reject) => {
+    const transaction = database.transaction('progress', update ? 'readwrite' : 'readonly')
+    const store = transaction.objectStore('progress')
+    const request = store.get('student')
+    let next: Progress
+    let failure: unknown
+    request.onsuccess = () => {
+      const previous: Progress = request.result ?? emptyProgress()
+      try {
+        next = update ? update(previous) : previous
+        if (update && next !== previous) store.put(next, 'student')
+      } catch (error) {
+        failure = error
+        transaction.abort()
+      }
+    }
+    transaction.oncomplete = () => resolve(next)
+    transaction.onabort = () => reject(failure ?? transaction.error ?? new Error('Progress could not be saved.'))
+    transaction.onerror = () => reject(transaction.error)
+  })
+}
+
+const broadcast = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('road-ready-progress')
+
+export function useProgress() {
+  const [progress, setProgress] = useState<Progress>()
+  const [problem, setProblem] = useState('')
+  const refresh = useCallback(() => {
+    transact().then(value => { setProgress(value); setProblem('') }).catch(() => setProblem('Progress storage could not be opened. Check Safari storage settings and try again.'))
+  }, [])
+  useEffect(() => {
+    refresh()
+    broadcast?.addEventListener('message', refresh)
+    return () => broadcast?.removeEventListener('message', refresh)
+  }, [refresh])
+  const update: Update = useCallback(async apply => {
+    try {
+      const value = await transact(apply)
+      setProgress(value)
+      setProblem('')
+      broadcast?.postMessage('changed')
+    } catch {
+      setProblem('That change could not be saved. Try again.')
+      throw new Error('Progress could not be saved.')
+    }
+  }, [])
+  return { progress, problem, refresh, update }
+}
