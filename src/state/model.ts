@@ -35,7 +35,7 @@ export function recordAnswer(progress: Progress, runId: string, cursor: number, 
 
 export function advance(progress: Progress, runId: string, cursor: number, at: number): Progress {
   const run = progress.run
-  if (!run || run.id !== runId || run.cursor !== cursor || run.answers[cursor] === null) return progress
+  if (!run || run.id !== runId || run.mode === 'exam' || run.cursor !== cursor || run.answers[cursor] === null) return progress
   const item = run.items[cursor]
   const retry = (run.mode === 'quiz' || run.mode === 'daily' || run.mode === 'review') && !item.retry && run.answers[cursor] !== 0
   if (retry) {
@@ -43,10 +43,34 @@ export function advance(progress: Progress, runId: string, cursor: number, at: n
     return { ...progress, run: { ...run, items: [...run.items, replacement], answers: [...run.answers, null], cursor: cursor + 1 } }
   }
   if (cursor < run.items.length - 1) return { ...progress, run: { ...run, cursor: cursor + 1 } }
+  return finishRun(progress, run, at)
+}
+
+function finishRun(progress: Progress, run: StudyRun, at: number): Progress {
   const score = run.answers.filter(answer => answer === 0).length
   const completed = [...progress.completed, { id: run.id, mode: run.mode, at, score, total: run.items.length, ...(run.form ? { form: run.form } : {}) }]
   const attempts = run.mode === 'exam'
     ? [...progress.attempts, ...run.items.map((item, index) => ({ ...item, sessionId: run.id, mode: run.mode, selected: run.answers[index]!, correct: run.answers[index] === 0, at }))]
     : progress.attempts
   return { ...progress, attempts, completed, run: null }
+}
+
+export function moveExam(progress: Progress, runId: string, cursor: number, target: number): Progress {
+  const run = progress.run
+  if (!run || run.id !== runId || run.mode !== 'exam' || run.cursor !== cursor || !Number.isInteger(target) || target < 0 || target >= run.items.length) return progress
+  return { ...progress, run: { ...run, cursor: target } }
+}
+
+export function setExamAnswer(progress: Progress, runId: string, cursor: number, option: number): Progress {
+  const run = progress.run
+  if (!run || run.id !== runId || run.mode !== 'exam' || run.cursor !== cursor || ![0, 1, 2].includes(option)) return progress
+  const answers = [...run.answers]
+  answers[cursor] = option
+  return { ...progress, run: { ...run, answers } }
+}
+
+export function submitExam(progress: Progress, runId: string, at: number): Progress {
+  const run = progress.run
+  if (!run || run.id !== runId || run.mode !== 'exam' || run.items.length !== run.answers.length || run.answers.some(answer => answer === null)) return progress
+  return finishRun(progress, run, at)
 }
