@@ -1,0 +1,7 @@
+.recall-card{min-height:15rem}
+.recall-card>p,.recall-card>h1{margin:0}
+.recall-card h1{font-size:clamp(1.75rem,5vw,3rem)}
+.memory-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.memory-card{min-height:6rem;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.memory-card[data-visible=false]{background:repeating-linear-gradient(135deg,#31204e,#31204e 13px,#392554 13px,#392554 26px);color:var(--purple);font-size:1.5rem}
+.memory-card[data-matched=true]{border-color:var(--aqua);color:var(--aqua)}
