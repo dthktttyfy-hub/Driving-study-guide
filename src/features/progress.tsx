@@ -1,10 +1,12 @@
 import { curriculum } from '../curriculum'
 import { learningRewards } from '../study/rewards'
+import { ReadinessPanel } from '../study/ReadinessPanel'
 import { studied } from '../study/session'
 import type { StudyFeature, Tools } from '../study/types'
 import './progress.css'
 
-function ProgressView({ progress }: Tools) {
+function ProgressView(tools: Tools) {
+  const { progress } = tools
   const rewards = learningRewards(progress)
   return <section className="stack">
     <header><p className="eyebrow">YOUR DRIVING JOURNEY</p><h1>Progress</h1><p className="muted">See what you’ve practiced and what’s still ahead.</p></header>
@@ -13,6 +15,7 @@ function ProgressView({ progress }: Tools) {
       <article className="panel stat"><p>Level</p><strong>{rewards.level}</strong></article>
       <article className="panel stat"><p>Study streak</p><strong>{rewards.streak.current} {rewards.streak.current === 1 ? 'day' : 'days'}</strong></article>
     </div>
+    <ReadinessPanel {...tools} />
     <section className="panel"><h2>Study route</h2><p className="muted">Concepts answered correctly by section</p><ul className="study-stats">
       {curriculum.sections.map(section => {
         const concepts = curriculum.concepts.filter(c => c.section === section.id)
