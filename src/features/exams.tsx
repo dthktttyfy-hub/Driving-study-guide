@@ -1,13 +1,13 @@
 import { citation, conceptsById, curriculum } from '../curriculum'
 import type { Form } from '../curriculum'
-import { createRun } from '../study/session'
+import { canResume, createRun } from '../study/session'
 import type { StudyFeature, Tools } from '../study/types'
 
 function Exams(tools: Tools) {
   const attempts = tools.progress.attempts
   const results = tools.progress.completed.filter(result => result.mode === 'exam').slice().reverse()
   return <section className="stack"><header><p className="eyebrow">PRACTICE EXAMS</p><h1>Test</h1><p className="muted">Each form has 25 different questions covering all ten study sections. Check your answers and explanations after submitting.</p></header>
-    {tools.progress.run?.mode === 'exam' && <p className="notice">An exam is paused. &nbsp;<a href="#today">Resume from Today</a></p>}
+    {tools.progress.run?.mode === 'exam' && canResume(tools.progress.run) && <p className="notice">An exam is paused. &nbsp;<a href="#today">Resume from Today</a></p>}
     <div className="activity-grid">
       {(Object.keys(curriculum.forms) as Form[]).map(form => <article className="panel" key={form}><h2>Practice form {form}</h2><p className="muted">25 questions. Work at your own pace.</p>
         <button className="action" onClick={() => tools.start(createRun('exam', 'Practice form ' + form, curriculum.forms[form].map(id => conceptsById.get(id)!), 'variant', form))}>Start form {form}</button></article>)}
@@ -16,7 +16,7 @@ function Exams(tools: Tools) {
       {results.map(result => <details key={result.id}><summary>Form {result.form} · {result.score}/{result.total} · {new Date(result.at).toLocaleDateString()}</summary>
         <ol>{attempts.filter(attempt => attempt.sessionId === result.id).map(attempt => {
           const concept = conceptsById.get(attempt.conceptId)
-          if (!concept || attempt.revision !== concept.revision) return <li key={attempt.conceptId}>This question has since been revised.</li>
+          if (!concept?.variant || attempt.revision !== concept.revision) return <li key={attempt.conceptId}>This question has since been revised.</li>
           return <li key={attempt.conceptId}><strong>{concept.variant.prompt}</strong>
             <p>Your answer: {concept.variant.options[attempt.selected]}<br />Correct answer: {concept.variant.options[0]}</p>
             <p>{concept.lesson}</p><p className="source">{citation(concept)}</p></li>

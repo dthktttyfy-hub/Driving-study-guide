@@ -22,7 +22,7 @@ for (const concept of concepts) {
     const [start, end = start] = piece.split('-').map(Number)
     assert(start >= 2 && start <= end && end <= 67, concept.id)
   }
-  for (const item of [concept.practice, concept.variant, { prompt: recall[concept.id], options: concept.practice.options }]) {
+  for (const item of [concept.practice, { prompt: recall[concept.id], options: concept.practice.options }, ...(concept.variant ? [concept.variant] : [])]) {
     const { prompt, options } = item
     assert(prompt.trim() && !prompts.has(prompt), concept.id + ' prompt')
     assert(options.length === 3 && options.every(option => option.trim()) && new Set(options).size === 3)
@@ -35,7 +35,7 @@ const assigned = new Set()
 for (const [name, ids] of Object.entries(forms)) {
   assert.equal(ids.length, 25, name)
   for (const id of ids) {
-    assert(byId.has(id) && !assigned.has(id), id)
+    assert(byId.get(id)?.variant && !assigned.has(id), id)
     assigned.add(id)
   }
   const covered = new Set(ids.map(id => byId.get(id).section))

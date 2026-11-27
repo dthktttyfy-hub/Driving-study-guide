@@ -10,7 +10,7 @@ export type ItemKind = 'practice' | 'recall' | 'variant'
 
 export function itemContent(concept: Concept, kind: ItemKind) {
   if (kind === 'recall') return { prompt: recall[concept.id as keyof typeof recall], options: concept.practice.options }
-  return concept[kind]
+  return kind === 'variant' && concept.variant ? concept.variant : concept.practice
 }
 
 export function citation(concept: Concept) {

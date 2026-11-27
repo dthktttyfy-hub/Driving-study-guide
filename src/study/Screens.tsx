@@ -1,7 +1,7 @@
 import hero from '../assets/badlands.webp'
 import { curriculum } from '../curriculum'
 import type { Progress, StudyRun } from '../state/model'
-import { createRun, lessonFor, nextLesson, quickQuiz, reviewRun, studied } from './session'
+import { canResume, createRun, lessonFor, nextLesson, quickQuiz, reviewRun, studied } from './session'
 import { learningRewards } from './rewards.ts'
 import { localStudyDay } from './review'
 
@@ -9,6 +9,7 @@ export function Today({ progress, start, resume }: { progress: Progress; start: 
   const rewards = learningRewards(progress)
   const next = nextLesson(progress)
   const review = reviewRun(progress)
+  const resumable = !!progress.run && canResume(progress.run)
   const dailyDone = progress.completed.some(entry => entry.mode === 'daily' && localStudyDay(entry.at) === localStudyDay(Date.now()))
   const completed = curriculum.concepts.filter(c => studied(progress, c)).length
   return <div className="stack home">
@@ -16,10 +17,11 @@ export function Today({ progress, start, resume }: { progress: Progress; start: 
       <div className="hero-copy"><p className="eyebrow">SOUTH DAKOTA DRIVER PREP</p>
         <h1>Road Ready <em>SD</em></h1>
         <p>Build the skills for your test and the road ahead.</p>
-        <button className="action" onClick={() => progress.run ? resume() : start(review ?? next)}>{progress.run ? 'Resume activity' : review ? 'Review due' : 'Start studying'}</button>
+        <button className="action" onClick={() => resumable ? resume() : start(review ?? next)}>{resumable ? 'Resume activity' : review ? 'Review due' : 'Start studying'}</button>
       </div>
       <img className="hero-art" src={hero} alt="" />
     </section>
+    {progress.run && !resumable && <p className="notice">The curriculum changed a question in your paused activity. Start a fresh activity to use the updated questions. Your recorded answers are still saved.</p>}
     <a className="panel home-stats" href="#progress"><span>LEVEL {rewards.level}</span><strong>{rewards.xp} XP</strong><span>{rewards.streak.current} day streak</span></a>
     <div className="home-grid">
       <section className="panel"><p className="eyebrow">DAILY CHALLENGE</p><h2>{dailyDone ? 'Complete for today' : 'Four questions for today'}</h2>

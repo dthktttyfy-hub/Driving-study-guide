@@ -5,7 +5,7 @@ import type { StudyRun } from './state/model'
 import { Learn, Today } from './study/Screens'
 import { ExamRunView } from './study/ExamRunView'
 import { SessionView } from './study/SessionView'
-import { currentConcept } from './study/session'
+import { canResume } from './study/session'
 import type { StudyFeature, Tools } from './study/types'
 import type { ReactNode } from 'react'
 
@@ -85,7 +85,7 @@ export function App() {
   }
 
   function start(run: StudyRun) {
-    if (progress?.run && currentConcept(progress.run) && !confirm('Start a different activity? Your completed answers will be kept, and the paused activity will be replaced.')) return
+    if (progress?.run && canResume(progress.run) && !confirm('Start a different activity? Your completed answers will be kept, and the paused activity will be replaced.')) return
     void update(previous => ({ ...previous, run })).then(() => {
       setFinished('')
       setPlaying(true)
@@ -101,10 +101,11 @@ export function App() {
   const ActiveSession = progress?.run?.mode === 'exam' ? ExamRunView : SessionView
   const leave = () => { location.hash = screen; setActive(''); focusMain() }
   const tools: Tools | undefined = progress ? { progress, update, start, leave } : undefined
-  return <Shell screen={screen}>
+  return <Shell screen={screen}><div className="stack">
+    {screen === 'settings' && <h1 className="settings-heading">Settings</h1>}
     <OfflineStatus busy={playing || !!active} settings={screen === 'settings'} />
     {problem && <div className="notice" role="alert">{problem} <button className="action secondary" onClick={refresh}>Retry</button></div>}
-    {!progress ? <h1>Road Ready SD</h1> :
+    {!progress ? (screen === 'settings' ? null : <h1>Road Ready SD</h1>) :
       playing && progress.run ? <ActiveSession key={progress.run.id + '/' + progress.run.cursor} run={progress.run} update={update}
         close={() => { setPlaying(false); focusMain() }}
         finished={() => {
@@ -122,5 +123,5 @@ export function App() {
           {feature.symbol && <span className="activity-icon" aria-hidden="true">{feature.symbol}</span>}<h2>{feature.title}</h2><p>{feature.description}</p><span className="activity-open">Open activity</span>
         </a>)}</div>
       </section>}
-  </Shell>
+  </div></Shell>
 }

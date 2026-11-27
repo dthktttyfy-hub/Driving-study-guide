@@ -31,6 +31,10 @@ export function nextLesson(progress: Progress) {
   return createRun('lesson', section.title, lessonFor(sectionId, progress))
 }
 
+export function canResume(run: StudyRun) {
+  return run.items.every(item => conceptsById.get(item.conceptId)?.revision === item.revision)
+}
+
 export function currentConcept(run: StudyRun) {
   const item = run.items[run.cursor]
   const concept = item ? conceptsById.get(item.conceptId) : undefined
