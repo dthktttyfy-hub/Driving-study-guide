@@ -74,7 +74,6 @@ function Backup(tools: Tools) {
   }
 
   return <section className="stack settings-backup">
-    <header><h1>Settings</h1></header>
     <section className="panel stack" aria-label="Back up progress"><div><h2>Back Up Progress</h2><p>Choose Save to Files, then select iCloud Drive or On My iPhone. A backup is a snapshot. You can recover study and exam history, rewards, and any saved lesson or exam as of the day you saved it.</p></div>
       <button className="action" disabled={busy} onClick={() => void exportFile()}>Back Up Progress</button>
     </section>

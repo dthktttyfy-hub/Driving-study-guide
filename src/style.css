@@ -86,3 +86,6 @@ progress{width:100%;height:.75rem;accent-color:var(--accent)}
 .match-card[aria-pressed=true]{background:#493676;border-color:var(--purple)}
 .match-card:disabled{opacity:.65}
 .match-message{min-height:1.5em;margin:0}
+.settings-heading{margin:0}
+.settings-backup input[type=file]{width:100%;min-height:2.75rem;color:var(--muted)}
+.settings-backup input::file-selector-button{min-height:2.75rem;margin-right:.5rem;padding:.35rem .6rem;border:1px solid var(--border);border-radius:.65rem;background:#30234b;color:var(--ink);font:inherit}
