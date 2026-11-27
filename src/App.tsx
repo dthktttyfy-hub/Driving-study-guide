@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useProgress } from './state/storage'
 import type { StudyRun } from './state/model'
 import { Learn, Today } from './study/Screens'
+import { ExamRunView } from './study/ExamRunView'
 import { SessionView } from './study/SessionView'
 import { currentConcept } from './study/session'
 import type { StudyFeature, Tools } from './study/types'
@@ -96,14 +97,20 @@ export function App() {
   const selected = available.find(feature => feature.id === active)
   const single = available.length === 1 && !available[0].description ? available[0] : undefined
   const destination = selected ?? single
+  const ActiveSession = progress?.run?.mode === 'exam' ? ExamRunView : SessionView
   const leave = () => { location.hash = screen; setActive(''); focusMain() }
   const tools: Tools | undefined = progress ? { progress, update, start, leave } : undefined
   return <Shell screen={screen}>
     {problem && <div className="notice" role="alert">{problem} <button className="action secondary" onClick={refresh}>Retry</button></div>}
     {!progress ? <h1>Road Ready SD</h1> :
-      playing && progress.run ? <SessionView key={progress.run.id + '/' + progress.run.cursor} run={progress.run} update={update}
+      playing && progress.run ? <ActiveSession key={progress.run.id + '/' + progress.run.cursor} run={progress.run} update={update}
         close={() => { setPlaying(false); focusMain() }}
-        finished={() => { setPlaying(false); setFinished(progress.run?.title ?? 'Activity'); focusMain() }} /> :
+        finished={() => {
+          setPlaying(false)
+          if (progress.run?.mode === 'exam') location.hash = 'test'
+          else setFinished(progress.run?.title ?? 'Activity')
+          focusMain()
+        }} /> :
       finished ? <section className="hero"><p className="eyebrow">SESSION COMPLETE</p><h1>Nice work!</h1><p>{finished} is saved to your progress.</p><button className="action" onClick={() => { setFinished(''); location.hash = 'today'; focusMain() }}>Back to Today</button></section> :
       screen === 'today' ? <Today progress={progress} start={start} resume={() => { setPlaying(true); focusMain() }} /> :
       screen === 'learn' ? <Learn progress={progress} start={start} /> :

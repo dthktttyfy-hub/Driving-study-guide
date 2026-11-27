@@ -1,0 +1,7 @@
+.exam-controls{display:flex;gap:.65rem;flex-wrap:wrap}
+.exam-controls .action{flex:1;white-space:nowrap}
+.jump-label{display:flex;align-items:center;justify-content:space-between;gap:.8rem;color:var(--muted)}
+.jump-label select{min-height:2.75rem;padding:.4rem .65rem;border:1px solid var(--border);border-radius:.65rem;background:var(--bg);color:var(--ink)}
+.exam-review summary{cursor:pointer;min-height:2.75rem;padding:.55rem 0;color:var(--accent);font-weight:800}
+.exam-review li{padding:.75rem 0;border-top:1px solid var(--border)}
+.exam-review li p{margin:.5rem 0}
