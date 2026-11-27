@@ -30,8 +30,9 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate') {
     event.respondWith(caches.open(CACHE).then(cache => cache.match(resolveAsset('index.html'))).then(hit => hit ?? fetch(request)))
   } else if (offlineAssets.has(request.url)) {
-    event.respondWith(caches.open(CACHE).then(cache => cache.match(request)).then(hit => hit ?? fetch(request)))
+    // These immutable files were fetched by the worker and have one representation for all clients.
+    event.respondWith(caches.open(CACHE).then(cache => cache.match(request.url, { ignoreVary: true })).then(hit => hit ?? fetch(request)))
   } else if (new URL(request.url).pathname.includes('/assets/')) {
-    event.respondWith(caches.match(request).then(hit => hit ?? fetch(request)))
+    event.respondWith(caches.match(request.url, { ignoreVary: true }).then(hit => hit ?? fetch(request)))
   }
 })
