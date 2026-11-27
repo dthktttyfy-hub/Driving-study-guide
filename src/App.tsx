@@ -5,7 +5,7 @@ import type { StudyRun } from './state/model'
 import { Learn, Today } from './study/Screens'
 import { ExamRunView } from './study/ExamRunView'
 import { SessionView } from './study/SessionView'
-import { currentConcept } from './study/session'
+import { canResume } from './study/session'
 import type { StudyFeature, Tools } from './study/types'
 import type { ReactNode } from 'react'
 
@@ -85,7 +85,7 @@ export function App() {
   }
 
   function start(run: StudyRun) {
-    if (progress?.run && currentConcept(progress.run) && !confirm('Start a different activity? Your completed answers will be kept, and the paused activity will be replaced.')) return
+    if (progress?.run && canResume(progress.run) && !confirm('Start a different activity? Your completed answers will be kept, and the paused activity will be replaced.')) return
     void update(previous => ({ ...previous, run })).then(() => {
       setFinished('')
       setPlaying(true)

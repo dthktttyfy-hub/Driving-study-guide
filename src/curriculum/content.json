@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "source": {
     "title": "South Dakota Driver’s License Manual",
     "filename": "driver-license-manual-2025-english.pdf",
@@ -271,7 +271,7 @@
       "id": "fatigue",
       "section": "fitness",
       "revision": 1,
-      "pages": "18",
+      "pages": "18-19",
       "title": "Drive rested",
       "lesson": "Fatigue makes it harder to see hazards, react, and make decisions. Stop driving when you are tired and rest before continuing.",
       "practice": {
@@ -1014,14 +1014,14 @@
     {
       "id": "center-turn",
       "section": "rules",
-      "revision": 1,
+      "revision": 2,
       "pages": "37",
       "title": "Shared center lane",
-      "lesson": "The shared center lane is for left turns by traffic from either direction. Watch for another vehicle trying to use it.",
+      "lesson": "The shared center lane is for left turns or U-turns where permitted, from either direction. Enter it only when it is safe, and watch for other vehicles using it.",
       "practice": {
         "prompt": "What is a shared center lane for?",
         "options": [
-          "Left turns from either direction",
+          "Left turns and permitted U-turns from either direction",
           "Continuous travel around congestion",
           "Passing in either direction"
         ]
@@ -1029,7 +1029,7 @@
       "variant": {
         "prompt": "You need to stay on the road for several blocks. May you use the shared center turn lane to pass traffic?",
         "options": [
-          "No, use it for left turns only",
+          "No, reserve it for left turns and permitted U-turns",
           "Yes, if you use a turn signal",
           "Yes, if opposing traffic is light"
         ]
@@ -1233,11 +1233,11 @@
       "revision": 1,
       "pages": "46",
       "title": "Return after passing",
-      "lesson": "Do not pull back in until you can safely and clearly see the vehicle you passed in your rearview mirror.",
+      "lesson": "Return to your lane only once the complete front of the vehicle you passed is visible in your rearview mirror and it is safe to move back.",
       "practice": {
         "prompt": "When is it safe to return to your lane after passing?",
         "options": [
-          "After you can see the passed vehicle in your rearview mirror and it is safe",
+          "When you can see the complete front of the passed vehicle in your rearview mirror and it is safe",
           "As soon as your front bumper is ahead",
           "Whenever the passed driver sounds their horn"
         ]
@@ -1992,6 +1992,550 @@
           "Slow down and prepare for crossing traffic",
           "Accelerate so you spend less time in the intersection",
           "Honk and assume others will yield"
+        ]
+      }
+    },
+    {
+      "id": "financial-proof",
+      "section": "license",
+      "revision": 1,
+      "pages": "13-14",
+      "title": "Carry proof of financial responsibility",
+      "lesson": "Keep written proof of financial responsibility in the vehicle it covers and show it to law enforcement upon request.",
+      "practice": {
+        "prompt": "Where should written proof for a covered vehicle be kept?",
+        "options": [
+          "In the vehicle it covers",
+          "At the insurer’s office only",
+          "With a passenger in another vehicle"
+        ]
+      }
+    },
+    {
+      "id": "strong-emotions",
+      "section": "fitness",
+      "revision": 1,
+      "pages": "22",
+      "title": "Drive with a clear head",
+      "lesson": "Strong emotions can distract you and increase risk. If you are upset, take time to calm down before starting to drive.",
+      "practice": {
+        "prompt": "What should you do before driving if you feel extremely upset?",
+        "options": [
+          "Wait until you calm down",
+          "Drive quickly to get away",
+          "Start driving and try to settle down in traffic"
+        ]
+      }
+    },
+    {
+      "id": "tire-pressure",
+      "section": "before",
+      "revision": 1,
+      "pages": "24",
+      "title": "Use the recommended tire pressure",
+      "lesson": "Check with a tire-pressure gauge. Use the recommended value in the owner’s manual or on the driver-side door jamb.",
+      "practice": {
+        "prompt": "Where do you find the recommended pressure for the vehicle’s tires?",
+        "options": [
+          "The owner’s manual or driver-side door jamb",
+          "The dashboard fuel gauge",
+          "The vehicle registration"
+        ]
+      }
+    },
+    {
+      "id": "wiper-care",
+      "section": "before",
+      "revision": 1,
+      "pages": "24",
+      "title": "Maintain windshield wipers",
+      "lesson": "The wipers should clear water effectively. Replace worn blades if they leave water across your view.",
+      "practice": {
+        "prompt": "What should you do if your wiper blades stop clearing water well?",
+        "options": [
+          "Replace the worn blades",
+          "Drive with the windows down instead",
+          "Switch on the high beams to clear the streaks"
+        ]
+      }
+    },
+    {
+      "id": "child-rear",
+      "section": "before",
+      "revision": 1,
+      "pages": "26-27",
+      "title": "Restrain children in the rear seat",
+      "lesson": "The manual recommends that children 12 and younger ride properly restrained in the rear seat. Install and use a child seat that is suitable for the child.",
+      "practice": {
+        "prompt": "Where does the manual recommend a properly restrained 10-year-old ride?",
+        "options": [
+          "The rear seat",
+          "The front seat in front of an active air bag",
+          "An adult’s lap"
+        ]
+      }
+    },
+    {
+      "id": "route-planning",
+      "section": "before",
+      "revision": 1,
+      "pages": "28",
+      "title": "Plan and combine trips",
+      "lesson": "Planning errands and combining stops can reduce unnecessary trips. Leaving time for your stops makes it easier to avoid rushing.",
+      "practice": {
+        "prompt": "What can reduce the number of trips you have to drive?",
+        "options": [
+          "Plan and combine the stops",
+          "Drive back home between every stop",
+          "Wait until peak traffic to make each trip"
+        ]
+      }
+    },
+    {
+      "id": "wheel-position",
+      "section": "basic",
+      "revision": 1,
+      "pages": "29",
+      "title": "Keep hands at 3 and 9",
+      "lesson": "The manual uses the 3 and 9 o’clock positions on opposite sides of the steering wheel. Use a firm but gentle grip.",
+      "practice": {
+        "prompt": "What hand positions does the manual recommend for normal driving?",
+        "options": [
+          "3 and 9 o’clock",
+          "2 and 10 o’clock",
+          "Both near 12 o’clock"
+        ]
+      }
+    },
+    {
+      "id": "private-drive",
+      "section": "rules",
+      "revision": 1,
+      "pages": "31",
+      "title": "Enter a public road safely",
+      "lesson": "Yield to drivers already on a public highway when entering from a driveway or a private road.",
+      "practice": {
+        "prompt": "Who has priority when you pull out from a private driveway onto a public highway?",
+        "options": [
+          "The vehicle on the public highway",
+          "The driver behind you in the driveway",
+          "Only a car coming from your right"
+        ]
+      }
+    },
+    {
+      "id": "procession",
+      "section": "rules",
+      "revision": 1,
+      "pages": "31",
+      "title": "Give funeral processions space",
+      "lesson": "Do not cut into or interfere with a funeral procession. Vehicles in the procession use their headlights.",
+      "practice": {
+        "prompt": "How should you respond to a funeral procession crossing your route?",
+        "options": [
+          "Stay out of the procession",
+          "Cut in whenever your turn signal is on",
+          "Treat gaps in the procession as places to park"
+        ]
+      }
+    },
+    {
+      "id": "steady-yellow",
+      "section": "rules",
+      "revision": 1,
+      "pages": "32",
+      "title": "Steady yellow",
+      "lesson": "A steady yellow signal warns that red is coming. Stop if you can safely do so. If you are already in the intersection, continue through.",
+      "practice": {
+        "prompt": "What do you do at steady yellow when you can safely stop before the intersection?",
+        "options": [
+          "Stop before entering the intersection",
+          "Accelerate to beat the red light",
+          "Enter and stop in the middle"
+        ]
+      }
+    },
+    {
+      "id": "red-arrow",
+      "section": "rules",
+      "revision": 1,
+      "pages": "32",
+      "title": "Red arrow",
+      "lesson": "A red arrow requires a stop and prohibits moving in the direction it shows while it is red.",
+      "practice": {
+        "prompt": "How do you respond to a red arrow for your intended turn?",
+        "options": [
+          "Stop and wait for a signal permitting the turn",
+          "Turn after slowing if no one is approaching",
+          "Turn because the adjacent through lane is moving"
+        ]
+      }
+    },
+    {
+      "id": "dark-signal",
+      "section": "rules",
+      "revision": 1,
+      "pages": "32",
+      "title": "Dark traffic signal",
+      "lesson": "If the entire traffic signal is unlighted, stop in the same manner as at a stop sign.",
+      "practice": {
+        "prompt": "What do you do at a completely unlighted signal?",
+        "options": [
+          "Stop as you would at a stop sign",
+          "Treat it as a steady green light",
+          "Keep going once you have signaled"
+        ]
+      }
+    },
+    {
+      "id": "railroad-gate",
+      "section": "rules",
+      "revision": 1,
+      "pages": "34",
+      "title": "Respect crossing gates",
+      "lesson": "Stop for flashing crossing lights. Never drive around a lowered crossing gate. Watch for multiple tracks and trains.",
+      "practice": {
+        "prompt": "What do you do when the railroad gate stays down after one train passes?",
+        "options": [
+          "Remain stopped and wait",
+          "Drive around the gate if one track appears clear",
+          "Follow the car ahead around the gate"
+        ]
+      }
+    },
+    {
+      "id": "one-way",
+      "section": "rules",
+      "revision": 1,
+      "pages": "35",
+      "title": "One-way signs",
+      "lesson": "A one-way sign allows travel in the direction shown by its arrow. Never go against the arrow.",
+      "practice": {
+        "prompt": "What does the arrow on a one-way sign tell you?",
+        "options": [
+          "Only in the direction shown",
+          "In either direction with caution",
+          "In the opposite direction if the road is empty"
+        ]
+      }
+    },
+    {
+      "id": "white-lines",
+      "section": "rules",
+      "revision": 1,
+      "pages": "36",
+      "title": "White lane markings",
+      "lesson": "White lane markings separate lanes moving in the same direction. A broken white line allows a lane change when safe.",
+      "practice": {
+        "prompt": "What does a broken white line between lanes indicate?",
+        "options": [
+          "The lanes carry traffic in the same direction",
+          "The two lanes carry opposing traffic",
+          "The line marks an area where parking is allowed"
+        ]
+      }
+    },
+    {
+      "id": "stop-line",
+      "section": "rules",
+      "revision": 1,
+      "pages": "37",
+      "title": "Stop at the line",
+      "lesson": "When a stop is required and a marked stop line precedes a crosswalk, stop behind that line first. Yield to pedestrians entering or using the crosswalk.",
+      "practice": {
+        "prompt": "Where do you stop when a line is marked before the crosswalk?",
+        "options": [
+          "Behind the stop line",
+          "In the middle of the crosswalk",
+          "Past the crosswalk so you can watch traffic"
+        ]
+      }
+    },
+    {
+      "id": "downhill-parking",
+      "section": "general",
+      "revision": 1,
+      "pages": "43",
+      "title": "Downhill parking",
+      "lesson": "Turn the front wheels to the right when parked facing downhill on the right, with or without a curb. Secure the vehicle before leaving.",
+      "practice": {
+        "prompt": "Which way do your front wheels point when parked facing downhill on the right?",
+        "options": [
+          "To the right",
+          "To the left",
+          "Straight ahead"
+        ]
+      }
+    },
+    {
+      "id": "roundabout-exit",
+      "section": "general",
+      "revision": 1,
+      "pages": "40",
+      "title": "Signal when exiting",
+      "lesson": "As you approach your roundabout exit, use the right turn signal and yield to pedestrians and bicyclists when leaving.",
+      "practice": {
+        "prompt": "Which signal should you use as you approach your roundabout exit?",
+        "options": [
+          "Right turn signal",
+          "Left turn signal",
+          "Hazard flashers"
+        ]
+      }
+    },
+    {
+      "id": "officer-stop",
+      "section": "general",
+      "revision": 1,
+      "pages": "47,64-65",
+      "title": "Respond to a traffic stop",
+      "lesson": "Pull off as safely as possible on the right. Remain in the vehicle unless asked to get out, keep your belt fastened, and keep your hands visible.",
+      "practice": {
+        "prompt": "What should you do after safely pulling over when an officer stops you?",
+        "options": [
+          "Stay seated, keep your belt on, and keep your hands visible",
+          "Get out and approach the patrol car immediately",
+          "Reach for documents before the officer asks"
+        ]
+      }
+    },
+    {
+      "id": "deer",
+      "section": "safe",
+      "revision": 1,
+      "pages": "50",
+      "title": "Watch for more deer",
+      "lesson": "Be alert around dawn and dusk. If you see signs of deer near the road, slow, prepare to stop, and watch for more deer.",
+      "practice": {
+        "prompt": "What should you do after one deer crosses the road?",
+        "options": [
+          "Slow and watch for other deer",
+          "Return to speed immediately",
+          "Follow the deer’s path onto the shoulder"
+        ]
+      }
+    },
+    {
+      "id": "hand-right",
+      "section": "safe",
+      "revision": 1,
+      "pages": "56",
+      "title": "Hand signal for a right turn",
+      "lesson": "The standard turn hand signal has the arm extended with the hand pointing up for a right turn. A straight arm signals left and a downward hand signals slowing or stopping.",
+      "practice": {
+        "prompt": "Which hand position signals a right turn?",
+        "options": [
+          "Points up",
+          "Points straight out",
+          "Points down"
+        ]
+      }
+    },
+    {
+      "id": "brake-warning",
+      "section": "emergencies",
+      "revision": 1,
+      "pages": "58",
+      "title": "Do not drive with a brake warning",
+      "lesson": "A brake warning light may indicate a problem with the brakes. The manual tells drivers to avoid driving while the warning is on.",
+      "practice": {
+        "prompt": "Should you begin a trip while the brake warning light indicates a problem?",
+        "options": [
+          "Do not drive the vehicle",
+          "Drive at half speed until it clears",
+          "Use the parking brake to continue the trip"
+        ]
+      }
+    },
+    {
+      "id": "parked-crash",
+      "section": "emergencies",
+      "revision": 1,
+      "pages": "60",
+      "title": "Contact the owner after a parking crash",
+      "lesson": "If you damage a parked vehicle, try to locate the owner. If you cannot find them, leave a visible note with your contact information and the date and time.",
+      "practice": {
+        "prompt": "What should you do after damaging a parked car if the owner cannot be found?",
+        "options": [
+          "Your contact information and the date and time in a visible note",
+          "Only the color of your own vehicle",
+          "A note with the make of the parked car but no contact information"
+        ]
+      }
+    },
+    {
+      "id": "white-cane",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "61",
+      "title": "Stop for a white cane or guide dog",
+      "lesson": "Always yield to visually impaired pedestrians. When a person using a white cane or guide dog crosses the street, make a complete stop.",
+      "practice": {
+        "prompt": "What should you do when a person using a white cane is crossing?",
+        "options": [
+          "Come to a complete stop",
+          "Roll by at walking speed",
+          "Honk to warn them and continue"
+        ]
+      }
+    },
+    {
+      "id": "bike-door",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "62",
+      "title": "Look before opening the door",
+      "lesson": "When parked along a road, look to the side and rear for cyclists before opening your door into traffic.",
+      "practice": {
+        "prompt": "What should you check before opening your street-side door?",
+        "options": [
+          "Check beside and behind for approaching cyclists",
+          "Open the door quickly so cyclists notice it",
+          "Check only for cars ahead"
+        ]
+      }
+    },
+    {
+      "id": "horses",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "65",
+      "title": "Pass horses with care",
+      "lesson": "Give riders and animal-drawn vehicles room. Avoid using the horn or revving the engine because the noise may frighten the horse.",
+      "practice": {
+        "prompt": "What should you avoid when passing a horse and rider?",
+        "options": [
+          "Using your horn or revving your engine",
+          "Checking the oncoming lane",
+          "Leaving room around the horse"
+        ]
+      }
+    },
+    {
+      "id": "night-glare",
+      "section": "special",
+      "revision": 1,
+      "pages": "66",
+      "title": "Manage glare at night",
+      "lesson": "Avoid staring into oncoming headlights. Look toward the right side of the roadway to reduce glare while continuing to scan your path.",
+      "practice": {
+        "prompt": "Where should you direct your eyes when approaching headlights create glare?",
+        "options": [
+          "Toward the right side of the roadway",
+          "Directly into the oncoming headlights",
+          "Toward the left ditch"
+        ]
+      }
+    },
+    {
+      "id": "rural-bridge",
+      "section": "special",
+      "revision": 1,
+      "pages": "67",
+      "title": "Take turns on narrow bridges",
+      "lesson": "Watch for single-lane bridge signs and take turns. The manual gives general precedence to the driver who gets to the bridge first.",
+      "practice": {
+        "prompt": "How do two drivers approach a single-lane rural bridge?",
+        "options": [
+          "Take turns and allow the first vehicle to cross",
+          "Enter together and try to share the lane",
+          "Rush onto the bridge before the other driver"
+        ]
+      }
+    },
+    {
+      "id": "head-restraint",
+      "section": "before",
+      "revision": 1,
+      "pages": "25",
+      "title": "Adjust your head restraint",
+      "lesson": "Set the head restraint so it contacts the back of the head and is no lower than ear level. It helps protect against whiplash.",
+      "practice": {
+        "prompt": "How high should you set your head restraint?",
+        "options": [
+          "Against the back of your head and no lower than ear level",
+          "Behind the neck below the ears",
+          "As far below the head as it will go"
+        ]
+      }
+    },
+    {
+      "id": "green-arrow",
+      "section": "rules",
+      "revision": 1,
+      "pages": "32",
+      "title": "Follow a green arrow",
+      "lesson": "A green arrow permits the turn in the direction shown. Follow the indicated turn and watch that the path is clear.",
+      "practice": {
+        "prompt": "What movement does a green arrow permit?",
+        "options": [
+          "A turn in the direction of the arrow",
+          "A turn opposite the arrow",
+          "Only a straight-through movement"
+        ]
+      }
+    },
+    {
+      "id": "flagger",
+      "section": "rules",
+      "revision": 1,
+      "pages": "34",
+      "title": "Follow a work-zone flagger",
+      "lesson": "A work-zone flagger can tell you where to travel, slow, or stop. Follow those instructions.",
+      "practice": {
+        "prompt": "Which direction should you follow when a flagger is controlling traffic?",
+        "options": [
+          "Follow the flagger’s instruction",
+          "Continue if you can see through the work area",
+          "Proceed if the car behind honks"
+        ]
+      }
+    },
+    {
+      "id": "no-shoulder-pass",
+      "section": "general",
+      "revision": 1,
+      "pages": "46",
+      "title": "Keep passing off the shoulder",
+      "lesson": "The shoulder is not a passing lane, whether it is paved or unpaved. Wait for a legal, safe opportunity to pass.",
+      "practice": {
+        "prompt": "May you use a paved shoulder to pass a slower car?",
+        "options": [
+          "No, wait for a legal and safe passing opportunity",
+          "Yes, if the shoulder is wide enough",
+          "Yes, if you briefly sound your horn"
+        ]
+      }
+    },
+    {
+      "id": "bicycle-gap",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "46,62",
+      "title": "Know the minimum bicycle gap",
+      "lesson": "When overtaking a bicyclist traveling in the same direction, allow at least three feet at posted limits of 35 mph or less and six feet at higher limits. Count projections such as your mirror.",
+      "practice": {
+        "prompt": "At a posted limit of 45 mph, what minimum gap must you leave when overtaking a bicyclist?",
+        "options": [
+          "At least six feet",
+          "At least three feet",
+          "At least one foot"
+        ]
+      }
+    },
+    {
+      "id": "motorcycle-signal",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "62",
+      "title": "Wait for the motorcycle to turn",
+      "lesson": "A motorcycle’s turn signal might stay on after a turn. Watch what the rider actually does and wait for a clear path.",
+      "practice": {
+        "prompt": "Can a flashing motorcycle signal alone tell you it is safe to move into the rider’s path?",
+        "options": [
+          "Wait to see that the rider is actually turning",
+          "Move out as soon as the signal comes on",
+          "Assume all motorcycle signals cancel automatically"
         ]
       }
     }

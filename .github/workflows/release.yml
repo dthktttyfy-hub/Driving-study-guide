@@ -1,0 +1,127 @@
+name: Release to Cloudflare Pages
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full 40-character commit SHA from main
+        required: true
+        type: string
+      target:
+        description: Deploy to the device-test preview or to production
+        required: true
+        default: preview
+        type: choice
+        options:
+          - preview
+          - production
+      device_checks_complete:
+        description: Confirm the content audit and iPhone checklist for this commit before production
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: road-ready-cloudflare-release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select and verify commit
+        shell: bash
+        env:
+          RELEASE_COMMIT: ${{ inputs.commit }}
+          RELEASE_TARGET: ${{ inputs.target }}
+          DEVICE_CHECKS_COMPLETE: ${{ inputs.device_checks_complete }}
+          PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Enter the complete lowercase commit SHA."
+            exit 1
+          fi
+          git merge-base --is-ancestor "$RELEASE_COMMIT" HEAD
+          if [[ "$RELEASE_TARGET" == production && "$DEVICE_CHECKS_COMPLETE" != true ]]; then
+            echo "Record the manual review and iPhone acceptance checks before production."
+            exit 1
+          fi
+          if [[ ! "$PAGES_PROJECT" =~ ^[a-z0-9][a-z0-9-]*$ || -z "$CF_ACCOUNT" || -z "$CF_TOKEN" ]]; then
+            echo "Configure the Cloudflare project name and GitHub Actions secrets. See docs/release.md."
+            exit 1
+          fi
+          git checkout --detach "$RELEASE_COMMIT"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Resolve the Pages project and target branch
+        id: pages_target
+        shell: bash
+        env:
+          RELEASE_TARGET: ${{ inputs.target }}
+          PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          import { appendFileSync } from 'node:fs'
+          const { RELEASE_TARGET, PAGES_PROJECT, CF_ACCOUNT, CF_TOKEN, GITHUB_OUTPUT } = process.env
+          const endpoint = 'https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(CF_ACCOUNT) + '/pages/projects/' + encodeURIComponent(PAGES_PROJECT)
+          const response = await fetch(endpoint, { headers: { Authorization: 'Bearer ' + CF_TOKEN } })
+          if (!response.ok) throw new Error('Pages project lookup failed with HTTP ' + response.status + '. Check project name and token permissions.')
+          const { result } = await response.json()
+          const production = result?.production_branch
+          if (result?.source || typeof production !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9._/-]*$/.test(production)) {
+            throw new Error('Expected a Direct Upload Pages project with a configured production branch.')
+          }
+          const preview = production === 'device-qa' ? 'road-ready-device-qa' : 'device-qa'
+          appendFileSync(GITHUB_OUTPUT, 'branch=' + (RELEASE_TARGET === 'production' ? production : preview) + '\n')
+          JS
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run validate
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v6
+        with:
+          name: road-ready-sd-${{ inputs.commit }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Deploy verified artifact
+        id: pages
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.136.3'
+          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=${{ steps.pages_target.outputs.branch }} --commit-hash=${{ inputs.commit }}
+      - name: Verify the published app
+        shell: bash
+        env:
+          DEPLOYED_URL: ${{ steps.pages.outputs.deployment-url }}
+          ALIAS_URL: ${{ steps.pages.outputs.pages-deployment-alias-url }}
+          RELEASE_TARGET: ${{ inputs.target }}
+          PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+        run: |
+          set -euo pipefail
+          public_url="${ALIAS_URL:-$DEPLOYED_URL}"
+          if [[ "$RELEASE_TARGET" == production ]]; then
+            public_url="https://$PAGES_PROJECT.pages.dev"
+          fi
+          case "$public_url" in https://*.pages.dev) ;; *) echo "Unexpected Pages URL"; exit 1 ;; esac
+          curl --fail --silent --show-error --retry 5 "$public_url/" -D /tmp/road-ready-release-headers -o /tmp/road-ready-release.html
+          grep -qi '^x-robots-tag: .*noindex' /tmp/road-ready-release-headers
+          grep -q 'Road Ready SD' /tmp/road-ready-release.html
+          curl --fail --silent --show-error "$public_url/sw.js" | grep '^const RELEASE = '
+          printf 'Road Ready SD (%s) deployed to %s\n' "$RELEASE_TARGET" "$public_url" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,26 @@
+# Road Ready SD release checklist
+
+## Connect Cloudflare once
+
+1. Create a Cloudflare Pages **Direct Upload** project and use `main` as its production branch if prompted. The release workflow reads the actual production branch from the project and selects a different branch for preview. The Pages project name becomes part of its HTTPS address.
+2. In the private GitHub repository, set the Actions variable `CLOUDFLARE_PAGES_PROJECT`. Put `CLOUDFLARE_ACCOUNT_ID` and a Cloudflare token with Pages Edit permission for the correct account in GitHub Actions **secrets**.
+3. Keep the project free of Pages Functions and analytics. The app consists of static files and stores student progress on the device. The family URL is accessible to anyone who has it. Responses ask search crawlers to skip indexing.
+
+[Cloudflare Direct Upload with GitHub Actions](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)
+
+## Device preview
+
+Use **Actions → Release to Cloudflare Pages → Run workflow** and select workflow branch `main`. Enter the verified commit SHA from `main` and choose `preview`. This deploys to the stable `device-qa` preview alias and leaves the production branch untouched. Share the preview URL only with the learner and device tester. Use the stable alias for both sessions so Safari retains the same app origin and progress.
+
+- **Session 1.** In Safari on the learner’s iPhone, use Share → Add to Home Screen. Open the app from the icon, wait for Settings to show offline readiness, and complete a lesson or practice activity without coaching. Use the baseline check from Progress before beginning recall testing. Record iPhone and iOS version, commit SHA, date, and any usability problems without recording the student’s name.
+- **Session 2, 48–72 hours later.** Open the installed app in airplane mode. Resume an activity, verify the saved progress, and take the delayed recall check. For update verification, deploy a newer verified build to the same preview alias. Check that the update waits during a session, then apply it between activities and verify progress.
+- **Backup check on a sample install.** Record an answer and complete a practice activity. Export backups to both iCloud Drive and On My iPhone. Verify both files from the Files app. Clear the sample installation’s website data, reopen it, and import the backup. Check the history, score and rewards against the snapshot, and resume a saved lesson or exam. Repeat the import while offline with the locally available file. A damaged backup must leave restored progress intact.
+- **Source review.** Verify the curriculum explanations, distractors, practice forms and instructional art against the page references in the supplied manual. Record any excluded administrative topics and resolve material gaps before launch.
+
+Record checks and the tested SHA in issue #14. Keep production gated on those checks.
+
+## Publish or roll back
+
+Run the workflow manually with the approved SHA and select `production`. Confirm the iPhone and content checks in the workflow input. CI builds and tests the exact commit, uploads an artifact, and deploys to the project's production alias. Verify the run summary, public URL, no-index header, and Home Screen launch. Export the learner's backup from the preview before switching to the production URL. Restore it from Settings on production so the learner can continue with the same progress.
+
+For a rollback, use the last verified production deployment in the Cloudflare dashboard or rerun the release workflow with that commit SHA. Retain its GitHub Actions build artifact and record which commit is live. A rollback keeps the same production origin.
