@@ -1,0 +1,5 @@
+.junction{display:block;width:100%;border-radius:.85rem;border:1px solid var(--border);overflow:hidden}
+.junction[data-play=true] .junction-stop{animation:cross-stop 1.4s ease-out both}
+.junction[data-play=true] .junction-turn{animation:cross-turn 1.4s ease-out both}
+@keyframes cross-stop{to{transform:translateX(245px)}}
+@keyframes cross-turn{to{transform:translateX(165px)}}
