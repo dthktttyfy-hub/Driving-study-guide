@@ -1,5 +1,6 @@
 import { conceptsById, curriculum } from '../curriculum'
 import type { Concept, Form, ItemKind } from '../curriculum'
+import { scheduleReview } from './review'
 import type { Mode, Progress, StudyRun } from '../state/model'
 
 export function createRun(mode: Mode, title: string, concepts: Concept[], kind: ItemKind = 'practice', form?: Form): StudyRun {
@@ -34,4 +35,26 @@ export function currentConcept(run: StudyRun) {
   const item = run.items[run.cursor]
   const concept = item ? conceptsById.get(item.conceptId) : undefined
   return concept?.revision === item?.revision ? concept : undefined
+}
+
+export function dueForReview(progress: Progress, at = Date.now()) {
+  return curriculum.concepts.flatMap(concept => {
+    const schedule = scheduleReview(progress.attempts.filter(a => a.conceptId === concept.id && a.revision === concept.revision))
+    return schedule && schedule.due <= at ? [{ concept, ...schedule }] : []
+  }).sort((a, b) => Number(b.missed) - Number(a.missed) || a.due - b.due)
+}
+
+export function quickQuiz(progress: Progress, mode: 'quiz' | 'daily' = 'quiz') {
+  const due = dueForReview(progress).map(entry => entry.concept)
+  const seen = new Set(progress.attempts.filter(a => !a.retry).map(a => a.conceptId + ':' + a.revision))
+  const ordered = [...new Set([...due, ...curriculum.concepts.filter(c => !seen.has(c.id + ':' + c.revision)), ...curriculum.concepts])]
+  const selected = ordered.slice(0, 4)
+  const dueIds = new Set(due.map(c => c.id))
+  const run = createRun(mode, mode === 'daily' ? 'Daily challenge' : 'Quick quiz', selected)
+  return { ...run, items: run.items.map(item => dueIds.has(item.conceptId) ? { ...item, kind: 'recall' as const } : item) }
+}
+
+export function reviewRun(progress: Progress) {
+  const due = dueForReview(progress).slice(0, 4).map(entry => entry.concept)
+  return due.length ? createRun('review', 'Review due', due, 'recall') : undefined
 }

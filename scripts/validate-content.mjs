@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 
 const data = JSON.parse(readFileSync(new URL('../src/curriculum/content.json', import.meta.url), 'utf8'))
 const { source, sections, concepts, forms, version } = data
+const recall = JSON.parse(readFileSync(new URL('../src/curriculum/recall.json', import.meta.url), 'utf8'))
+assert.equal(Object.keys(recall).length, concepts.length)
 assert(Number.isInteger(version) && version > 0)
 assert.match(source.sha256, /^[a-f0-9]{64}$/)
 assert.equal(sections.length, 10)
@@ -20,8 +22,8 @@ for (const concept of concepts) {
     const [start, end = start] = piece.split('-').map(Number)
     assert(start >= 2 && start <= end && end <= 67, concept.id)
   }
-  for (const key of ['practice', 'variant']) {
-    const { prompt, options } = concept[key]
+  for (const item of [concept.practice, concept.variant, { prompt: recall[concept.id], options: concept.practice.options }]) {
+    const { prompt, options } = item
     assert(prompt.trim() && !prompts.has(prompt), concept.id + ' prompt')
     assert(options.length === 3 && options.every(option => option.trim()) && new Set(options).size === 3)
     prompts.add(prompt)

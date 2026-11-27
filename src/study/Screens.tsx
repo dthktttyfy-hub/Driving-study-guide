@@ -1,21 +1,27 @@
 import hero from '../assets/badlands.webp'
 import { curriculum } from '../curriculum'
 import type { Progress, StudyRun } from '../state/model'
-import { createRun, lessonFor, nextLesson, studied } from './session'
+import { createRun, lessonFor, nextLesson, quickQuiz, reviewRun, studied } from './session'
+import { localStudyDay } from './review'
 
 export function Today({ progress, start, resume }: { progress: Progress; start: (run: StudyRun) => void; resume: () => void }) {
   const next = nextLesson(progress)
+  const review = reviewRun(progress)
+  const dailyDone = progress.completed.some(entry => entry.mode === 'daily' && localStudyDay(entry.at) === localStudyDay(Date.now()))
   const completed = curriculum.concepts.filter(c => studied(progress, c)).length
   return <div className="stack home">
     <section className="hero home-hero">
       <div className="hero-copy"><p className="eyebrow">SOUTH DAKOTA DRIVER PREP</p>
         <h1>Road Ready <em>SD</em></h1>
         <p>Build the skills for your test and the road ahead.</p>
-        <button className="action" onClick={() => progress.run ? resume() : start(next)}>{progress.run ? 'Resume activity' : 'Start studying'}</button>
+        <button className="action" onClick={() => progress.run ? resume() : start(review ?? next)}>{progress.run ? 'Resume activity' : review ? 'Review due' : 'Start studying'}</button>
       </div>
       <img className="hero-art" src={hero} alt="" />
     </section>
     <div className="home-grid">
+      <section className="panel"><p className="eyebrow">DAILY CHALLENGE</p><h2>{dailyDone ? 'Complete for today' : 'Four questions for today'}</h2>
+        <p className="muted">{dailyDone ? 'Come back tomorrow for another challenge.' : 'A quick mix of new material and concepts worth revisiting.'}</p>
+        {!dailyDone && <button className="action secondary" onClick={() => start(quickQuiz(progress, 'daily'))}>Play daily challenge</button>}</section>
       <section className="panel"><p className="eyebrow">NEXT LESSON</p><h2>{next.title}</h2><p className="muted">Up to four short questions, with guidance as you go.</p><button className="action secondary" onClick={() => start(next)}>Open lesson</button></section>
       <section className="panel"><p className="eyebrow">YOUR ROUTE</p><h2>{completed} of {curriculum.concepts.length} concepts</h2><progress value={completed} max={curriculum.concepts.length} aria-label="Concepts answered correctly" /><a className="action secondary" href="#learn">View study route</a></section>
     </div>

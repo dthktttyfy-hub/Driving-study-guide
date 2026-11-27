@@ -1,7 +1,7 @@
 import type { Form, ItemKind } from '../curriculum'
 
 export type Mode = 'lesson' | 'quiz' | 'daily' | 'review' | 'exam' | 'diagnostic' | 'recall' | 'game'
-export type Item = { conceptId: string; revision: number; kind: ItemKind }
+export type Item = { conceptId: string; revision: number; kind: ItemKind; retry?: boolean }
 export type Attempt = Item & { sessionId: string; mode: Mode; selected: number; correct: boolean; at: number }
 export type StudyRun = {
   id: string
@@ -36,6 +36,12 @@ export function recordAnswer(progress: Progress, runId: string, cursor: number, 
 export function advance(progress: Progress, runId: string, cursor: number, at: number): Progress {
   const run = progress.run
   if (!run || run.id !== runId || run.cursor !== cursor || run.answers[cursor] === null) return progress
+  const item = run.items[cursor]
+  const retry = (run.mode === 'quiz' || run.mode === 'daily' || run.mode === 'review') && !item.retry && run.answers[cursor] !== 0
+  if (retry) {
+    const replacement = { ...item, kind: item.kind === 'recall' ? 'practice' as const : 'recall' as const, retry: true }
+    return { ...progress, run: { ...run, items: [...run.items, replacement], answers: [...run.answers, null], cursor: cursor + 1 } }
+  }
   if (cursor < run.items.length - 1) return { ...progress, run: { ...run, cursor: cursor + 1 } }
   const score = run.answers.filter(answer => answer === 0).length
   const completed = [...progress.completed, { id: run.id, mode: run.mode, at, score, total: run.items.length, ...(run.form ? { form: run.form } : {}) }]
