@@ -1,0 +1,2082 @@
+{
+  "version": 1,
+  "source": {
+    "title": "South Dakota Driver’s License Manual",
+    "filename": "driver-license-manual-2025-english.pdf",
+    "edition": "Revised November 2024",
+    "sha256": "bd7897cddb86a4956d579c1c3b38664437a8fe3c126815496eae4ab6abc440ea"
+  },
+  "sections": [
+    {
+      "id": "license",
+      "title": "The driver’s license",
+      "summary": "Permits and supervised driving",
+      "pages": [
+        5,
+        17
+      ]
+    },
+    {
+      "id": "fitness",
+      "title": "Be in shape to drive",
+      "summary": "Attention, fatigue and impairment",
+      "pages": [
+        18,
+        22
+      ]
+    },
+    {
+      "id": "before",
+      "title": "Before you drive",
+      "summary": "Vehicle checks and restraints",
+      "pages": [
+        23,
+        28
+      ]
+    },
+    {
+      "id": "basic",
+      "title": "Basic driving",
+      "summary": "Starting, steering and backing",
+      "pages": [
+        29,
+        30
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "Rules of the road",
+      "summary": "Signs, signals and right-of-way",
+      "pages": [
+        31,
+        37
+      ]
+    },
+    {
+      "id": "general",
+      "title": "General driving",
+      "summary": "Turns, merges and intersections",
+      "pages": [
+        38,
+        47
+      ]
+    },
+    {
+      "id": "safe",
+      "title": "Safe driving tips",
+      "summary": "Visibility, speed and space",
+      "pages": [
+        48,
+        56
+      ]
+    },
+    {
+      "id": "emergencies",
+      "title": "Emergencies and avoiding crashes",
+      "summary": "Recover control and respond to a breakdown",
+      "pages": [
+        57,
+        60
+      ]
+    },
+    {
+      "id": "sharing",
+      "title": "Sharing the road",
+      "summary": "People, large vehicles and emergencies",
+      "pages": [
+        61,
+        65
+      ]
+    },
+    {
+      "id": "special",
+      "title": "Special driving situations",
+      "summary": "Night, work zones, winter and rural roads",
+      "pages": [
+        66,
+        67
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "permit-age",
+      "section": "license",
+      "revision": 1,
+      "pages": "8",
+      "title": "First instruction permit",
+      "lesson": "South Dakota lists 14 as the minimum age for an under-18 instruction permit. You must pass the vision and knowledge tests.",
+      "practice": {
+        "prompt": "What is the minimum age for an instruction permit?",
+        "options": [
+          "14",
+          "15",
+          "16"
+        ]
+      },
+      "variant": {
+        "prompt": "A 14-year-old is applying for an instruction permit. Which tests does the manual require?",
+        "options": [
+          "Vision and knowledge",
+          "Knowledge and road",
+          "Vision and road"
+        ]
+      }
+    },
+    {
+      "id": "permit-adult",
+      "section": "license",
+      "revision": 1,
+      "pages": "8",
+      "title": "Supervised driving",
+      "lesson": "An adult with a valid license and at least a year of driving experience must sit beside the instruction permit holder.",
+      "practice": {
+        "prompt": "Where should the supervising adult sit?",
+        "options": [
+          "Beside the driver",
+          "Directly behind the driver",
+          "Anywhere in the vehicle"
+        ]
+      },
+      "variant": {
+        "prompt": "Which passenger meets both supervision requirements?",
+        "options": [
+          "A licensed adult with two years of experience beside the driver",
+          "A licensed adult with two months of experience beside the driver",
+          "A licensed adult with two years of experience in the back seat"
+        ]
+      }
+    },
+    {
+      "id": "permit-hours",
+      "section": "license",
+      "revision": 1,
+      "pages": "8",
+      "title": "Supervised hours",
+      "lesson": "The 50 supervised hours for a minor include 10 after dark and 10 in inclement weather.",
+      "practice": {
+        "prompt": "How many hours of supervised driving must a minor complete on an instruction permit?",
+        "options": [
+          "50 hours",
+          "30 hours",
+          "40 hours"
+        ]
+      },
+      "variant": {
+        "prompt": "A log has 50 hours with 10 after dark but only 5 in inclement weather. What is missing?",
+        "options": [
+          "At least five more hours in inclement weather",
+          "At least five more hours after dark",
+          "A minimum of 75 total hours"
+        ]
+      }
+    },
+    {
+      "id": "permit-phone",
+      "section": "license",
+      "revision": 1,
+      "pages": "8",
+      "title": "Permit device restriction",
+      "lesson": "Instruction permit and restricted minor’s permit holders may not use wireless communication devices while operating a vehicle on public roadways.",
+      "practice": {
+        "prompt": "What should an instruction permit holder do with a messaging app while driving on public roads?",
+        "options": [
+          "Leave it unused while driving",
+          "Use it only below 25 mph",
+          "Use it with one hand"
+        ]
+      },
+      "variant": {
+        "prompt": "A restricted minor’s permit holder wants to type a reply on a public road. What should the driver do?",
+        "options": [
+          "Wait until safely parked and out of traffic",
+          "Type only if the next lane is clear",
+          "Use a messaging device instead of a phone"
+        ]
+      }
+    },
+    {
+      "id": "permit-wait",
+      "section": "license",
+      "revision": 1,
+      "pages": "8",
+      "title": "Holding period",
+      "lesson": "Minors generally hold an instruction permit continuously for 275 days. Successful completion of qualifying approved driver education reduces that holding period to 180 days.",
+      "practice": {
+        "prompt": "How long is the usual holding period without qualifying driver education?",
+        "options": [
+          "275 days",
+          "180 days",
+          "90 days"
+        ]
+      },
+      "variant": {
+        "prompt": "A minor successfully completes qualifying approved driver education. What continuous holding period is listed?",
+        "options": [
+          "180 days",
+          "90 days",
+          "365 days"
+        ]
+      }
+    },
+    {
+      "id": "restricted-passengers",
+      "section": "license",
+      "revision": 1,
+      "pages": "8",
+      "title": "Initial passenger limits",
+      "lesson": "For the first six months on a restricted minor’s permit, passengers must be immediate family or members of the household.",
+      "practice": {
+        "prompt": "Who may ride during the first six months of a restricted minor’s permit?",
+        "options": [
+          "Immediate family or household members",
+          "Up to two classmates",
+          "Any other licensed minor"
+        ]
+      },
+      "variant": {
+        "prompt": "A driver has held a restricted permit for two months. Which passenger is allowed under the initial passenger limit?",
+        "options": [
+          "A sibling",
+          "A classmate who lives elsewhere",
+          "A friend from another household"
+        ]
+      }
+    },
+    {
+      "id": "license-in-car",
+      "section": "license",
+      "revision": 1,
+      "pages": "5",
+      "title": "Carry the license",
+      "lesson": "South Dakota drivers must have their license in their immediate possession while operating a motor vehicle.",
+      "practice": {
+        "prompt": "Where should your driver license be while you drive?",
+        "options": [
+          "In your immediate possession",
+          "Stored at home",
+          "In another car"
+        ]
+      },
+      "variant": {
+        "prompt": "You are about to leave for a short drive and your license is at home. What should you do?",
+        "options": [
+          "Get your license before driving",
+          "Leave it home for a short drive",
+          "Ask a passenger to bring their license instead"
+        ]
+      }
+    },
+    {
+      "id": "fatigue",
+      "section": "fitness",
+      "revision": 1,
+      "pages": "18",
+      "title": "Drive rested",
+      "lesson": "Fatigue makes it harder to see hazards, react, and make decisions. Stop driving when you are tired and rest before continuing.",
+      "practice": {
+        "prompt": "What should you do if you keep struggling to stay alert while driving?",
+        "options": [
+          "Stop in a safe place and rest",
+          "Turn the music up and keep driving",
+          "Drive faster to shorten the trip"
+        ]
+      },
+      "variant": {
+        "prompt": "The driver yawns repeatedly and has difficulty focusing. What is the safest plan?",
+        "options": [
+          "Get off the road safely and rest",
+          "Open the windows and keep going",
+          "Change lanes to stay stimulated"
+        ]
+      }
+    },
+    {
+      "id": "distraction",
+      "section": "fitness",
+      "revision": 1,
+      "pages": "19",
+      "title": "Put distractions away",
+      "lesson": "Prepare before moving. Set navigation and put your phone out of reach so your attention stays on the road.",
+      "practice": {
+        "prompt": "When is the safest time to set navigation?",
+        "options": [
+          "Before driving",
+          "During a lane change",
+          "While entering an intersection"
+        ]
+      },
+      "variant": {
+        "prompt": "The next route requires typing a new address. What should you do?",
+        "options": [
+          "Pull off and park safely before typing",
+          "Enter it while following a slow vehicle",
+          "Hold the phone over the steering wheel"
+        ]
+      }
+    },
+    {
+      "id": "aggression",
+      "section": "fitness",
+      "revision": 1,
+      "pages": "19",
+      "title": "De-escalate",
+      "lesson": "Avoid provoking an aggressive driver. Give the driver room and avoid engaging with their behavior.",
+      "practice": {
+        "prompt": "An aggressive driver wants to pass you. What helps de-escalate?",
+        "options": [
+          "Give them space to pass safely",
+          "Speed up to prevent passing",
+          "Answer with angry gestures"
+        ]
+      },
+      "variant": {
+        "prompt": "A driver is tailgating and making angry gestures. Which choice reduces the conflict?",
+        "options": [
+          "Give the driver space and avoid engaging",
+          "Stare back until they leave",
+          "Brake sharply to send a signal"
+        ]
+      }
+    },
+    {
+      "id": "alcohol",
+      "section": "fitness",
+      "revision": 1,
+      "pages": "20",
+      "title": "Alcohol and judgment",
+      "lesson": "Alcohol can impair judgment and driving below the usual 0.08% BAC threshold. A ride with a sober driver avoids driving impaired.",
+      "practice": {
+        "prompt": "Can alcohol affect your driving below 0.08% BAC?",
+        "options": [
+          "Yes, impairment can occur below that level",
+          "No, that level is when impairment starts",
+          "Only if they are sleepy"
+        ]
+      },
+      "variant": {
+        "prompt": "A friend says they can drive because they are below 0.08%. What is the safe response?",
+        "options": [
+          "Choose a sober ride",
+          "Drive faster than usual to get home",
+          "Drink coffee and drive immediately"
+        ]
+      }
+    },
+    {
+      "id": "zero-tolerance",
+      "section": "fitness",
+      "revision": 1,
+      "pages": "20-21",
+      "title": "Under-21 zero tolerance",
+      "lesson": "The manual lists 0.02% BAC or higher for under-21 zero tolerance.",
+      "practice": {
+        "prompt": "What BAC starts the under-21 zero-tolerance threshold in the manual?",
+        "options": [
+          "0.02%",
+          "0.08%",
+          "0.10%"
+        ]
+      },
+      "variant": {
+        "prompt": "Which threshold should an under-21 driver associate with the manual’s zero-tolerance rule?",
+        "options": [
+          "0.02% or higher",
+          "0.08% or higher only",
+          "0.10% or higher only"
+        ]
+      }
+    },
+    {
+      "id": "medications",
+      "section": "fitness",
+      "revision": 1,
+      "pages": "21",
+      "title": "Check medicine labels",
+      "lesson": "Prescription and over-the-counter medicine can impair driving. Read warnings and ask a healthcare professional about driving if you are unsure.",
+      "practice": {
+        "prompt": "Can nonprescription medicine make driving unsafe?",
+        "options": [
+          "Yes, read the warnings before driving",
+          "No, only prescription drugs affect driving",
+          "Only if it is combined with food"
+        ]
+      },
+      "variant": {
+        "prompt": "A new allergy medication warns it may cause drowsiness. What is the safe decision before driving?",
+        "options": [
+          "Check the driving warning and clarify whether it is safe",
+          "Ignore the label because it is over the counter",
+          "Take extra medicine to see how you respond"
+        ]
+      }
+    },
+    {
+      "id": "vision",
+      "section": "fitness",
+      "revision": 1,
+      "pages": "18",
+      "title": "Vision and driving",
+      "lesson": "You need clear vision to see signs, judge distance, and notice traffic approaching from the sides.",
+      "practice": {
+        "prompt": "Why does side vision matter?",
+        "options": [
+          "It helps detect traffic outside your direct line of sight",
+          "It makes mirrors unnecessary",
+          "It determines how loudly you hear horns"
+        ]
+      },
+      "variant": {
+        "prompt": "Which ability helps detect a vehicle approaching from a side street?",
+        "options": [
+          "Peripheral vision",
+          "Hearing alone",
+          "Night vision alone"
+        ]
+      }
+    },
+    {
+      "id": "tire-tread",
+      "section": "before",
+      "revision": 1,
+      "pages": "23-24",
+      "title": "Check tire tread",
+      "lesson": "For the penny check, place Lincoln’s head down into a tread groove. Seeing the entire head indicates insufficient tread.",
+      "practice": {
+        "prompt": "What does seeing all of Lincoln’s head during the tread check tell you?",
+        "options": [
+          "The tread is too worn",
+          "The tread depth is healthy",
+          "The pressure is too high"
+        ]
+      },
+      "variant": {
+        "prompt": "You insert a penny with Lincoln’s head down and the whole head is visible. What needs attention?",
+        "options": [
+          "Tire tread depth",
+          "Headlight aim",
+          "Washer fluid"
+        ]
+      }
+    },
+    {
+      "id": "windows",
+      "section": "before",
+      "revision": 1,
+      "pages": "24",
+      "title": "Clear your view",
+      "lesson": "Remove snow, ice, and frost from all windows before moving. A small patch cleared on the windshield leaves dangerous blind areas.",
+      "practice": {
+        "prompt": "Which windows should be cleared of ice before driving?",
+        "options": [
+          "All windows",
+          "Only the driver’s window",
+          "Only the front windshield"
+        ]
+      },
+      "variant": {
+        "prompt": "Only a small circle of the windshield is clear. What should you do next?",
+        "options": [
+          "Clear the front, side, and rear windows before leaving",
+          "Leave now because the driver has a partial view",
+          "Clear the rear window and leave the others"
+        ]
+      }
+    },
+    {
+      "id": "seat-position",
+      "section": "before",
+      "revision": 1,
+      "pages": "25",
+      "title": "Sit for control",
+      "lesson": "Sit upright with your back supported and adjust the seat so you can operate the pedals and controls comfortably.",
+      "practice": {
+        "prompt": "Which posture gives you good control?",
+        "options": [
+          "Sit upright with your back against the seat",
+          "Recline and stretch forward",
+          "Sit on the edge without back support"
+        ]
+      },
+      "variant": {
+        "prompt": "You can barely press the pedals without sliding forward. What should you do before driving?",
+        "options": [
+          "Adjust the seat so you can reach the controls comfortably",
+          "Operate the pedals with your toes from there",
+          "Bring the steering wheel closer instead"
+        ]
+      }
+    },
+    {
+      "id": "mirrors",
+      "section": "before",
+      "revision": 1,
+      "pages": "25",
+      "title": "Adjust mirrors first",
+      "lesson": "Set mirrors after adjusting your seat and before moving. Direct checks are still needed for blind areas.",
+      "practice": {
+        "prompt": "When should you adjust your mirrors?",
+        "options": [
+          "After setting your seat and before driving",
+          "After merging into traffic",
+          "Only when visibility drops"
+        ]
+      },
+      "variant": {
+        "prompt": "You just moved the driver’s seat forward. What should you do before leaving?",
+        "options": [
+          "Readjust the mirrors for the new seating position",
+          "Leave the mirrors where they were",
+          "Adjust them once you are at speed"
+        ]
+      }
+    },
+    {
+      "id": "seat-belt",
+      "section": "before",
+      "revision": 1,
+      "pages": "25",
+      "title": "Wear the belt correctly",
+      "lesson": "The lap belt sits low across the hips. The shoulder belt crosses the chest instead of going behind your back or under your arm.",
+      "practice": {
+        "prompt": "Where should the lap portion of a seat belt sit?",
+        "options": [
+          "Low across the hips",
+          "Across the stomach",
+          "Above the waist"
+        ]
+      },
+      "variant": {
+        "prompt": "A passenger puts the shoulder belt behind their back. What should they change?",
+        "options": [
+          "Place the shoulder belt across the chest",
+          "Keep it behind the back and tighten the lap belt",
+          "Tuck it under the arm"
+        ]
+      }
+    },
+    {
+      "id": "airbag",
+      "section": "before",
+      "revision": 1,
+      "pages": "26",
+      "title": "Air bags and belts",
+      "lesson": "Air bags supplement safety belts. Belts help keep you in the correct position for the air bag to protect you.",
+      "practice": {
+        "prompt": "What should you do if your car has an air bag?",
+        "options": [
+          "Always wear your seat belt",
+          "Unbuckle at low speeds",
+          "Wear only the lap portion"
+        ]
+      },
+      "variant": {
+        "prompt": "A passenger says an air bag makes the belt unnecessary. What is the correct response?",
+        "options": [
+          "Use the belt and air bag together",
+          "Turn off the air bag and drive unbelted",
+          "Rely on the air bag alone"
+        ]
+      }
+    },
+    {
+      "id": "rear-facing",
+      "section": "before",
+      "revision": 1,
+      "pages": "26",
+      "title": "Protect rear-facing passengers",
+      "lesson": "Never put a rear-facing child safety seat in front of an active passenger air bag.",
+      "practice": {
+        "prompt": "Where should a rear-facing child safety seat never go?",
+        "options": [
+          "In front of an active air bag",
+          "In the rear seat",
+          "Behind the front passenger seat"
+        ]
+      },
+      "variant": {
+        "prompt": "The front passenger air bag is active. Where should the rear-facing seat go?",
+        "options": [
+          "In a suitable rear seating position",
+          "In front of the active air bag with the seat slid back",
+          "On an adult’s lap"
+        ]
+      }
+    },
+    {
+      "id": "secure-load",
+      "section": "before",
+      "revision": 1,
+      "pages": "28",
+      "title": "Secure cargo",
+      "lesson": "Secure loads so they cannot blow, spill, fall, or shift out of the vehicle onto the road.",
+      "practice": {
+        "prompt": "What should you do with loose cargo in an open vehicle?",
+        "options": [
+          "Secure it before driving",
+          "Rely on its weight",
+          "Drive slowly on the highway"
+        ]
+      },
+      "variant": {
+        "prompt": "A loose item in a pickup bed might blow out at speed. What should you do first?",
+        "options": [
+          "Tie down or otherwise secure the load",
+          "Keep a farther following distance only",
+          "Turn on your hazard flashers and go"
+        ]
+      }
+    },
+    {
+      "id": "start",
+      "section": "basic",
+      "revision": 1,
+      "pages": "29",
+      "title": "Start in the right gear",
+      "lesson": "For an automatic vehicle, verify Park and keep your foot on the brake before starting and selecting a drive gear.",
+      "practice": {
+        "prompt": "What should you do with the brake before starting an automatic?",
+        "options": [
+          "Press the brake pedal",
+          "Press the accelerator pedal",
+          "Take both feet off the pedals"
+        ]
+      },
+      "variant": {
+        "prompt": "You are preparing to start an automatic vehicle. Which setup makes sense?",
+        "options": [
+          "Transmission in Park and foot on the brake",
+          "Transmission in Reverse and foot on the accelerator",
+          "Transmission in Drive with neither pedal pressed"
+        ]
+      }
+    },
+    {
+      "id": "acceleration",
+      "section": "basic",
+      "revision": 1,
+      "pages": "29",
+      "title": "Accelerate smoothly",
+      "lesson": "Press the accelerator gradually. Sudden acceleration can cause the drive wheels to spin on a slippery road.",
+      "practice": {
+        "prompt": "How should you accelerate on a slippery surface?",
+        "options": [
+          "Gently and gradually",
+          "With a quick, hard press",
+          "By repeatedly flooring the pedal"
+        ]
+      },
+      "variant": {
+        "prompt": "Your wheels start to spin as you pull away on slick pavement. What approach helps avoid that?",
+        "options": [
+          "Apply power smoothly and gradually",
+          "Hold the accelerator down harder",
+          "Shift to a higher speed immediately"
+        ]
+      }
+    },
+    {
+      "id": "stopping",
+      "section": "basic",
+      "revision": 1,
+      "pages": "29",
+      "title": "Brake smoothly",
+      "lesson": "Look ahead and begin slowing early enough to stop smoothly. A sudden stop increases the chance of skidding or being struck from behind.",
+      "practice": {
+        "prompt": "How can you stop smoothly for visible traffic ahead?",
+        "options": [
+          "Begin slowing early",
+          "Keep accelerating until close",
+          "Wait for the driver behind to slow"
+        ]
+      },
+      "variant": {
+        "prompt": "Brake lights appear several cars ahead. What helps you avoid a sudden stop?",
+        "options": [
+          "Ease off the accelerator and slow in time",
+          "Wait until the vehicle ahead stops completely",
+          "Look only at the vehicle directly behind you"
+        ]
+      }
+    },
+    {
+      "id": "steering",
+      "section": "basic",
+      "revision": 1,
+      "pages": "29",
+      "title": "Steady hand position",
+      "lesson": "Use both hands and keep a steady grip. The manual illustrates balanced hand positions for steering control.",
+      "practice": {
+        "prompt": "What gives you better steering control in ordinary driving?",
+        "options": [
+          "Both hands in a balanced position",
+          "One finger at the bottom of the wheel",
+          "Both hands on one side of the wheel"
+        ]
+      },
+      "variant": {
+        "prompt": "You begin a drive with one hand resting in your lap. Which change improves steering control?",
+        "options": [
+          "Use both hands in a balanced position",
+          "Keep both wrists at the very bottom",
+          "Hold the wheel with your knee"
+        ]
+      }
+    },
+    {
+      "id": "speed-control",
+      "section": "basic",
+      "revision": 1,
+      "pages": "29",
+      "title": "Control speed by conditions",
+      "lesson": "Check the speedometer and choose a speed safe for traffic, roadway, and weather conditions.",
+      "practice": {
+        "prompt": "How should you choose a speed when conditions deteriorate?",
+        "options": [
+          "Adjust speed for conditions",
+          "Maintain the limit regardless of conditions",
+          "Match the fastest driver nearby"
+        ]
+      },
+      "variant": {
+        "prompt": "The posted limit is unchanged, but visibility and traction are worse. What should you do?",
+        "options": [
+          "Slow to a speed that is safe for conditions",
+          "Hold speed until another driver slows",
+          "Accelerate to reduce time in the weather"
+        ]
+      }
+    },
+    {
+      "id": "back-up",
+      "section": "basic",
+      "revision": 1,
+      "pages": "30",
+      "title": "Look and back slowly",
+      "lesson": "Check behind your vehicle before backing. Look directly through the rear window where possible and use mirrors as additional information. Back slowly.",
+      "practice": {
+        "prompt": "How should you check the area during backing?",
+        "options": [
+          "Look directly behind as well as using mirrors",
+          "Rely on the interior mirror alone",
+          "Look forward and listen for warnings"
+        ]
+      },
+      "variant": {
+        "prompt": "You need to back out, and your mirrors do not show everything behind the car. What should you do?",
+        "options": [
+          "Check behind the car directly and back slowly",
+          "Back quickly to shorten the maneuver",
+          "Assume the mirrors cover all blind areas"
+        ]
+      }
+    },
+    {
+      "id": "stop-sign",
+      "section": "rules",
+      "revision": 1,
+      "pages": "35",
+      "title": "STOP",
+      "lesson": "An octagonal red stop sign means come to a complete stop. Yield before going when the way is clear.",
+      "practice": {
+        "prompt": "What does a red octagonal sign require?",
+        "options": [
+          "Stop completely and yield before proceeding",
+          "Roll through if nobody is visible",
+          "Stop only if vehicles are approaching"
+        ]
+      },
+      "variant": {
+        "prompt": "The roadway looks empty as you approach an octagonal red sign. What do you do?",
+        "options": [
+          "Stop completely even when the road looks empty",
+          "Slow to walking speed only",
+          "Continue if you have the right of way"
+        ]
+      }
+    },
+    {
+      "id": "yield-sign",
+      "section": "rules",
+      "revision": 1,
+      "pages": "35",
+      "title": "YIELD",
+      "lesson": "An inverted triangular yield sign tells you to slow and yield. Stop if needed to let conflicting traffic pass.",
+      "practice": {
+        "prompt": "What does a red-and-white downward-pointing triangular sign require?",
+        "options": [
+          "Slow and yield, stopping if necessary",
+          "Proceed because traffic must stop for you",
+          "Always stop for exactly three seconds"
+        ]
+      },
+      "variant": {
+        "prompt": "Traffic is already crossing as you reach a yield sign. What is your responsibility?",
+        "options": [
+          "Let the conflicting traffic clear before entering",
+          "Enter and force a gap",
+          "Only yield if there is a marked stop line"
+        ]
+      }
+    },
+    {
+      "id": "warn-sign",
+      "section": "rules",
+      "revision": 1,
+      "pages": "33",
+      "title": "Cross road ahead",
+      "lesson": "Most yellow diamond signs warn of a hazard or change. A black cross symbol warns of a crossroad ahead.",
+      "practice": {
+        "prompt": "What does the black cross on a yellow diamond warn you about?",
+        "options": [
+          "A crossroad ahead",
+          "A road closed to all traffic",
+          "A hospital entrance only"
+        ]
+      },
+      "variant": {
+        "prompt": "You see a black cross on a yellow diamond. What should you be ready for?",
+        "options": [
+          "Traffic at an upcoming intersection",
+          "An interstate exit on the left",
+          "An emergency vehicle immediately behind you"
+        ]
+      }
+    },
+    {
+      "id": "rr-sign",
+      "section": "rules",
+      "revision": 1,
+      "pages": "33",
+      "title": "Railroad warning",
+      "lesson": "The round yellow railroad advance warning sign tells you tracks are ahead. Be alert to trains and look and listen.",
+      "practice": {
+        "prompt": "What does the round yellow X and RR sign warn you about?",
+        "options": [
+          "Railroad crossing ahead",
+          "No vehicles allowed",
+          "Four-way stop ahead"
+        ]
+      },
+      "variant": {
+        "prompt": "There are no gates at your current location, but you see a round yellow railroad warning sign. What does it tell you?",
+        "options": [
+          "Prepare for tracks ahead and watch for trains",
+          "There is no crossing on this road",
+          "The yellow sign gives a train advance warning of your car"
+        ]
+      }
+    },
+    {
+      "id": "flash-red",
+      "section": "rules",
+      "revision": 1,
+      "pages": "32",
+      "title": "Flashing red",
+      "lesson": "A flashing red traffic signal is treated like a stop sign. Stop fully and go when safe.",
+      "practice": {
+        "prompt": "How do you respond to flashing red?",
+        "options": [
+          "Come to a complete stop",
+          "Slow down and continue without stopping",
+          "Wait for it to turn steady green"
+        ]
+      },
+      "variant": {
+        "prompt": "A signal flashes red and cross traffic is light. What does the signal require?",
+        "options": [
+          "Stop and check for a safe opportunity to proceed",
+          "Proceed after one quick glance without stopping",
+          "Treat the light like a green arrow"
+        ]
+      }
+    },
+    {
+      "id": "flash-yellow",
+      "section": "rules",
+      "revision": 1,
+      "pages": "32",
+      "title": "Flashing yellow",
+      "lesson": "A flashing yellow traffic signal means slow and proceed with caution.",
+      "practice": {
+        "prompt": "How do you respond to flashing yellow?",
+        "options": [
+          "Slow down and proceed cautiously",
+          "Stop and wait for it to turn green",
+          "Accelerate through before it changes"
+        ]
+      },
+      "variant": {
+        "prompt": "An intersection has a flashing yellow signal for your approach. What should you do?",
+        "options": [
+          "Reduce speed and scan the intersection before crossing",
+          "Assume cross traffic cannot enter",
+          "Stop in the middle of the intersection"
+        ]
+      }
+    },
+    {
+      "id": "red-turn",
+      "section": "rules",
+      "revision": 1,
+      "pages": "32",
+      "title": "Right on red",
+      "lesson": "At a steady circular red light, come to a complete stop. A right turn may follow only where permitted and safe, after yielding to traffic and people crossing.",
+      "practice": {
+        "prompt": "When may you turn right on a steady circular red?",
+        "options": [
+          "After stopping fully and yielding, if permitted and safe",
+          "Without stopping when the turn lane is open",
+          "Whenever there is no sign, even with crossing traffic"
+        ]
+      },
+      "variant": {
+        "prompt": "There is no sign prohibiting a right turn on red, but a pedestrian is crossing. What should you do?",
+        "options": [
+          "Stop and let the pedestrian clear before turning safely",
+          "Turn in front of the pedestrian if there is room",
+          "Honk so the pedestrian stops"
+        ]
+      }
+    },
+    {
+      "id": "yellow-turn",
+      "section": "rules",
+      "revision": 1,
+      "pages": "32",
+      "title": "Flashing yellow arrow",
+      "lesson": "A flashing yellow left-turn arrow allows a cautious turn only after yielding to oncoming traffic and pedestrians.",
+      "practice": {
+        "prompt": "What must you do before turning on a flashing yellow left arrow?",
+        "options": [
+          "Yield to oncoming traffic and pedestrians",
+          "Turn immediately because oncoming traffic has red",
+          "Wait for the arrow to become red"
+        ]
+      },
+      "variant": {
+        "prompt": "The left arrow flashes yellow and an oncoming car is near. Who has priority?",
+        "options": [
+          "The oncoming driver",
+          "The turning driver automatically",
+          "Whoever enters the opposing lane first"
+        ]
+      }
+    },
+    {
+      "id": "equal-arrival",
+      "section": "rules",
+      "revision": 1,
+      "pages": "31",
+      "title": "At the same time",
+      "lesson": "When vehicles arrive at the same time at an all-way stop, yield to the vehicle on your right.",
+      "practice": {
+        "prompt": "Two drivers reach an all-way stop at the same time. Which driver yields?",
+        "options": [
+          "The driver with a vehicle to their right",
+          "The driver with a vehicle to their left",
+          "The driver in the larger vehicle"
+        ]
+      },
+      "variant": {
+        "prompt": "You and a car on your right reach a four-way stop together. Who goes first if the way is clear?",
+        "options": [
+          "The car on your right",
+          "You, because traffic goes left to right",
+          "You, because both cars stopped"
+        ]
+      }
+    },
+    {
+      "id": "center-lines",
+      "section": "rules",
+      "revision": 1,
+      "pages": "36",
+      "title": "Yellow center lines",
+      "lesson": "Yellow lines separate opposing traffic. You may pass a slower driver only when the yellow marking on your side allows it and passing is safe.",
+      "practice": {
+        "prompt": "What does a solid yellow line on your side of a solid/dashed pair mean?",
+        "options": [
+          "Do not cross it to pass",
+          "Pass whenever traffic is slow",
+          "It separates lanes traveling the same direction"
+        ]
+      },
+      "variant": {
+        "prompt": "Your side has a dashed yellow line, but a car is approaching in the opposite lane. Can you pass now?",
+        "options": [
+          "Wait until the opposing lane is clear and passing is safe",
+          "Pass now because the dashed line grants priority",
+          "Drive along the marking until the car passes"
+        ]
+      }
+    },
+    {
+      "id": "center-turn",
+      "section": "rules",
+      "revision": 1,
+      "pages": "37",
+      "title": "Shared center lane",
+      "lesson": "The shared center lane is for left turns by traffic from either direction. Watch for another vehicle trying to use it.",
+      "practice": {
+        "prompt": "What is a shared center lane for?",
+        "options": [
+          "Left turns from either direction",
+          "Continuous travel around congestion",
+          "Passing in either direction"
+        ]
+      },
+      "variant": {
+        "prompt": "You need to stay on the road for several blocks. May you use the shared center turn lane to pass traffic?",
+        "options": [
+          "No, use it for left turns only",
+          "Yes, if you use a turn signal",
+          "Yes, if opposing traffic is light"
+        ]
+      }
+    },
+    {
+      "id": "right-turn",
+      "section": "general",
+      "revision": 1,
+      "pages": "38",
+      "title": "Turn from the proper lane",
+      "lesson": "For a right turn, approach in the rightmost available lane for that turn and stay in the correct lane as you complete it.",
+      "practice": {
+        "prompt": "From which lane should you normally begin a right turn?",
+        "options": [
+          "The lane nearest the right edge",
+          "The far-left through lane",
+          "The lane nearest the centerline"
+        ]
+      },
+      "variant": {
+        "prompt": "You are approaching a normal right turn with no markings allowing a second turn lane. Where should you position the car?",
+        "options": [
+          "In the right lane before the turn",
+          "In the left lane until the last moment",
+          "Across both lanes to widen the turn"
+        ]
+      }
+    },
+    {
+      "id": "turn-left",
+      "section": "general",
+      "revision": 1,
+      "pages": "32,38",
+      "title": "Yield on left turns",
+      "lesson": "On a steady green light, a driver turning left yields to oncoming traffic and checks for pedestrians.",
+      "practice": {
+        "prompt": "What must you check before turning left on a steady green light?",
+        "options": [
+          "Oncoming traffic and crossing pedestrians",
+          "Only vehicles behind you",
+          "Only traffic on the road you are leaving"
+        ]
+      },
+      "variant": {
+        "prompt": "The green light is steady and a car approaches straight from the other direction. What should you do?",
+        "options": [
+          "Wait for the oncoming car to clear and turn when safe",
+          "Turn first because your light is green",
+          "Count three seconds and turn"
+        ]
+      }
+    },
+    {
+      "id": "roundabout",
+      "section": "general",
+      "revision": 1,
+      "pages": "39-40",
+      "title": "Roundabout entries",
+      "lesson": "Slow before entering and yield to traffic already in the roundabout. Enter when a gap is safe and keep your speed low.",
+      "practice": {
+        "prompt": "Who has priority as you enter a roundabout?",
+        "options": [
+          "Vehicles already circulating",
+          "Vehicles approaching the entrance",
+          "The largest motor vehicle"
+        ]
+      },
+      "variant": {
+        "prompt": "A car approaches from your left inside a roundabout as you reach the entry. What should you do?",
+        "options": [
+          "Yield at the entry and wait for a safe gap",
+          "Enter immediately because it is coming from the left",
+          "Accelerate onto the truck apron"
+        ]
+      }
+    },
+    {
+      "id": "school-bus",
+      "section": "general",
+      "revision": 1,
+      "pages": "43",
+      "title": "Stopped school bus",
+      "lesson": "Stop when a school bus flashes red or extends its stop arm unless the roadways are separated by a physical barrier. Proceed slowly once both warning conditions have ended and watch for children.",
+      "practice": {
+        "prompt": "What do you do when a school bus displays its stop arm on an undivided road?",
+        "options": [
+          "Stop",
+          "Continue at low speed",
+          "Pass only on the right"
+        ]
+      },
+      "variant": {
+        "prompt": "You are coming from the opposite direction on a road with no physical barrier. A school bus flashes red. What do you do?",
+        "options": [
+          "Stop and remain stopped while the warning is active",
+          "Continue because you are in the opposite lane",
+          "Continue if you do not see any children"
+        ]
+      }
+    },
+    {
+      "id": "parking-hill",
+      "section": "general",
+      "revision": 1,
+      "pages": "43",
+      "title": "Uphill with a curb",
+      "lesson": "When parked facing uphill next to a curb, turn the front wheels away from the curb. The curb can catch a wheel if the vehicle rolls backward.",
+      "practice": {
+        "prompt": "Which way should the front wheels point when parked uphill with a curb on your right?",
+        "options": [
+          "Left, away from the curb",
+          "Right, toward the curb",
+          "Straight ahead"
+        ]
+      },
+      "variant": {
+        "prompt": "You are parked uphill on the right beside a curb. How should you angle your front wheels?",
+        "options": [
+          "Away from the curb",
+          "Straight along the curb",
+          "To the right into the curb"
+        ]
+      }
+    },
+    {
+      "id": "lane-change",
+      "section": "general",
+      "revision": 1,
+      "pages": "45,49",
+      "title": "Check the blind spot",
+      "lesson": "Check mirrors, signal, and glance over the shoulder toward the lane you want before moving. Enter only when there is a safe gap.",
+      "practice": {
+        "prompt": "What complements your mirror check before a lane change?",
+        "options": [
+          "A shoulder check toward that lane",
+          "A glance at the speedometer",
+          "A look toward the opposite shoulder only"
+        ]
+      },
+      "variant": {
+        "prompt": "Your mirror shows an open lane, but a car could be beside your rear door. What is the next check?",
+        "options": [
+          "Look over your shoulder toward the lane you intend to enter",
+          "Move first and check afterward",
+          "Signal and assume the lane is clear"
+        ]
+      }
+    },
+    {
+      "id": "ramp",
+      "section": "general",
+      "revision": 1,
+      "pages": "45",
+      "title": "Merge into traffic",
+      "lesson": "Use the acceleration lane to approach the speed of moving traffic and yield to drivers already on the roadway until there is a safe gap.",
+      "practice": {
+        "prompt": "What is the acceleration lane for?",
+        "options": [
+          "Approach traffic speed and enter a safe gap",
+          "Stop routinely before matching traffic speed",
+          "Force drivers to yield to you"
+        ]
+      },
+      "variant": {
+        "prompt": "You are entering an interstate and traffic already occupies the nearest lane. How should you merge?",
+        "options": [
+          "Adjust your speed and yield until there is room",
+          "Merge immediately because your ramp has priority",
+          "Cross over several lanes at once"
+        ]
+      }
+    },
+    {
+      "id": "missed-exit",
+      "section": "general",
+      "revision": 1,
+      "pages": "42",
+      "title": "Missed exit",
+      "lesson": "If you miss an interstate exit, continue to the next one. Backing up on the interstate is prohibited.",
+      "practice": {
+        "prompt": "What should you do after missing your interstate exit?",
+        "options": [
+          "Continue to the next exit",
+          "Back up on the shoulder",
+          "Make a U-turn through the median"
+        ]
+      },
+      "variant": {
+        "prompt": "Your intended ramp is behind you and your navigation prompts a turn. What is safe?",
+        "options": [
+          "Keep going to the next exit and reroute",
+          "Stop and wait for a gap to reverse",
+          "Back slowly with hazard flashers on"
+        ]
+      }
+    },
+    {
+      "id": "pass-return",
+      "section": "general",
+      "revision": 1,
+      "pages": "46",
+      "title": "Return after passing",
+      "lesson": "Do not pull back in until you can safely and clearly see the vehicle you passed in your rearview mirror.",
+      "practice": {
+        "prompt": "When is it safe to return to your lane after passing?",
+        "options": [
+          "After you can see the passed vehicle in your rearview mirror and it is safe",
+          "As soon as your front bumper is ahead",
+          "Whenever the passed driver sounds their horn"
+        ]
+      },
+      "variant": {
+        "prompt": "You can still see the passed car only in your side window. What should you do?",
+        "options": [
+          "Give it more room before returning",
+          "Move back now while it is beside you",
+          "Brake sharply while next to it"
+        ]
+      }
+    },
+    {
+      "id": "following",
+      "section": "safe",
+      "revision": 1,
+      "pages": "51",
+      "title": "Four-second following distance",
+      "lesson": "Under normal conditions, leave at least four seconds. Pick a fixed point and count how long it takes your vehicle to reach it after the vehicle ahead passes it.",
+      "practice": {
+        "prompt": "What following gap does the manual advise in normal conditions?",
+        "options": [
+          "At least four seconds",
+          "At least two seconds",
+          "One car length at any speed"
+        ]
+      },
+      "variant": {
+        "prompt": "The car ahead passes a marker and you reach it two seconds later. What should you do?",
+        "options": [
+          "Ease back to create at least a four-second gap",
+          "Keep the gap because two seconds is enough here",
+          "Move closer before the next marker"
+        ]
+      }
+    },
+    {
+      "id": "slick-space",
+      "section": "safe",
+      "revision": 1,
+      "pages": "51",
+      "title": "Extra space when slick",
+      "lesson": "Allow more space on slippery roads and in conditions that make stopping harder.",
+      "practice": {
+        "prompt": "How should slick roads affect your following distance?",
+        "options": [
+          "Increase it",
+          "Reduce it to keep traffic moving",
+          "Keep it fixed regardless of conditions"
+        ]
+      },
+      "variant": {
+        "prompt": "The road is icy and traffic ahead is slowing. How should you manage your gap?",
+        "options": [
+          "Leave extra room to stop or slow smoothly",
+          "Follow closely enough to see the other tires",
+          "Use the dry-road gap at all speeds"
+        ]
+      }
+    },
+    {
+      "id": "scan",
+      "section": "safe",
+      "revision": 1,
+      "pages": "48",
+      "title": "Look well ahead",
+      "lesson": "Scan well ahead and to the sides. Spot developing hazards early enough to respond smoothly.",
+      "practice": {
+        "prompt": "Where should you search for developing hazards?",
+        "options": [
+          "Well ahead as well as around your vehicle",
+          "Only at the bumper directly ahead",
+          "Only in the rearview mirror"
+        ]
+      },
+      "variant": {
+        "prompt": "You see a line of brake lights in the distance. Why is looking far ahead helpful?",
+        "options": [
+          "It gives you time to adjust before reaching the slowdown",
+          "It means you can stop checking mirrors",
+          "It tells you the shoulder is clear"
+        ]
+      }
+    },
+    {
+      "id": "hydroplaning",
+      "section": "safe",
+      "revision": 1,
+      "pages": "50",
+      "title": "Standing water",
+      "lesson": "Tires can ride up on pooled water and lose traction. Reduce speed in wet conditions to lower the risk of hydroplaning.",
+      "practice": {
+        "prompt": "What lowers the risk of hydroplaning?",
+        "options": [
+          "Drive more slowly on wet roads",
+          "Increase speed through pooled water",
+          "Use cruise control through standing water"
+        ]
+      },
+      "variant": {
+        "prompt": "Approaching a stretch of road with pooled water, what adjustment helps you keep traction?",
+        "options": [
+          "Slow before you reach the water",
+          "Steer abruptly around every wet patch",
+          "Hold the same speed and brake hard in the water"
+        ]
+      }
+    },
+    {
+      "id": "reaction-stop",
+      "section": "safe",
+      "revision": 1,
+      "pages": "50-51",
+      "title": "Stopping distance",
+      "lesson": "You continue moving while you see and react to a hazard. Braking takes more distance after you begin pressing the brake.",
+      "practice": {
+        "prompt": "Why does stopping take more than braking distance alone?",
+        "options": [
+          "You travel while recognizing and reacting to the hazard",
+          "Braking begins before you perceive the hazard",
+          "Tires stop forward motion instantly"
+        ]
+      },
+      "variant": {
+        "prompt": "You see debris at speed and need to stop. What happens before the brakes start slowing the car?",
+        "options": [
+          "You cover distance while perceiving and reacting",
+          "The brake acts before you respond",
+          "The car stops moving immediately when you see it"
+        ]
+      }
+    },
+    {
+      "id": "tailgater",
+      "section": "safe",
+      "revision": 1,
+      "pages": "51-52",
+      "title": "Manage a tailgater",
+      "lesson": "A tailgater leaves little room to respond. Add room ahead, avoid sudden stops, and let the driver pass when safe.",
+      "practice": {
+        "prompt": "How do you handle a vehicle following too closely?",
+        "options": [
+          "Give yourself more room ahead",
+          "Tap the brakes sharply",
+          "Close in on the vehicle ahead"
+        ]
+      },
+      "variant": {
+        "prompt": "A driver is close behind while traffic ahead is slowing. What gives you more time to respond gently?",
+        "options": [
+          "Increase your space ahead",
+          "Speed into the next lane without checking",
+          "Brake-check the driver behind you"
+        ]
+      }
+    },
+    {
+      "id": "signal-distance",
+      "section": "safe",
+      "revision": 1,
+      "pages": "56",
+      "title": "Signal before turning",
+      "lesson": "Signal 100 feet before the intended turn. Watch for an intervening street or driveway where an early signal could mislead others.",
+      "practice": {
+        "prompt": "How far ahead should you signal an intended turn?",
+        "options": [
+          "100 feet ahead",
+          "Only once you begin the turn",
+          "10 feet ahead"
+        ]
+      },
+      "variant": {
+        "prompt": "Drivers will use your signal to judge where you are turning. Which plan follows the manual?",
+        "options": [
+          "Signal about 100 feet ahead without misleading others about an earlier opening",
+          "Wait until your wheels are already turning",
+          "Signal several blocks early regardless of intervening driveways"
+        ]
+      }
+    },
+    {
+      "id": "blind-space",
+      "section": "safe",
+      "revision": 1,
+      "pages": "52",
+      "title": "Avoid lingering in blind spots",
+      "lesson": "Try not to drive beside another vehicle for longer than needed. Adjust your position to give both drivers room and help the other driver see you.",
+      "practice": {
+        "prompt": "What should you do if you are lingering beside another car in its blind area?",
+        "options": [
+          "Adjust your position safely so you can be seen",
+          "Match its speed and stay beside it",
+          "Move closer to its side"
+        ]
+      },
+      "variant": {
+        "prompt": "Another vehicle might change lanes, and you are beside its rear quarter. What helps?",
+        "options": [
+          "Move ahead or drop back safely",
+          "Assume its driver sees you in the mirror",
+          "Remain there until it signals"
+        ]
+      }
+    },
+    {
+      "id": "abs",
+      "section": "emergencies",
+      "revision": 1,
+      "pages": "57",
+      "title": "Brake with ABS",
+      "lesson": "For an emergency stop with ABS, apply firm continuous pressure. ABS can help maintain steering control while braking.",
+      "practice": {
+        "prompt": "How should you brake hard with ABS?",
+        "options": [
+          "Press firmly and keep pressure on",
+          "Pump the brake pedal rapidly",
+          "Release the brake and coast"
+        ]
+      },
+      "variant": {
+        "prompt": "Your ABS-equipped vehicle needs an emergency stop, and the pedal pulses. What should you do?",
+        "options": [
+          "Maintain firm pressure",
+          "Release the pedal when it pulses",
+          "Apply the parking brake instead"
+        ]
+      }
+    },
+    {
+      "id": "skid",
+      "section": "emergencies",
+      "revision": 1,
+      "pages": "57",
+      "title": "Recover traction",
+      "lesson": "In a skid, ease off the accelerator or brake and look toward where you want to go.",
+      "practice": {
+        "prompt": "Where should you look in a skid?",
+        "options": [
+          "Toward your intended path",
+          "Away from your intended path",
+          "Only at the speedometer"
+        ]
+      },
+      "variant": {
+        "prompt": "Your car starts sliding sideways. What helps avoid making the skid worse?",
+        "options": [
+          "Ease off the pedals and look toward your intended path",
+          "Accelerate harder in the skid",
+          "Brake sharply and turn the wheel to full lock"
+        ]
+      }
+    },
+    {
+      "id": "shoulder-drop",
+      "section": "emergencies",
+      "revision": 1,
+      "pages": "57",
+      "title": "Wheels off the pavement",
+      "lesson": "Hold the wheel firmly and ease down in speed before steering back onto pavement when safe. An abrupt return can cause loss of control.",
+      "practice": {
+        "prompt": "What should you do first when your wheels leave the pavement?",
+        "options": [
+          "Hold the wheel and slow gradually",
+          "Jerk the wheel toward the pavement",
+          "Brake hard while turning back"
+        ]
+      },
+      "variant": {
+        "prompt": "Your right wheels drop onto the shoulder. How should you get back on the road?",
+        "options": [
+          "Slow gradually and return when safe",
+          "Pull abruptly into the travel lane immediately",
+          "Accelerate until the shoulder ends"
+        ]
+      }
+    },
+    {
+      "id": "tire-blowout",
+      "section": "emergencies",
+      "revision": 1,
+      "pages": "58",
+      "title": "Tire blowout",
+      "lesson": "Grip the wheel, keep the vehicle going straight, ease off the accelerator, and slow gradually. Pull off when safe.",
+      "practice": {
+        "prompt": "How should you respond to a tire blowout?",
+        "options": [
+          "Hold the wheel firmly and ease off the accelerator",
+          "Brake as hard as possible",
+          "Turn sharply toward the shoulder immediately"
+        ]
+      },
+      "variant": {
+        "prompt": "A tire suddenly goes flat at highway speed. Which first response helps you maintain control?",
+        "options": [
+          "Maintain direction and slow gradually",
+          "Make an abrupt lane change",
+          "Accelerate to balance the pull"
+        ]
+      }
+    },
+    {
+      "id": "breakdown",
+      "section": "emergencies",
+      "revision": 1,
+      "pages": "58",
+      "title": "Make a breakdown visible",
+      "lesson": "If your vehicle breaks down, get out of the travel lanes when possible and turn on emergency flashers.",
+      "practice": {
+        "prompt": "What should you do if you can safely move a disabled vehicle?",
+        "options": [
+          "Get it off the road and turn on flashers",
+          "Stop in the travel lane without lights",
+          "Keep driving after it becomes unsafe"
+        ]
+      },
+      "variant": {
+        "prompt": "The engine falters and you can reach a safe shoulder. How can you reduce the danger to traffic?",
+        "options": [
+          "Pull clear of traffic and use emergency flashers",
+          "Wait in the lane without warning others",
+          "Leave the vehicle where it first slowed"
+        ]
+      }
+    },
+    {
+      "id": "headlight-failure",
+      "section": "emergencies",
+      "revision": 1,
+      "pages": "58",
+      "title": "Headlights go out",
+      "lesson": "Try the switch. If headlights do not return, use available flashers, signals, or fog lights and pull off as soon as possible.",
+      "practice": {
+        "prompt": "What should you do if your headlights do not come back on?",
+        "options": [
+          "Use available warning lights and pull off safely",
+          "Continue at the same speed using street lights",
+          "Follow a vehicle closely for light"
+        ]
+      },
+      "variant": {
+        "prompt": "Your lights go out at night and cycling the switch does not help. What is your next step?",
+        "options": [
+          "Signal or use flashers and get off the road safely",
+          "Wait in the travel lane for daylight",
+          "Use your horn instead of pulling off"
+        ]
+      }
+    },
+    {
+      "id": "crash-injury",
+      "section": "emergencies",
+      "revision": 1,
+      "pages": "59",
+      "title": "Injury at a crash",
+      "lesson": "Call for emergency help when someone is hurt. Avoid moving an injured person unless there is immediate danger.",
+      "practice": {
+        "prompt": "At a crash, when should you move an injured person?",
+        "options": [
+          "Only when there is immediate danger",
+          "Every time, to clear the scene quickly",
+          "Whenever they are inside a car"
+        ]
+      },
+      "variant": {
+        "prompt": "A person is hurt, the scene is stable, and help is coming. What should you do?",
+        "options": [
+          "Leave the person in place and wait for emergency help",
+          "Move the person to any nearby vehicle",
+          "Ask the injured person to walk it off"
+        ]
+      }
+    },
+    {
+      "id": "crosswalk",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "31,61",
+      "title": "People crossing",
+      "lesson": "Yield to pedestrians crossing in crosswalks. Slow and be prepared to stop where a pedestrian could enter your path.",
+      "practice": {
+        "prompt": "What should you do for a pedestrian in your crosswalk?",
+        "options": [
+          "Yield and stop if needed",
+          "Continue because vehicles have priority",
+          "Pass the pedestrian in the same lane"
+        ]
+      },
+      "variant": {
+        "prompt": "A pedestrian begins crossing as you approach a crosswalk. What is your responsibility?",
+        "options": [
+          "Allow the pedestrian to cross safely",
+          "Honk and drive ahead",
+          "Continue when the pedestrian reaches your lane"
+        ]
+      }
+    },
+    {
+      "id": "bicycle",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "61-62",
+      "title": "Give cyclists room",
+      "lesson": "Bicyclists may use the roadway. Allow room and pass only when you can do so safely.",
+      "practice": {
+        "prompt": "What should you do when there is too little room to pass a cyclist safely?",
+        "options": [
+          "Wait behind at a safe distance",
+          "Squeeze between the bicycle and traffic",
+          "Pass on the shoulder"
+        ]
+      },
+      "variant": {
+        "prompt": "A bicycle is ahead and a car is approaching in the opposite lane. What is the safe move?",
+        "options": [
+          "Wait until you can pass with adequate space",
+          "Pass in the same narrow lane",
+          "Honk and require the rider to leave the road"
+        ]
+      }
+    },
+    {
+      "id": "motorcycle",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "62",
+      "title": "Motorcycle lane space",
+      "lesson": "A motorcyclist needs the full lane and may change position to avoid hazards. Leave extra space to respond.",
+      "practice": {
+        "prompt": "May you share the same lane beside a motorcycle when passing?",
+        "options": [
+          "No, give the motorcycle its full lane",
+          "Yes, if it stays to the edge",
+          "Yes, if you sound the horn"
+        ]
+      },
+      "variant": {
+        "prompt": "A motorcycle shifts within its lane to avoid a road defect. What should you do?",
+        "options": [
+          "Give it space and treat the whole lane as occupied",
+          "Pull alongside inside the same lane",
+          "Follow closer so you can see the defect"
+        ]
+      }
+    },
+    {
+      "id": "truck-blind",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "63",
+      "title": "Truck blind areas",
+      "lesson": "Large trucks have sizable blind areas. If you cannot see the truck driver in the side mirror, the driver may be unable to see you.",
+      "practice": {
+        "prompt": "What does it suggest if you cannot see the truck driver in their side mirror?",
+        "options": [
+          "You may be in the truck’s blind area",
+          "The truck is required to yield to you",
+          "The driver can see you better than you can see them"
+        ]
+      },
+      "variant": {
+        "prompt": "You are running beside a truck and cannot see the driver’s mirror. What should you do?",
+        "options": [
+          "Move out of the blind area safely",
+          "Maintain that position until the next exit",
+          "Move closer to the truck"
+        ]
+      }
+    },
+    {
+      "id": "truck-turn",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "63",
+      "title": "Give trucks turning space",
+      "lesson": "A large truck may swing wide to turn. Do not squeeze between a turning truck and the curb.",
+      "practice": {
+        "prompt": "Where should you avoid driving when a truck signals a right turn?",
+        "options": [
+          "Between the truck and the right curb",
+          "Well behind the truck",
+          "A safe distance back"
+        ]
+      },
+      "variant": {
+        "prompt": "A truck moves a little left before turning right. What should you do?",
+        "options": [
+          "Wait behind it and give it room",
+          "Move between it and the curb before it turns",
+          "Assume the right signal is wrong"
+        ]
+      }
+    },
+    {
+      "id": "emergency-moving",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "64",
+      "title": "Moving emergency vehicle",
+      "lesson": "Yield to moving emergency vehicles using lights and sirens. Pull toward the edge safely and avoid blocking intersections.",
+      "practice": {
+        "prompt": "What should you do for a moving emergency vehicle using lights and siren?",
+        "options": [
+          "Pull over safely and let it pass",
+          "Accelerate ahead of it",
+          "Stop in the middle of an intersection"
+        ]
+      },
+      "variant": {
+        "prompt": "An ambulance comes up behind with its lights and siren on. How should you make room?",
+        "options": [
+          "Move safely to the edge without blocking an intersection",
+          "Drive behind it through traffic",
+          "Continue without changing speed or position"
+        ]
+      }
+    },
+    {
+      "id": "emergency-red",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "2",
+      "title": "Stopped emergency vehicle with red lights",
+      "lesson": "Stop completely before reaching a stopped authorized emergency vehicle using red visual signals. Unless directed otherwise, proceed cautiously only when safe.",
+      "practice": {
+        "prompt": "How do you approach a stopped emergency vehicle using red visual signals?",
+        "options": [
+          "Come to a complete stop before reaching it",
+          "Only slow if it is in your lane",
+          "Continue if the opposite lane is clear"
+        ]
+      },
+      "variant": {
+        "prompt": "You are approaching a stopped authorized emergency vehicle with red signals in the opposite direction. What does the manual require?",
+        "options": [
+          "Stop fully before reaching it and proceed cautiously when safe",
+          "Maintain speed because it is across the centerline",
+          "Use the amber-light rule without stopping"
+        ]
+      }
+    },
+    {
+      "id": "warning-amber",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "2",
+      "title": "Stopped vehicle with yellow, amber, or blue lights",
+      "lesson": "On highways with at least two lanes in your direction, merge to the farthest lane at least 300 feet ahead. On two-lane highways, slow at least 20 mph below the limit, or to 5 mph when the posted limit is 20 mph or less. Proceed cautiously unless otherwise directed.",
+      "practice": {
+        "prompt": "What is the rule on an interstate with two lanes in your direction approaching a stopped vehicle with amber lights?",
+        "options": [
+          "Merge into the lane farthest from it at least 300 feet ahead",
+          "Wait until you pass it to change lanes",
+          "Move to the nearer lane"
+        ]
+      },
+      "variant": {
+        "prompt": "You approach a stopped vehicle flashing amber on a two-lane highway posted at 55 mph. What speed does the manual call for at least 300 feet before it, absent other direction?",
+        "options": [
+          "35 mph or less",
+          "45 mph or less",
+          "55 mph"
+        ]
+      }
+    },
+    {
+      "id": "slow-triangle",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "65",
+      "title": "Slow-moving vehicle emblem",
+      "lesson": "An orange and red triangle on the back of a vehicle warns that it is traveling below 25 mph. Slow and pass cautiously only when safe.",
+      "practice": {
+        "prompt": "What does a rear-mounted red and orange triangle identify?",
+        "options": [
+          "A vehicle traveling below 25 mph",
+          "A vehicle with priority over emergency vehicles",
+          "A closed road ahead"
+        ]
+      },
+      "variant": {
+        "prompt": "You come up on a vehicle with an orange center and red triangle border. What should you expect?",
+        "options": [
+          "A slow vehicle and a rapidly closing gap",
+          "A vehicle that is about to exceed the limit",
+          "An instruction to pass immediately"
+        ]
+      }
+    },
+    {
+      "id": "night-beams",
+      "section": "special",
+      "revision": 1,
+      "pages": "66",
+      "title": "Dim high beams",
+      "lesson": "Dim high beams for approaching traffic and use low beams when following another vehicle.",
+      "practice": {
+        "prompt": "When should you dim high beams at night?",
+        "options": [
+          "When traffic approaches or you follow another vehicle",
+          "Only when the road has street lights",
+          "Only in city limits"
+        ]
+      },
+      "variant": {
+        "prompt": "You catch up with another car at night on an otherwise empty road. What lights should you use?",
+        "options": [
+          "Low beams",
+          "High beams until it moves over",
+          "Parking lights only"
+        ]
+      }
+    },
+    {
+      "id": "fog",
+      "section": "special",
+      "revision": 1,
+      "pages": "66",
+      "title": "Low beams in poor visibility",
+      "lesson": "Use low beams in fog, rain, or snow. High beams can reflect back and make visibility worse.",
+      "practice": {
+        "prompt": "Which beams help limit glare in fog?",
+        "options": [
+          "Low beams",
+          "High beams",
+          "No headlights"
+        ]
+      },
+      "variant": {
+        "prompt": "Your high beams illuminate a bright wall of fog. What change does the manual recommend?",
+        "options": [
+          "Switch to low beams",
+          "Turn the lights off",
+          "Add the high beams to the fog lights"
+        ]
+      }
+    },
+    {
+      "id": "work-zone",
+      "section": "special",
+      "revision": 1,
+      "pages": "66",
+      "title": "Give work zones room",
+      "lesson": "Slow in work zones, allow more room ahead, and follow signs even if workers are not visible.",
+      "practice": {
+        "prompt": "How should you drive through a signed work zone with no workers in sight?",
+        "options": [
+          "Reduce speed and increase your following distance",
+          "Maintain speed because workers are absent",
+          "Follow the car ahead more closely"
+        ]
+      },
+      "variant": {
+        "prompt": "Cones narrow an apparently empty work zone. What adjustment is appropriate?",
+        "options": [
+          "Slow down and leave more space",
+          "Accelerate through before another car arrives",
+          "Ignore the signs until a worker appears"
+        ]
+      }
+    },
+    {
+      "id": "winter-cruise",
+      "section": "special",
+      "revision": 1,
+      "pages": "67",
+      "title": "Slippery road control",
+      "lesson": "Avoid cruise control on slippery roads. Slow down, avoid sudden steering, and give yourself more following distance.",
+      "practice": {
+        "prompt": "Should you use cruise control on slippery roads?",
+        "options": [
+          "No, control the vehicle’s speed yourself",
+          "Yes, if it is set at the limit",
+          "Yes, if following another car"
+        ]
+      },
+      "variant": {
+        "prompt": "The highway is getting slick as snow accumulates. What should you do?",
+        "options": [
+          "Disengage cruise control and slow down",
+          "Keep cruise control and brake later",
+          "Increase speed to reduce time in the snow"
+        ]
+      }
+    },
+    {
+      "id": "snowplow",
+      "section": "special",
+      "revision": 1,
+      "pages": "67",
+      "title": "Snowplow space",
+      "lesson": "On a road posted at 35 mph or more, stay at least 200 feet behind a snowplow when its red or amber lights are on.",
+      "practice": {
+        "prompt": "How far back must you stay behind a lit snowplow on a road posted at 35 mph or more?",
+        "options": [
+          "At least 200 feet",
+          "At least 100 feet",
+          "At least 50 feet"
+        ]
+      },
+      "variant": {
+        "prompt": "You are on a road posted at 45 mph behind a snowplow flashing amber. What gap must you leave?",
+        "options": [
+          "At least 200 feet",
+          "One car length",
+          "Only as much room as the plow driver signals"
+        ]
+      }
+    },
+    {
+      "id": "rural-gravel",
+      "section": "special",
+      "revision": 1,
+      "pages": "67",
+      "title": "Adapt to gravel",
+      "lesson": "Gravel and dirt can reduce traction. Slow down and add space for stopping, steering, and other vehicles.",
+      "practice": {
+        "prompt": "How should you change your driving on loose gravel?",
+        "options": [
+          "Reduce speed and leave extra space",
+          "Keep highway speed and follow closely",
+          "Use sudden braking to check traction"
+        ]
+      },
+      "variant": {
+        "prompt": "You turn from dry pavement onto loose gravel. What should you do?",
+        "options": [
+          "Slow smoothly and increase following distance",
+          "Use cruise control to keep your speed constant",
+          "Brake hard at the first turn"
+        ]
+      }
+    },
+    {
+      "id": "rural-visibility",
+      "section": "special",
+      "revision": 1,
+      "pages": "67",
+      "title": "Restricted sight lines",
+      "lesson": "Slow and be ready to stop where crops, trees, hills, or curves limit what you can see ahead.",
+      "practice": {
+        "prompt": "What should you do near a blind hill or corner on a rural road?",
+        "options": [
+          "Slow and prepare to stop",
+          "Maintain speed because the crossing looks empty",
+          "Drive near the center line for a better view"
+        ]
+      },
+      "variant": {
+        "prompt": "Tall crops block the view at an uncontrolled rural intersection. How should you approach?",
+        "options": [
+          "Slow down and prepare for crossing traffic",
+          "Accelerate so you spend less time in the intersection",
+          "Honk and assume others will yield"
+        ]
+      }
+    }
+  ],
+  "forms": {
+    "A": [
+      "permit-age",
+      "medications",
+      "stopping",
+      "flash-yellow",
+      "school-bus",
+      "hydroplaning",
+      "breakdown",
+      "emergency-red",
+      "rural-visibility",
+      "permit-phone",
+      "windows",
+      "back-up",
+      "equal-arrival",
+      "ramp",
+      "signal-distance",
+      "crosswalk",
+      "night-beams",
+      "aggression",
+      "seat-belt",
+      "warn-sign",
+      "right-turn",
+      "following",
+      "skid",
+      "truck-blind",
+      "winter-cruise"
+    ],
+    "B": [
+      "permit-adult",
+      "alcohol",
+      "airbag",
+      "stop-sign",
+      "turn-left",
+      "slick-space",
+      "shoulder-drop",
+      "truck-turn",
+      "snowplow",
+      "permit-wait",
+      "vision",
+      "start",
+      "rr-sign",
+      "parking-hill",
+      "reaction-stop",
+      "headlight-failure",
+      "warning-amber",
+      "fatigue",
+      "seat-position",
+      "steering",
+      "red-turn",
+      "missed-exit",
+      "blind-space",
+      "bicycle",
+      "fog"
+    ],
+    "C": [
+      "permit-hours",
+      "zero-tolerance",
+      "rear-facing",
+      "yield-sign",
+      "roundabout",
+      "scan",
+      "tire-blowout",
+      "emergency-moving",
+      "rural-gravel",
+      "restricted-passengers",
+      "tire-tread",
+      "acceleration",
+      "flash-red",
+      "lane-change",
+      "tailgater",
+      "crash-injury",
+      "slow-triangle",
+      "distraction",
+      "mirrors",
+      "speed-control",
+      "yellow-turn",
+      "pass-return",
+      "abs",
+      "motorcycle",
+      "work-zone"
+    ]
+  }
+}

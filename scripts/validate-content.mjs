@@ -1,7 +1,43 @@
-import { existsSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 
-if (!existsSync(new URL('../src/content.json', import.meta.url))) {
-  console.log('Curriculum dataset pending its implementation issue.')
-} else {
-  throw new Error('A curriculum must ship with its validator.')
+const data = JSON.parse(readFileSync(new URL('../src/curriculum/content.json', import.meta.url), 'utf8'))
+const { source, sections, concepts, forms, version } = data
+assert(Number.isInteger(version) && version > 0)
+assert.match(source.sha256, /^[a-f0-9]{64}$/)
+assert.equal(sections.length, 10)
+const sectionIds = new Set(sections.map(s => s.id))
+assert.equal(sectionIds.size, sections.length)
+const byId = new Map(concepts.map(c => [c.id, c]))
+assert.equal(byId.size, concepts.length)
+const prompts = new Set()
+for (const concept of concepts) {
+  assert.match(concept.id, /^[a-z]+[a-z0-9-]*$/)
+  assert(sectionIds.has(concept.section))
+  assert(concept.title.trim() && concept.lesson.trim() && Number.isInteger(concept.revision) && concept.revision > 0)
+  assert.match(concept.pages, /^\d+(-\d+)?(,\d+(-\d+)?)*$/)
+  for (const piece of concept.pages.split(',')) {
+    const [start, end = start] = piece.split('-').map(Number)
+    assert(start >= 2 && start <= end && end <= 67, concept.id)
+  }
+  for (const key of ['practice', 'variant']) {
+    const { prompt, options } = concept[key]
+    assert(prompt.trim() && !prompts.has(prompt), concept.id + ' prompt')
+    assert(options.length === 3 && options.every(option => option.trim()) && new Set(options).size === 3)
+    prompts.add(prompt)
+  }
 }
+for (const section of sections) assert(concepts.filter(c => c.section === section.id).length >= 5, section.id)
+assert.deepEqual(Object.keys(forms), ['A', 'B', 'C'])
+const assigned = new Set()
+for (const [name, ids] of Object.entries(forms)) {
+  assert.equal(ids.length, 25, name)
+  for (const id of ids) {
+    assert(byId.has(id) && !assigned.has(id), id)
+    assigned.add(id)
+  }
+  const covered = new Set(ids.map(id => byId.get(id).section))
+  assert.equal(covered.size, sections.length, name)
+}
+assert(prompts.size >= 150)
+console.log(`Validated ${concepts.length} cited concepts, ${prompts.size} distinct prompts, and ${Object.keys(forms).length} disjoint 25-item forms.`)
