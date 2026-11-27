@@ -1,0 +1,4 @@
+.hazard-stage{position:relative;border:1px solid var(--border);border-radius:.9rem;overflow:hidden}
+.hazard-stage svg{display:block;width:100%}
+.hotspot{position:absolute;transform:translate(-50%,-50%);border:2px solid #faf2ff;border-radius:50%;background:#47266c;color:white;font-weight:900;width:2.8rem;height:2.8rem;box-shadow:0 0 0 3px #29203990}
+.hotspot:disabled{opacity:.55}
