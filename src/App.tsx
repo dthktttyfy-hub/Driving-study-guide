@@ -1,4 +1,10 @@
 import { useEffect, useState } from 'react'
+import { useProgress } from './state/storage'
+import type { StudyRun } from './state/model'
+import { Learn, Today } from './study/Screens'
+import { SessionView } from './study/SessionView'
+import { currentConcept } from './study/session'
+import type { StudyFeature, Tools } from './study/types'
 import type { ReactNode } from 'react'
 
 export const screens = [
@@ -16,7 +22,7 @@ export function Icon({ path }: { path: string }) {
 }
 
 function currentScreen(): Screen {
-  return screens.find(([id]) => location.hash === '#' + id)?.[0] ?? 'today'
+  return screens.find(([id]) => location.hash.split('/')[0] === '#' + id)?.[0] ?? 'today'
 }
 
 export function Shell({ children, screen }: { children: ReactNode; screen: Screen }) {
@@ -48,8 +54,64 @@ export function useScreen() {
   return screen
 }
 
+const features = Object.values(import.meta.glob<StudyFeature>('./features/*.tsx', { eager: true, import: 'default' }))
+
 export function App() {
   const screen = useScreen()
+  const { progress, problem, refresh, update } = useProgress()
+  const [playing, setPlaying] = useState(false)
+  const [active, setActive] = useState('')
+  const [finished, setFinished] = useState('')
+
+  useEffect(() => {
+    function resetView() {
+      if (location.hash === '#main-content') return
+      setPlaying(false)
+      setActive(location.hash.split('/')[1] ?? '')
+      setFinished('')
+    }
+    resetView()
+    window.addEventListener('hashchange', resetView)
+    return () => window.removeEventListener('hashchange', resetView)
+  }, [])
+
+  function focusMain() {
+    requestAnimationFrame(() => {
+      document.getElementById('main-content')?.focus({ preventScroll: true })
+      window.scrollTo(0, 0)
+    })
+  }
+
+  function start(run: StudyRun) {
+    if (progress?.run && currentConcept(progress.run) && !confirm('Start a different activity? Your completed answers will be kept, and the paused activity will be replaced.')) return
+    void update(previous => ({ ...previous, run })).then(() => {
+      setFinished('')
+      setPlaying(true)
+      focusMain()
+    }).catch(() => undefined)
+  }
+
   const name = screens.find(([id]) => id === screen)?.[1]
-  return <Shell screen={screen}><section className="hero"><p className="eyebrow">SOUTH DAKOTA DRIVER PREP</p><h1>{screen === 'today' ? 'Road Ready SD' : name}</h1><p>Build confidence one drive at a time.</p></section></Shell>
+  const available = features.filter(feature => feature.section === screen)
+  const selected = available.find(feature => feature.id === active)
+  const single = available.length === 1 && !available[0].description ? available[0] : undefined
+  const destination = selected ?? single
+  const leave = () => { location.hash = screen; setActive(''); focusMain() }
+  const tools: Tools | undefined = progress ? { progress, update, start, leave } : undefined
+  return <Shell screen={screen}>
+    {problem && <div className="notice" role="alert">{problem} <button className="action secondary" onClick={refresh}>Retry</button></div>}
+    {!progress ? <h1>Road Ready SD</h1> :
+      playing && progress.run ? <SessionView key={progress.run.id + '/' + progress.run.cursor} run={progress.run} update={update}
+        close={() => { setPlaying(false); focusMain() }}
+        finished={() => { setPlaying(false); setFinished(progress.run?.title ?? 'Activity'); focusMain() }} /> :
+      finished ? <section className="hero"><p className="eyebrow">SESSION COMPLETE</p><h1>Nice work!</h1><p>{finished} is saved to your progress.</p><button className="action" onClick={() => { setFinished(''); location.hash = 'today'; focusMain() }}>Back to Today</button></section> :
+      screen === 'today' ? <Today progress={progress} start={start} resume={() => { setPlaying(true); focusMain() }} /> :
+      screen === 'learn' ? <Learn progress={progress} start={start} /> :
+      destination && tools ? <destination.View {...tools} /> :
+      <section className="stack"><header><h1>{name}</h1>{available.length > 0 && <p className="muted">Pick an activity to work on your road skills.</p>}</header>
+        <div className="activity-grid">{available.map(feature => <a className="panel activity-link" key={feature.id} href={'#' + screen + '/' + feature.id}>
+          {feature.symbol && <span className="activity-icon" aria-hidden="true">{feature.symbol}</span>}<h2>{feature.title}</h2><p>{feature.description}</p><span className="activity-open">Open activity</span>
+        </a>)}</div>
+      </section>}
+  </Shell>
 }
