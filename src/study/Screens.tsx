@@ -2,9 +2,11 @@ import hero from '../assets/badlands.webp'
 import { curriculum } from '../curriculum'
 import type { Progress, StudyRun } from '../state/model'
 import { createRun, lessonFor, nextLesson, quickQuiz, reviewRun, studied } from './session'
+import { learningRewards } from './rewards.ts'
 import { localStudyDay } from './review'
 
 export function Today({ progress, start, resume }: { progress: Progress; start: (run: StudyRun) => void; resume: () => void }) {
+  const rewards = learningRewards(progress)
   const next = nextLesson(progress)
   const review = reviewRun(progress)
   const dailyDone = progress.completed.some(entry => entry.mode === 'daily' && localStudyDay(entry.at) === localStudyDay(Date.now()))
@@ -18,6 +20,7 @@ export function Today({ progress, start, resume }: { progress: Progress; start: 
       </div>
       <img className="hero-art" src={hero} alt="" />
     </section>
+    <a className="panel home-stats" href="#progress"><span>LEVEL {rewards.level}</span><strong>{rewards.xp} XP</strong><span>{rewards.streak.current} day streak</span></a>
     <div className="home-grid">
       <section className="panel"><p className="eyebrow">DAILY CHALLENGE</p><h2>{dailyDone ? 'Complete for today' : 'Four questions for today'}</h2>
         <p className="muted">{dailyDone ? 'Come back tomorrow for another challenge.' : 'A quick mix of new material and concepts worth revisiting.'}</p>
