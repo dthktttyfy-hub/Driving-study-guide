@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { citation, conceptsById } from '../curriculum'
 import type { StudyFeature, Tools } from '../study/types'
 import { shuffled } from '../study/shuffle'
+import { completeActivity, saveActivity } from '../state/activity'
+import { ActivityStatus, OpeningActivity, useActivity } from '../study/useActivity'
 import './flashcards.css'
 
 const deck = ['following', 'fog', 'lane-change', 'abs', 'parking-hill', 'tire-blowout'].map(id => conceptsById.get(id)!)
@@ -11,38 +13,26 @@ const recallPairs = [
   { id: 'lane-change', clue: 'Check beside your car', answer: 'Look over your shoulder' },
 ]
 
-function saveCompletion(tools: Tools, id: string, total: number) {
-  return tools.update(progress => progress.completed.some(entry => entry.id === id) ? progress : ({
-    ...progress,
-    completed: [...progress.completed, { id, mode: 'game', at: Date.now(), score: total, total }],
-  }))
-}
-
 function Flashcards({ tools, back }: { tools: Tools; back: () => void }) {
-  const [id] = useState(() => crypto.randomUUID())
-  const [index, setIndex] = useState(0)
-  const [flipped, setFlipped] = useState(false)
-  const [saving, setSaving] = useState(false)
+  const items = deck.map(concept => ({ conceptId: concept.id, revision: concept.revision, kind: 'practice' as const }))
+  const { activity, saving, error, commit, restart } = useActivity(tools, 'flashcards', 'flashcards', items, deck.length)
+  if (!activity) return <OpeningActivity error={error} back={tools.leave} />
+  const { index, flipped } = activity
   const concept = deck[index]
-  const advance = async () => {
-    setSaving(true)
-    try {
-      if (index === deck.length - 1) await saveCompletion(tools, id, deck.length)
-      setFlipped(false)
-      setIndex(index + 1)
-    } catch { /* The shared storage status offers a retry. */ }
-    finally { setSaving(false) }
-  }
+  const advance = () => void commit((current, progress) => {
+    const next = { ...current, flipped: false, index: index + 1, score: index + 1 }
+    return index === deck.length - 1 ? completeActivity(progress, 'flashcards', next) : saveActivity(progress, 'flashcards', next)
+  })
   if (!concept) return <section className="session hero"><h1>Deck complete</h1><p>You reviewed {deck.length} driving concepts.</p><button className="action" onClick={tools.leave}>Back to Practice</button></section>
   return <section className="session stack">
-    <header className="session-top"><button className="action secondary" onClick={back}>Back</button><span>{index + 1} / {deck.length}</span></header>
+    <header className="session-top"><button className="action secondary" onClick={back}>Back</button><ActivityStatus error={error} restart={() => void restart()} saving={saving} /><span>{index + 1} / {deck.length}</span></header>
     <progress value={index + 1} max={deck.length} aria-label="Deck progress" />
     <article className="panel recall-card stack" aria-live="polite">
       <p className="eyebrow">FLASHCARDS</p><h1>{concept.practice.prompt}</h1>
       {flipped && <><strong>{concept.practice.options[0]}</strong><p>{concept.lesson}</p><p className="source">{citation(concept)}</p></>}
     </article>
     {flipped ? <button className="action" disabled={saving} onClick={() => void advance()}>{index === deck.length - 1 ? 'Finish deck' : 'Next card'}</button>
-      : <button className="action" onClick={() => setFlipped(true)}>Reveal answer</button>}
+      : <button className="action" disabled={saving} onClick={() => void commit((current, progress) => saveActivity(progress, 'flashcards', { ...current, flipped: true }))}>Reveal answer</button>}
   </section>
 }
 
@@ -52,32 +42,30 @@ const board = recallPairs.flatMap(pair => [
 ])
 
 function Memory({ tools, back }: { tools: Tools; back: () => void }) {
-  const [id] = useState(() => crypto.randomUUID())
-  const arrangement = shuffled(board.map((_, index) => index), id + ':memory')
-  const [revealed, setRevealed] = useState<number[]>([])
-  const [matched, setMatched] = useState<string[]>([])
   const [message, setMessage] = useState('')
-  const [saving, setSaving] = useState(false)
+  const items = recallPairs.map(pair => ({ conceptId: pair.id, revision: conceptsById.get(pair.id)!.revision, kind: 'practice' as const }))
+  const { activity, saving, error, commit, restart } = useActivity(tools, 'memory', 'memory', items, recallPairs.length)
+  if (!activity) return <OpeningActivity error={error} back={tools.leave} />
+  const { id, revealed, matched } = activity
+  const arrangement = shuffled(board.map((_, index) => index), id + ':memory')
   const done = matched.length === recallPairs.length
   function flip(index: number) {
     if (saving || revealed.length > 1 || revealed.includes(index)) return
     const next = [...revealed, index]
-    setRevealed(next)
-    if (next.length === 1) { setMessage('Pick a second card.'); return }
     const pair = board[index].pair
-    if (pair !== board[next[0]].pair) { setMessage('Those cards do not match.'); return }
-    const results = [...matched, pair]
-    setMatched(results)
-    setRevealed([])
-    setMessage(results.length === recallPairs.length ? 'All pairs found!' : 'Match found!')
+    const found = next.length === 2 && pair === board[next[0]].pair
+    void commit((current, progress) => saveActivity(progress, 'memory', {
+      ...current, revealed: found ? [] : next, matched: found ? [...current.matched, pair] : current.matched,
+      score: current.matched.length + Number(found),
+    })).then(saved => {
+      if (saved) setMessage(next.length === 1 ? 'Pick a second card.' : found ? matched.length + 1 === recallPairs.length ? 'All pairs found!' : 'Match found!' : 'Those cards do not match.')
+    })
   }
   const finish = async () => {
-    setSaving(true)
-    try { await saveCompletion(tools, id, recallPairs.length); tools.leave() }
-    catch { setSaving(false) }
+    if (await commit((current, progress) => completeActivity(progress, 'memory', current))) tools.leave()
   }
   return <section className="session stack">
-    <header className="session-top"><button className="action secondary" onClick={back}>Back</button><span>{matched.length} / {recallPairs.length} matched</span></header>
+    <header className="session-top"><button className="action secondary" onClick={back}>Back</button><ActivityStatus error={error} restart={() => void restart()} saving={saving} /><span>{matched.length} / {recallPairs.length} matched</span></header>
     <div><p className="eyebrow">MEMORY GAME</p><h1>Find the pairs</h1><p className="muted">Flip two cards to match a cue with its rule.</p></div>
     <div className="memory-board" aria-label="Memory cards">
       {arrangement.map((index, position) => {
@@ -89,7 +77,7 @@ function Memory({ tools, back }: { tools: Tools; back: () => void }) {
       })}
     </div>
     <p role="status">{message}</p>
-    {revealed.length === 2 && <button className="action secondary" onClick={() => { setRevealed([]); setMessage('Pick a card.') }}>Hide cards</button>}
+    {revealed.length === 2 && <button className="action secondary" disabled={saving} onClick={() => { void commit((current, progress) => saveActivity(progress, 'memory', { ...current, revealed: [] })).then(saved => { if (saved) setMessage('Pick a card.') }) }}>Hide cards</button>}
     {done && <button className="action" disabled={saving} onClick={() => void finish()}>Finish activity</button>}
   </section>
 }
@@ -101,8 +89,8 @@ function Cards(tools: Tools) {
   return <section className="session stack">
     <button className="action secondary" onClick={tools.leave}>Back to Practice</button>
     <div><p className="eyebrow">RECALL PRACTICE</p><h1>Flashcards and memory</h1><p className="muted">Try recalling each rule before you reveal it.</p></div>
-    <button className="action" onClick={() => setMode('cards')}>Review flashcards</button>
-    <button className="action secondary" onClick={() => setMode('memory')}>Play memory game</button>
+    <button className="action" onClick={() => setMode('cards')}>{tools.progress.activities?.flashcards && !tools.progress.completed.some(row => row.id === tools.progress.activities?.flashcards.id) ? 'Resume flashcards' : 'Review flashcards'}</button>
+    <button className="action secondary" onClick={() => setMode('memory')}>{tools.progress.activities?.memory && !tools.progress.completed.some(row => row.id === tools.progress.activities?.memory.id) ? 'Resume memory game' : 'Play memory game'}</button>
   </section>
 }
 

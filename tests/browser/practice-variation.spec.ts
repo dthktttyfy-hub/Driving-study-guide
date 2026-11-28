@@ -28,7 +28,9 @@ test('matching layouts vary across attempts and stay stable while a pair is matc
   await expect(page.getByRole('button', { name: meanings[0], exact: true })).toBeDisabled()
   await page.getByRole('button', { name: 'Back', exact: true }).click()
   await page.evaluate(() => { window.name = 'attempt-1' })
-  await page.getByRole('button', { name: 'Match signs', exact: true }).click()
+  await page.getByRole('button', { name: 'Resume sign matching', exact: true }).click()
+  page.once('dialog', dialog => dialog.accept())
+  await page.getByRole('button', { name: 'Start over', exact: true }).click()
   await expect(right).toHaveText(shuffled(signs, 'attempt-1:matches').map(id => meanings[signs.indexOf(id)]))
   expect(await right.allTextContents()).not.toEqual(expectedRight)
 })
@@ -61,6 +63,8 @@ test('challenge answer placement varies while canonical scores and feedback stay
   await page.getByRole('button', { name: 'Back to Practice', exact: true }).click()
   await page.evaluate(() => { window.name = 'attempt-1' })
   await page.getByRole('link', { name: /Intersection decisions/ }).click()
+  page.once('dialog', dialog => dialog.accept())
+  await page.getByRole('button', { name: 'Start over', exact: true }).click()
   const second = shuffled([0, 1, 2], 'attempt-1:choices:0').map(index => choices[index])
   await expect(answers).toHaveText(second)
   expect(second).not.toEqual(first)
@@ -77,7 +81,11 @@ test('memory card layouts vary across attempts and keep each matching pair in pl
   const layouts: string[][] = []
   for (const seed of ['attempt-0', 'attempt-1']) {
     await page.evaluate(value => { window.name = value }, seed)
-    await page.getByRole('button', { name: 'Play memory game', exact: true }).click()
+    await page.getByRole('button', { name: /^(Play|Resume) memory game$/ }).click()
+    if (seed === 'attempt-1') {
+      page.once('dialog', dialog => dialog.accept())
+      await page.getByRole('button', { name: 'Start over', exact: true }).click()
+    }
     const order = shuffled([0, 1, 2, 3, 4, 5], seed + ':memory')
     for (const pair of [0, 2, 4]) {
       for (const index of [pair, pair + 1]) {
