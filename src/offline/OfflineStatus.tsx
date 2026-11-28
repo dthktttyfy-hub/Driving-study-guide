@@ -1,4 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+
+function cachedInstallation(worker: ServiceWorker, repair: boolean) {
+  return new Promise<boolean>(resolve => {
+    const channel = new MessageChannel()
+    const finish = (ready: boolean) => {
+      clearTimeout(timeout)
+      channel.port1.close()
+      resolve(ready)
+    }
+    const timeout = window.setTimeout(() => finish(false), 15000)
+    channel.port1.onmessage = event => finish(event.data?.ready === true)
+    worker.postMessage({ type: 'VERIFY_OFFLINE_CACHE', repair }, [channel.port2])
+  })
+}
 
 export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boolean }) {
   const [online, setOnline] = useState(navigator.onLine)
@@ -6,6 +20,7 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null)
   const [reload, setReload] = useState(false)
   const [issue, setIssue] = useState(false)
+  const verify = useRef<() => void>(() => undefined)
   useEffect(() => {
     function network() { setOnline(navigator.onLine) }
     window.addEventListener('online', network)
@@ -23,6 +38,17 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
     let registration: ServiceWorkerRegistration | undefined
     let installing: ServiceWorker | undefined
     let open = true
+    let request = 0
+    async function checkCache() {
+      const current = ++request
+      const worker = workers.controller ?? registration?.active
+      if (!worker) return
+      setReady(false)
+      setIssue(false)
+      const complete = await cachedInstallation(worker, navigator.onLine).catch(() => false)
+      if (open && current === request) { setReady(complete); setIssue(!complete) }
+    }
+    verify.current = () => void checkCache()
     function checkWaiting() { if (open) setWaiting(registration?.waiting ?? null) }
     function observeWorker() {
       installing?.removeEventListener('statechange', checkWaiting)
@@ -33,29 +59,39 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
     function controllerChanged() {
       if (starting) setReload(true)
       starting = true
-      setReady(true)
+      void checkCache()
       checkWaiting()
     }
     function checkUpdate() {
+      void checkCache()
       if (navigator.onLine && registration) void registration.update().catch(() => undefined)
     }
+    function visible() { if (document.visibilityState === 'visible') checkUpdate() }
     workers.addEventListener('controllerchange', controllerChanged)
     window.addEventListener('focus', checkUpdate)
+    window.addEventListener('online', checkUpdate)
+    window.addEventListener('offline', checkUpdate)
+    document.addEventListener('visibilitychange', visible)
     workers.register(import.meta.env.BASE_URL + 'sw.js', { updateViaCache: 'none' }).then(result => {
       if (!open) return
       registration = result
       result.addEventListener('updatefound', observeWorker)
       observeWorker()
-      return workers.ready.then(() => { if (open) setReady(true) })
+      return workers.ready.then(() => { if (open) void checkCache() })
     }).catch(() => { if (open) setIssue(true) })
     return () => {
       open = false
       workers.removeEventListener('controllerchange', controllerChanged)
       window.removeEventListener('focus', checkUpdate)
+      window.removeEventListener('online', checkUpdate)
+      window.removeEventListener('offline', checkUpdate)
+      document.removeEventListener('visibilitychange', visible)
       registration?.removeEventListener('updatefound', observeWorker)
       installing?.removeEventListener('statechange', checkWaiting)
     }
   }, [])
+
+  useEffect(() => { if (settings) verify.current() }, [settings])
 
   useEffect(() => {
     if (reload && !busy) location.reload()
@@ -66,7 +102,8 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
     {waiting && !busy && <div className="notice" role="status">An update is ready. <button className="action secondary" onClick={() => waiting.postMessage('ACTIVATE_READY_UPDATE')}>Apply update</button></div>}
     {settings && <section className="panel"><h2>Install and use offline</h2>
       <p>In Safari, use Share, then Add to Home Screen. Turn on Open as Web App if the option appears.</p>
-      <p role="status">{ready ? 'Ready for offline study on this installation.' : issue ? 'Offline download failed. Reopen while connected to try again.' : 'Open the installed app while connected to finish its first download.'}</p>
+      <p role="status">{ready ? 'Ready for offline study on this installation.' : issue ? 'Offline download is incomplete. Connect to download the missing files.' : 'Checking and downloading files for offline study.'}</p>
+      {issue && online && <button className="action secondary" onClick={() => verify.current()}>Retry offline download</button>}
     </section>}
   </>
 }

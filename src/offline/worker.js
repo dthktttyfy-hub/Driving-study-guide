@@ -44,7 +44,39 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('message', event => {
   if (event.data === 'ACTIVATE_READY_UPDATE') event.waitUntil(self.skipWaiting())
+  if (event.data?.type === 'VERIFY_OFFLINE_CACHE') {
+    event.waitUntil(verifyOfflineCache(event.data.repair).then(ready => {
+      event.ports[0]?.postMessage({ ready })
+    }).catch(() => event.ports[0]?.postMessage({ ready: false })))
+  }
 })
+
+let repair
+async function verifyOfflineCache(download) {
+  // Share concurrent checks so a foreground event and Settings use one repair.
+  if (repair) await repair
+  const cache = await caches.open(CACHE)
+  const missing = []
+  for (const url of offlineAssets) {
+    if (!(await cache.match(url, { ignoreVary: true }))) missing.push(url)
+  }
+  if (!missing.length) return true
+  if (!download) return false
+  repair = Promise.all(missing.map(async url => {
+    const response = await fetch(new Request(url, { cache: 'reload' }))
+    if (!response.ok) throw new Error('Offline asset download failed')
+    if (url === shellURL) {
+      const html = await response.clone().text()
+      // An older worker must not cache a newer release's HTML while an update
+      // waits. That shell may reference assets absent from this release.
+      const scripts = PRECACHE.filter(path => /\.(js|css)$/.test(path))
+      if (!scripts.every(path => html.includes(path))) throw new Error('An app update is needed to restore offline study')
+      await cache.put(url, navigationResponse(response))
+    } else await cache.put(url, response)
+  }))
+  try { await repair } finally { repair = undefined }
+  return verifyOfflineCache(false)
+}
 
 self.addEventListener('fetch', event => {
   const request = event.request
