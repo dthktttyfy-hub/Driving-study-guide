@@ -6,7 +6,9 @@ export function shuffled<T>(values: readonly T[], seed: string): T[] {
   for (let index = result.length - 1; index > 0; index--) {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0
     const target = Math.floor((state / 4294967296) * (index + 1))
-    ;[result[index], result[target]] = [result[target], result[index]]
+    const previous = result[index]
+    result[index] = result[target]
+    result[target] = previous
   }
   return result
 }
