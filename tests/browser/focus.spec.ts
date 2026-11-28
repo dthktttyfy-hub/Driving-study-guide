@@ -15,6 +15,8 @@ test('skip to content preserves the route, history and active activity', async (
   await page.goBack()
   await expect(page).toHaveURL(/#today$/)
   await page.getByRole('button', { name: 'Start studying' }).click()
+  await expect(page.getByRole('button', { name: 'Check what I learned' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('STOP')
   const lessonHeading = await page.getByRole('heading', { level: 1 }).innerText()
   await skip.focus()
   await page.keyboard.press('Enter')
