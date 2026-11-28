@@ -124,4 +124,5 @@ jobs:
           grep -qi '^x-robots-tag: .*noindex' /tmp/road-ready-release-headers
           grep -q 'Road Ready SD' /tmp/road-ready-release.html
           curl --fail --silent --show-error "$public_url/sw.js" | grep '^const RELEASE = '
+          node scripts/verify-hosted.mjs "$public_url"
           printf 'Road Ready SD (%s) deployed to %s\n' "$RELEASE_TARGET" "$public_url" >> "$GITHUB_STEP_SUMMARY"
