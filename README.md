@@ -15,3 +15,4 @@ To check a change, use `npm run check`, `npm test`, and `npm run validate`. Use 
 
 - [Curriculum source and review](docs/curriculum.md)
 - [Cloudflare Pages and physical iPhone release checks](docs/release.md)
+- [Story Mode save model and verification](docs/story-mode.md)
