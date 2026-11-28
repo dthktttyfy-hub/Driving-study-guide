@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Tools } from './types'
+import { shuffled } from './shuffle'
 
 export type Pair = { id: string; clue: ReactNode; match: string }
 
@@ -11,7 +12,8 @@ export function Matching({ title, pairs, tools, back }: { title: string; pairs: 
   const [message, setMessage] = useState('')
   const [saving, setSaving] = useState(false)
   const done = matched.length === pairs.length
-  const right = [...pairs.slice(1), pairs[0]].reverse()
+  const left = shuffled(pairs, id + ':cards')
+  const right = shuffled(pairs, id + ':matches')
 
   function match(pair: Pair) {
     if (!selected || saving) return
@@ -36,7 +38,7 @@ export function Matching({ title, pairs, tools, back }: { title: string; pairs: 
   return <section className="session stack"><button className="action secondary" onClick={back}>Back</button>
     <div><p className="eyebrow">{matched.length} / {pairs.length} MATCHED</p><h1>{title}</h1><p className="muted">Choose a card, then pick its match.</p></div>
     <div className="match-board"><div aria-label="Cards" className="stack">
-      {pairs.map(pair => <button className="answer match-card" key={pair.id} aria-pressed={selected === pair.id} disabled={matched.includes(pair.id) || saving} onClick={() => { setSelected(pair.id); setMessage('') }}>{pair.clue}</button>)}
+      {left.map(pair => <button className="answer match-card" key={pair.id} aria-pressed={selected === pair.id} disabled={matched.includes(pair.id) || saving} onClick={() => { setSelected(pair.id); setMessage('') }}>{pair.clue}</button>)}
     </div><div aria-label="Matches" className="stack">
       {right.map(pair => <button className="answer match-card" key={pair.id} disabled={!selected || matched.includes(pair.id) || saving} onClick={() => match(pair)}>{pair.match}</button>)}
     </div></div>

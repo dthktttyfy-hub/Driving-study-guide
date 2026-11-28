@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { citation, conceptsById } from '../curriculum'
 import type { Tools } from './types'
+import { shuffled } from './shuffle'
 
 export type Scene = {
   conceptId: string
@@ -46,7 +47,7 @@ export function Challenge({ title, scenes, tools }: { title: string; scenes: Sce
 
   if (!scene || !concept) return <section className="hero"><p className="eyebrow">CHALLENGE COMPLETE</p><h1>Nice work!</h1><p>{score} / {scenes.length} correct on the first try.</p><button className="action" onClick={tools.leave}>Back to Practice</button></section>
 
-  const order = [[2, 0, 1], [1, 2, 0], [0, 1, 2]][round % 3]
+  const order = shuffled([0, 1, 2], id + ':choices:' + round)
   return <section className="session stack">
     <header className="session-top"><button className="action secondary" onClick={tools.leave}>Back to Practice</button><span>{round + 1} / {scenes.length}</span></header>
     <progress aria-label="Challenge progress" value={round + 1} max={scenes.length} />
