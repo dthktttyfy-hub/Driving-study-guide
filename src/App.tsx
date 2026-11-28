@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { OfflineStatus } from './offline/OfflineStatus'
 import { useProgress } from './state/storage'
-import type { StudyRun } from './state/model'
+import type { StudyRun, Update } from './state/model'
 import { Learn, Today } from './study/Screens'
 import { ExamRunView } from './study/ExamRunView'
 import { SessionView } from './study/SessionView'
@@ -29,7 +29,10 @@ function currentScreen(): Screen {
 
 export function Shell({ children, screen }: { children: ReactNode; screen: Screen }) {
   return <>
-    <a className="skip" href="#main-content">Skip to content</a>
+    <a className="skip" href="#main-content" onClick={event => {
+      event.preventDefault()
+      document.getElementById('main-content')?.focus()
+    }}>Skip to content</a>
     <header className="site-header"><div className="frame masthead">
       <a className="brand" href="#today"><span className="brand-mark"><Icon path="M5 20 9 4m10 16L15 4m-3 2v2m0 3v2m0 3v2" /></span>Road Ready <b>SD</b></a>
       <a className="icon-button" href="#settings" aria-label="Settings" aria-current={screen === 'settings' ? 'page' : undefined}><Icon path={screens[5][2]} /></a>
@@ -61,16 +64,18 @@ const features = Object.values(import.meta.glob<StudyFeature>('./features/*.tsx'
 export function App() {
   const screen = useScreen()
   const { progress, problem, refresh, update } = useProgress()
-  const [playing, setPlaying] = useState(false)
+  const [playing, setPlaying] = useState<string | null>(null)
+  const [startChanged, setStartChanged] = useState(false)
   const [active, setActive] = useState('')
   const [finished, setFinished] = useState('')
 
   useEffect(() => {
     function resetView() {
       if (location.hash === '#main-content') return
-      setPlaying(false)
+      setPlaying(null)
       setActive(location.hash.split('/')[1] ?? '')
       setFinished('')
+      setStartChanged(false)
     }
     resetView()
     window.addEventListener('hashchange', resetView)
@@ -79,16 +84,28 @@ export function App() {
 
   function focusMain() {
     requestAnimationFrame(() => {
-      document.getElementById('main-content')?.focus({ preventScroll: true })
+      const main = document.getElementById('main-content')
+      if (!main?.contains(document.activeElement)) main?.focus({ preventScroll: true })
       window.scrollTo(0, 0)
     })
   }
 
   function start(run: StudyRun) {
     if (progress?.run && canResume(progress.run) && !confirm('Start a different activity? Your completed answers will be kept, and the paused activity will be replaced.')) return
-    void update(previous => ({ ...previous, run })).then(() => {
-      setFinished('')
-      setPlaying(true)
+    const expectedId = progress?.run?.id
+    let started = false
+    void update(previous => {
+      // Check inside the transaction: another tab may have changed the activity
+      // before its broadcast arrived, or while the replacement dialog was open.
+      if (previous.run?.id !== expectedId) return previous
+      started = true
+      return { ...previous, run }
+    }).then(() => {
+      setStartChanged(!started)
+      if (started) {
+        setFinished('')
+        setPlaying(run.id)
+      }
       focusMain()
     }).catch(() => undefined)
   }
@@ -98,24 +115,45 @@ export function App() {
   const selected = available.find(feature => feature.id === active)
   const single = available.length === 1 && !available[0].description ? available[0] : undefined
   const destination = selected ?? single
-  const ActiveSession = progress?.run?.mode === 'exam' ? ExamRunView : SessionView
+  const displayedRun = progress?.run?.id === playing ? progress.run : undefined
+  const interrupted = playing !== null && !displayedRun
+  const sessionUpdate: Update = async apply => {
+    let changed = false
+    await update(previous => {
+      if (!displayedRun || previous.run?.id !== displayedRun.id || previous.run.cursor !== displayedRun.cursor) return previous
+      const next = apply(previous)
+      changed = next !== previous
+      return next
+    })
+    // A rejected stale action must not invoke the session's success callback.
+    if (!changed) throw new Error('This activity changed in another tab.')
+  }
+  const ActiveSession = displayedRun?.mode === 'exam' ? ExamRunView : SessionView
   const leave = () => { location.hash = screen; setActive(''); focusMain() }
   const tools: Tools | undefined = progress ? { progress, update, start, leave } : undefined
   return <Shell screen={screen}><div className="stack">
     {screen === 'settings' && <h1 className="settings-heading">Settings</h1>}
-    <OfflineStatus busy={playing || !!active} settings={screen === 'settings'} />
+    <OfflineStatus busy={playing !== null || !!active} settings={screen === 'settings'} />
     {problem && <div className="notice" role="alert">{problem} <button className="action secondary" onClick={refresh}>Retry</button></div>}
     {!progress ? (screen === 'settings' ? null : <h1>Road Ready SD</h1>) :
-      playing && progress.run ? <ActiveSession key={progress.run.id + '/' + progress.run.cursor} run={progress.run} update={update}
-        close={() => { setPlaying(false); focusMain() }}
+      interrupted || startChanged ? <section className="panel stack" role="status">
+        <h1>Activity changed in another tab</h1>
+        <p>{interrupted && progress.completed.some(entry => entry.id === playing)
+          ? 'This activity was finished in another tab.'
+          : interrupted ? 'Another tab replaced or removed this activity.' : 'Another tab changed the activity before your new activity could start.'} Your earlier scored answers are still saved.</p>
+        <p>Return to Today to choose what to study next.</p>
+        <button className="action" onClick={() => { setPlaying(null); setStartChanged(false); setFinished(''); location.hash = 'today'; focusMain() }}>Back to Today</button>
+      </section> :
+      displayedRun ? <ActiveSession key={displayedRun.id + '/' + displayedRun.cursor} run={displayedRun} update={sessionUpdate}
+        close={() => { setPlaying(null); focusMain() }}
         finished={() => {
-          setPlaying(false)
-          if (progress.run?.mode === 'exam') location.hash = 'test'
-          else setFinished(progress.run?.title ?? 'Activity')
+          setPlaying(null)
+          if (displayedRun.mode === 'exam') location.hash = 'test'
+          else setFinished(displayedRun.title)
           focusMain()
         }} /> :
       finished ? <section className="hero"><p className="eyebrow">SESSION COMPLETE</p><h1>Nice work!</h1><p>{finished} is saved to your progress.</p><button className="action" onClick={() => { setFinished(''); location.hash = 'today'; focusMain() }}>Back to Today</button></section> :
-      screen === 'today' ? <Today progress={progress} start={start} resume={() => { setPlaying(true); focusMain() }} /> :
+      screen === 'today' ? <Today progress={progress} start={start} resume={() => { if (progress.run) setPlaying(progress.run.id); focusMain() }} /> :
       screen === 'learn' ? <Learn progress={progress} start={start} /> :
       destination && tools ? <destination.View {...tools} /> :
       <section className="stack"><header><h1>{name}</h1>{available.length > 0 && <p className="muted">Pick an activity to work on your road skills.</p>}</header>

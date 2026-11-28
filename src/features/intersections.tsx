@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react'
 import { Challenge } from '../study/Challenges'
 import type { Scene } from '../study/Challenges'
 import type { StudyFeature, Tools } from '../study/types'
@@ -10,6 +11,12 @@ function RoadScene({ junction, answered }: { junction: Junction; answered: boole
     junction === 'turn' ? 'Your lime car approaches headed north for a left turn. A violet car approaches straight from the opposite direction.' :
     'Your lime car waits at the bottom roundabout entry. A violet car is already circulating from your left.'
   const animateRoundabout = junction === 'round' && answered && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  const motion = useRef<SVGAnimationElement>(null)
+  useLayoutEffect(() => {
+    // The diagram's SVG timeline starts before the learner answers.
+    // Begin relative to feedback, even after a long reading pause.
+    if (animateRoundabout) motion.current?.beginElement()
+  }, [animateRoundabout])
   return <svg className="junction" role="img" aria-label={label} data-play={answered} viewBox="0 0 400 222">
     <rect width="400" height="222" fill="#31454a"/>
     {junction === 'round' ?
@@ -22,7 +29,7 @@ function RoadScene({ junction, answered }: { junction: Junction; answered: boole
       <rect x="-9" y="-16" width="18" height="32" rx="5" fill="#e5ff71"/><path d="M-6-7h12v7H-6zM-5-13h10" fill="#283024" stroke="#283024" strokeWidth="2"/>
     </g>
     <g transform={junction === 'stop' ? 'translate(295 95) rotate(180)' : junction === 'turn' ? 'translate(180 34) rotate(90)' : animateRoundabout ? undefined : 'translate(155 142) rotate(53)'}>
-      {animateRoundabout && <animateMotion path="M155 142 A55 55 0 0 0 245 142" dur="1.5s" rotate="auto" fill="freeze" />}
+      {animateRoundabout && <animateMotion ref={motion} begin="indefinite" path="M155 142 A55 55 0 0 0 245 142" dur="1.5s" rotate="auto" fill="freeze" />}
       <g className={'junction-vehicle junction-' + junction}><rect x="-16" y="-9" width="32" height="18" rx="5" fill="#c69dff"/><path d="M4-6h7V6H4z" fill="#403467"/></g>
     </g>
   </svg>

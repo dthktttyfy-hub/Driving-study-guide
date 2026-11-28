@@ -9,3 +9,7 @@ Licensing fees, document lists, renewal logistics, transplant donation, commerci
 ## Updating the manual
 
 Confirm the supplied file hash. Compare the revised manual with the previous edition, keeping stable concept IDs. Update page references and the source edition. Increase a concept’s revision only when its teaching meaning changes. Add new concepts and retain distinct, balanced exam forms. Rerun content validation and review every changed lesson, option, illustration, and scenario against the manual. The structural validator checks mapping and integrity. A release review checks accuracy and remaining coverage gaps against the manual section by section.
+
+## Recall wording review (issue #31)
+
+Reviewed all 113 recall prompts with their three reused practice options for wording and polarity, and verified the changed concepts against the supplied manual. Alcohol’s negative question reversed the yes/no meaning; the corrected prompt and all three shared options now state the impairment claim directly (p. 20). The winter cruise-control recall prompt now asks a direct yes/no question to match its options (p. 67). The other yes/no option sets—medications, motorcycle lane sharing, and shoulder passing—retain the same polarity in practice and recall. No other polarity reversals were found. These wording edits preserve the correct answer index and teaching meaning, so concept revisions and saved progress remain valid.

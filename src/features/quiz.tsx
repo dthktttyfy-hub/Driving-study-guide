@@ -1,8 +1,10 @@
 import { quickQuiz, reviewRun } from '../study/session'
+import { useStudyClock } from '../study/useStudyClock'
 import type { StudyFeature, Tools } from '../study/types'
 
 function Quiz(tools: Tools) {
-  const review = reviewRun(tools.progress)
+  const now = useStudyClock(tools.progress)
+  const review = reviewRun(tools.progress, now)
   return <section className="session stack">
     <button className="action secondary" onClick={tools.leave}>Back to Practice</button>
     <div><p className="eyebrow">ADAPTIVE PRACTICE</p><h1>Quick quiz</h1><p className="muted">Get feedback as you go. If you miss a question, try the same rule from a different angle.</p></div>

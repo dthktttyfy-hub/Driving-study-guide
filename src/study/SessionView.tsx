@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { citation, displayOptions, itemContent } from '../curriculum'
 import { advance, recordAnswer } from '../state/model'
 import type { StudyRun, Update } from '../state/model'
@@ -8,6 +8,8 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
   const [showPrompt, setShowPrompt] = useState(run.mode !== 'lesson')
   const [saving, setSaving] = useState(false)
   const feedback = useRef<HTMLDivElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+  useLayoutEffect(() => { heading.current?.focus() }, [run.id, run.cursor, showPrompt])
   const concept = currentConcept(run)
   if (!concept) return <section className="panel"><h1>Activity updated</h1><p>Return to Today to start with the revised curriculum.</p><button className="action" onClick={close}>Back to Today</button></section>
 
@@ -26,10 +28,10 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
     <header className="session-top"><button className="action secondary" onClick={close}>Save and exit</button><span>{run.cursor + 1} / {run.items.length}</span></header>
     <progress aria-label="Activity progress" value={run.cursor + 1} max={run.items.length} />
     {!showPrompt && answer === null ? <section className="panel lesson-card">
-      <p className="eyebrow">{run.title}</p><h1>{concept.title}</h1><p>{concept.lesson}</p><p className="source">{citation(concept)}</p>
+      <p className="eyebrow">{run.title}</p><h1 ref={heading} tabIndex={-1}>{concept.title}</h1><p>{concept.lesson}</p><p className="source">{citation(concept)}</p>
       <button className="action" onClick={() => setShowPrompt(true)}>Check what I learned</button>
     </section> : <section className="panel lesson-card stack">
-      <div><p className="eyebrow">{item.retry ? 'TRY A NEW ANGLE' : run.title}</p><h1>{prompt.prompt}</h1></div>
+      <div><p className="eyebrow">{item.retry ? 'TRY A NEW ANGLE' : run.title}</p><h1 ref={heading} tabIndex={-1}>{prompt.prompt}</h1></div>
       <div className="answers">{options.map(({ index, text }, position) =>
         <button key={index} className={'answer ' + (answer !== null && run.mode !== 'exam' && index === 0 ? 'correct' : answer === index ? 'selected' : '')} disabled={answer !== null || saving}
           onClick={() => void save(async () => {
