@@ -4,13 +4,15 @@ import type { Progress, StudyRun } from '../state/model'
 import { canResume, createRun, lessonFor, nextLesson, quickQuiz, reviewRun, studied } from './session'
 import { learningRewards } from './rewards.ts'
 import { localStudyDay } from './review'
+import { useStudyClock } from './useStudyClock'
 
 export function Today({ progress, start, resume }: { progress: Progress; start: (run: StudyRun) => void; resume: () => void }) {
-  const rewards = learningRewards(progress)
+  const now = useStudyClock(progress)
+  const rewards = learningRewards(progress, now)
   const next = nextLesson(progress)
-  const review = reviewRun(progress)
+  const review = reviewRun(progress, now)
   const resumable = !!progress.run && canResume(progress.run)
-  const dailyDone = progress.completed.some(entry => entry.mode === 'daily' && localStudyDay(entry.at) === localStudyDay(Date.now()))
+  const dailyDone = progress.completed.some(entry => entry.mode === 'daily' && localStudyDay(entry.at) === localStudyDay(now))
   const completed = curriculum.concepts.filter(c => studied(progress, c)).length
   return <div className="stack home">
     <section className="hero home-hero">

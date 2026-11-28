@@ -2,12 +2,14 @@ import { curriculum } from '../curriculum'
 import { learningRewards } from '../study/rewards'
 import { ReadinessPanel } from '../study/ReadinessPanel'
 import { studied } from '../study/session'
+import { useStudyClock } from '../study/useStudyClock'
 import type { StudyFeature, Tools } from '../study/types'
 import './progress.css'
 
 function ProgressView(tools: Tools) {
   const { progress } = tools
-  const rewards = learningRewards(progress)
+  const now = useStudyClock(progress)
+  const rewards = learningRewards(progress, now)
   return <section className="stack">
     <header><p className="eyebrow">YOUR DRIVING JOURNEY</p><h1>Progress</h1><p className="muted">See what you’ve practiced and what’s still ahead.</p></header>
     <div className="stats-grid">
