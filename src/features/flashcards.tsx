@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { citation, conceptsById } from '../curriculum'
 import type { StudyFeature, Tools } from '../study/types'
+import { shuffled } from '../study/shuffle'
 import './flashcards.css'
 
 const deck = ['following', 'fog', 'lane-change', 'abs', 'parking-hill', 'tire-blowout'].map(id => conceptsById.get(id)!)
@@ -49,10 +50,10 @@ const board = recallPairs.flatMap(pair => [
   { key: pair.id + '-clue', pair: pair.id, value: pair.clue },
   { key: pair.id + '-answer', pair: pair.id, value: pair.answer },
 ])
-const arrangement = [2, 5, 0, 3, 1, 4]
 
 function Memory({ tools, back }: { tools: Tools; back: () => void }) {
   const [id] = useState(() => crypto.randomUUID())
+  const arrangement = shuffled(board.map((_, index) => index), id + ':memory')
   const [revealed, setRevealed] = useState<number[]>([])
   const [matched, setMatched] = useState<string[]>([])
   const [message, setMessage] = useState('')

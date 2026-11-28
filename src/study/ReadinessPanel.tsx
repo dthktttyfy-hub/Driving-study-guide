@@ -1,13 +1,14 @@
 import { conceptsById, curriculum } from '../curriculum'
 import { evaluateReadiness } from './readiness.ts'
 import { day } from './review'
+import { useStudyClock } from './useStudyClock'
 import { createRun } from './session'
 import type { Tools } from './types'
 
 const diagnosticConcepts = curriculum.sections.map(section => curriculum.concepts.find(concept => concept.section === section.id)!)
 
 export function ReadinessPanel(tools: Tools) {
-  const now = Date.now()
+  const now = useStudyClock(tools.progress)
   const result = evaluateReadiness(tools.progress, curriculum.concepts, curriculum.sections, now)
   const passing = result.chapterScores.filter(section => section.passing).length
   const available = result.baseline && now >= (result.recall?.at ?? result.baseline.at) + day
