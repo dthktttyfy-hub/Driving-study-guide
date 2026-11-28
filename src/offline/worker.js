@@ -3,11 +3,33 @@ const PREFIX = 'road-ready-sd-'
 const CACHE = PREFIX + RELEASE
 const resolveAsset = path => new URL(path, self.registration.scope).href
 const offlineAssets = new Set(PRECACHE.map(resolveAsset))
+const shellURL = resolveAsset('index.html')
+// Cloudflare canonicalizes index.html to /. A fetched redirected response cannot
+// be returned for a navigation; a fresh Response preserves its bytes, not its URL list.
+const navigationResponse = response => {
+  const headers = new Headers(response.headers)
+  // Fetch already decoded the body; these wire-format headers no longer apply.
+  headers.delete('content-encoding')
+  headers.delete('content-length')
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
+}
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE)
-    await cache.addAll(PRECACHE.map(path => new Request(resolveAsset(path), { cache: 'reload' })))
+    await cache.addAll(PRECACHE.filter(path => path !== 'index.html').map(path => new Request(resolveAsset(path), { cache: 'reload' })))
+    const shell = await fetch(new Request(shellURL, { cache: 'reload' }))
+    if (!shell.ok) throw new Error('App shell download failed')
+    await cache.put(shellURL, navigationResponse(shell))
+    // An installed older worker may still control tabs while this update waits.
+    // Repair its existing shell in place, preserving that release's HTML/assets,
+    // so even a failed reload can recover before the student applies the update.
+    for (const key of await caches.keys()) {
+      if (!key.startsWith(PREFIX) || key === CACHE) continue
+      const previous = await caches.open(key)
+      const oldShell = await previous.match(shellURL)
+      if (oldShell?.redirected) await previous.put(shellURL, navigationResponse(oldShell))
+    }
   })())
 })
 
@@ -28,7 +50,10 @@ self.addEventListener('fetch', event => {
   const request = event.request
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return
   if (request.mode === 'navigate') {
-    event.respondWith(caches.open(CACHE).then(cache => cache.match(resolveAsset('index.html'))).then(hit => hit ?? fetch(request)))
+    event.respondWith(caches.open(CACHE).then(cache => cache.match(shellURL)).then(async hit => {
+      const shell = hit ?? await fetch(request)
+      return shell.redirected ? navigationResponse(shell) : shell
+    }))
   } else if (offlineAssets.has(request.url)) {
     // These immutable files were fetched by the worker and have one representation for all clients.
     event.respondWith(caches.open(CACHE).then(cache => cache.match(request.url, { ignoreVary: true })).then(hit => hit ?? fetch(request)))
