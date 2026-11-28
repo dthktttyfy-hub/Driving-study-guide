@@ -59,8 +59,8 @@ function Signs(tools: Tools) {
     <button className="action secondary" onClick={tools.leave}>Back to Practice</button>
     <div><p className="eyebrow">VISUAL PRACTICE</p><h1>Road sign arcade</h1><p className="muted">Recognize each sign by shape and color, then match it with the action it calls for.</p></div>
     <div aria-hidden="true" className="sign-strip">{signs.slice(0, 3).map(sign => <SignArt key={sign.id} sign={sign} />)}</div>
-    <button className="action" onClick={() => setMode('recognize')}>Recognize signs</button>
-    <button className="action secondary" onClick={() => setMode('match')}>Match signs</button>
+    <button className="action" onClick={() => setMode('recognize')}>{tools.progress.activities?.['challenge:Sign recognition'] && !tools.progress.completed.some(row => row.id === tools.progress.activities?.['challenge:Sign recognition'].id) ? 'Resume sign recognition' : 'Recognize signs'}</button>
+    <button className="action secondary" onClick={() => setMode('match')}>{tools.progress.activities?.['matching:Match the road signs'] && !tools.progress.completed.some(row => row.id === tools.progress.activities?.['matching:Match the road signs'].id) ? 'Resume sign matching' : 'Match signs'}</button>
   </section>
 }
 

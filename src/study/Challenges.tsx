@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { citation, conceptsById } from '../curriculum'
 import type { Tools } from './types'
 import { shuffled } from './shuffle'
+import { completeActivity, saveActivity } from '../state/activity'
+import { ActivityStatus, OpeningActivity, useActivity } from './useActivity'
 
 export type Scene = {
   conceptId: string
@@ -12,50 +14,46 @@ export type Scene = {
 }
 
 export function Challenge({ title, scenes, tools }: { title: string; scenes: Scene[]; tools: Tools }) {
-  const [id] = useState(() => crypto.randomUUID())
-  const [round, setRound] = useState(0)
-  const [answer, setAnswer] = useState<number | null>(null)
-  const [saving, setSaving] = useState(false)
-  const [score, setScore] = useState(0)
+  const key = 'challenge:' + title
+  const items = scenes.map(scene => ({ conceptId: scene.conceptId, revision: conceptsById.get(scene.conceptId)!.revision, kind: 'practice' as const }))
+  const { activity, saving, error, commit, restart } = useActivity(tools, key, 'challenge', items, scenes.length)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const feedback = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => { heading.current?.focus() }, [activity?.index])
+  useLayoutEffect(() => { if (activity?.answer !== null) feedback.current?.focus() }, [activity?.answer])
+  if (!activity) return <OpeningActivity error={error} back={tools.leave} />
+  const { id, index: round, answer, score } = activity
   const scene = scenes[round]
   const concept = scene ? conceptsById.get(scene.conceptId)! : null
 
   function choose(selected: number) {
     if (answer !== null || saving || !concept) return
-    setSaving(true)
-    void tools.update(progress => {
-      if (progress.attempts.some(a => a.sessionId === id && a.conceptId === concept.id)) return progress
-      return { ...progress, attempts: [...progress.attempts, {
-        sessionId: id, mode: 'game', conceptId: concept.id, revision: concept.revision, kind: 'practice',
-        selected, correct: selected === 0, at: Date.now(),
-      }] }
-    }).then(() => {
-      if (selected === 0) setScore(count => count + 1)
-      setAnswer(selected)
-    }).catch(() => undefined).finally(() => setSaving(false))
+    void commit((current, progress) => {
+      const attempt = { sessionId: id, mode: 'game' as const, conceptId: concept!.id, revision: concept!.revision, kind: 'practice' as const, selected, correct: selected === 0, at: Date.now() }
+      const attempts = progress.attempts.some(row => row.sessionId === id && row.conceptId === concept!.id) ? progress.attempts : [...progress.attempts, attempt]
+      return saveActivity({ ...progress, attempts }, key, { ...current, answer: selected, score: score + Number(selected === 0) })
+    })
   }
 
   function next() {
-    setSaving(true)
-    const done = round === scenes.length - 1
-    const advance = done ? tools.update(progress => progress.completed.some(x => x.id === id) ? progress : ({
-      ...progress, completed: [...progress.completed, { id, mode: 'game', score, total: scenes.length, at: Date.now() }],
-    })) : Promise.resolve()
-    void advance.then(() => { setAnswer(null); setRound(round + 1) })
-      .catch(() => undefined).finally(() => setSaving(false))
+    if (answer === null) return
+    void commit((current, progress) => {
+      const advanced = { ...current, answer: null, index: round + 1 }
+      return round === scenes.length - 1 ? completeActivity(progress, key, advanced) : saveActivity(progress, key, advanced)
+    })
   }
 
-  if (!scene || !concept) return <section className="hero"><p className="eyebrow">CHALLENGE COMPLETE</p><h1>Nice work!</h1><p>{score} / {scenes.length} correct on the first try.</p><button className="action" onClick={tools.leave}>Back to Practice</button></section>
+  if (!scene || !concept) return <section className="hero"><p className="eyebrow">CHALLENGE COMPLETE</p><h1 ref={heading} tabIndex={-1}>Nice work!</h1><p>{score} / {scenes.length} correct on the first try.</p><button className="action" onClick={tools.leave}>Back to Practice</button><ActivityStatus error={error} restart={() => void restart()} saving={saving} /></section>
 
   const order = shuffled([0, 1, 2], id + ':choices:' + round)
   return <section className="session stack">
-    <header className="session-top"><button className="action secondary" onClick={tools.leave}>Back to Practice</button><span>{round + 1} / {scenes.length}</span></header>
+    <header className="session-top"><button className="action secondary" onClick={tools.leave}>Back to Practice</button><ActivityStatus error={error} restart={() => void restart()} saving={saving} /><span>{round + 1} / {scenes.length}</span></header>
     <progress aria-label="Challenge progress" value={round + 1} max={scenes.length} />
     <article className="panel lesson-card stack">
-      <div><p className="eyebrow">{title}</p><h1>{scene.prompt}</h1></div>
+      <div><p className="eyebrow">{title}</p><h1 ref={heading} tabIndex={-1}>{scene.prompt}</h1></div>
       {scene.visual(choose, answer)}
       <div className="answers">{order.map(index => <button className={'answer ' + (answer !== null && index === 0 ? 'correct' : answer === index ? 'selected' : '')} key={index} disabled={answer !== null || saving} onClick={() => choose(index)}>{scene.choices[index]}</button>)}</div>
-      {answer !== null && <div className={'feedback ' + (answer === 0 ? 'positive' : '')} aria-live="polite">
+      {answer !== null && <div ref={feedback} tabIndex={-1} className={'feedback ' + (answer === 0 ? 'positive' : '')} aria-live="polite">
         <h2>{answer === 0 ? 'Correct!' : 'Here’s what to do'}</h2>
         <p>{answer !== 0 && <>Correct: {scene.choices[0]}<br /></>}{concept.lesson}</p>
         <p className="source">{citation(concept)}</p>

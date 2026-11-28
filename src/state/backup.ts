@@ -1,3 +1,4 @@
+import { validActivities } from './activity-validation.ts'
 import type { Mode, Progress, StudyRun } from './model.ts'
 
 const format = 'road-ready-sd-progress'
@@ -60,7 +61,7 @@ function validateProgress(value: unknown): value is Progress {
     !value.attempts.every(validAttempt) || !value.completed.every(validCompletion) ||
     !(value.run === null || validRun(value.run))) return false
   const ids = new Set(value.completed.map(completion => completion.id))
-  return ids.size === value.completed.length && (!value.run || !ids.has(value.run.id))
+  return ids.size === value.completed.length && (!value.run || !ids.has(value.run.id)) && validActivities(value as Progress)
 }
 
 export function encodeBackup(progress: Progress, curriculumVersion: number, at = Date.now()) {
@@ -81,9 +82,12 @@ export function decodeBackup(json: string, curriculumVersion: number) {
 
 export function restoreCompatible(progress: Progress, revisionFor: (id: string) => number | undefined) {
   const pausedActivityUpdated = progress.run?.items.some(item => revisionFor(item.conceptId) !== item.revision) ?? false
-  return { pausedActivityUpdated, progress: pausedActivityUpdated ? { ...progress, run: null } : progress }
+  const activities = progress.activities && Object.fromEntries(Object.entries(progress.activities).filter(([, activity]) =>
+    activity.items.every(item => revisionFor(item.conceptId) === item.revision)))
+  const activityUpdated = activities && Object.keys(activities).length !== Object.keys(progress.activities!).length
+  return { pausedActivityUpdated: pausedActivityUpdated || Boolean(activityUpdated), progress: { ...progress, ...(pausedActivityUpdated ? { run: null } : {}), ...(activities ? { activities } : {}) } }
 }
 
 export function hasProgress(progress: Progress) {
-  return Boolean(progress.run || progress.attempts.length || progress.completed.length)
+  return Boolean(progress.run || Object.keys(progress.activities ?? {}).length || progress.attempts.length || progress.completed.length)
 }
