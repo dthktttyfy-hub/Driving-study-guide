@@ -29,7 +29,10 @@ function currentScreen(): Screen {
 
 export function Shell({ children, screen }: { children: ReactNode; screen: Screen }) {
   return <>
-    <a className="skip" href="#main-content">Skip to content</a>
+    <a className="skip" href="#main-content" onClick={event => {
+      event.preventDefault()
+      document.getElementById('main-content')?.focus()
+    }}>Skip to content</a>
     <header className="site-header"><div className="frame masthead">
       <a className="brand" href="#today"><span className="brand-mark"><Icon path="M5 20 9 4m10 16L15 4m-3 2v2m0 3v2m0 3v2" /></span>Road Ready <b>SD</b></a>
       <a className="icon-button" href="#settings" aria-label="Settings" aria-current={screen === 'settings' ? 'page' : undefined}><Icon path={screens[5][2]} /></a>
@@ -81,7 +84,8 @@ export function App() {
 
   function focusMain() {
     requestAnimationFrame(() => {
-      document.getElementById('main-content')?.focus({ preventScroll: true })
+      const main = document.getElementById('main-content')
+      if (!main?.contains(document.activeElement)) main?.focus({ preventScroll: true })
       window.scrollTo(0, 0)
     })
   }
