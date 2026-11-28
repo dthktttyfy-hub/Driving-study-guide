@@ -19,8 +19,8 @@ export function Challenge({ title, scenes, tools }: { title: string; scenes: Sce
   const { activity, saving, error, commit, restart } = useActivity(tools, key, 'challenge', items, scenes.length)
   const heading = useRef<HTMLHeadingElement>(null)
   const feedback = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => { heading.current?.focus() }, [activity?.index])
-  useLayoutEffect(() => { if (activity?.answer !== null) feedback.current?.focus() }, [activity?.answer])
+  useLayoutEffect(() => { heading.current?.focus() }, [activity?.id, activity?.index])
+  useLayoutEffect(() => { if (activity && activity.answer !== null) feedback.current?.focus() }, [activity?.id, activity?.answer])
   if (!activity) return <OpeningActivity error={error} back={tools.leave} />
   const { id, index: round, answer, score } = activity
   const scene = scenes[round]

@@ -25,8 +25,7 @@ export function Matching({ title, pairs, tools, back }: { title: string; pairs: 
     void commit((current, progress) => {
       const next = { ...current, selected: null, matched: [...current.matched, pair.id], score: current.matched.length + 1 }
       return next.matched.length === pairs.length ? completeActivity(progress, key, next) : saveActivity(progress, key, next)
-    })
-    setMessage(matched.length + 1 === pairs.length ? 'All matches found!' : 'Match found!')
+    }).then(saved => { if (saved) setMessage(matched.length + 1 === pairs.length ? 'All matches found!' : 'Match found!') })
   }
 
   return <section className="session stack"><button className="action secondary" onClick={back}>Back</button><ActivityStatus error={error} restart={() => void restart()} saving={saving} />

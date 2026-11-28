@@ -57,8 +57,9 @@ function Memory({ tools, back }: { tools: Tools; back: () => void }) {
     void commit((current, progress) => saveActivity(progress, 'memory', {
       ...current, revealed: found ? [] : next, matched: found ? [...current.matched, pair] : current.matched,
       score: current.matched.length + Number(found),
-    }))
-    setMessage(next.length === 1 ? 'Pick a second card.' : found ? 'Match found!' : 'Those cards do not match.')
+    })).then(saved => {
+      if (saved) setMessage(next.length === 1 ? 'Pick a second card.' : found ? matched.length + 1 === recallPairs.length ? 'All pairs found!' : 'Match found!' : 'Those cards do not match.')
+    })
   }
   const finish = async () => {
     if (await commit((current, progress) => completeActivity(progress, 'memory', current))) tools.leave()
@@ -76,7 +77,7 @@ function Memory({ tools, back }: { tools: Tools; back: () => void }) {
       })}
     </div>
     <p role="status">{message}</p>
-    {revealed.length === 2 && <button className="action secondary" disabled={saving} onClick={() => { void commit((current, progress) => saveActivity(progress, 'memory', { ...current, revealed: [] })); setMessage('Pick a card.') }}>Hide cards</button>}
+    {revealed.length === 2 && <button className="action secondary" disabled={saving} onClick={() => { void commit((current, progress) => saveActivity(progress, 'memory', { ...current, revealed: [] })).then(saved => { if (saved) setMessage('Pick a card.') }) }}>Hide cards</button>}
     {done && <button className="action" disabled={saving} onClick={() => void finish()}>Finish activity</button>}
   </section>
 }

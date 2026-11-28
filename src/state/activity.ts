@@ -30,6 +30,7 @@ export function changeActivity(progress: Progress, key: string, expected: Activi
   if (!current || current.id !== expected.id || current.version !== expected.version) {
     throw new Error('This activity changed in another tab. Reopen it to continue from the saved position.')
   }
+  if (!Number.isSafeInteger(current.version + 1)) throw new Error('Start this activity over to continue saving progress.')
   return apply({ ...current, version: current.version + 1 }, progress)
 }
 
