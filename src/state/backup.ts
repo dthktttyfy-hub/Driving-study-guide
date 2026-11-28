@@ -1,4 +1,4 @@
-import type { Mode, Progress, StudyRun } from './model.ts'
+import type { Attempt, Item, Mode, Progress, StudyRun } from './model.ts'
 
 const format = 'road-ready-sd-progress'
 const containerVersion = 1
@@ -50,7 +50,9 @@ function validRun(run: unknown): run is StudyRun {
     !Array.isArray(run.items) || !Array.isArray(run.answers) || !integer(run.items.length, 1, 100) ||
     run.answers.length !== run.items.length || !integer(run.cursor, 0, run.items.length - 1) ||
     !run.items.every(item) || !run.answers.every(answer => answer === null || integer(answer, 0, 2))) return false
-  if (run.mode === 'exam') return form(run.form) && run.items.length === 25 && run.items.every(item => item.kind === 'variant' && item.retry === undefined)
+  if (run.mode === 'exam') return form(run.form) && run.items.length === 25 &&
+    new Set(run.items.map(item => item.conceptId)).size === run.items.length &&
+    run.items.every(item => item.kind === 'variant' && item.retry === undefined)
   return run.form === undefined && run.answers.slice(0, run.cursor).every(answer => answer !== null) &&
     run.answers.slice(run.cursor + 1).every(answer => answer === null)
 }
@@ -60,7 +62,45 @@ function validateProgress(value: unknown): value is Progress {
     !value.attempts.every(validAttempt) || !value.completed.every(validCompletion) ||
     !(value.run === null || validRun(value.run))) return false
   const ids = new Set(value.completed.map(completion => completion.id))
-  return ids.size === value.completed.length && (!value.run || !ids.has(value.run.id))
+  return ids.size === value.completed.length && (!value.run || !ids.has(value.run.id)) &&
+    consistentHistory(value as Progress)
+}
+
+function sameItem(left: Item, right: Item) {
+  return left.conceptId === right.conceptId && left.revision === right.revision &&
+    left.kind === right.kind && Boolean(left.retry) === Boolean(right.retry)
+}
+
+function consistentHistory(progress: Progress) {
+  const bySession = new Map<string, Attempt[]>()
+  for (const attempt of progress.attempts) {
+    const rows = bySession.get(attempt.sessionId) ?? []
+    // Session IDs identify one activity, including activities left unfinished.
+    if (rows.length && rows[0].mode !== attempt.mode) return false
+    rows.push(attempt)
+    bySession.set(attempt.sessionId, rows)
+  }
+  const completedIds = new Set(progress.completed.map(row => row.id))
+  for (const completion of progress.completed) {
+    const rows = bySession.get(completion.id) ?? []
+    if (rows.some(row => row.mode !== completion.mode)) return false
+    // Older visual games deduplicated repeated concepts; flashcards and memory
+    // games save only a completion. Their totals do not describe answer rows.
+    if (completion.mode === 'game') continue
+    if (rows.length !== completion.total || rows.filter(row => row.correct).length !== completion.score) return false
+    if (completion.mode === 'exam' && new Set(rows.map(row => row.conceptId)).size !== rows.length) return false
+  }
+  // Exam answers are written atomically with submission, never while paused.
+  for (const [id, rows] of bySession) {
+    if (rows[0].mode === 'exam' && !completedIds.has(id)) return false
+  }
+  const run = progress.run
+  if (!run) return true
+  const rows = bySession.get(run.id) ?? []
+  if (run.mode === 'exam') return rows.length === 0
+  const answered = run.items.flatMap((item, index) => run.answers[index] === null ? [] : [{ item, answer: run.answers[index] }])
+  return rows.length === answered.length && rows.every((row, index) =>
+    row.mode === run.mode && sameItem(row, answered[index].item) && row.selected === answered[index].answer)
 }
 
 export function encodeBackup(progress: Progress, curriculumVersion: number, at = Date.now()) {
@@ -75,7 +115,8 @@ export function decodeBackup(json: string, curriculumVersion: number) {
   if (value.version !== containerVersion || !integer(value.curriculumVersion, 1, curriculumVersion)) {
     throw new Error('This backup needs a compatible version of Road Ready SD.')
   }
-  if (!timestamp(value.savedAt) || !validateProgress(value.progress)) throw new Error(message)
+  if (!timestamp(value.savedAt)) throw new Error(message)
+  if (!validateProgress(value.progress)) throw new Error('This backup has damaged or inconsistent study history. Your current progress has not changed.')
   return { savedAt: value.savedAt, progress: value.progress }
 }
 

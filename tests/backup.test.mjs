@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { decodeBackup, encodeBackup, restoreCompatible } from '../src/state/backup.ts'
-import { emptyProgress } from '../src/state/model.ts'
+import { advance, emptyProgress, recordAnswer, setExamAnswer, submitExam } from '../src/state/model.ts'
 
 const at = 1745500000000
 const progress = {
@@ -25,4 +25,103 @@ test('a corrupt or newer backup is rejected before a restore', () => {
   const invalid = { ...progress, run: { ...progress.run, cursor: 123 } }
   assert.throws(() => decodeBackup(encodeBackup(invalid, 1, at), 1), /damaged/)
   assert.throws(() => decodeBackup(encodeBackup({ ...progress, attempts: [{ ...progress.attempts[0], correct: false }] }, 1, at), 1), /damaged/)
+})
+
+function examHistory() {
+  const items = Array.from({ length: 25 }, (_, index) => ({ conceptId: `historical-${index}`, revision: 3, kind: 'variant' }))
+  return {
+    ...emptyProgress(),
+    attempts: items.map((item, index) => ({ ...item, sessionId: 'exam', mode: 'exam', selected: index < 22 ? 0 : 1, correct: index < 22, at })),
+    completed: [{ id: 'exam', mode: 'exam', form: 'B', total: 25, score: 22, at }],
+  }
+}
+
+function roundTrip(value) {
+  return decodeBackup(encodeBackup(value, 1, at), 2).progress
+}
+
+test('submitted historical exams round-trip without requiring the current curriculum', () => {
+  const history = examHistory()
+  assert.deepEqual(roundTrip(history), history)
+  assert.deepEqual(restoreCompatible(history, () => undefined).progress, history)
+})
+
+test('incomplete or contradictory submitted exam evidence is rejected', () => {
+  const history = examHistory()
+  const damaged = [
+    { ...history, attempts: [] },
+    { ...history, attempts: history.attempts.slice(1) },
+    { ...history, attempts: [...history.attempts, history.attempts[0]] },
+    { ...history, completed: [{ ...history.completed[0], score: 25 }] },
+    { ...history, attempts: history.attempts.map((row, index) => index === 1 ? { ...row, conceptId: history.attempts[0].conceptId } : row) },
+    { ...history, attempts: history.attempts.map(row => ({ ...row, mode: 'lesson' })) },
+    { ...history, completed: [] },
+    { ...history, completed: [{ ...history.completed[0], mode: 'game', form: undefined }] },
+  ]
+  for (const value of damaged) assert.throws(() => roundTrip(value), /inconsistent study history/)
+})
+
+test('paused exams keep editable answers separate from submitted evidence', () => {
+  const history = examHistory()
+  const run = { id: 'paused', mode: 'exam', form: 'A', title: 'Old exam', cursor: 12,
+    items: history.attempts.map(({ conceptId, revision, kind }) => ({ conceptId, revision, kind })),
+    answers: Array.from({ length: 25 }, (_, index) => index % 2 ? null : 2) }
+  const paused = { ...history, run }
+  assert.deepEqual(roundTrip(paused), paused)
+  assert.throws(() => roundTrip({ ...paused, attempts: [...history.attempts, { ...history.attempts[0], sessionId: 'paused' }] }), /inconsistent/)
+  assert.throws(() => roundTrip({ ...paused, run: { ...run, items: run.items.map((item, index) => index === 1 ? run.items[0] : item) } }), /inconsistent/)
+  assert.throws(() => roundTrip({ ...paused, run: { ...run, id: 'exam' } }), /inconsistent/)
+})
+
+test('paused study answers must match their saved attempts', () => {
+  assert.deepEqual(roundTrip(progress), progress)
+  for (const value of [
+    { ...progress, attempts: [] },
+    { ...progress, attempts: [...progress.attempts, progress.attempts[0]] },
+    { ...progress, run: { ...progress.run, answers: [1] } },
+    { ...progress, attempts: [{ ...progress.attempts[0], kind: 'recall' }] },
+    { ...progress, attempts: [{ ...progress.attempts[0], mode: 'quiz' }] },
+  ]) assert.throws(() => roundTrip(value), /inconsistent/)
+})
+
+test('completed study scores agree with attempts and retries round-trip', () => {
+  const first = { ...progress.attempts[0], mode: 'quiz', selected: 1, correct: false }
+  const retry = { ...first, retry: true, kind: 'recall', selected: 0, correct: true }
+  const history = { ...emptyProgress(), attempts: [first, retry], completed: [{ id: 'run', mode: 'quiz', score: 1, total: 2, at }] }
+  assert.deepEqual(roundTrip(history), history)
+  assert.deepEqual(roundTrip({ ...history, completed: [], run: { ...progress.run, mode: 'quiz', cursor: 1,
+    items: [progress.run.items[0], { ...progress.run.items[0], retry: true, kind: 'recall' }], answers: [1, 0] } }).attempts, [first, retry])
+  assert.throws(() => roundTrip({ ...history, completed: [{ ...history.completed[0], score: 2 }] }), /inconsistent/)
+  assert.throws(() => roundTrip({ ...history, attempts: [first] }), /inconsistent/)
+})
+
+test('older visual games, answerless games and abandoned study runs remain compatible', () => {
+  const abandoned = { ...progress.attempts[0], sessionId: 'abandoned' }
+  const visual = { ...progress.attempts[0], sessionId: 'visual', mode: 'game' }
+  const legacy = { ...emptyProgress(), attempts: [abandoned, visual], completed: [
+    { id: 'visual', mode: 'game', total: 3, score: 2, at },
+    { id: 'cards', mode: 'game', total: 6, score: 6, at },
+    { id: 'memory', mode: 'game', total: 3, score: 3, at },
+  ] }
+  assert.deepEqual(roundTrip(legacy), legacy)
+})
+
+
+test('backups round-trip activities produced by the study state transitions', () => {
+  let value = { ...emptyProgress(), run: { ...progress.run, mode: 'quiz', answers: [null] } }
+  value = recordAnswer(value, 'run', 0, 1, at)
+  assert.deepEqual(roundTrip(value), value)
+  value = advance(value, 'run', 0, at)
+  assert.deepEqual(roundTrip(value), value)
+  value = recordAnswer(value, 'run', 1, 0, at)
+  value = advance(value, 'run', 1, at)
+  assert.deepEqual(roundTrip(value), value)
+  const historical = examHistory()
+  value = { ...value, run: { id: 'new-exam', mode: 'exam', form: 'C', title: 'Practice exam', cursor: 0,
+    items: historical.attempts.map(({ conceptId, revision, kind }) => ({ conceptId, revision, kind })), answers: Array(25).fill(null) } }
+  value = setExamAnswer(value, 'new-exam', 0, 0)
+  assert.deepEqual(roundTrip(value), value)
+  value = { ...value, run: { ...value.run, answers: Array(25).fill(0) } }
+  value = submitExam(value, 'new-exam', at)
+  assert.deepEqual(roundTrip(value), value)
 })
