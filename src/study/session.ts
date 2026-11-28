@@ -58,7 +58,7 @@ export function quickQuiz(progress: Progress, mode: 'quiz' | 'daily' = 'quiz') {
   return { ...run, items: run.items.map(item => dueIds.has(item.conceptId) ? { ...item, kind: 'recall' as const } : item) }
 }
 
-export function reviewRun(progress: Progress) {
-  const due = dueForReview(progress).slice(0, 4).map(entry => entry.concept)
+export function reviewRun(progress: Progress, at = Date.now()) {
+  const due = dueForReview(progress, at).slice(0, 4).map(entry => entry.concept)
   return due.length ? createRun('review', 'Review due', due, 'recall') : undefined
 }
