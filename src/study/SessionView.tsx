@@ -9,12 +9,15 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
   const [saving, setSaving] = useState(false)
   const feedback = useRef<HTMLDivElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
-  useLayoutEffect(() => { heading.current?.focus() }, [run.id, run.cursor, showPrompt])
+  const answer = run.answers[run.cursor]
+  useLayoutEffect(() => {
+    if (answer === null) heading.current?.focus()
+    else feedback.current?.focus()
+  }, [run.id, run.cursor, showPrompt, answer])
   const concept = currentConcept(run)
   if (!concept) return <section className="panel"><h1>Activity updated</h1><p>Return to Today to start with the revised curriculum.</p><button className="action" onClick={close}>Back to Today</button></section>
 
   const item = run.items[run.cursor]
-  const answer = run.answers[run.cursor]
   const prompt = itemContent(concept, item.kind)
   const retryWillBeAdded = (run.mode === 'quiz' || run.mode === 'daily' || run.mode === 'review') && !item.retry && answer !== null && answer !== 0
   const last = run.cursor === run.items.length - 1 && !retryWillBeAdded
@@ -34,10 +37,7 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
       <div><p className="eyebrow">{item.retry ? 'TRY A NEW ANGLE' : run.title}</p><h1 ref={heading} tabIndex={-1}>{prompt.prompt}</h1></div>
       <div className="answers">{options.map(({ index, text }, position) =>
         <button key={index} className={'answer ' + (answer !== null && run.mode !== 'exam' && index === 0 ? 'correct' : answer === index ? 'selected' : '')} disabled={answer !== null || saving}
-          onClick={() => void save(async () => {
-            await update(previous => recordAnswer(previous, run.id, run.cursor, index, Date.now()))
-            requestAnimationFrame(() => feedback.current?.focus())
-          })}>
+          onClick={() => void save(() => update(previous => recordAnswer(previous, run.id, run.cursor, index, Date.now())))}>
           <span className="answer-letter" aria-hidden="true">{'ABC'[position]}</span><span>{text}</span>
         </button>
       )}</div>
