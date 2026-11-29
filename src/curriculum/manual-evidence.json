@@ -1047,5 +1047,44 @@
         "Areas of reduced vision—Blind corners created by wooded areas, crops growing in fields, and steep hills can limit how far you can see. In areas with reduced vision always reduce speed and be prepared to stop. Uncontrolled intersections—Some intersections on rural roads are not controlled by yield or stop signs. These intersections can be very dangerous if you do not approach them with caution. When approaching an uncontrolled rural intersection, slow down and be prepared to stop for crossing or oncoming traffic."
       ]
     }
+  ],
+  "divided-highway-begins": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead. These signs are usually yellow with black lettering or symbols and are diamond shaped. Some warning signs may be fluorescent yellow, such as school zones, school crossing, and pedestrian crossing. Some common warning signs are shown below.",
+        "Divided Highway"
+      ]
+    }
+  ],
+  "sharp-curve-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead. These signs are usually yellow with black lettering or symbols and are diamond shaped. Some warning signs may be fluorescent yellow, such as school zones, school crossing, and pedestrian crossing. Some common warning signs are shown below.",
+        "Sharp Curve"
+      ]
+    }
+  ],
+  "regulatory-signs": [
+    {
+      "page": 35,
+      "section": "Regulatory Signs",
+      "excerpts": [
+        "These signs are square, rectangular, or have a special shape and are white with black, red, or green letters and/or symbols. These signs talk about specific laws that you must obey, such as rules for traffic direction, lane use, turning, speed, parking, and other special situations. Some regulatory signs have a red circle with a red slash over a symbol, which prohibits certain actions."
+      ]
+    }
+  ],
+  "midblock-pedestrian": [
+    {
+      "page": 61,
+      "section": "Pedestrians",
+      "excerpts": [
+        "Pedestrians are difficult to see, and it is difficult to determine their intentions. As a driver: • Always be prepared to yield to pedestrians even if they are not in a crosswalk. • Yield to pedestrians crossing at intersections, even when a crosswalk is not marked.",
+        "• When driving next to parked or stopped vehicles, pedestrians can walk out between these vehicles. Slow down and do not pass until you are sure there are no pedestrians crossing in front of it."
+      ]
+    }
   ]
 }

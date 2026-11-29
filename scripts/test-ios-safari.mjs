@@ -98,13 +98,24 @@ async function verifySafari() {
     await text('.feedback h2', 'Correct!')
     await command('POST', path + '/refresh', {})
     await text('.feedback h2', 'Correct!')
+    const manualDetails = '.feedback .manual-source details'
+    await waitFor('manual source disclosure', () => web(
+      'const source = document.querySelector(arguments[0]); if (!source) return false; source.querySelector("summary").click(); return source.open',
+      manualDetails,
+    ))
+    await text(manualDetails + ' blockquote', 'Always be prepared to yield to pedestrians')
+    await waitFor('manual figure loaded', () => web(
+      'const image = document.querySelector(arguments[0]); return image && image.complete && image.naturalWidth > 0',
+      manualDetails + ' figure img',
+    ))
+
     await button('Next decision')
     await button('The driver with a vehicle to their right')
     await button('Finish trip')
     await text('li', 'Library route patch')
     await text('p', 'Route unlocked')
 
-    console.log('iOS Safari passed: secure context, service worker, answer feedback, persistence after reload and route unlock.')
+    console.log('iOS Safari passed: secure context, service worker, answer feedback, manual passage and figure, persistence after reload and route unlock.')
     if (summary) await writeFile(summary, 'Road Ready SD passed the iPhone 16 Safari smoke test on iOS 18.5.\n', { flag: 'a' })
   } finally {
     try {

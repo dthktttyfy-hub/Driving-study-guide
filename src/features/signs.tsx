@@ -2,22 +2,23 @@ import { useState } from 'react'
 import { conceptsById } from '../curriculum'
 import { Challenge } from '../study/Challenges'
 import type { Scene } from '../study/Challenges'
+import { ManualFigure } from '../study/ManualFigure'
 import { Matching } from '../study/Matching'
 import type { StudyFeature, Tools } from '../study/types'
 import './signs.css'
 
 const signs = [
-  { id: 'stop-sign', shape: 'Red octagon with white STOP lettering', meaning: 'Make a complete stop' },
-  { id: 'yield-sign', shape: 'Downward-pointing red-and-white triangle', meaning: 'Let conflicting traffic go first' },
-  { id: 'warn-sign', shape: 'Yellow diamond with a black cross', meaning: 'Crossroad ahead' },
-  { id: 'rr-sign', shape: 'Round yellow sign marked with an X and two Rs', meaning: 'Railroad crossing ahead' },
-  { id: 'slow-triangle', shape: 'An orange triangle bordered in red on the back of a vehicle', meaning: 'Vehicle traveling below 25 mph' },
+  { id: 'stop-sign', meaning: 'Make a complete stop' },
+  { id: 'yield-sign', meaning: 'Let conflicting traffic go first' },
+  { id: 'warn-sign', meaning: 'Crossroad ahead' },
+  { id: 'rr-sign', meaning: 'Railroad crossing ahead' },
+  { id: 'slow-triangle', meaning: 'Vehicle traveling below 25 mph' },
 ] as const
 
 type Sign = typeof signs[number]
 
 function SignArt({ sign }: { sign: Sign }) {
-  return <img className="sign-art" src={import.meta.env.BASE_URL + 'manual/' + sign.id + '.png'} alt={sign.shape} />
+  return <ManualFigure id={sign.id} className="sign-art" />
 }
 
 const scenes: Scene[] = signs.map(sign => ({

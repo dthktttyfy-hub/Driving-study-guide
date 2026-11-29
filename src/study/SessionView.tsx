@@ -1,3 +1,4 @@
+import { ManualFigure } from './ManualFigure'
 import { ManualSource } from './ManualSource'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { citation, displayOptions, itemContent } from '../curriculum'
@@ -39,6 +40,7 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
       <button className="action" onClick={() => setShowPrompt(true)}>Check what I learned</button>
     </section> : <section className="panel lesson-card stack">
       <div><p className="eyebrow">{item.retry ? 'TRY A NEW ANGLE' : run.title}</p><h1 ref={heading} tabIndex={-1}>{prompt.prompt}</h1></div>
+      <ManualFigure id={concept.id} />
       <div className="answers">{options.map(({ index, text }, position) =>
         <button key={index} className={'answer ' + answerHighlight(answer, index)} disabled={answer !== null || saving}
           onClick={() => void save(async () => {

@@ -111,5 +111,9 @@
   "flagger": "A flagger holds a stop paddle even though the lane appears open. What is required?",
   "no-shoulder-pass": "You are behind a slow car and its right shoulder is paved. May you pass on the shoulder?",
   "bicycle-gap": "You are overtaking a cyclist in a 40-mph zone. What passing clearance does the manual require?",
-  "motorcycle-signal": "An approaching motorcycle signals a turn. When should you act on that information?"
+  "motorcycle-signal": "An approaching motorcycle signals a turn. When should you act on that information?",
+  "divided-highway-begins": "What change in the roadway does this warning sign indicate?",
+  "sharp-curve-sign": "What road condition should you expect when you see this black chevron?",
+  "regulatory-signs": "A white sign gives a turn restriction. What is its purpose?",
+  "midblock-pedestrian": "Someone steps into your lane midblock where there is no marked crossing. How should you respond?"
 }
