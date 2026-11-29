@@ -31,3 +31,9 @@ Record checks and the tested SHA in issue #14. Keep production gated on those ch
 Run the workflow manually with the approved SHA and select `production`. Confirm the iPhone and content checks in the workflow input. CI builds and tests the exact commit, uploads an artifact, and deploys to the project's production alias. Verify the run summary, public URL, no-index header, and Home Screen launch. Export the learner's backup from the preview before switching to the production URL. Restore it from Settings on production so the learner can continue with the same progress.
 
 For a rollback, use the last verified production deployment in the Cloudflare dashboard or rerun the release workflow with that commit SHA. Retain its GitHub Actions build artifact and record which commit is live. A rollback keeps the same production origin.
+
+## iOS Simulator checks
+
+The **iOS Simulator** workflow runs Safari on an iPhone 16 with iOS 18.5 on a macOS runner. It runs on pull requests that change the app or test workflow. You can also run it manually from GitHub Actions after it lands on the default branch. The job builds the selected revision, checks service-worker control, and plays a Story Mode trip across a Safari reload. On builds with version metadata, it also checks the build ID in Settings.
+
+Open the workflow run and download the `ios-safari-simulator` artifact for the Safari screenshot and Appium logs. The physical iPhone checklist above tracks device acceptance such as Save to Files, VoiceOver, and audio playback.

@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
+
+const appium = 'http://127.0.0.1:4723'
+const preview = 'http://127.0.0.1:4173'
+const { IOS_SIMULATOR_UDID: udid, IOS_REPORT_DIR: reportDir, GITHUB_STEP_SUMMARY: summary } = process.env
+const elementKey = 'element-6066-11e4-a52e-4f735466cecf'
+
+async function command(method, path, body, timeout = 30_000) {
+  const response = await fetch(appium + path, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    signal: AbortSignal.timeout(timeout),
+  })
+  const { value } = await response.json()
+  if (!response.ok || value?.error) {
+    throw Object.assign(new Error(method + ' ' + path + ' failed: ' + (value?.message ?? response.status)), {
+      webdriverError: value?.error,
+    })
+  }
+  return value
+}
+
+async function waitFor(description, check) {
+  const expires = Date.now() + 30_000
+  do {
+    try {
+      const result = await check()
+      if (result) return result
+    } catch (error) {
+      if (!['no such element', 'stale element reference'].includes(error.webdriverError)) throw error
+    }
+    await delay(350)
+  } while (Date.now() < expires)
+  throw new Error('Timed out waiting for ' + description)
+}
+
+async function verifySafari() {
+  assert.ok(udid && reportDir, 'Set IOS_SIMULATOR_UDID and IOS_REPORT_DIR to run the Safari smoke test.')
+  await mkdir(reportDir, { recursive: true })
+  const session = await command('POST', '/session', { capabilities: { alwaysMatch: {
+    platformName: 'iOS',
+    browserName: 'Safari',
+    'appium:automationName': 'XCUITest',
+    'appium:udid': udid,
+    'appium:deviceName': 'iPhone 16',
+    'appium:platformVersion': '18.5',
+    'appium:webkitResponseTimeout': 20_000,
+    'appium:wdaLaunchTimeout': 120_000,
+  } } }, 240_000)
+  assert.ok(session.sessionId, 'Appium did not return a session ID.')
+  const path = '/session/' + session.sessionId
+  const web = (script, ...args) => command('POST', path + '/execute/sync', { script, args })
+  const navigate = route => command('POST', path + '/url', { url: preview + '/#' + route })
+  const text = (selector, expected) => waitFor(expected, () => web(
+    'return Array.from(document.querySelectorAll(arguments[0])).some(node => node.innerText.includes(arguments[1]))',
+    selector, expected,
+  ))
+  async function button(name) {
+    const element = await waitFor(name, () => command('POST', path + '/element', {
+      using: 'xpath', value: '//button[normalize-space(.)=' + JSON.stringify(name) + ']',
+    }))
+    await command('POST', path + '/element/' + element[elementKey] + '/click', {})
+  }
+
+  try {
+    await navigate('today')
+    await text('h1', 'Road Ready SD')
+    const platform = await web('return { ua: navigator.userAgent, secure: isSecureContext }')
+    assert.match(platform.ua, /iPhone.*AppleWebKit.*Safari/)
+    assert.equal(platform.secure, true, 'The simulator must use a secure context for Service Workers and IndexedDB-backed activity flows.')
+    console.log(platform.ua)
+
+    await navigate('settings')
+    await text('h1', 'Settings')
+    await text('[role="status"]', 'Ready for offline study on this installation.')
+    await waitFor('installed service worker control', () => web('return !!navigator.serviceWorker.controller'))
+    const metadata = await readFile('dist/build-info.json', 'utf8').catch(error => {
+      if (error.code !== 'ENOENT') throw error
+      return null
+    })
+    if (metadata) {
+      const { version, buildId } = JSON.parse(metadata)
+      await text('[aria-labelledby="about-build"]', 'Version v' + version)
+      await text('[aria-labelledby="about-build"]', buildId)
+    }
+
+    await navigate('practice/story')
+    await text('h1', 'Story Mode')
+    await button('Start trip')
+    await button('Continue because vehicles have priority')
+    await text('.feedback h2', metadata ? 'Incorrect' : 'Look at the driving clue again')
+    await button('Try again')
+    await button('Yield and stop if needed')
+    await text('.feedback h2', 'Correct!')
+    await command('POST', path + '/refresh', {})
+    await text('.feedback h2', 'Correct!')
+    await button('Next decision')
+    await button('The driver with a vehicle to their right')
+    await button('Finish trip')
+    await text('li', 'Library route patch')
+    await text('p', 'Route unlocked')
+
+    console.log('iOS Safari passed: secure context, service worker, answer feedback, persistence after reload and route unlock.')
+    if (summary) await writeFile(summary, 'Road Ready SD passed the iPhone 16 Safari smoke test on iOS 18.5.\n', { flag: 'a' })
+  } finally {
+    try {
+      const png = await command('GET', path + '/screenshot')
+      await writeFile(join(reportDir, 'safari.png'), Buffer.from(png, 'base64'))
+    } catch (error) { console.warn('Safari screenshot unavailable:', error.message) }
+    await command('DELETE', path).catch(error => console.warn('Safari session cleanup failed:', error.message))
+  }
+}
+
+await verifySafari()
