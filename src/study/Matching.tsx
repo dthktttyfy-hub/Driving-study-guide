@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import type { Tools } from './types'
 import { shuffled } from './shuffle'
 import { conceptsById } from '../curriculum'
+import { ManualSource } from './ManualSource'
 import { completeActivity, saveActivity } from '../state/activity'
 import { ActivityStatus, OpeningActivity, useActivity } from './useActivity'
 
@@ -36,6 +37,12 @@ export function Matching({ title, pairs, tools, back }: { title: string; pairs: 
       {right.map(pair => <button className="answer match-card" key={pair.id} disabled={!selected || matched.includes(pair.id) || saving} onClick={() => match(pair)}>{pair.match}</button>)}
     </div></div>
     <p role="status" className="match-message">{message}</p>
+    {matched.length > 0 && <section className="panel stack" aria-label="Sources for matched cards">
+      {pairs.filter(pair => matched.includes(pair.id)).map(pair => <div key={pair.id}>
+        <p><strong>{pair.match}</strong></p>
+        <ManualSource concept={conceptsById.get(pair.id)!} />
+      </div>)}
+    </section>}
     {done && <button className="action" onClick={tools.leave}>Finish activity</button>}
   </section>
 }

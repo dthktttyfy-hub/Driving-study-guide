@@ -1,5 +1,6 @@
+import { ManualSource } from '../study/ManualSource'
 import { AnswerCorrection, AnswerOutcome } from '../study/AnswerFeedback'
-import { citation, conceptsById, curriculum } from '../curriculum'
+import { conceptsById, curriculum } from '../curriculum'
 import type { Form } from '../curriculum'
 import { canResume, createRun } from '../study/session'
 import type { StudyFeature, Tools } from '../study/types'
@@ -23,7 +24,7 @@ function Exams(tools: Tools) {
               <AnswerOutcome correct={attempt.correct} inReview />
               <AnswerCorrection selected={concept.variant.options[attempt.selected]} correct={concept.variant.options[0]} />
             </div>
-            <p>{concept.lesson}</p><p className="source">{citation(concept)}</p></li>
+            <p>{concept.lesson}</p><ManualSource concept={concept} /></li>
         })}</ol>
       </details>)}
     </section>}

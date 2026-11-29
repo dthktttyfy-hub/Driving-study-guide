@@ -1,5 +1,6 @@
+import { ManualSource } from '../study/ManualSource'
 import { useState } from 'react'
-import { citation, conceptsById } from '../curriculum'
+import { conceptsById } from '../curriculum'
 import type { StudyFeature, Tools } from '../study/types'
 import { shuffled } from '../study/shuffle'
 import { completeActivity, saveActivity } from '../state/activity'
@@ -29,7 +30,7 @@ function Flashcards({ tools, back }: { tools: Tools; back: () => void }) {
     <progress value={index + 1} max={deck.length} aria-label="Deck progress" />
     <article className="panel recall-card stack" aria-live="polite">
       <p className="eyebrow">FLASHCARDS</p><h1>{concept.practice.prompt}</h1>
-      {flipped && <><strong>{concept.practice.options[0]}</strong><p>{concept.lesson}</p><p className="source">{citation(concept)}</p></>}
+      {flipped && <><strong>{concept.practice.options[0]}</strong><p>{concept.lesson}</p><ManualSource concept={concept} /></>}
     </article>
     {flipped ? <button className="action" disabled={saving} onClick={() => void advance()}>{index === deck.length - 1 ? 'Finish deck' : 'Next card'}</button>
       : <button className="action" disabled={saving} onClick={() => void commit((current, progress) => saveActivity(progress, 'flashcards', { ...current, flipped: true }))}>Reveal answer</button>}
@@ -79,6 +80,12 @@ function Memory({ tools, back }: { tools: Tools; back: () => void }) {
     <p role="status">{message}</p>
     {revealed.length === 2 && <button className="action secondary" disabled={saving} onClick={() => { void commit((current, progress) => saveActivity(progress, 'memory', { ...current, revealed: [] })).then(saved => { if (saved) setMessage('Pick a card.') }) }}>Hide cards</button>}
     {done && <button className="action" disabled={saving} onClick={() => void finish()}>Finish activity</button>}
+    {matched.length > 0 && <section className="panel stack" aria-label="Sources for matched cards">
+      {recallPairs.filter(pair => matched.includes(pair.id)).map(pair => <div key={pair.id}>
+        <p><strong>{pair.clue}</strong></p>
+        <ManualSource concept={conceptsById.get(pair.id)!} />
+      </div>)}
+    </section>}
   </section>
 }
 

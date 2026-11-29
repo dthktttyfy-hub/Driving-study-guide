@@ -1,6 +1,7 @@
+import { ManualSource } from './ManualSource'
 import { useLayoutEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
-import { citation, conceptsById } from '../curriculum'
+import { conceptsById } from '../curriculum'
 import type { Tools } from './types'
 import { playCue } from '../audio/player'
 import { AnswerCorrection, AnswerOutcome } from './AnswerFeedback'
@@ -60,8 +61,8 @@ export function Challenge({ title, scenes, tools }: { title: string; scenes: Sce
         <AnswerOutcome correct={answer === 0} />
         {answer !== 0 && <AnswerCorrection selected={scene.choices[answer]} correct={scene.choices[0]} />}
         <p>{concept.lesson}</p>
-        <p className="source">{citation(concept)}</p>
         <button className="action" disabled={saving} onClick={next}>{round === scenes.length - 1 ? 'Finish challenge' : 'Next challenge'}</button>
+        <ManualSource concept={concept} />
       </div>}
     </article>
   </section>

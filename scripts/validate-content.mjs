@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 
 const data = JSON.parse(readFileSync(new URL('../src/curriculum/content.json', import.meta.url), 'utf8'))
 const { source, sections, concepts, forms, version } = data
+const evidence = JSON.parse(readFileSync(new URL('../src/curriculum/manual-evidence.json', import.meta.url), 'utf8'))
 const recall = JSON.parse(readFileSync(new URL('../src/curriculum/recall.json', import.meta.url), 'utf8'))
 assert.equal(Object.keys(recall).length, concepts.length)
 assert(Number.isInteger(version) && version > 0)
@@ -12,6 +13,7 @@ const sectionIds = new Set(sections.map(s => s.id))
 assert.equal(sectionIds.size, sections.length)
 const byId = new Map(concepts.map(c => [c.id, c]))
 assert.equal(byId.size, concepts.length)
+assert.deepEqual(Object.keys(evidence).sort(), [...byId.keys()].sort(), 'Every concept must have manual evidence')
 const prompts = new Set()
 for (const concept of concepts) {
   assert.match(concept.id, /^[a-z]+[a-z0-9-]*$/)
@@ -21,6 +23,13 @@ for (const concept of concepts) {
   for (const piece of concept.pages.split(',')) {
     const [start, end = start] = piece.split('-').map(Number)
     assert(start >= 2 && start <= end && end <= 67, concept.id)
+  }
+  const passages = evidence[concept.id]
+  assert(Array.isArray(passages) && passages.length > 0, concept.id + ' passages')
+  for (const { page, section, excerpts } of passages) {
+    assert(Number.isInteger(page) && page >= 2 && page <= 67, concept.id + ' passage page')
+    assert(typeof section === 'string' && section.trim(), concept.id + ' passage section')
+    assert(Array.isArray(excerpts) && excerpts.length && excerpts.every(excerpt => typeof excerpt === 'string' && excerpt.trim()), concept.id + ' passage text')
   }
   for (const item of [concept.practice, { prompt: recall[concept.id], options: concept.practice.options }, ...(concept.variant ? [concept.variant] : [])]) {
     const { prompt, options } = item
