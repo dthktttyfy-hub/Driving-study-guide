@@ -2,6 +2,9 @@ import { useLayoutEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { citation, conceptsById } from '../curriculum'
 import type { Tools } from './types'
+import { playCue } from '../audio/player'
+import { AnswerCorrection, AnswerOutcome } from './AnswerFeedback'
+import { answerHighlight } from './answer-feedback'
 import { shuffled } from './shuffle'
 import { completeActivity, saveActivity } from '../state/activity'
 import { ActivityStatus, OpeningActivity, useActivity } from './useActivity'
@@ -32,7 +35,7 @@ export function Challenge({ title, scenes, tools }: { title: string; scenes: Sce
       const attempt = { sessionId: id, mode: 'game' as const, conceptId: concept!.id, revision: concept!.revision, kind: 'practice' as const, selected, correct: selected === 0, at: Date.now() }
       const attempts = progress.attempts.some(row => row.sessionId === id && row.conceptId === concept!.id) ? progress.attempts : [...progress.attempts, attempt]
       return saveActivity({ ...progress, attempts }, key, { ...current, answer: selected, score: score + Number(selected === 0) })
-    })
+    }).then(saved => { if (saved) playCue(selected === 0 ? 'correct' : 'incorrect') })
   }
 
   function next() {
@@ -40,7 +43,7 @@ export function Challenge({ title, scenes, tools }: { title: string; scenes: Sce
     void commit((current, progress) => {
       const advanced = { ...current, answer: null, index: round + 1 }
       return round === scenes.length - 1 ? completeActivity(progress, key, advanced) : saveActivity(progress, key, advanced)
-    })
+    }).then(saved => { if (saved && round === scenes.length - 1) playCue('reward') })
   }
 
   if (!scene || !concept) return <section className="hero"><p className="eyebrow">CHALLENGE COMPLETE</p><h1 ref={heading} tabIndex={-1}>Nice work!</h1><p>{score} / {scenes.length} correct on the first try.</p><button className="action" onClick={tools.leave}>Back to Practice</button><ActivityStatus error={error} restart={() => void restart()} saving={saving} /></section>
@@ -52,10 +55,11 @@ export function Challenge({ title, scenes, tools }: { title: string; scenes: Sce
     <article className="panel lesson-card stack">
       <div><p className="eyebrow">{title}</p><h1 ref={heading} tabIndex={-1}>{scene.prompt}</h1></div>
       {scene.visual(choose, answer)}
-      <div className="answers">{order.map(index => <button className={'answer ' + (answer !== null && index === 0 ? 'correct' : answer === index ? 'selected' : '')} key={index} disabled={answer !== null || saving} onClick={() => choose(index)}>{scene.choices[index]}</button>)}</div>
-      {answer !== null && <div ref={feedback} tabIndex={-1} className={'feedback ' + (answer === 0 ? 'positive' : '')} aria-live="polite">
-        <h2>{answer === 0 ? 'Correct!' : 'Here’s what to do'}</h2>
-        <p>{answer !== 0 && <>Correct: {scene.choices[0]}<br /></>}{concept.lesson}</p>
+      <div className="answers">{order.map(index => <button className={'answer ' + answerHighlight(answer, index)} key={index} disabled={answer !== null || saving} onClick={() => choose(index)}>{scene.choices[index]}</button>)}</div>
+      {answer !== null && <div ref={feedback} tabIndex={-1} className={'feedback ' + (answer === 0 ? 'positive' : 'negative')} aria-live="polite">
+        <AnswerOutcome correct={answer === 0} />
+        {answer !== 0 && <AnswerCorrection selected={scene.choices[answer]} correct={scene.choices[0]} />}
+        <p>{concept.lesson}</p>
         <p className="source">{citation(concept)}</p>
         <button className="action" disabled={saving} onClick={next}>{round === scenes.length - 1 ? 'Finish challenge' : 'Next challenge'}</button>
       </div>}

@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const dist = fileURLToPath(new URL('../dist/', import.meta.url))
+const dist = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL('../dist/', import.meta.url))
 const paths = readdirSync(dist, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile())
   .map(entry => relative(dist, join(entry.parentPath, entry.name)).split('\\').join('/'))
   .filter(path => path !== 'sw.js' && !path.startsWith('_')).sort()

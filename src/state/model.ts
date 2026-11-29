@@ -1,5 +1,6 @@
 import type { Form, ItemKind } from '../curriculum'
 import type { Activity } from './activity'
+import type { LearnerProfile } from '../profile/profile.ts'
 import type { Campaign } from '../story/campaign.ts'
 
 export type Mode = 'lesson' | 'quiz' | 'daily' | 'review' | 'exam' | 'diagnostic' | 'recall' | 'game'
@@ -18,6 +19,7 @@ export type Completion = { id: string; mode: Mode; at: number; score: number; to
 export type Progress = {
   schema: 1
   campaign?: Campaign
+  profile?: LearnerProfile
   activities?: Record<string, Activity>
   attempts: Attempt[]
   completed: Completion[]

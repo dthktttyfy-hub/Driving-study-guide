@@ -1,3 +1,4 @@
+import { AnswerCorrection, AnswerOutcome } from '../study/AnswerFeedback'
 import { citation, conceptsById, curriculum } from '../curriculum'
 import type { Form } from '../curriculum'
 import { canResume, createRun } from '../study/session'
@@ -18,7 +19,10 @@ function Exams(tools: Tools) {
           const concept = conceptsById.get(attempt.conceptId)
           if (!concept?.variant || attempt.revision !== concept.revision) return <li key={attempt.conceptId}>This question has since been revised.</li>
           return <li key={attempt.conceptId}><strong>{concept.variant.prompt}</strong>
-            <p>Your answer: {concept.variant.options[attempt.selected]}<br />Correct answer: {concept.variant.options[0]}</p>
+            <div className={'feedback ' + (attempt.correct ? 'positive' : 'negative')}>
+              <AnswerOutcome correct={attempt.correct} inReview />
+              <AnswerCorrection selected={concept.variant.options[attempt.selected]} correct={concept.variant.options[0]} />
+            </div>
             <p>{concept.lesson}</p><p className="source">{citation(concept)}</p></li>
         })}</ol>
       </details>)}

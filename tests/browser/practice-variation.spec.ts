@@ -69,7 +69,7 @@ test('challenge answer placement varies while canonical scores and feedback stay
   await expect(answers).toHaveText(second)
   expect(second).not.toEqual(first)
   await page.getByRole('button', { name: choices[1], exact: true }).click()
-  await expect(page.getByText('Here’s what to do', { exact: true })).toBeVisible()
+  await expect(page.getByText('Incorrect', { exact: true })).toBeVisible()
   await expect(page.locator('.answer.correct')).toHaveText(choices[0])
 })
 
