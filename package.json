@@ -1,5 +1,6 @@
 {
   "name": "road-ready-sd",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {

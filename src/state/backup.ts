@@ -1,3 +1,4 @@
+import { validProfile } from '../profile/profile.ts'
 import { validCampaign } from '../story/campaign.ts'
 import { validActivities } from './activity-validation.ts'
 import type { Attempt, Item, Mode, Progress, StudyRun } from './model.ts'
@@ -65,7 +66,7 @@ function validateProgress(value: unknown): value is Progress {
     !(value.run === null || validRun(value.run))) return false
   const ids = new Set(value.completed.map(completion => completion.id))
   return ids.size === value.completed.length && (!value.run || !ids.has(value.run.id)) &&
-    consistentHistory(value as Progress) && validActivities(value as Progress) && validCampaign(value.campaign)
+    consistentHistory(value as Progress) && validActivities(value as Progress) && validCampaign(value.campaign) && validProfile(value.profile)
 }
 
 function sameItem(left: Item, right: Item) {
@@ -131,5 +132,5 @@ export function restoreCompatible(progress: Progress, revisionFor: (id: string) 
 }
 
 export function hasProgress(progress: Progress) {
-  return Boolean(progress.campaign?.checkpoint || progress.campaign?.completed.length || progress.run || Object.keys(progress.activities ?? {}).length || progress.attempts.length || progress.completed.length)
+  return Boolean(progress.profile || progress.campaign?.checkpoint || progress.campaign?.completed.length || progress.run || Object.keys(progress.activities ?? {}).length || progress.attempts.length || progress.completed.length)
 }
