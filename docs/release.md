@@ -20,6 +20,8 @@ Use **Actions → Release to Cloudflare Pages → Run workflow** and select work
 
 The release workflow also opens the actual hosted URL in fresh Chromium and iPhone-profile WebKit sessions, waits for service worker control, reloads online, and relaunches offline with a saved lesson answer. Run the same check manually with `node scripts/verify-hosted.mjs https://device-qa.road-ready-sd.pages.dev`. HTTP checks alone cannot verify navigation through a service worker.
 
+CI uploads its tested build as an Actions artifact. The release workflow builds the selected commit, tests that output, and uploads it to Pages. It compares the hosted service worker and any bundled build metadata with the tested files before the hosted browser checks. On a browser test failure, look for the `playwright-failure` artifact on either workflow run.
+
 When upgrading the preview from the worker deployed before #30, keep an existing preview tab open with a saved answer, deploy the new verified build, and trigger an update by focusing the tab or reopening online. Verify reload works while the update waits, apply the update between activities, then relaunch offline and resume the saved answer. Record the old and new SHAs and both browser results. The automated redirect-host regression reproduces that old worker, but does not replace this real-preview upgrade check or the physical iPhone sessions.
 
 Record checks and the tested SHA in issue #14. Keep production gated on those checks.
