@@ -26,8 +26,6 @@ jobs:
     timeout-minutes: 20
     env:
       DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
-      APPIUM_HOME: ${{ runner.temp }}/road-ready-appium-home
-      IOS_REPORT_DIR: ${{ runner.temp }}/road-ready-ios-report
     steps:
       - uses: actions/checkout@v6
         with:
@@ -36,6 +34,10 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Set runner paths
+        run: |
+          printf 'APPIUM_HOME=%s\n' "$RUNNER_TEMP/road-ready-appium-home" >> "$GITHUB_ENV"
+          printf 'IOS_REPORT_DIR=%s\n' "$RUNNER_TEMP/road-ready-ios-report" >> "$GITHUB_ENV"
       - name: Build Road Ready SD
         run: |
           npm ci
