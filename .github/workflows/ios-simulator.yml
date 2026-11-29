@@ -1,0 +1,93 @@
+name: iOS Simulator
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ios-simulator.yml'
+      - 'index.html'
+      - 'package*.json'
+      - 'public/**'
+      - 'scripts/**'
+      - 'src/**'
+      - 'vite.config.*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  safari:
+    name: Safari on iPhone 16
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+      APPIUM_HOME: ${{ runner.temp }}/road-ready-appium-home
+      IOS_REPORT_DIR: ${{ runner.temp }}/road-ready-ios-report
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Build Road Ready SD
+        run: |
+          npm ci
+          npm run build
+      - name: Boot iPhone 16 on iOS 18.5
+        id: phone
+        run: |
+          set -euo pipefail
+          mkdir -p "$IOS_REPORT_DIR"
+          xcodebuild -version
+          xcrun simctl list devices available -j > "$IOS_REPORT_DIR/simulators.json"
+          node --input-type=module <<'JS'
+          import { appendFileSync, readFileSync } from 'node:fs'
+          const { devices } = JSON.parse(readFileSync(process.env.IOS_REPORT_DIR + '/simulators.json', 'utf8'))
+          const phone = devices['com.apple.CoreSimulator.SimRuntime.iOS-18-5']?.find(device => device.name === 'iPhone 16')
+          if (!phone) throw new Error('The runner is missing its iPhone 16 / iOS 18.5 simulator.')
+          appendFileSync(process.env.GITHUB_OUTPUT, 'udid=' + phone.udid + '\n')
+          JS
+          phone=$(node -p "require('fs').readFileSync(process.env.GITHUB_OUTPUT, 'utf8').match(/^udid=(.+)$/m)[1]")
+          xcrun simctl bootstatus "$phone" -b
+      - name: Install Appium and the iOS driver
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/road-ready-appium" --no-fund --no-audit appium@3.9.1
+          "$RUNNER_TEMP/road-ready-appium/node_modules/.bin/appium" driver install xcuitest@11.17.0
+      - name: Run the iOS Safari smoke test
+        env:
+          IOS_SIMULATOR_UDID: ${{ steps.phone.outputs.udid }}
+        run: |
+          set -euo pipefail
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > "$IOS_REPORT_DIR/preview.log" 2>&1 &
+          preview_pid=$!
+          "$RUNNER_TEMP/road-ready-appium/node_modules/.bin/appium" --address 127.0.0.1 --port 4723 > "$IOS_REPORT_DIR/appium.log" 2>&1 &
+          appium_pid=$!
+          trap 'kill "$preview_pid" "$appium_pid" 2>/dev/null || true' EXIT
+          for endpoint in http://127.0.0.1:4173/ http://127.0.0.1:4723/status; do
+            for attempt in {1..30}; do
+              if curl --fail --silent --max-time 2 "$endpoint" >/dev/null; then
+                break
+              fi
+              if [[ "$attempt" == 30 ]]; then
+                echo "Test server failed to start at $endpoint"
+                exit 1
+              fi
+              sleep 1
+            done
+          done
+          node scripts/test-ios-safari.mjs
+      - name: Retain simulator logs and Safari screenshot
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: ios-safari-simulator
+          path: ${{ runner.temp }}/road-ready-ios-report/
+          retention-days: 7
