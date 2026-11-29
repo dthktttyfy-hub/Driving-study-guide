@@ -1,0 +1,143 @@
+{
+  "stop-sign": {
+    "page": 35,
+    "alt": "Red octagon with white STOP lettering"
+  },
+  "yield-sign": {
+    "page": 35,
+    "alt": "Downward-pointing red-and-white triangle"
+  },
+  "warn-sign": {
+    "page": 33,
+    "alt": "Yellow diamond with a black cross"
+  },
+  "rr-sign": {
+    "page": 33,
+    "alt": "Round yellow sign marked with an X and two Rs"
+  },
+  "slow-triangle": {
+    "page": 65,
+    "alt": "An orange triangle bordered in red on the back of a vehicle"
+  },
+  "divided-highway-begins": {
+    "page": 33,
+    "alt": "Yellow diamond with two black arrows curving away from a black divider near the top of the sign"
+  },
+  "sharp-curve-sign": {
+    "page": 33,
+    "alt": "Yellow rectangle with a single black chevron pointing right"
+  },
+  "regulatory-signs": {
+    "page": 35,
+    "alt": "White square with a black left arrow crossed out by a red circle and slash"
+  },
+  "flash-red": {
+    "page": 32,
+    "alt": "Traffic signal with a flashing round red light"
+  },
+  "flash-yellow": {
+    "page": 32,
+    "alt": "Traffic signal with a flashing round yellow light"
+  },
+  "steady-yellow": {
+    "page": 32,
+    "alt": "Three-light traffic signal with the middle yellow lens lit"
+  },
+  "red-arrow": {
+    "page": 32,
+    "alt": "Traffic signal displaying a steady red arrow pointing right"
+  },
+  "yellow-turn": {
+    "page": 32,
+    "alt": "Traffic signal with a flashing yellow left arrow"
+  },
+  "green-arrow": {
+    "page": 32,
+    "alt": "Traffic signal displaying a steady green arrow pointing left"
+  },
+  "center-lines": {
+    "page": 36,
+    "alt": "Two-way road with one solid and one broken yellow center marking"
+  },
+  "white-lines": {
+    "page": 36,
+    "alt": "One white arrow points up in each lane, with a broken white line between the lanes."
+  },
+  "center-turn": {
+    "page": 37,
+    "alt": "A shared center lane with opposing left-turn arrows and solid and broken yellow borders",
+    "review": true
+  },
+  "crosswalk": {
+    "page": 37,
+    "alt": "Overhead views of three marked crossings with stopped cars and a stop sign beside each crossing",
+    "review": true
+  },
+  "stop-line": {
+    "page": 37,
+    "alt": "Overhead views of three marked crossings with stopped cars and a stop sign beside each crossing",
+    "review": true,
+    "file": "crosswalk"
+  },
+  "equal-arrival": {
+    "page": 31,
+    "alt": "Overhead four-way stop, with cars on the approaches and arrows marking the example movement",
+    "review": true
+  },
+  "roundabout": {
+    "page": 39,
+    "alt": "A single-lane roundabout with counterclockwise travel, entry yield markings, pedestrian crossings and a truck apron",
+    "review": true
+  },
+  "roundabout-exit": {
+    "page": 39,
+    "alt": "A single-lane roundabout with counterclockwise travel, entry yield markings, pedestrian crossings and a truck apron",
+    "review": true,
+    "file": "roundabout"
+  },
+  "school-bus": {
+    "page": 43,
+    "alt": "Two views of a school bus on an undivided road, from behind and from the opposing approach"
+  },
+  "parking-hill": {
+    "page": 43,
+    "alt": "Three cars showing how their front wheels face for uphill and downhill curb parking",
+    "review": true
+  },
+  "downhill-parking": {
+    "page": 43,
+    "alt": "Three cars showing how their front wheels face for uphill and downhill curb parking",
+    "review": true,
+    "file": "parking-hill"
+  },
+  "tire-tread": {
+    "page": 23,
+    "alt": "Penny held at the tire tread for a depth check"
+  },
+  "hand-right": {
+    "page": 56,
+    "alt": "Three drawings showing a driver holding their hand straight out, up and down"
+  },
+  "truck-blind": {
+    "page": 56,
+    "alt": "Diagram of the blind areas ahead of, beside and behind a large truck",
+    "review": true
+  },
+  "deer": {
+    "page": 50,
+    "alt": "Yellow diamond warning sign with the silhouette of a deer"
+  },
+  "skid": {
+    "page": 57,
+    "alt": "Two illustrations of a car skidding and its steering-wheel direction",
+    "review": true
+  },
+  "emergency-moving": {
+    "page": 64,
+    "alt": "Illustrations of a fire vehicle, police vehicle and ambulance"
+  },
+  "snowplow": {
+    "page": 67,
+    "alt": "Driver’s view of a snowplow ahead on a snowy roadway"
+  }
+}

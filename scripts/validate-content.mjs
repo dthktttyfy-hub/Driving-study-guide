@@ -1,26 +1,54 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 
 const data = JSON.parse(readFileSync(new URL('../src/curriculum/content.json', import.meta.url), 'utf8'))
 const { source, sections, concepts, forms, version } = data
+const evidence = JSON.parse(readFileSync(new URL('../src/curriculum/manual-evidence.json', import.meta.url), 'utf8'))
+const figures = JSON.parse(readFileSync(new URL('../src/curriculum/manual-figures.json', import.meta.url), 'utf8'))
+const figureDirectory = new URL('../public/manual/', import.meta.url)
 const recall = JSON.parse(readFileSync(new URL('../src/curriculum/recall.json', import.meta.url), 'utf8'))
 assert.equal(Object.keys(recall).length, concepts.length)
 assert(Number.isInteger(version) && version > 0)
 assert.match(source.sha256, /^[a-f0-9]{64}$/)
+assert.equal(new URL(source.url).origin, 'https://www.sd.gov')
+assert(source.edition.trim())
 assert.equal(sections.length, 10)
 const sectionIds = new Set(sections.map(s => s.id))
 assert.equal(sectionIds.size, sections.length)
 const byId = new Map(concepts.map(c => [c.id, c]))
 assert.equal(byId.size, concepts.length)
+assert.deepEqual(Object.keys(evidence).sort(), [...byId.keys()].sort(), 'Every concept must have manual evidence')
+const figureFiles = new Set()
+for (const [id, { page, alt, file = id, review }] of Object.entries(figures)) {
+  assert(byId.has(id), id + ' figure question')
+  assert(Number.isInteger(page) && page >= 2 && page <= 67, id + ' figure page')
+  assert(typeof alt === 'string' && alt.trim(), id + ' figure description')
+  assert.match(file, /^[a-z]+[a-z0-9-]*$/)
+  assert(review === undefined || typeof review === 'boolean', id + ' figure timing')
+  const filename = file + '.png'
+  const image = readFileSync(new URL(filename, figureDirectory))
+  assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', id + ' figure PNG')
+  figureFiles.add(filename)
+}
+assert.deepEqual(readdirSync(figureDirectory).sort(), [...figureFiles].sort(), 'Every bundled figure must have a source mapping')
 const prompts = new Set()
 for (const concept of concepts) {
   assert.match(concept.id, /^[a-z]+[a-z0-9-]*$/)
   assert(sectionIds.has(concept.section))
   assert(concept.title.trim() && concept.lesson.trim() && Number.isInteger(concept.revision) && concept.revision > 0)
   assert.match(concept.pages, /^\d+(-\d+)?(,\d+(-\d+)?)*$/)
+  const citedPages = new Set()
   for (const piece of concept.pages.split(',')) {
     const [start, end = start] = piece.split('-').map(Number)
     assert(start >= 2 && start <= end && end <= 67, concept.id)
+    for (let page = start; page <= end; page++) citedPages.add(page)
+  }
+  const passages = evidence[concept.id]
+  assert(Array.isArray(passages) && passages.length > 0, concept.id + ' passages')
+  for (const { page, section, excerpts } of passages) {
+    assert(Number.isInteger(page) && citedPages.has(page), concept.id + ' passage page')
+    assert(typeof section === 'string' && section.trim(), concept.id + ' passage section')
+    assert(Array.isArray(excerpts) && excerpts.length && excerpts.every(excerpt => typeof excerpt === 'string' && excerpt.trim()), concept.id + ' passage text')
   }
   for (const item of [concept.practice, { prompt: recall[concept.id], options: concept.practice.options }, ...(concept.variant ? [concept.variant] : [])]) {
     const { prompt, options } = item

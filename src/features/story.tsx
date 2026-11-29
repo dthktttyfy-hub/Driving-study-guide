@@ -1,10 +1,11 @@
+import { ManualSource } from '../study/ManualSource'
 import { useEffect, useRef, useState } from 'react'
 import { playCue } from '../audio/player'
 import type { Cue } from '../audio/sound-design'
 import { LearnerBadge } from '../profile/LearnerProfile'
 import { AnswerCorrection, AnswerOutcome } from '../study/AnswerFeedback'
 import { answerHighlight } from '../study/answer-feedback'
-import { citation, conceptsById, displayOptions } from '../curriculum'
+import { conceptsById, displayOptions } from '../curriculum'
 import { beginChapter, campaignStatus, chapters, continueStory, saveStoryChoice } from '../story/campaign'
 import type { Progress } from '../state/model'
 import type { StudyFeature, Tools } from '../study/types'
@@ -54,7 +55,7 @@ function Story({ progress, update, leave }: Tools) {
         <div>
           <AnswerOutcome correct={choice === 0} />
           {choice !== 0 && <AnswerCorrection selected={concept.practice.options[choice]} correct={concept.practice.options[0]} />}
-          <p>{concept.lesson}</p><p className="source">{citation(concept)}</p>
+          <p>{concept.lesson}</p><ManualSource concept={concept} />
         </div>
         <button className="action" disabled={saving} onClick={() => void save(current => continueStory(current, checkpoint.token, crypto.randomUUID()), choice === 0 && decisionIndex + 1 === next.decisions.length && !progress.campaign?.completed.includes(next.id) ? 'reward' : undefined)}>
           {choice !== 0 ? 'Try again' : decisionIndex + 1 === next.decisions.length ? 'Finish trip' : 'Next decision'}

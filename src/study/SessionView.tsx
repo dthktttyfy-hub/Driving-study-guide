@@ -1,3 +1,5 @@
+import { ManualFigure } from './ManualFigure'
+import { ManualSource } from './ManualSource'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { citation, displayOptions, itemContent } from '../curriculum'
 import { advance, recordAnswer } from '../state/model'
@@ -38,6 +40,7 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
       <button className="action" onClick={() => setShowPrompt(true)}>Check what I learned</button>
     </section> : <section className="panel lesson-card stack">
       <div><p className="eyebrow">{item.retry ? 'TRY A NEW ANGLE' : run.title}</p><h1 ref={heading} tabIndex={-1}>{prompt.prompt}</h1></div>
+      <ManualFigure id={concept.id} />
       <div className="answers">{options.map(({ index, text }, position) =>
         <button key={index} className={'answer ' + answerHighlight(answer, index)} disabled={answer !== null || saving}
           onClick={() => void save(async () => {
@@ -50,11 +53,12 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
       {answer !== null && <div ref={feedback} tabIndex={-1} className={'feedback ' + (answerOutcome(answer) === 'correct' ? 'positive' : 'negative')}>
         <AnswerOutcome correct={answer === 0} />
         {answer !== 0 && <AnswerCorrection selected={prompt.options[answer]} correct={prompt.options[0]} />}
-        <p>{concept.lesson}</p><p className="source">{citation(concept)}</p>
+        <p>{concept.lesson}</p>
         <button className="action" disabled={saving} onClick={() => void save(async () => {
           await update(previous => advance(previous, run.id, run.cursor, Date.now()))
           if (last) finished()
         })}>{last ? 'Finish activity' : 'Continue'}</button>
+        <ManualSource concept={concept} />
       </div>}
     </section>}
   </article>

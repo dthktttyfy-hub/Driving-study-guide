@@ -19,7 +19,7 @@ test('matching layouts vary across attempts and stay stable while a pair is matc
   const right = page.locator('[aria-label="Matches"] button')
   const expectedLeft = shuffled(signs, 'attempt-0:cards').map(id => shapes[signs.indexOf(id)])
   const expectedRight = shuffled(signs, 'attempt-0:matches').map(id => meanings[signs.indexOf(id)])
-  await expect.poll(() => left.evaluateAll(images => images.map(image => image.getAttribute('aria-label')))).toEqual(expectedLeft)
+  await expect.poll(() => left.evaluateAll(images => images.map(image => image.getAttribute('alt') ?? image.getAttribute('aria-label')))).toEqual(expectedLeft)
   await expect(right).toHaveText(expectedRight)
   await page.getByRole('button', { name: shapes[0], exact: true }).click()
   await page.getByRole('button', { name: meanings[0], exact: true }).click()

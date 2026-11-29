@@ -1,5 +1,7 @@
+import { ManualFigure } from '../study/ManualFigure'
+import { ManualSource } from '../study/ManualSource'
 import { AnswerCorrection, AnswerOutcome } from '../study/AnswerFeedback'
-import { citation, conceptsById, curriculum } from '../curriculum'
+import { conceptsById, curriculum } from '../curriculum'
 import type { Form } from '../curriculum'
 import { canResume, createRun } from '../study/session'
 import type { StudyFeature, Tools } from '../study/types'
@@ -18,12 +20,12 @@ function Exams(tools: Tools) {
         <ol>{attempts.filter(attempt => attempt.sessionId === result.id).map(attempt => {
           const concept = conceptsById.get(attempt.conceptId)
           if (!concept?.variant || attempt.revision !== concept.revision) return <li key={attempt.conceptId}>This question has since been revised.</li>
-          return <li key={attempt.conceptId}><strong>{concept.variant.prompt}</strong>
+          return <li key={attempt.conceptId}><strong>{concept.variant.prompt}</strong><ManualFigure id={concept.id} />
             <div className={'feedback ' + (attempt.correct ? 'positive' : 'negative')}>
               <AnswerOutcome correct={attempt.correct} inReview />
               <AnswerCorrection selected={concept.variant.options[attempt.selected]} correct={concept.variant.options[0]} />
             </div>
-            <p>{concept.lesson}</p><p className="source">{citation(concept)}</p></li>
+            <p>{concept.lesson}</p><ManualSource concept={concept} /></li>
         })}</ol>
       </details>)}
     </section>}

@@ -1,10 +1,11 @@
 {
-  "version": 2,
+  "version": 3,
   "source": {
     "title": "South Dakota Driver’s License Manual",
     "filename": "driver-license-manual-2025-english.pdf",
     "edition": "Revised November 2024",
-    "sha256": "bd7897cddb86a4956d579c1c3b38664437a8fe3c126815496eae4ab6abc440ea"
+    "sha256": "bd7897cddb86a4956d579c1c3b38664437a8fe3c126815496eae4ab6abc440ea",
+    "url": "https://www.sd.gov/sys_attachment.do?sys_id=d8e0b08e47bd0390a497127ba26d4348"
   },
   "sections": [
     {
@@ -319,7 +320,7 @@
       "id": "aggression",
       "section": "fitness",
       "revision": 1,
-      "pages": "19",
+      "pages": "19,52",
       "title": "De-escalate",
       "lesson": "Avoid provoking an aggressive driver. Give the driver room and avoid engaging with their behavior.",
       "practice": {
@@ -727,7 +728,7 @@
       "id": "speed-control",
       "section": "basic",
       "revision": 1,
-      "pages": "29",
+      "pages": "29,35",
       "title": "Control speed by conditions",
       "lesson": "Check the speedometer and choose a speed safe for traffic, roadway, and weather conditions.",
       "practice": {
@@ -2536,6 +2537,70 @@
           "Wait to see that the rider is actually turning",
           "Move out as soon as the signal comes on",
           "Assume all motorcycle signals cancel automatically"
+        ]
+      }
+    },
+    {
+      "id": "divided-highway-begins",
+      "section": "rules",
+      "revision": 1,
+      "pages": "33",
+      "title": "Divided highway begins",
+      "lesson": "The highway ahead will be divided by a median. The arrows bend away from the start of the divider. Keep right as you approach the divided roadway.",
+      "practice": {
+        "prompt": "What does this warning sign tell you about the road ahead?",
+        "options": [
+          "A divided highway begins",
+          "A divided highway ends",
+          "A railway crosses the road"
+        ]
+      }
+    },
+    {
+      "id": "sharp-curve-sign",
+      "section": "rules",
+      "revision": 1,
+      "pages": "33",
+      "title": "Sharp curve warning",
+      "lesson": "A single black chevron on a yellow sign points in the direction of a sharp curve. Reduce speed before entering the curve.",
+      "practice": {
+        "prompt": "What does this single black chevron on a yellow sign warn about?",
+        "options": [
+          "A sharp curve",
+          "A series of curves",
+          "An added travel lane"
+        ]
+      }
+    },
+    {
+      "id": "regulatory-signs",
+      "section": "rules",
+      "revision": 1,
+      "pages": "35",
+      "title": "Recognize a regulatory sign",
+      "lesson": "Regulatory signs communicate rules you must obey. Many are white with dark lettering or symbols, and a red circle and slash prohibit an action.",
+      "practice": {
+        "prompt": "What do white regulatory signs normally communicate?",
+        "options": [
+          "Traffic rules you must obey",
+          "Services such as fuel or lodging",
+          "Roadside scenery and recreation areas"
+        ]
+      }
+    },
+    {
+      "id": "midblock-pedestrian",
+      "section": "sharing",
+      "revision": 1,
+      "pages": "61",
+      "title": "Someone crossing outside a crosswalk",
+      "lesson": "Be prepared to yield even if a pedestrian is outside a crosswalk. Slow down and stop for them if they are crossing in your path.",
+      "practice": {
+        "prompt": "A pedestrian is crossing in your path where there is no crosswalk. What should you do?",
+        "options": [
+          "Stop and let them cross safely",
+          "Keep going because there is no crosswalk",
+          "Honk and drive around them without slowing"
         ]
       }
     }
