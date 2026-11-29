@@ -90,8 +90,22 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run validate
+      - run: npm run build
       - run: npx playwright install --with-deps chromium webkit
-      - run: npm run test:browser
+      - name: Test the built app
+        id: browser
+        run: npm run test:browser
+        env:
+          PLAYWRIGHT_PREBUILT: '1'
+      - name: Upload browser failure diagnostics
+        uses: actions/upload-artifact@v6
+        if: failure() && steps.browser.outcome == 'failure'
+        with:
+          name: playwright-failure
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
       - uses: actions/upload-artifact@v6
         with:
           name: road-ready-sd-${{ inputs.commit }}
@@ -120,9 +134,36 @@ jobs:
             public_url="https://$PAGES_PROJECT.pages.dev"
           fi
           case "$public_url" in https://*.pages.dev) ;; *) echo "Unexpected Pages URL"; exit 1 ;; esac
-          curl --fail --silent --show-error --retry 5 "$public_url/" -D /tmp/road-ready-release-headers -o /tmp/road-ready-release.html
-          grep -qi '^x-robots-tag: .*noindex' /tmp/road-ready-release-headers
-          grep -q 'Road Ready SD' /tmp/road-ready-release.html
-          curl --fail --silent --show-error "$public_url/sw.js" | grep '^const RELEASE = '
+          verification_dir=$(mktemp -d)
+          trap 'rm -r "$verification_dir"' EXIT
+
+          # The stable alias can briefly serve the preceding deployment.
+          # Compare the complete worker and public build metadata to this run's dist.
+          files=(sw.js)
+          if [[ -f dist/build-info.json ]]; then
+            files+=(build-info.json)
+          fi
+          for file in "${files[@]}"; do
+            for attempt in {1..10}; do
+              if curl --fail --silent --show-error --max-time 10 "$public_url/$file" -o "$verification_dir/$file" \
+                && cmp -s "dist/$file" "$verification_dir/$file"; then
+                break
+              fi
+              if [[ "$attempt" == 10 ]]; then
+                echo "Published $file does not match the tested build."
+                exit 1
+              fi
+              sleep 2
+            done
+          done
+
+          curl --fail --silent --show-error --retry 5 "$public_url/" -D "$verification_dir/headers" -o "$verification_dir/index.html"
+          grep -qi '^x-robots-tag: .*noindex' "$verification_dir/headers"
+          grep -q 'Road Ready SD' "$verification_dir/index.html"
           node scripts/verify-hosted.mjs "$public_url"
           printf 'Road Ready SD (%s) deployed to %s\n' "$RELEASE_TARGET" "$public_url" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -f dist/build-info.json ]]; then
+            printf '\nBuild metadata\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+            cat dist/build-info.json >> "$GITHUB_STEP_SUMMARY"
+            printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
