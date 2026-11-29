@@ -14,7 +14,7 @@ test('a missed alcohol lesson leads to unambiguous due recall and cited feedback
   await page.getByRole('button', { name: 'Check what I learned' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Can alcohol affect your driving below 0.08% BAC?')
   await page.getByRole('button', { name: 'Impairment starts only at 0.08% BAC', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Here’s what to do', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Incorrect', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Finish activity', exact: true }).click()
 
   await page.getByRole('link', { name: 'Today', exact: true }).click()

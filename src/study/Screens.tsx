@@ -1,3 +1,4 @@
+import { LearnerBadge } from '../profile/LearnerProfile'
 import hero from '../assets/badlands.webp'
 import { curriculum } from '../curriculum'
 import type { Progress, StudyRun } from '../state/model'
@@ -23,6 +24,7 @@ export function Today({ progress, start, resume }: { progress: Progress; start: 
       </div>
       <img className="hero-art" src={hero} alt="" />
     </section>
+    <LearnerBadge profile={progress.profile} />
     {progress.run && !resumable && <p className="notice">The curriculum changed a question in your paused activity. Start a fresh activity to use the updated questions. Your recorded answers are still saved.</p>}
     <a className="panel home-stats" href="#progress"><span>LEVEL {rewards.level}</span><strong>{rewards.xp} XP</strong><span>{rewards.streak.current} day streak</span></a>
     <div className="home-grid">

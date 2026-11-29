@@ -2,6 +2,9 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { citation, displayOptions, itemContent } from '../curriculum'
 import { advance, recordAnswer } from '../state/model'
 import type { StudyRun, Update } from '../state/model'
+import { playCue } from '../audio/player'
+import { AnswerCorrection, AnswerOutcome } from './AnswerFeedback'
+import { answerHighlight, answerOutcome } from './answer-feedback'
 import { currentConcept } from './session'
 
 export function SessionView({ run, update, close, finished }: { run: StudyRun; update: Update; close: () => void; finished: () => void }) {
@@ -36,13 +39,18 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
     </section> : <section className="panel lesson-card stack">
       <div><p className="eyebrow">{item.retry ? 'TRY A NEW ANGLE' : run.title}</p><h1 ref={heading} tabIndex={-1}>{prompt.prompt}</h1></div>
       <div className="answers">{options.map(({ index, text }, position) =>
-        <button key={index} className={'answer ' + (answer !== null && run.mode !== 'exam' && index === 0 ? 'correct' : answer === index ? 'selected' : '')} disabled={answer !== null || saving}
-          onClick={() => void save(() => update(previous => recordAnswer(previous, run.id, run.cursor, index, Date.now())))}>
+        <button key={index} className={'answer ' + answerHighlight(answer, index)} disabled={answer !== null || saving}
+          onClick={() => void save(async () => {
+            await update(previous => recordAnswer(previous, run.id, run.cursor, index, Date.now()))
+            playCue(index === 0 ? 'correct' : 'incorrect')
+          })}>
           <span className="answer-letter" aria-hidden="true">{'ABC'[position]}</span><span>{text}</span>
         </button>
       )}</div>
-      {answer !== null && <div ref={feedback} tabIndex={-1} className={'feedback ' + (answer === 0 && run.mode !== 'exam' ? 'positive' : '')}>
-        {run.mode !== 'exam' && <><h2>{answer === 0 ? 'Correct!' : 'Here’s what to do'}</h2><p>{answer !== 0 && <><strong>Your choice:</strong> {prompt.options[answer]}<br /><strong>Correct:</strong> {prompt.options[0]}<br /></>}{concept.lesson}</p><p className="source">{citation(concept)}</p></>}
+      {answer !== null && <div ref={feedback} tabIndex={-1} className={'feedback ' + (answerOutcome(answer) === 'correct' ? 'positive' : 'negative')}>
+        <AnswerOutcome correct={answer === 0} />
+        {answer !== 0 && <AnswerCorrection selected={prompt.options[answer]} correct={prompt.options[0]} />}
+        <p>{concept.lesson}</p><p className="source">{citation(concept)}</p>
         <button className="action" disabled={saving} onClick={() => void save(async () => {
           await update(previous => advance(previous, run.id, run.cursor, Date.now()))
           if (last) finished()

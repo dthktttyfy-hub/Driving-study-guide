@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react'
 import { OfflineStatus } from './offline/OfflineStatus'
 import { useProgress } from './state/storage'
 import type { StudyRun, Update } from './state/model'
+import { setAudioMenu, watchSound } from './audio/player'
+import { SoundSettings } from './audio/SoundSettings'
+import { ProfileSettings } from './profile/LearnerProfile'
+import { AboutBuild } from './study/AboutBuild'
 import { Learn, Today } from './study/Screens'
 import { ExamRunView } from './study/ExamRunView'
 import { SessionView } from './study/SessionView'
@@ -68,6 +72,9 @@ export function App() {
   const [startChanged, setStartChanged] = useState(false)
   const [active, setActive] = useState('')
   const [finished, setFinished] = useState('')
+
+  useEffect(watchSound, [])
+  useEffect(() => { setAudioMenu(screen === 'today' && playing === null && !finished && !startChanged) }, [screen, playing, finished, startChanged])
 
   useEffect(() => {
     function resetView() {
@@ -161,5 +168,7 @@ export function App() {
           {feature.symbol && <span className="activity-icon" aria-hidden="true">{feature.symbol}</span>}<h2>{feature.title}</h2><p>{feature.description}</p><span className="activity-open">Open activity</span>
         </a>)}</div>
       </section>}
+    {screen === 'settings' && <><AboutBuild /><SoundSettings /></>}
+    {screen === 'settings' && progress && <ProfileSettings profile={progress.profile} update={update} />}
   </div></Shell>
 }
