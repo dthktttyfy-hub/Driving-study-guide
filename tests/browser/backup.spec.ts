@@ -1,10 +1,11 @@
+import { startGroupCheck } from './lesson-flow'
 import { expect, test } from '@playwright/test'
 
 test('exports and restores a saved lesson into a fresh browser', async ({ page, browser, baseURL }) => {
   await page.addInitScript(() => { Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => false }) })
   await page.goto('/')
   await page.getByRole('button', { name: 'Start studying' }).click()
-  await page.getByRole('button', { name: 'Check what I learned' }).click()
+  await startGroupCheck(page)
   await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Settings' }).click()
@@ -30,7 +31,7 @@ test('rejects unsupported exam scores without changing readiness or saved progre
   await page.addInitScript(() => { Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => false }) })
   await page.goto('/')
   await page.getByRole('button', { name: 'Start studying' }).click()
-  await page.getByRole('button', { name: 'Check what I learned' }).click()
+  await startGroupCheck(page)
   await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
 
