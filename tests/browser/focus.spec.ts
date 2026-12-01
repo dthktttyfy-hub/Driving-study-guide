@@ -1,3 +1,4 @@
+import { startGroupCheck } from './lesson-flow'
 import { expect, test } from '@playwright/test'
 
 // Option-Tab includes buttons in macOS WebKit keyboard navigation.
@@ -15,21 +16,23 @@ test('skip to content preserves the route, history and active activity', async (
   await page.goBack()
   await expect(page).toHaveURL(/#today$/)
   await page.getByRole('button', { name: 'Start studying' }).click()
-  await expect(page.getByRole('button', { name: 'Check what I learned' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next concept', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('STOP')
   const lessonHeading = await page.getByRole('heading', { level: 1 }).innerText()
   await skip.focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('main')).toBeFocused()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(lessonHeading)
-  await expect(page.getByRole('button', { name: 'Check what I learned' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next concept', exact: true })).toBeVisible()
 })
 
 test('keyboard lesson advancement puts focus on the next lesson content', async ({ page, browserName }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Start studying' }).click()
-  await page.getByRole('button', { name: 'Check what I learned' }).focus()
+  await page.getByRole('button', { name: 'Next concept', exact: true }).focus()
   await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+  await startGroupCheck(page)
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
   await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).focus()
   await page.keyboard.press('Enter')
@@ -38,9 +41,9 @@ test('keyboard lesson advancement puts focus on the next lesson content', async 
   await page.keyboard.press(process.platform === 'darwin' && browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
   await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeFocused()
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('heading', { name: 'YIELD', exact: true })).toBeFocused()
+  await expect(page.getByRole('heading', { name: 'What does a red-and-white downward-pointing triangular sign require?', exact: true })).toBeFocused()
   await page.keyboard.press(process.platform === 'darwin' && browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
-  await expect(page.getByRole('button', { name: 'Check what I learned' })).toBeFocused()
+  await expect(page.locator('.answer').first()).toBeFocused()
 })
 
 test('exam next, previous and jump controls focus the current question', async ({ page, browserName }) => {

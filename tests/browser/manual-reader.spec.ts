@@ -1,3 +1,4 @@
+import { startGroupCheck } from './lesson-flow'
 import { expect, test } from '@playwright/test'
 
 test('Learn opens the complete manual and keeps saved progress', async ({ page }) => {
@@ -32,7 +33,7 @@ test('the in-app manual pages match the printed page numbers', async ({ page }) 
   await expect(page.locator('.manual-page')).toContainText('South Dakota Codified Law 32-31-6.1')
 
   await page.getByRole('combobox', { name: 'Manual page' }).selectOption('31')
-  await expect(page.getByText('Rules of the road · printed page 31 of 68')).toBeVisible()
+  await expect(page.getByText('Rules of the Road · printed page 31 of 68')).toBeVisible()
   await expect(page.locator('.manual-page')).toContainText('Yielding Right-of-Way')
 
   await page.getByRole('combobox', { name: 'Manual page' }).selectOption('2')
@@ -47,7 +48,7 @@ test('reading the manual preserves the paused study activity', async ({ page, co
   await page.goto('/')
   await page.waitForFunction(() => !!navigator.serviceWorker.controller)
   await page.getByRole('button', { name: 'Start studying' }).click()
-  await page.getByRole('button', { name: 'Check what I learned' }).click()
+  await startGroupCheck(page)
   await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Save and exit' }).click()

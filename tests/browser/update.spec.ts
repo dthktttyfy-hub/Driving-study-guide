@@ -1,6 +1,7 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { resolve, sep } from 'node:path'
+import { startGroupCheck } from './lesson-flow'
 import { expect, test } from '@playwright/test'
 
 const types: Record<string, string> = { html: 'text/html', js: 'text/javascript', css: 'text/css', png: 'image/png', webp: 'image/webp', webmanifest: 'application/manifest+json' }
@@ -27,7 +28,7 @@ test('a cached update waits until the student saves and preserves the lesson', a
     await page.goto('http://127.0.0.1:' + address.port)
     await page.waitForFunction(() => !!navigator.serviceWorker.controller)
     await page.getByRole('button', { name: 'Start studying' }).click()
-    await page.getByRole('button', { name: 'Check what I learned' }).click()
+    await startGroupCheck(page)
     await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
     await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
     updated = true

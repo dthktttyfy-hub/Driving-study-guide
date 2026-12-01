@@ -1,10 +1,11 @@
+import { startGroupCheck } from './lesson-flow'
 import { expect, test, type Page } from '@playwright/test'
 
 async function saveLesson(page: Page) {
   await page.goto('/')
   await page.waitForFunction(() => !!navigator.serviceWorker.controller)
   await page.getByRole('button', { name: 'Start studying' }).click()
-  await page.getByRole('button', { name: 'Check what I learned' }).click()
+  await startGroupCheck(page)
   await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Save and exit' }).click()

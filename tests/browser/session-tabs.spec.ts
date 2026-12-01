@@ -1,3 +1,4 @@
+import { startGroupCheck } from './lesson-flow'
 import { expect, test, type Page } from '@playwright/test'
 
 async function storedProgress(page: Page) {
@@ -31,7 +32,7 @@ async function delayBroadcasts(page: Page) {
 test('a replaced lesson explains the interruption and requires an explicit resume', async ({ page, context }) => {
   await page.goto('/#today')
   await page.getByRole('button', { name: 'Start studying' }).click()
-  await page.getByRole('button', { name: 'Check what I learned' }).click()
+  await startGroupCheck(page)
   await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
   const lesson = await storedProgress(page)
@@ -55,8 +56,8 @@ for (const delayed of [false, true]) {
     if (delayed) await delayBroadcasts(page)
     await page.goto('/')
     await page.getByRole('button', { name: 'Start studying' }).click()
+    await startGroupCheck(page)
     for (let i = 0; i < 4; i++) {
-      await page.getByRole('button', { name: 'Check what I learned' }).click()
       await page.locator('.answer').first().click()
       if (i < 3) await page.getByRole('button', { name: 'Continue', exact: true }).click()
     }

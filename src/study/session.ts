@@ -1,8 +1,9 @@
 import { conceptsById, curriculum } from '../curriculum'
 import type { Concept, Form, ItemKind } from '../curriculum'
 import { chapterFor, conceptsIn, outline } from '../curriculum/outline'
+import { lessonGroups } from './grouping'
 import { scheduleReview } from './review'
-import type { Mode, Progress, StudyRun } from '../state/model'
+import type { Item, Mode, Progress, StudyRun } from '../state/model'
 
 export type Location = { chapter: string; subsection: string }
 
@@ -24,18 +25,32 @@ export function lessonFor(sectionId: string, progress: Progress, subsectionId?: 
   return (remaining.length ? remaining : all).slice(0, 4)
 }
 
-/** A lesson opened from the printed outline, labelled with its chapter and subsection. */
+function buildRun(mode: Mode, title: string, items: Item[], extra: Partial<StudyRun> = {}): StudyRun {
+  return { id: crypto.randomUUID(), mode, title, cursor: 0, ...extra, items, answers: items.map(() => null) }
+}
+
+/**
+ * A lesson opened from the printed outline: a group of at least three concepts is
+ * taught first, and then one group check reviews all of them.
+ */
 export function lessonRun(sectionId: string, progress: Progress, subsectionId?: string): StudyRun {
   const chapter = chapterFor(sectionId)
   if (!chapter) throw new Error('Unknown chapter ' + sectionId)
   const subsection = subsectionId === undefined ? undefined : chapter.subsections.find(entry => entry.id === subsectionId)
   const title = subsection?.title ?? chapter.title
-  return createRun('lesson', title, lessonFor(sectionId, progress, subsectionId), 'practice', undefined,
-    { chapter: chapter.title, subsection: title })
+  const chosen = lessonFor(sectionId, progress, subsectionId)
+  const pool = [...conceptsIn(sectionId, subsectionId), ...conceptsIn(sectionId)]
+  const groups = lessonGroups(chosen, pool)
+  const items: Item[] = groups.flatMap(group => [
+    ...group.map(concept => ({ conceptId: concept.id, revision: concept.revision, kind: 'practice' as const, phase: 'teach' as const })),
+    ...group.map(concept => ({ conceptId: concept.id, revision: concept.revision, kind: 'practice' as const, phase: 'check' as const })),
+  ])
+  return buildRun('lesson', title, items, { chapter: chapter.title, subsection: title })
 }
 
 export function nextLesson(progress: Progress) {
-  // The printed chapter order is what Learn shows; Today still starts on the rules of the road.
+  // Road rules come first in the study route, as before: the printed chapter order
+  // is what Learn shows, while Today still starts learners on the rules of the road.
   const sequence = ['rules', 'general', 'safe', 'before', 'basic', 'sharing', 'fitness', 'emergencies', 'special', 'license']
   const chapterId = sequence.find(id => conceptsIn(id).some(concept => !studied(progress, concept))) ?? sequence[0]
   return lessonRun(chapterId, progress)

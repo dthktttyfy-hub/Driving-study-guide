@@ -51,3 +51,13 @@ main
 - Test result: PASS (41 unit tests, 8 browser tests in this batch, full suite green before the commit).
 - CI status: pending until the integration branch is pushed.
 - Notes: chapter titles now use the printed Title Case ("Be in Shape to Drive"), so the browser specs that looked for the old lower-case headings were updated. 54 of the 63 printed subsections carry a lesson at this point; the other nine stay visible in Learn with a *Read p. N* link and are the coverage inventory's opening gap list (#81), which #79 and #80 shrink.
+
+## Issue #73 — Group at least three Learn concepts before each knowledge check
+
+- Branch: `issue-73-lesson-groups` (stacked on `issue-77-outline`)
+- Changes: `src/study/grouping.ts` (group sizing, lesson groups, saved-run block parsing and phase info); `Model.Item` gains `phase: 'teach' | 'check'`; `advanceTeaching` lets a teaching card advance without an answer; `finishRun` scores the checks only; `lessonRun` now builds teach-then-check item blocks; `SessionView` shows the teaching sequence ("Concept 2 of 4", "Last concept before the group check"), the group check header ("GROUP CHECK 1 OF 1", "Check 2 of 4") and *Next concept* / *Start the group check (N questions)* actions.
+- Grouping rule: three to five concepts form one group (4→one group of 4, 5→one of 5, 6→3+3, 7→4+3, 8→4+4, 9→3+3+3) so a leftover one or two never becomes its own check. A learner with fewer than three new concepts left gets the group topped up from related concepts in the same chapter.
+- Tests added: `tests/grouping.test.mjs` (group sizes never dip below three, balancing, top-up, block parsing, phase info, legacy runs), `tests/browser/lesson-groups.spec.ts` (teaching before any question, the drop into the group check, save and resume on a teaching card and inside the check, completion totals counting the four checks). Existing browser specs now walk the teaching cards through `tests/browser/lesson-flow.ts` before answering.
+- Test result: PASS (45 unit tests; lesson-groups, focus, alcohol-recall and session-tabs green; the full suite was run again after the merge).
+- CI status: pending until the integration branch is pushed.
+- Notes: a run saved before this change still resumes as one card followed by its single question (`runBlocks` treats a legacy item as its own block), so no learner is stranded by the upgrade.
