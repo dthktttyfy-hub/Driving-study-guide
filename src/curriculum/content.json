@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "source": {
     "title": "South Dakota Driver’s License Manual",
     "filename": "driver-license-manual-2025-english.pdf",
@@ -3703,6 +3703,406 @@
           "The area immediately behind the vehicle",
           "The area far behind the vehicle",
           "The area beside the front doors"
+        ]
+      }
+    },
+    {
+      "id": "ahead-window",
+      "section": "safe",
+      "subsection": "visual-search",
+      "revision": 1,
+      "pages": "48",
+      "title": "Look 20 to 30 seconds ahead",
+      "lesson": "Search well down your planned path of travel rather than staring at the bumper ahead. The manual suggests aiming your eyes about 20 to 30 seconds in front of the car, where you can see traffic developing and adjust smoothly.",
+      "practice": {
+        "prompt": "How far ahead of the car does the manual suggest looking while you drive?",
+        "options": [
+          "About 20 to 30 seconds ahead",
+          "About 5 to 10 seconds ahead",
+          "Only as far as the vehicle in front"
+        ]
+      },
+      "variant": {
+        "prompt": "A delivery truck ahead blocks your view of the road in town. What does the manual advise?",
+        "options": [
+          "Adjust your speed and road position so you can see",
+          "Follow closer so the truck cannot hide the road",
+          "Rely on the truck driver to signal hazards"
+        ]
+      }
+    },
+    {
+      "id": "blocked-view-creep",
+      "section": "safe",
+      "subsection": "visual-search",
+      "revision": 1,
+      "pages": "48",
+      "title": "Creep forward for a blocked view",
+      "lesson": "A stopped position with a blocked cross street hides crossing traffic. Edge forward slowly until you can see, because that also lets crossing drivers see the front of your vehicle.",
+      "practice": {
+        "prompt": "Your view of cross traffic is blocked while you are stopped at an intersection. What should you do?",
+        "options": [
+          "Edge forward slowly until you can see",
+          "Accelerate through before traffic arrives",
+          "Stay put and wait for the light to change"
+        ]
+      },
+      "variant": {
+        "prompt": "A hedge hides the cross street as you wait at a stop sign. What does edging forward accomplish?",
+        "options": [
+          "It lets crossing drivers see your vehicle before you see them",
+          "It gives you the right-of-way over cross traffic",
+          "It forces cross traffic to stop for you"
+        ]
+      }
+    },
+    {
+      "id": "curve-entry",
+      "section": "safe",
+      "subsection": "speed-management",
+      "revision": 1,
+      "pages": "50",
+      "title": "Slow before entering a curve",
+      "lesson": "Choose a speed before the curve that lets you hold slight, constant acceleration through it. Braking hard after you are already in the curve can make the tires lose traction.",
+      "practice": {
+        "prompt": "When should you slow down for a curve?",
+        "options": [
+          "Before you enter it",
+          "After the front wheels are in it",
+          "Only when a warning sign is posted"
+        ]
+      },
+      "variant": {
+        "prompt": "The pavement through a curve is wet and you cannot see the end of it. How should you adjust?",
+        "options": [
+          "Slow more before entering and keep slight acceleration through",
+          "Enter at the same speed and brake inside the curve",
+          "Brake hard at the midpoint to scrub off speed"
+        ]
+      }
+    },
+    {
+      "id": "brake-feet",
+      "section": "safe",
+      "subsection": "stopping-distance",
+      "revision": 1,
+      "pages": "50",
+      "title": "Braking distance at 50 mph",
+      "lesson": "Total stopping distance adds perception time, reaction time, and braking distance. At 50 mph on dry pavement with good brakes, braking alone can take about 158 feet.",
+      "practice": {
+        "prompt": "At 50 mph on dry pavement with good brakes, about how far does braking alone take?",
+        "options": [
+          "About 158 feet",
+          "About 60 feet",
+          "About 300 feet"
+        ]
+      },
+      "variant": {
+        "prompt": "The same car must stop from 50 mph, but the pavement is wet. How does the distance compare with dry pavement?",
+        "options": [
+          "It takes longer to stop",
+          "It stays near 158 feet either way",
+          "It shortens because wet tires roll easier"
+        ]
+      }
+    },
+    {
+      "id": "incline-gap",
+      "section": "safe",
+      "subsection": "cushion-of-space-space-management",
+      "revision": 1,
+      "pages": "51",
+      "title": "Extra room on an incline",
+      "lesson": "When you stop on a hill or incline, the vehicle ahead may roll back as it starts moving. Leave extra space so that rollback does not reach your bumper.",
+      "practice": {
+        "prompt": "Why should you leave extra space when stopped behind a vehicle on a hill?",
+        "options": [
+          "It may roll back when it starts to move",
+          "It will accelerate faster uphill",
+          "Its brake lights stay on longer"
+        ]
+      },
+      "variant": {
+        "prompt": "You are stopped behind a car on a steep upgrade at a light, and it edges backward as the driver releases the clutch. What should your following gap have provided?",
+        "options": [
+          "Enough room for the rollback",
+          "A tight gap to discourage cut-ins",
+          "Enough room to pass on the right"
+        ]
+      }
+    },
+    {
+      "id": "pass-gap",
+      "section": "safe",
+      "subsection": "cushion-of-space-space-management",
+      "revision": 1,
+      "pages": "53",
+      "title": "Passing sight distance",
+      "lesson": "A pass at 55 mph needs about 10 seconds and over 1,600 feet, roughly one-third of a mile, because oncoming traffic covers the same distance. Treat a hill or curve that hides the road as an oncoming vehicle.",
+      "practice": {
+        "prompt": "At 55 mph, about how much clear road does the manual say a safe pass needs?",
+        "options": [
+          "Over 1,600 feet, about one-third of a mile",
+          "About 500 feet",
+          "About one-quarter mile"
+        ]
+      },
+      "variant": {
+        "prompt": "You want to pass on a two-lane road within a quarter mile of a blind hill. What does the manual say?",
+        "options": [
+          "Do not start the pass that close to the hill",
+          "Pass now because the hill is not a vehicle",
+          "Pass if the car ahead is under the limit"
+        ]
+      }
+    },
+    {
+      "id": "stop-hand-signal",
+      "section": "safe",
+      "subsection": "communicating",
+      "revision": 1,
+      "pages": "56",
+      "title": "Arm signal for stopping",
+      "lesson": "The standard arm signals are hand straight out for a left turn, hand up for a right turn, and hand down for stopping or slowing. Hand signals supplement turn signals, for example in bright sun or in an antique vehicle without them.",
+      "practice": {
+        "prompt": "What does the standard arm signal for stopping or slowing look like?",
+        "options": [
+          "Left arm out with the hand pointing down",
+          "Left arm out with the hand pointing up",
+          "Left arm out straight with the palm forward"
+        ]
+      },
+      "variant": {
+        "prompt": "Bright sun makes your flashing turn signal hard for others to see. What does the manual suggest?",
+        "options": [
+          "Add hand and arm signals to the turn signal",
+          "Skip signaling until the sun is behind you",
+          "Flash the headlights instead of signaling"
+        ]
+      }
+    },
+    {
+      "id": "pass-signal",
+      "section": "safe",
+      "subsection": "communicating",
+      "revision": 1,
+      "pages": "56",
+      "title": "Signal before you pass",
+      "lesson": "Signal before starting a pass and again before completing it, not just for turns, merges, and parking. Signal even with no one in sight, because a driver you missed may need to know your plan.",
+      "practice": {
+        "prompt": "Besides turns and lane changes, when does the manual say you should signal?",
+        "options": [
+          "Before beginning a pass and before completing it",
+          "Only when a driver is close behind you",
+          "Only when entering a freeway"
+        ]
+      },
+      "variant": {
+        "prompt": "You are alone on an empty rural road and plan a lane change. What does the manual advise?",
+        "options": [
+          "Signal anyway, because someone may be easy to miss",
+          "Skip it since no one is around",
+          "Tap the horn instead of signaling"
+        ]
+      }
+    },
+    {
+      "id": "brake-failure",
+      "section": "emergencies",
+      "subsection": "vehicle-malfunctions",
+      "revision": 1,
+      "pages": "58",
+      "title": "When the brakes fail",
+      "lesson": "If the brakes quit while driving, apply the parking brake gradually so the rear wheels do not lock and skid. Release it if a skid starts; if that fails, shut off the engine and coast to a safe stop off the roadway.",
+      "practice": {
+        "prompt": "Your brakes fail while you are driving. What is the manual's first step?",
+        "options": [
+          "Apply the parking brake gradually so the rear wheels do not lock",
+          "Shift to neutral and coast to a stop",
+          "Pump the accelerator to build pressure"
+        ]
+      },
+      "variant": {
+        "prompt": "You apply the parking brake and the rear wheels start to skid. What should you do?",
+        "options": [
+          "Release the brake until you regain control",
+          "Keep the brake fully applied",
+          "Steer hard toward the shoulder"
+        ]
+      }
+    },
+    {
+      "id": "stuck-accelerator",
+      "section": "emergencies",
+      "subsection": "vehicle-malfunctions",
+      "revision": 1,
+      "pages": "58",
+      "title": "Stuck accelerator response",
+      "lesson": "For a stuck accelerator, turn off the engine, shift to neutral, and look for an escape path. Steer smoothly, brake gently, and pull off before having the pedal repaired.",
+      "practice": {
+        "prompt": "The accelerator sticks and the car keeps gaining speed. What should you do?",
+        "options": [
+          "Turn off the engine, shift to neutral, and steer off the road",
+          "Hold the brake hard and stay in your lane",
+          "Shift into park while the car is moving"
+        ]
+      },
+      "variant": {
+        "prompt": "The pedal stays down after your foot comes off on the highway. Which sequence matches the manual?",
+        "options": [
+          "Turn off the engine, shift to neutral, brake gently, pull off",
+          "Shift to reverse, then brake hard",
+          "Pump the pedal until you reach your exit"
+        ]
+      }
+    },
+    {
+      "id": "crash-duty",
+      "section": "emergencies",
+      "subsection": "crashes",
+      "revision": 1,
+      "pages": "59-60",
+      "title": "Stop after a crash",
+      "lesson": "A driver involved in a crash must stop, and police must be notified when anyone is injured or killed. Leaving an injury or fatal crash before officers have the information they need is a crime.",
+      "practice": {
+        "prompt": "You are in a crash and someone is hurt. What must you do?",
+        "options": [
+          "Stop, see that police are notified, and stay until they have the information",
+          "Leave if the other driver says it is fine",
+          "Drive on and report it the next day"
+        ]
+      },
+      "variant": {
+        "prompt": "A crash injures the other driver. You want to leave before officers arrive. What does the manual say?",
+        "options": [
+          "Leaving before police get the information is a crime",
+          "You may leave if you first write a note",
+          "You may leave once traffic starts moving again"
+        ]
+      }
+    },
+    {
+      "id": "rear-impact",
+      "section": "emergencies",
+      "subsection": "crashes",
+      "revision": 1,
+      "pages": "59",
+      "title": "Brace for a rear hit",
+      "lesson": "If a rear impact is coming, press yourself against the seat back and put your head against the head restraint. Stay ready on the brake so you are not pushed into the vehicle ahead.",
+      "practice": {
+        "prompt": "A vehicle is about to hit you from behind. How should you position yourself?",
+        "options": [
+          "Press back into the seat with your head against the head restraint",
+          "Lean forward over the steering wheel",
+          "Loosen the seat belt to absorb the impact"
+        ]
+      },
+      "variant": {
+        "prompt": "You are stopped and a car closes fast behind you. What should you be ready to do?",
+        "options": [
+          "Apply the brakes so you are not pushed into the car ahead",
+          "Accelerate into the intersection",
+          "Turn the wheel toward the shoulder"
+        ]
+      }
+    },
+    {
+      "id": "green-pedestrian",
+      "section": "sharing",
+      "subsection": "pedestrians",
+      "revision": 1,
+      "pages": "61",
+      "title": "Pedestrians in the intersection",
+      "lesson": "Yield to pedestrians already in the intersection even when your light is green, and be ready to yield when turning right or left on red. The green light does not clear the crosswalk for you.",
+      "practice": {
+        "prompt": "Your light turns green while a pedestrian is still crossing in front of you. What should you do?",
+        "options": [
+          "Wait until the pedestrian clears the intersection",
+          "Proceed because your light is green",
+          "Drive around the pedestrian in the next lane"
+        ]
+      },
+      "variant": {
+        "prompt": "You are turning left on a steady green and a pedestrian is crossing the street you are entering. What should you do?",
+        "options": [
+          "Yield and let the pedestrian cross before completing the turn",
+          "Complete the turn before the pedestrian reaches your lane",
+          "Sound the horn so the pedestrian waits for you"
+        ]
+      }
+    },
+    {
+      "id": "truck-front-gap",
+      "section": "sharing",
+      "subsection": "large-trucks-and-buses",
+      "revision": 1,
+      "pages": "63",
+      "title": "Room in front of trucks",
+      "lesson": "A loaded truck at 55 mph needs 335 feet or more to stop, over one and a half times a car's distance. Wait for a gap behind it rather than entering a roadway or changing lanes in front of it.",
+      "practice": {
+        "prompt": "A loaded truck is approaching in the lane you need as you enter the highway. What should you do?",
+        "options": [
+          "Wait and merge behind it",
+          "Merge ahead and speed up to clear its path",
+          "Merge ahead and slow so it can pass"
+        ]
+      },
+      "variant": {
+        "prompt": "A loaded truck with good brakes travels at 55 mph on dry pavement. About how much room does it need to stop?",
+        "options": [
+          "335 feet, over 1½ times a car's distance",
+          "About 158 feet, the same as a car",
+          "About 100 feet"
+        ]
+      }
+    },
+    {
+      "id": "no-chase",
+      "section": "sharing",
+      "subsection": "emergency-vehicles",
+      "revision": 1,
+      "pages": "65",
+      "title": "Never flee a stop",
+      "lesson": "Running from law enforcement is very dangerous and many fatal crashes happen in police chases. The consequences of fleeing are more severe than the original traffic citation.",
+      "practice": {
+        "prompt": "What does the manual say about trying to outrun law enforcement?",
+        "options": [
+          "It is very dangerous and many fatal crashes occur in police chases",
+          "It is acceptable when traffic is light",
+          "It only adds a small fine to the citation"
+        ]
+      },
+      "variant": {
+        "prompt": "A driver is stopped and thinks about pulling away before the officer reaches the car. What is the manual's warning?",
+        "options": [
+          "Running brings more severe consequences than the citation",
+          "Leaving early avoids the citation entirely",
+          "Fleeing is only a problem at high speed"
+        ]
+      }
+    },
+    {
+      "id": "farm-hearing",
+      "section": "sharing",
+      "subsection": "slow-moving-vehicles",
+      "revision": 1,
+      "pages": "65",
+      "title": "Farm equipment cannot hear you",
+      "lesson": "Tractors and combines cross and travel rural highways, and the operator cannot hear approaching vehicles. Pass with caution only when it is clearly safe.",
+      "practice": {
+        "prompt": "Why should you pass farm machinery with extra caution?",
+        "options": [
+          "The operator cannot hear approaching vehicles",
+          "The equipment always has the right-of-way",
+          "It can accelerate faster than it appears"
+        ]
+      },
+      "variant": {
+        "prompt": "A tractor pulls onto a rural highway ahead of you at dusk. What should you do?",
+        "options": [
+          "Slow down and pass only when it is clearly safe",
+          "Sound the horn to warn the operator",
+          "Follow closely to pass at the first gap"
         ]
       }
     }

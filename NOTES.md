@@ -90,3 +90,13 @@ main
 - Test result: PASS — 156 cited concepts, 430 distinct prompts; 45 unit tests; validator and typecheck clean.
 - CI status: pending until the integration branch is pushed.
 - Notes: `vehicle-registration-and-titles` lost its reference-only flag because the registration lesson now covers it. Fees, paperwork and office logistics remain reference material in the manual rather than quiz content.
+
+## Issue #80 — Expand safe driving, emergencies, sharing the road and special driving lessons
+
+- Branch: `issue-80-expand-advanced` (stacked on `issue-79-expand-basics`)
+- Changes: 16 new page-cited concepts across printed pp. 48–67: the 20–30 second visual lead, creeping forward at a blocked view, slowing before a curve, the 158 ft braking distance at 50 mph, extra room on an incline, the 1,600 ft / one-third-mile passing gap, the hand-down stop signal, signaling into and out of a pass, parking-brake recovery from brake failure, a stuck accelerator, the duty to stop and notify police after an injury crash, bracing for a rear impact, yielding to a pedestrian already in the intersection on green, the truck's 335 ft stopping distance and front No-Zone, never fleeing an enforcement stop, and farm equipment that cannot hear an approaching vehicle. Content version 7.
+- Scenarios change the answer as visibility, traction or the road user changes, which is what the issue asked for; each cites the printed passage it rests on.
+- Tests added: covered by the shared content validator (schema, verbatim evidence, unique prompts, option shape) and the outline tests.
+- Test result: PASS — 172 cited concepts, 478 distinct prompts, 44 figures; 45 unit tests.
+- CI status: pending until the integration branch is pushed.
+- Notes: with this change every printed subsection except *About this Manual* carries a lesson; the coverage inventory (#81) records the per-objective status.

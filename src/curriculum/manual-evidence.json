@@ -1519,5 +1519,185 @@
         "Use your mirrors for backing up but keep in mind that these mirrors do not show the area immediately behind the vehicle."
       ]
     }
+  ],
+  "ahead-window": [
+    {
+      "page": 48,
+      "section": "Look ahead",
+      "excerpts": [
+        "Ideally, you should try to look at what is occurring 20 to 30 seconds in front of the car.",
+        "Looking well down the planned path of travel will help you see the road, other road users, traffic conditions, and gives you time to adjust and plan your driving movements.",
+        "Avoid getting into situations that could limit how far you can see such as following too close to a larger vehicle. Adjust your speed and road position so you can see."
+      ]
+    }
+  ],
+  "blocked-view-creep": [
+    {
+      "page": 48,
+      "section": "Look to the sides",
+      "excerpts": [
+        "If you were stopped and your view of a cross street is blocked, edge forward slowly until you can see. By moving forward slowly, crossing drivers can see the front of your vehicle before you can see them. This gives them a chance to slow down and warn you if needed.",
+        "Make sure you can clearly see crossing traffic before entering an intersection."
+      ]
+    }
+  ],
+  "curve-entry": [
+    {
+      "page": 50,
+      "section": "Adjusting to Roadway Conditions",
+      "excerpts": [
+        "Always reduce speed before entering the curve to a safe speed (a speed that allows you to apply slight and constant acceleration through the curve). Reduce speed more when traction is poor, when following other vehicles, and when you cannot see the end of the curve. Hard braking after entry to a curve could cause the vehicle tires to lose traction."
+      ]
+    }
+  ],
+  "brake-feet": [
+    {
+      "page": 50,
+      "section": "Stopping Distance",
+      "excerpts": [
+        "Total stopping distance is the distance the vehicle travels, in ideal conditions, from the time you realize you must stop until the vehicle stops.",
+        "At 50 mph on dry pavement with good brakes, it can take about 158 feet."
+      ]
+    },
+    {
+      "page": 50,
+      "section": "Adjusting to Roadway Conditions",
+      "excerpts": [
+        "It will take longer to stop, and it will be harder to turn without skidding."
+      ]
+    }
+  ],
+  "incline-gap": [
+    {
+      "page": 51,
+      "section": "Space in Front",
+      "excerpts": [
+        "When stopped on a hill or incline. Leave extra space because the vehicle ahead may roll back when it starts moving."
+      ]
+    }
+  ],
+  "pass-gap": [
+    {
+      "page": 53,
+      "section": "Space to Pass",
+      "excerpts": [
+        "At a speed of 55 mph, you need about 10 seconds to pass. That means you need a 10 second gap in oncoming traffic and sight-distance to pass.",
+        "At 55 mph you will travel over 800 feet in 10 seconds. So will an oncoming vehicle. That means you need over 1600 feet or about one-third of a mile to pass safely.",
+        "Hills and curves-You must be able to see at least one-third of a mile or about 10 seconds ahead. Anytime the view is blocked by a curve or a hill, assume that there is an oncoming vehicle just out of sight. Therefore, treat a curve or a hill as you would an oncoming vehicle. This means you should not start to pass if you are within one-third of a mile of a hill or curve."
+      ]
+    }
+  ],
+  "stop-hand-signal": [
+    {
+      "page": 56,
+      "section": "Hand signals",
+      "excerpts": [
+        "Sometimes, in addition to using turn signals, hand and arm signals may be used. An example would be when bright sunlight can make it hard for other drivers to see flashing turn signals, or when driving an antique vehicle (one manufactured before July 1, 1958) that may not be equipped with turn signals.",
+        "Left turn: Hand pointing straight out.",
+        "Stop or slow down: Hand pointing down."
+      ]
+    }
+  ],
+  "pass-signal": [
+    {
+      "page": 56,
+      "section": "Signal before changing direction",
+      "excerpts": [
+        "You should use turn signals before you change lanes, turn right or left, merge into traffic, or park.",
+        "This includes signaling before beginning to pass another vehicle, and before completing the pass. Signal even when you do not see anyone else around. It is easy to miss someone who needs to know what you are doing.",
+        "After you have made a turn or lane change, make sure the turn signal shuts off. If you don't, others might think you plan to turn again."
+      ]
+    }
+  ],
+  "brake-failure": [
+    {
+      "page": 58,
+      "section": "Brake Failure",
+      "excerpts": [
+        "Pull on the parking brake handle in the center console or push the parking brake foot pedal slowly so you will not lock the rear wheels and cause a skid. Be ready to release the brake if the vehicle does start to skid.",
+        "If that does not work, turn off the engine and look for a safe place to slow to a stop.",
+        "Do not continue to drive the vehicle without working brakes."
+      ]
+    }
+  ],
+  "stuck-accelerator": [
+    {
+      "page": 58,
+      "section": "Stuck Accelerator",
+      "excerpts": [
+        "If the vehicle is accelerating out of control:",
+        "Turn off the engine.",
+        "Shift to neutral and search for an escape path.",
+        "Steer smoothly, brake gently, and pull off the roadway.",
+        "Have the pedal repaired at a service center before driving again."
+      ]
+    }
+  ],
+  "crash-duty": [
+    {
+      "page": 59,
+      "section": "Crashes",
+      "excerpts": [
+        "If you are involved in an accident, you must stop.",
+        "If any person is injured or killed, the police must be notified.",
+        "It is a crime for you to leave a crash site where your vehicle was involved if there is an injury or death before police have talked to you and gotten all the information they need about the crash."
+      ]
+    },
+    {
+      "page": 60,
+      "section": "Report the Accident",
+      "excerpts": [
+        "You must contact the police if there is an injury or a death."
+      ]
+    }
+  ],
+  "rear-impact": [
+    {
+      "page": 59,
+      "section": "Protect Yourself in Collisions",
+      "excerpts": [
+        "The most important thing you can do is to use the lap and shoulder belts.",
+        "If the vehicle is hit from the rear, your body will be thrown backwards. Press yourself against the back of the seat and put your head against the head restraint. Be ready to apply the brakes so that you will not be pushed into another vehicle."
+      ]
+    }
+  ],
+  "green-pedestrian": [
+    {
+      "page": 61,
+      "section": "Pedestrians",
+      "excerpts": [
+        "Yield the right-of-way to all pedestrians in the intersection even if the traffic light is green.",
+        "When making a right or left turn on red, be prepared to yield the right-of-way to pedestrians."
+      ]
+    }
+  ],
+  "truck-front-gap": [
+    {
+      "page": 63,
+      "section": "Front No-Zones",
+      "excerpts": [
+        "A loaded truck with good tires and properly adjusted brakes, under ideal conditions, traveling at 55 mph requires a minimum of 335 feet before coming to a complete stop, or greater than 1½ times the stopping distance of a car.",
+        "Therefore, it is essential not to enter a roadway in front of a large vehicle or change lanes in front of a large vehicle."
+      ]
+    }
+  ],
+  "no-chase": [
+    {
+      "page": 65,
+      "section": "Police and Traffic Stops",
+      "excerpts": [
+        "Never try to run from law enforcement. It is very dangerous, and many fatal crashes occur from police chases. The consequences of running from law enforcement are more severe than the initial traffic citation."
+      ]
+    }
+  ],
+  "farm-hearing": [
+    {
+      "page": 65,
+      "section": "Slow-Moving Vehicles",
+      "excerpts": [
+        "Farm machinery--Watch for tractors, combines, and other farm equipment moving across the road and traveling on state highways in rural areas. Pass with caution and remember that the operator of the farm machinery cannot hear approaching vehicles.",
+        "Be alert for slow-moving vehicles, especially in rural areas."
+      ]
+    }
   ]
 }
