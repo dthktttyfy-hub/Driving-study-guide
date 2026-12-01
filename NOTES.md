@@ -80,3 +80,13 @@ main
 - Test result: PASS — 134 cited concepts, 364 distinct prompts, 44 figures; 45 unit tests.
 - CI status: pending until the integration branch is pushed.
 - Notes: every Rules of the Road and General Driving subsection now carries at least one lesson. Body-text-only pages (no figure) stay text-only by design.
+
+## Issue #79 — Expand lessons on licensing, driver readiness, vehicle preparation and basic driving
+
+- Branch: `issue-79-expand-basics` (stacked on `issue-78-expand-rules`)
+- Changes: 22 new concepts across printed pp. 5–30, one or two per subsection: the 90-day new-resident deadline and the CDL's 30 days, the child-support arrearage bar, cheating on the knowledge test, the skill-test vehicle and riders, organ-donor reach, the five-year term and its tests, the 180-day renewal window and online renewal, revocation versus suspension reinstatement, the under-16 thirty-day suspension, 90-day vehicle registration, the SR-22 penalty, hearing (drivers who are deaf, manual p. 18), insulin reactions and epilepsy under medical control, a leaky exhaust inside a closed garage, the 12–16 degrees added by wide outside mirrors, the under-five restraint weight rule, unsecured-load penalties, trip planning, the parking brake before starting, spinning the drive wheels from a stop, checking mirrors before braking, and steering while backing up. Content version 6.
+- Administrative material is taught, not just cited: licensing requirements, tests, options, renewal, loss of privileges, registration and financial responsibility each now carry a lesson with its printed page.
+- Tests updated: `tests/outline.test.mjs` now asserts that every printed subsection carries a lesson, that only *About this Manual* stays reference-only, and that each chapter has at least one lesson.
+- Test result: PASS — 156 cited concepts, 430 distinct prompts; 45 unit tests; validator and typecheck clean.
+- CI status: pending until the integration branch is pushed.
+- Notes: `vehicle-registration-and-titles` lost its reference-only flag because the registration lesson now covers it. Fees, paperwork and office logistics remain reference material in the manual rather than quiz content.

@@ -1277,5 +1277,247 @@
         "On a freeway, move completely onto the right shoulder, even if you're in the carpool/HOV lane."
       ]
     }
+  ],
+  "new-resident-90-days": [
+    {
+      "page": 5,
+      "section": "Licensing Requirements",
+      "excerpts": [
+        "If you have a valid out of state non-commercial license, you are required to apply for a South Dakota driver license within 90 days of establishing residency in South Dakota. If you are a CDL holder, you must apply for a South Dakota license within 30 days of establishing residency in South Dakota."
+      ]
+    }
+  ],
+  "child-support-license-bar": [
+    {
+      "page": 7,
+      "section": "Who Can't Get a South Dakota Driver License?",
+      "excerpts": [
+        "Persons who have accumulated child support arrearages of $1,000 or more. (These people may be eligible for one 6-month temporary license.)"
+      ]
+    }
+  ],
+  "cheating-retest-wait": [
+    {
+      "page": 10,
+      "section": "Examination Procedures",
+      "excerpts": [
+        "If someone is caught cheating you will not be allowed to re-test the following day, you will be required to wait a minimum of two weeks before being allowed to test again."
+      ]
+    },
+    {
+      "page": 10,
+      "section": "Unsuccessful Examinations",
+      "excerpts": [
+        "If you fail any of the tests, you may not re-test before the next working day.",
+        "You are allowed 3 opportunities to test for each fee paid within a 6-month period."
+      ]
+    }
+  ],
+  "skill-test-vehicle": [
+    {
+      "page": 10,
+      "section": "Cooperation with Examiner",
+      "excerpts": [
+        "License applicants must furnish their own safe vehicle for the on-the-road skill test.",
+        "Pets or passengers will not be allowed in the vehicle during the on-the-road skill test."
+      ]
+    }
+  ],
+  "donor-sixty-lives": [
+    {
+      "page": 11,
+      "section": "Organ and Tissue Donation",
+      "excerpts": [
+        "One organ and tissue donor can save or improve the lives of up to 60 people.",
+        "Donors are treated with great care and dignity.",
+        "The donation process does not prevent an open casket funeral."
+      ]
+    }
+  ],
+  "renewal-five-year-term": [
+    {
+      "page": 12,
+      "section": "Driver License Renewal",
+      "excerpts": [
+        "Your driver license is valid for 5 years and will expire on your birthday or 30 days after your birthday if you are turning 21.",
+        "You will be required to take a vision test when renewing. If the driver license you surrender is expired, a knowledge test will also be required."
+      ]
+    }
+  ],
+  "renewal-180-day-window": [
+    {
+      "page": 12,
+      "section": "Driver License Renewal",
+      "excerpts": [
+        "You may renew the license anytime up to 180 days before it expires (unless you will be turning 21).",
+        "Effective July 1, 2014, driver license renewals, duplicates and the upgrade of a restricted minor's permit may be done online."
+      ]
+    }
+  ],
+  "revocation-reinstatement-tests": [
+    {
+      "page": 12,
+      "section": "Revocation",
+      "excerpts": [
+        "Following a revocation, all applicable tests will be required in addition to the application fee and a $50-$225 reinstatement fee."
+      ]
+    },
+    {
+      "page": 12,
+      "section": "Reinstatement from a Suspension",
+      "excerpts": [
+        "Following suspension, no testing will be required unless the license has expired."
+      ]
+    }
+  ],
+  "minor-suspension-30-days": [
+    {
+      "page": 13,
+      "section": "Instruction and Restricted Minor's Permit",
+      "excerpts": [
+        "If the Department receives record of a conviction for a traffic violation or a violation of the Instruction Permit, Restricted Permit or Driver License for a minor under 16 years of age, the driving privileges shall be suspended for a period of thirty days or as otherwise required by law.",
+        "If convicted of a second traffic violation, a violation of a Restricted Permit, or a Felony/Class 1 Misdemeanor while driving on an Instruction or Restricted Minor's Permit, the suspension period will be 180 days or the driver's 16th birthday, whichever is longer."
+      ]
+    }
+  ],
+  "registration-90-days": [
+    {
+      "page": 13,
+      "section": "Vehicle Registration and Titles",
+      "excerpts": [
+        "All motor vehicles, motorcycles, and trailers owned by South Dakota residents and operated on public highways must be registered with the County Treasurer of the applicants' residence.",
+        "You have 90 days to register a vehicle brought in from another state.",
+        "The registration certificate must always be carried in the vehicle."
+      ]
+    }
+  ],
+  "sr22-penalty": [
+    {
+      "page": 14,
+      "section": "Penalty",
+      "excerpts": [
+        "A conviction for failure to maintain proof of financial responsibility is a Class 2 Misdemeanor (30 days imprisonment in a county jail, $100 fine or both), driver license suspension for a period of not less than 30 days or more than one year and filing proof of insurance (SR22) with the State of South Dakota for 3 years from the date of eligibility.",
+        "Failure to file proof will result in suspension of vehicle registration, license plates and driver license."
+      ]
+    }
+  ],
+  "hearing-loss-records": [
+    {
+      "page": 18,
+      "section": "Hearing",
+      "excerpts": [
+        "The sound of horns, sirens, or screeching tires can warn you of danger.",
+        "Drivers who know they are deaf or have hearing problems can adjust and be safe drivers.",
+        "Studies have shown that the driving records of hearing-impaired drivers are just as good as those drivers with good hearing."
+      ]
+    }
+  ],
+  "insulin-blackout-risk": [
+    {
+      "page": 22,
+      "section": "Health",
+      "excerpts": [
+        "Diabetics who take insulin should not drive when there is any chance of an insulin reaction, blackout, convulsion or shock.",
+        "So long as it is under medical control, epilepsy generally is not dangerous.",
+        "People with heart diseases, high blood pressure, circulation problems, or those in danger of a blackout, fainting, or a heart attack should not get behind the wheel."
+      ]
+    }
+  ],
+  "exhaust-gas-danger": [
+    {
+      "page": 24,
+      "section": "Exhaust system",
+      "excerpts": [
+        "Gases from a leaky exhaust can cause death inside of a vehicle in a very short time. Never run the motor in a closed garage.",
+        "Some exhaust leaks are easily heard but many are not.",
+        "If sitting in a vehicle with the motor running for a long period of time, open a window."
+      ]
+    }
+  ],
+  "mirror-12-degrees": [
+    {
+      "page": 25,
+      "section": "Adjusting Your Mirrors",
+      "excerpts": [
+        "To set the left side mirror, the driver must rest his or her head against the closed window and set the mirror to barely show the edge of the vehicle.",
+        "To set the right-side mirror, the driver should lean to the right so his or her head is directly below the rearview mirror or above the center console.",
+        "The driver will not see the left and right sides of the vehicle when glancing in the outside mirrors; however, this adjustment adds 12 to 16 degrees of additional viewing area to each side of the vehicle."
+      ]
+    }
+  ],
+  "under-five-restraint": [
+    {
+      "page": 27,
+      "section": "32-37-1. Use of system required - Violations as petty offense.",
+      "excerpts": [
+        "Any operator of any passenger vehicle transporting a child under five years of age on the streets and highways of this state shall properly secure the child in a child passenger restraint system according to its manufacturer's instructions.",
+        "The requirements of this section are met if the child is under five years of age and is at least forty pounds in weight by securing the child in a seatbelt."
+      ]
+    }
+  ],
+  "load-secure-standard": [
+    {
+      "page": 28,
+      "section": "Secure Your Load",
+      "excerpts": [
+        "A load must be securely fastened and is only considered secure when nothing can slide, shift, fall, or sift onto the roadway or become airborne.",
+        "Drivers who fail to properly secure their load may face a costly fine and jail time if they cause a crash.",
+        "Don't forget that animals should also be properly secured"
+      ]
+    }
+  ],
+  "combine-trips": [
+    {
+      "page": 28,
+      "section": "Trip Planning",
+      "excerpts": [
+        "Plan, and then combine your trips. Make a list of the things you need and the places you need to go.",
+        "Take public transportation when it is available.",
+        "Use carpools or share rides whenever possible.",
+        "Avoid driving during heavy traffic. It causes extra wear and tear on you and the vehicle.",
+        "Call ahead to make sure that they have what you need or that what you are picking up is ready."
+      ]
+    }
+  ],
+  "parking-brake-start": [
+    {
+      "page": 29,
+      "section": "Starting the Engine",
+      "excerpts": [
+        "Make sure the parking brake is on before you start the vehicle. If the vehicle has a manual transmission, it must not be in gear and in some vehicles the clutch must be depressed."
+      ]
+    }
+  ],
+  "spin-on-slippery": [
+    {
+      "page": 29,
+      "section": "Moving the Vehicle",
+      "excerpts": [
+        "Check ahead for a safe path and check for traffic to the sides and behind the vehicle. Signal and if safe, move your foot to the accelerator and press gently.",
+        "Trying to start too fast can cause the drive wheels to spin, particularly on slippery surfaces, and cause the vehicle to slide."
+      ]
+    }
+  ],
+  "steady-brake-check": [
+    {
+      "page": 29,
+      "section": "Stopping the Vehicle",
+      "excerpts": [
+        "Check your mirrors for traffic to the rear of the vehicle.",
+        "Move your foot from the accelerator to the brake pedal. Press with steady pressure until the vehicle comes to a stop.",
+        "When you brake quickly, you could skid and lose control of your vehicle.",
+        "Stopping suddenly is dangerous and usually points to a driver who was not paying attention."
+      ]
+    }
+  ],
+  "pre-entry-back-check": [
+    {
+      "page": 30,
+      "section": "Backing Up",
+      "excerpts": [
+        "The vehicle is much harder to steer while you are backing up. Steer slightly in the direction the rear of the vehicle should move.",
+        "Use your mirrors for backing up but keep in mind that these mirrors do not show the area immediately behind the vehicle."
+      ]
+    }
   ]
 }

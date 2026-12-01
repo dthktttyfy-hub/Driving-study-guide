@@ -70,14 +70,14 @@ test('every concept is filed under a named subsection of its own chapter', () =>
 
 test('each chapter keeps every printed subsection, covered or documented', () => {
   const covered = new Set(content.concepts.map(concept => concept.subsection))
-  const empty = outline.chapters.flatMap(chapter => chapter.subsections
+  const uncovered = outline.chapters.flatMap(chapter => chapter.subsections
     .filter(subsection => !covered.has(subsection.id) && !subsection.reference)
     .map(subsection => chapter.id + '/' + subsection.id))
-  // A subsection without a lesson stays visible in Learn as a manual page link. The
-  // v0.3.0 coverage inventory records each one, so the count only rises from here.
-  assert(covered.size >= 50, 'most printed subsections carry a lesson: ' + covered.size)
+  // Every printed subsection now teaches something, except the manual introduction.
+  assert.deepEqual(uncovered, [], 'every printed subsection has a lesson or is reference material')
+  const reference = outline.chapters.flatMap(chapter => chapter.subsections.filter(subsection => subsection.reference))
+  assert.deepEqual(reference.map(subsection => subsection.id), ['about-this-manual'], 'only the manual introduction stays reference-only')
   for (const chapter of outline.chapters) {
     assert(chapter.subsections.some(subsection => covered.has(subsection.id)), chapter.id + ' has at least one lesson')
   }
-  assert(empty.length < 12, 'gaps stay documented and few: ' + empty.join(', '))
 })
