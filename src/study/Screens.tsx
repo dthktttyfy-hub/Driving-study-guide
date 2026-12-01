@@ -39,6 +39,11 @@ export function Today({ progress, start, resume }: { progress: Progress; start: 
 
 export function Learn({ progress, start }: { progress: Progress; start: (run: StudyRun) => void }) {
   return <div className="stack"><header><p className="eyebrow">YOUR STUDY ROUTE</p><h1>Learn</h1><p className="muted">Explore the South Dakota manual one short lesson at a time.</p></header>
+    <a className="panel manual-entry" href="#learn/manual">
+      <span className="manual-entry-art" aria-hidden="true">PDF</span>
+      <span><strong>Read the full manual</strong><span className="source">{curriculum.source.title} · {curriculum.source.edition} · printed pages 2–68</span></span>
+      <span className="activity-open">Open</span>
+    </a>
     <div className="route">{curriculum.sections.map((section, index) => {
       const concepts = curriculum.concepts.filter(c => c.section === section.id)
       const correct = concepts.filter(c => studied(progress, c)).length
