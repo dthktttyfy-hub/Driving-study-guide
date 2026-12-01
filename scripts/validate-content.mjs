@@ -28,12 +28,14 @@ for (const [id, { page, alt, file = id, review, format }] of Object.entries(figu
   assert(typeof alt === 'string' && alt.trim(), id + ' figure description')
   assert.match(file, /^[a-z]+[a-z0-9-]*$/)
   assert(review === undefined || typeof review === 'boolean', id + ' figure timing')
-  const filename = file + '.png'
+  assert(format === undefined || format === 'jpeg', id + ' figure format')
+  const filename = file + (format === 'jpeg' ? '.jpg' : '.png')
   const image = readFileSync(new URL(filename, figureDirectory))
-  assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', id + ' figure PNG')
+  const magic = format === 'jpeg' ? 'ffd8ff' : '89504e470d0a1a0a'
+  assert.equal(image.subarray(0, magic.length / 2).toString('hex'), magic, id + ' figure image')
   figureFiles.add(filename)
 }
-assert.deepEqual(readdirSync(figureDirectory).filter(name => name.endsWith('.png')).sort(), [...figureFiles].sort(), 'Every bundled figure must have a source mapping')
+assert.deepEqual(readdirSync(figureDirectory).filter(name => /\.(png|jpg)$/.test(name)).sort(), [...figureFiles].sort(), 'Every bundled figure must have a source mapping')
 assert(readFileSync(new URL('driver-license-manual-2025-english.pdf', figureDirectory)).subarray(0, 5).toString() === '%PDF-', 'The pinned manual PDF must ship with the app')
 const prompts = new Set()
 for (const concept of concepts) {

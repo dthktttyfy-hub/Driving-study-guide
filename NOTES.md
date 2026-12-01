@@ -61,3 +61,12 @@ main
 - Test result: PASS (45 unit tests; lesson-groups, focus, alcohol-recall and session-tabs green; the full suite was run again after the merge).
 - CI status: pending until the integration branch is pushed.
 - Notes: a run saved before this change still resumes as one card followed by its single question (`runBlocks` treats a legacy item as its own block), so no learner is stranded by the upgrade.
+
+## Issue #72 — Add instructional illustrations to Learn and its knowledge checks
+
+- Branch: `issue-72-illustrations` (stacked on `issue-73-lesson-groups`)
+- Changes: nine new crops taken from images embedded in the pinned PDF — `seat-position`, `mirrors` (Enhanced Mirror Settings), `seat-belt`, `child-rear`, `steering`, `back-up`, `bicycle-gap`, `tailgater`, `work-zone`; each catalog entry records its printed page, crop box in PDF points, accessible description and JPEG format; `ManualFigure` selects `.jpg` for JPEG entries; the validator checks the right magic bytes for both formats; teaching cards now render their figure beside the teaching text (previously only the question did); `docs/curriculum.md` records the crop command and the offline behaviour.
+- Tests added: `tests/browser/illustrations.spec.ts` — the Yield teaching card shows its sign before any question, the seatbelt lesson shows and keeps its photo with the network disabled (iPhone profile), and a visual question shows its figure with the options and again in review.
+- Test result: PASS (45 unit tests; three illustration tests green on desktop Chromium and iPhone WebKit; validator green with 41 figures).
+- CI status: pending until the integration branch is pushed.
+- Notes: photographs are JPEG (225 KB for nine crops) because PNG re-encodings ran 7× larger. The catalog now covers 41 concepts; the remaining concepts are either non-visual (paperwork, impairment) or record a documented reason in the coverage inventory (#81). Every figure is a crop of the pinned edition, shown at its printed page.
