@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "source": {
     "title": "South Dakota Driver’s License Manual",
     "filename": "driver-license-manual-2025-english.pdf",
@@ -10,99 +10,110 @@
   "sections": [
     {
       "id": "license",
-      "title": "The driver’s license",
+      "title": "The Driver’s License",
       "summary": "Permits and supervised driving",
       "pages": [
         5,
         17
-      ]
+      ],
+      "page": 5
     },
     {
       "id": "fitness",
-      "title": "Be in shape to drive",
+      "title": "Be in Shape to Drive",
       "summary": "Attention, fatigue and impairment",
       "pages": [
         18,
         22
-      ]
+      ],
+      "page": 18
     },
     {
       "id": "before",
-      "title": "Before you drive",
+      "title": "Before You Drive",
       "summary": "Vehicle checks and restraints",
       "pages": [
         23,
         28
-      ]
+      ],
+      "page": 23
     },
     {
       "id": "basic",
-      "title": "Basic driving",
+      "title": "Basic Driving",
       "summary": "Starting, steering and backing",
       "pages": [
         29,
         30
-      ]
+      ],
+      "page": 29
     },
     {
       "id": "rules",
-      "title": "Rules of the road",
+      "title": "Rules of the Road",
       "summary": "Signs, signals and right-of-way",
       "pages": [
         31,
         37
-      ]
+      ],
+      "page": 31
     },
     {
       "id": "general",
-      "title": "General driving",
+      "title": "General Driving",
       "summary": "Turns, merges and intersections",
       "pages": [
         38,
         47
-      ]
+      ],
+      "page": 38
     },
     {
       "id": "safe",
-      "title": "Safe driving tips",
+      "title": "Safe Driving Tips",
       "summary": "Visibility, speed and space",
       "pages": [
         48,
         56
-      ]
+      ],
+      "page": 48
     },
     {
       "id": "emergencies",
-      "title": "Emergencies and avoiding crashes",
+      "title": "Emergency Situations and Avoiding Crashes",
       "summary": "Recover control and respond to a breakdown",
       "pages": [
         57,
         60
-      ]
+      ],
+      "page": 57
     },
     {
       "id": "sharing",
-      "title": "Sharing the road",
+      "title": "Sharing the Road",
       "summary": "People, large vehicles and emergencies",
       "pages": [
         61,
         65
-      ]
+      ],
+      "page": 61
     },
     {
       "id": "special",
-      "title": "Special driving situations",
+      "title": "Special Driving Situations",
       "summary": "Night, work zones, winter and rural roads",
       "pages": [
         66,
         67
-      ]
+      ],
+      "page": 66
     }
   ],
   "concepts": [
     {
       "id": "permit-age",
       "section": "license",
+      "subsection": "types-of-drivers-licenses-and-drivers-permits",
       "revision": 1,
       "pages": "8",
       "title": "First instruction permit",
@@ -127,6 +138,7 @@
     {
       "id": "permit-adult",
       "section": "license",
+      "subsection": "types-of-drivers-licenses-and-drivers-permits",
       "revision": 1,
       "pages": "8",
       "title": "Supervised driving",
@@ -151,6 +163,7 @@
     {
       "id": "permit-hours",
       "section": "license",
+      "subsection": "types-of-drivers-licenses-and-drivers-permits",
       "revision": 1,
       "pages": "8",
       "title": "Supervised hours",
@@ -175,6 +188,7 @@
     {
       "id": "permit-phone",
       "section": "license",
+      "subsection": "types-of-drivers-licenses-and-drivers-permits",
       "revision": 1,
       "pages": "8",
       "title": "Permit device restriction",
@@ -199,6 +213,7 @@
     {
       "id": "permit-wait",
       "section": "license",
+      "subsection": "types-of-drivers-licenses-and-drivers-permits",
       "revision": 1,
       "pages": "8",
       "title": "Holding period",
@@ -223,6 +238,7 @@
     {
       "id": "restricted-passengers",
       "section": "license",
+      "subsection": "types-of-drivers-licenses-and-drivers-permits",
       "revision": 1,
       "pages": "8",
       "title": "Initial passenger limits",
@@ -247,6 +263,7 @@
     {
       "id": "license-in-car",
       "section": "license",
+      "subsection": "licensing-requirements",
       "revision": 1,
       "pages": "5",
       "title": "Carry the license",
@@ -271,6 +288,7 @@
     {
       "id": "fatigue",
       "section": "fitness",
+      "subsection": "fatigue",
       "revision": 1,
       "pages": "18-19",
       "title": "Drive rested",
@@ -295,6 +313,7 @@
     {
       "id": "distraction",
       "section": "fitness",
+      "subsection": "driver-distractions",
       "revision": 1,
       "pages": "19",
       "title": "Put distractions away",
@@ -319,6 +338,7 @@
     {
       "id": "aggression",
       "section": "fitness",
+      "subsection": "aggressive-driving",
       "revision": 1,
       "pages": "19,52",
       "title": "De-escalate",
@@ -343,6 +363,7 @@
     {
       "id": "alcohol",
       "section": "fitness",
+      "subsection": "alcohol-other-drugs-and-driving",
       "revision": 1,
       "pages": "20",
       "title": "Alcohol and judgment",
@@ -367,6 +388,7 @@
     {
       "id": "zero-tolerance",
       "section": "fitness",
+      "subsection": "alcohol-other-drugs-and-driving",
       "revision": 1,
       "pages": "20-21",
       "title": "Under-21 zero tolerance",
@@ -391,6 +413,7 @@
     {
       "id": "medications",
       "section": "fitness",
+      "subsection": "other-impairing-drugs-and-driving",
       "revision": 1,
       "pages": "21",
       "title": "Check medicine labels",
@@ -415,6 +438,7 @@
     {
       "id": "vision",
       "section": "fitness",
+      "subsection": "vision",
       "revision": 1,
       "pages": "18",
       "title": "Vision and driving",
@@ -439,6 +463,7 @@
     {
       "id": "tire-tread",
       "section": "before",
+      "subsection": "inspecting-your-vehicle",
       "revision": 1,
       "pages": "23-24",
       "title": "Check tire tread",
@@ -463,6 +488,7 @@
     {
       "id": "windows",
       "section": "before",
+      "subsection": "inspecting-your-vehicle",
       "revision": 1,
       "pages": "24",
       "title": "Clear your view",
@@ -487,6 +513,7 @@
     {
       "id": "seat-position",
       "section": "before",
+      "subsection": "adjusting-your-seat",
       "revision": 1,
       "pages": "25",
       "title": "Sit for control",
@@ -511,6 +538,7 @@
     {
       "id": "mirrors",
       "section": "before",
+      "subsection": "adjusting-your-mirrors",
       "revision": 1,
       "pages": "25",
       "title": "Adjust mirrors first",
@@ -535,6 +563,7 @@
     {
       "id": "seat-belt",
       "section": "before",
+      "subsection": "using-seatbelts",
       "revision": 1,
       "pages": "25",
       "title": "Wear the belt correctly",
@@ -559,6 +588,7 @@
     {
       "id": "airbag",
       "section": "before",
+      "subsection": "air-bags",
       "revision": 1,
       "pages": "26",
       "title": "Air bags and belts",
@@ -583,6 +613,7 @@
     {
       "id": "rear-facing",
       "section": "before",
+      "subsection": "child-passenger-safety-laws",
       "revision": 1,
       "pages": "26",
       "title": "Protect rear-facing passengers",
@@ -607,6 +638,7 @@
     {
       "id": "secure-load",
       "section": "before",
+      "subsection": "secure-your-load",
       "revision": 1,
       "pages": "28",
       "title": "Secure cargo",
@@ -631,6 +663,7 @@
     {
       "id": "start",
       "section": "basic",
+      "subsection": "starting-the-engine",
       "revision": 1,
       "pages": "29",
       "title": "Start in the right gear",
@@ -655,6 +688,7 @@
     {
       "id": "acceleration",
       "section": "basic",
+      "subsection": "moving-the-vehicle",
       "revision": 1,
       "pages": "29",
       "title": "Accelerate smoothly",
@@ -679,6 +713,7 @@
     {
       "id": "stopping",
       "section": "basic",
+      "subsection": "stopping-the-vehicle",
       "revision": 1,
       "pages": "29",
       "title": "Brake smoothly",
@@ -703,6 +738,7 @@
     {
       "id": "steering",
       "section": "basic",
+      "subsection": "steering",
       "revision": 1,
       "pages": "29",
       "title": "Steady hand position",
@@ -727,6 +763,7 @@
     {
       "id": "speed-control",
       "section": "basic",
+      "subsection": "controlling-speed",
       "revision": 1,
       "pages": "29,35",
       "title": "Control speed by conditions",
@@ -751,6 +788,7 @@
     {
       "id": "back-up",
       "section": "basic",
+      "subsection": "backing-up",
       "revision": 1,
       "pages": "30",
       "title": "Look and back slowly",
@@ -775,6 +813,7 @@
     {
       "id": "stop-sign",
       "section": "rules",
+      "subsection": "traffic-signs",
       "revision": 1,
       "pages": "35",
       "title": "STOP",
@@ -799,6 +838,7 @@
     {
       "id": "yield-sign",
       "section": "rules",
+      "subsection": "traffic-signs",
       "revision": 1,
       "pages": "35",
       "title": "YIELD",
@@ -823,6 +863,7 @@
     {
       "id": "warn-sign",
       "section": "rules",
+      "subsection": "traffic-signs",
       "revision": 1,
       "pages": "33",
       "title": "Cross road ahead",
@@ -847,6 +888,7 @@
     {
       "id": "rr-sign",
       "section": "rules",
+      "subsection": "traffic-signs",
       "revision": 1,
       "pages": "33",
       "title": "Railroad warning",
@@ -871,6 +913,7 @@
     {
       "id": "flash-red",
       "section": "rules",
+      "subsection": "traffic-signals",
       "revision": 1,
       "pages": "32",
       "title": "Flashing red",
@@ -895,6 +938,7 @@
     {
       "id": "flash-yellow",
       "section": "rules",
+      "subsection": "traffic-signals",
       "revision": 1,
       "pages": "32",
       "title": "Flashing yellow",
@@ -919,6 +963,7 @@
     {
       "id": "red-turn",
       "section": "rules",
+      "subsection": "traffic-signals",
       "revision": 1,
       "pages": "32",
       "title": "Right on red",
@@ -943,6 +988,7 @@
     {
       "id": "yellow-turn",
       "section": "rules",
+      "subsection": "traffic-signals",
       "revision": 1,
       "pages": "32",
       "title": "Flashing yellow arrow",
@@ -967,6 +1013,7 @@
     {
       "id": "equal-arrival",
       "section": "rules",
+      "subsection": "yielding-right-of-way",
       "revision": 1,
       "pages": "31",
       "title": "At the same time",
@@ -991,6 +1038,7 @@
     {
       "id": "center-lines",
       "section": "rules",
+      "subsection": "pavement-markings",
       "revision": 1,
       "pages": "36",
       "title": "Yellow center lines",
@@ -1015,6 +1063,7 @@
     {
       "id": "center-turn",
       "section": "rules",
+      "subsection": "other-lane-controls",
       "revision": 2,
       "pages": "37",
       "title": "Shared center lane",
@@ -1039,6 +1088,7 @@
     {
       "id": "right-turn",
       "section": "general",
+      "subsection": "turning-and-turnabouts",
       "revision": 1,
       "pages": "38",
       "title": "Turn from the proper lane",
@@ -1063,6 +1113,7 @@
     {
       "id": "turn-left",
       "section": "general",
+      "subsection": "turning-and-turnabouts",
       "revision": 1,
       "pages": "32,38",
       "title": "Yield on left turns",
@@ -1087,6 +1138,7 @@
     {
       "id": "roundabout",
       "section": "general",
+      "subsection": "intersections",
       "revision": 1,
       "pages": "39-40",
       "title": "Roundabout entries",
@@ -1111,6 +1163,7 @@
     {
       "id": "school-bus",
       "section": "general",
+      "subsection": "rules-for-school-buses",
       "revision": 1,
       "pages": "43",
       "title": "Stopped school bus",
@@ -1135,6 +1188,7 @@
     {
       "id": "parking-hill",
       "section": "general",
+      "subsection": "parking",
       "revision": 1,
       "pages": "43",
       "title": "Uphill with a curb",
@@ -1159,6 +1213,7 @@
     {
       "id": "lane-change",
       "section": "general",
+      "subsection": "changing-lanes",
       "revision": 1,
       "pages": "45,49",
       "title": "Check the blind spot",
@@ -1183,6 +1238,7 @@
     {
       "id": "ramp",
       "section": "general",
+      "subsection": "adjusting-to-traffic-and-interstate-driving",
       "revision": 1,
       "pages": "45",
       "title": "Merge into traffic",
@@ -1207,6 +1263,7 @@
     {
       "id": "missed-exit",
       "section": "general",
+      "subsection": "adjusting-to-traffic-and-interstate-driving",
       "revision": 1,
       "pages": "42",
       "title": "Missed exit",
@@ -1231,6 +1288,7 @@
     {
       "id": "pass-return",
       "section": "general",
+      "subsection": "adjusting-to-traffic-and-interstate-driving",
       "revision": 1,
       "pages": "46",
       "title": "Return after passing",
@@ -1255,6 +1313,7 @@
     {
       "id": "following",
       "section": "safe",
+      "subsection": "cushion-of-space-space-management",
       "revision": 1,
       "pages": "51",
       "title": "Four-second following distance",
@@ -1279,6 +1338,7 @@
     {
       "id": "slick-space",
       "section": "safe",
+      "subsection": "cushion-of-space-space-management",
       "revision": 1,
       "pages": "51",
       "title": "Extra space when slick",
@@ -1303,6 +1363,7 @@
     {
       "id": "scan",
       "section": "safe",
+      "subsection": "visual-search",
       "revision": 1,
       "pages": "48",
       "title": "Look well ahead",
@@ -1327,6 +1388,7 @@
     {
       "id": "hydroplaning",
       "section": "safe",
+      "subsection": "speed-management",
       "revision": 1,
       "pages": "50",
       "title": "Standing water",
@@ -1351,6 +1413,7 @@
     {
       "id": "reaction-stop",
       "section": "safe",
+      "subsection": "stopping-distance",
       "revision": 1,
       "pages": "50-51",
       "title": "Stopping distance",
@@ -1375,6 +1438,7 @@
     {
       "id": "tailgater",
       "section": "safe",
+      "subsection": "cushion-of-space-space-management",
       "revision": 1,
       "pages": "51-52",
       "title": "Manage a tailgater",
@@ -1399,6 +1463,7 @@
     {
       "id": "signal-distance",
       "section": "safe",
+      "subsection": "communicating",
       "revision": 1,
       "pages": "56",
       "title": "Signal before turning",
@@ -1423,6 +1488,7 @@
     {
       "id": "blind-space",
       "section": "safe",
+      "subsection": "cushion-of-space-space-management",
       "revision": 1,
       "pages": "52",
       "title": "Avoid lingering in blind spots",
@@ -1447,6 +1513,7 @@
     {
       "id": "abs",
       "section": "emergencies",
+      "subsection": "emergencies-and-avoiding-crashes",
       "revision": 1,
       "pages": "57",
       "title": "Brake with ABS",
@@ -1471,6 +1538,7 @@
     {
       "id": "skid",
       "section": "emergencies",
+      "subsection": "emergencies-and-avoiding-crashes",
       "revision": 1,
       "pages": "57",
       "title": "Recover traction",
@@ -1495,6 +1563,7 @@
     {
       "id": "shoulder-drop",
       "section": "emergencies",
+      "subsection": "emergencies-and-avoiding-crashes",
       "revision": 1,
       "pages": "57",
       "title": "Wheels off the pavement",
@@ -1519,6 +1588,7 @@
     {
       "id": "tire-blowout",
       "section": "emergencies",
+      "subsection": "vehicle-malfunctions",
       "revision": 1,
       "pages": "58",
       "title": "Tire blowout",
@@ -1543,6 +1613,7 @@
     {
       "id": "breakdown",
       "section": "emergencies",
+      "subsection": "vehicle-malfunctions",
       "revision": 1,
       "pages": "58",
       "title": "Make a breakdown visible",
@@ -1567,6 +1638,7 @@
     {
       "id": "headlight-failure",
       "section": "emergencies",
+      "subsection": "vehicle-malfunctions",
       "revision": 1,
       "pages": "58",
       "title": "Headlights go out",
@@ -1591,6 +1663,7 @@
     {
       "id": "crash-injury",
       "section": "emergencies",
+      "subsection": "crashes",
       "revision": 1,
       "pages": "59",
       "title": "Injury at a crash",
@@ -1615,6 +1688,7 @@
     {
       "id": "crosswalk",
       "section": "sharing",
+      "subsection": "pedestrians",
       "revision": 1,
       "pages": "31,61",
       "title": "People crossing",
@@ -1639,6 +1713,7 @@
     {
       "id": "bicycle",
       "section": "sharing",
+      "subsection": "bicyclists",
       "revision": 1,
       "pages": "61-62",
       "title": "Give cyclists room",
@@ -1663,6 +1738,7 @@
     {
       "id": "motorcycle",
       "section": "sharing",
+      "subsection": "motorcyclists",
       "revision": 1,
       "pages": "62",
       "title": "Motorcycle lane space",
@@ -1687,6 +1763,7 @@
     {
       "id": "truck-blind",
       "section": "sharing",
+      "subsection": "large-trucks-and-buses",
       "revision": 1,
       "pages": "63",
       "title": "Truck blind areas",
@@ -1711,6 +1788,7 @@
     {
       "id": "truck-turn",
       "section": "sharing",
+      "subsection": "large-trucks-and-buses",
       "revision": 1,
       "pages": "63",
       "title": "Give trucks turning space",
@@ -1735,6 +1813,7 @@
     {
       "id": "emergency-moving",
       "section": "sharing",
+      "subsection": "emergency-vehicles",
       "revision": 1,
       "pages": "64",
       "title": "Moving emergency vehicle",
@@ -1759,6 +1838,7 @@
     {
       "id": "emergency-red",
       "section": "sharing",
+      "subsection": "emergency-vehicles",
       "revision": 1,
       "pages": "2",
       "title": "Stopped emergency vehicle with red lights",
@@ -1783,6 +1863,7 @@
     {
       "id": "warning-amber",
       "section": "sharing",
+      "subsection": "emergency-vehicles",
       "revision": 1,
       "pages": "2",
       "title": "Stopped vehicle with yellow, amber, or blue lights",
@@ -1807,6 +1888,7 @@
     {
       "id": "slow-triangle",
       "section": "sharing",
+      "subsection": "slow-moving-vehicles",
       "revision": 1,
       "pages": "65",
       "title": "Slow-moving vehicle emblem",
@@ -1831,6 +1913,7 @@
     {
       "id": "night-beams",
       "section": "special",
+      "subsection": "night-driving",
       "revision": 1,
       "pages": "66",
       "title": "Dim high beams",
@@ -1855,6 +1938,7 @@
     {
       "id": "fog",
       "section": "special",
+      "subsection": "night-driving",
       "revision": 1,
       "pages": "66",
       "title": "Low beams in poor visibility",
@@ -1879,6 +1963,7 @@
     {
       "id": "work-zone",
       "section": "special",
+      "subsection": "work-zones",
       "revision": 1,
       "pages": "66",
       "title": "Give work zones room",
@@ -1903,6 +1988,7 @@
     {
       "id": "winter-cruise",
       "section": "special",
+      "subsection": "winter-driving-safety-tips",
       "revision": 1,
       "pages": "67",
       "title": "Slippery road control",
@@ -1927,6 +2013,7 @@
     {
       "id": "snowplow",
       "section": "special",
+      "subsection": "winter-driving-safety-tips",
       "revision": 1,
       "pages": "67",
       "title": "Snowplow space",
@@ -1951,6 +2038,7 @@
     {
       "id": "rural-gravel",
       "section": "special",
+      "subsection": "rural-road-driving",
       "revision": 1,
       "pages": "67",
       "title": "Adapt to gravel",
@@ -1975,6 +2063,7 @@
     {
       "id": "rural-visibility",
       "section": "special",
+      "subsection": "rural-road-driving",
       "revision": 1,
       "pages": "67",
       "title": "Restricted sight lines",
@@ -1999,6 +2088,7 @@
     {
       "id": "financial-proof",
       "section": "license",
+      "subsection": "financial-responsibility",
       "revision": 1,
       "pages": "13-14",
       "title": "Carry proof of financial responsibility",
@@ -2015,6 +2105,7 @@
     {
       "id": "strong-emotions",
       "section": "fitness",
+      "subsection": "emotions",
       "revision": 1,
       "pages": "22",
       "title": "Drive with a clear head",
@@ -2031,6 +2122,7 @@
     {
       "id": "tire-pressure",
       "section": "before",
+      "subsection": "inspecting-your-vehicle",
       "revision": 1,
       "pages": "24",
       "title": "Use the recommended tire pressure",
@@ -2047,6 +2139,7 @@
     {
       "id": "wiper-care",
       "section": "before",
+      "subsection": "inspecting-your-vehicle",
       "revision": 1,
       "pages": "24",
       "title": "Maintain windshield wipers",
@@ -2063,6 +2156,7 @@
     {
       "id": "child-rear",
       "section": "before",
+      "subsection": "child-passenger-safety-laws",
       "revision": 1,
       "pages": "26-27",
       "title": "Restrain children in the rear seat",
@@ -2079,6 +2173,7 @@
     {
       "id": "route-planning",
       "section": "before",
+      "subsection": "trip-planning",
       "revision": 1,
       "pages": "28",
       "title": "Plan and combine trips",
@@ -2095,6 +2190,7 @@
     {
       "id": "wheel-position",
       "section": "basic",
+      "subsection": "steering",
       "revision": 1,
       "pages": "29",
       "title": "Keep hands at 3 and 9",
@@ -2111,6 +2207,7 @@
     {
       "id": "private-drive",
       "section": "rules",
+      "subsection": "yielding-right-of-way",
       "revision": 1,
       "pages": "31",
       "title": "Enter a public road safely",
@@ -2127,6 +2224,7 @@
     {
       "id": "procession",
       "section": "rules",
+      "subsection": "yielding-right-of-way",
       "revision": 1,
       "pages": "31",
       "title": "Give funeral processions space",
@@ -2143,6 +2241,7 @@
     {
       "id": "steady-yellow",
       "section": "rules",
+      "subsection": "traffic-signals",
       "revision": 1,
       "pages": "32",
       "title": "Steady yellow",
@@ -2159,6 +2258,7 @@
     {
       "id": "red-arrow",
       "section": "rules",
+      "subsection": "traffic-signals",
       "revision": 1,
       "pages": "32",
       "title": "Red arrow",
@@ -2175,6 +2275,7 @@
     {
       "id": "dark-signal",
       "section": "rules",
+      "subsection": "traffic-signals",
       "revision": 1,
       "pages": "32",
       "title": "Dark traffic signal",
@@ -2191,6 +2292,7 @@
     {
       "id": "railroad-gate",
       "section": "rules",
+      "subsection": "traffic-signs",
       "revision": 1,
       "pages": "34",
       "title": "Respect crossing gates",
@@ -2207,6 +2309,7 @@
     {
       "id": "one-way",
       "section": "rules",
+      "subsection": "traffic-signs",
       "revision": 1,
       "pages": "35",
       "title": "One-way signs",
@@ -2223,6 +2326,7 @@
     {
       "id": "white-lines",
       "section": "rules",
+      "subsection": "pavement-markings",
       "revision": 1,
       "pages": "36",
       "title": "White lane markings",
@@ -2239,6 +2343,7 @@
     {
       "id": "stop-line",
       "section": "rules",
+      "subsection": "other-lane-controls",
       "revision": 1,
       "pages": "37",
       "title": "Stop at the line",
@@ -2255,6 +2360,7 @@
     {
       "id": "downhill-parking",
       "section": "general",
+      "subsection": "parking",
       "revision": 1,
       "pages": "43",
       "title": "Downhill parking",
@@ -2271,6 +2377,7 @@
     {
       "id": "roundabout-exit",
       "section": "general",
+      "subsection": "intersections",
       "revision": 1,
       "pages": "40",
       "title": "Signal when exiting",
@@ -2287,6 +2394,7 @@
     {
       "id": "officer-stop",
       "section": "general",
+      "subsection": "what-a-driver-should-do-during-an-enforcement-stop",
       "revision": 1,
       "pages": "47,64-65",
       "title": "Respond to a traffic stop",
@@ -2303,6 +2411,7 @@
     {
       "id": "deer",
       "section": "safe",
+      "subsection": "visual-search",
       "revision": 1,
       "pages": "50",
       "title": "Watch for more deer",
@@ -2319,6 +2428,7 @@
     {
       "id": "hand-right",
       "section": "safe",
+      "subsection": "communicating",
       "revision": 1,
       "pages": "56",
       "title": "Hand signal for a right turn",
@@ -2335,6 +2445,7 @@
     {
       "id": "brake-warning",
       "section": "emergencies",
+      "subsection": "vehicle-malfunctions",
       "revision": 1,
       "pages": "58",
       "title": "Do not drive with a brake warning",
@@ -2351,6 +2462,7 @@
     {
       "id": "parked-crash",
       "section": "emergencies",
+      "subsection": "crashes",
       "revision": 1,
       "pages": "60",
       "title": "Contact the owner after a parking crash",
@@ -2367,6 +2479,7 @@
     {
       "id": "white-cane",
       "section": "sharing",
+      "subsection": "pedestrians",
       "revision": 1,
       "pages": "61",
       "title": "Stop for a white cane or guide dog",
@@ -2383,6 +2496,7 @@
     {
       "id": "bike-door",
       "section": "sharing",
+      "subsection": "bicyclists",
       "revision": 1,
       "pages": "62",
       "title": "Look before opening the door",
@@ -2399,6 +2513,7 @@
     {
       "id": "horses",
       "section": "sharing",
+      "subsection": "slow-moving-vehicles",
       "revision": 1,
       "pages": "65",
       "title": "Pass horses with care",
@@ -2415,6 +2530,7 @@
     {
       "id": "night-glare",
       "section": "special",
+      "subsection": "night-driving",
       "revision": 1,
       "pages": "66",
       "title": "Manage glare at night",
@@ -2431,6 +2547,7 @@
     {
       "id": "rural-bridge",
       "section": "special",
+      "subsection": "rural-road-driving",
       "revision": 1,
       "pages": "67",
       "title": "Take turns on narrow bridges",
@@ -2447,6 +2564,7 @@
     {
       "id": "head-restraint",
       "section": "before",
+      "subsection": "adjusting-your-seat",
       "revision": 1,
       "pages": "25",
       "title": "Adjust your head restraint",
@@ -2463,6 +2581,7 @@
     {
       "id": "green-arrow",
       "section": "rules",
+      "subsection": "traffic-signals",
       "revision": 1,
       "pages": "32",
       "title": "Follow a green arrow",
@@ -2479,6 +2598,7 @@
     {
       "id": "flagger",
       "section": "rules",
+      "subsection": "traffic-signs",
       "revision": 1,
       "pages": "34",
       "title": "Follow a work-zone flagger",
@@ -2495,6 +2615,7 @@
     {
       "id": "no-shoulder-pass",
       "section": "general",
+      "subsection": "adjusting-to-traffic-and-interstate-driving",
       "revision": 1,
       "pages": "46",
       "title": "Keep passing off the shoulder",
@@ -2511,6 +2632,7 @@
     {
       "id": "bicycle-gap",
       "section": "sharing",
+      "subsection": "bicyclists",
       "revision": 1,
       "pages": "46,62",
       "title": "Know the minimum bicycle gap",
@@ -2527,6 +2649,7 @@
     {
       "id": "motorcycle-signal",
       "section": "sharing",
+      "subsection": "motorcyclists",
       "revision": 1,
       "pages": "62",
       "title": "Wait for the motorcycle to turn",
@@ -2543,6 +2666,7 @@
     {
       "id": "divided-highway-begins",
       "section": "rules",
+      "subsection": "traffic-signs",
       "revision": 1,
       "pages": "33",
       "title": "Divided highway begins",
@@ -2559,6 +2683,7 @@
     {
       "id": "sharp-curve-sign",
       "section": "rules",
+      "subsection": "traffic-signs",
       "revision": 1,
       "pages": "33",
       "title": "Sharp curve warning",
@@ -2575,6 +2700,7 @@
     {
       "id": "regulatory-signs",
       "section": "rules",
+      "subsection": "traffic-signs",
       "revision": 1,
       "pages": "35",
       "title": "Recognize a regulatory sign",
@@ -2591,6 +2717,7 @@
     {
       "id": "midblock-pedestrian",
       "section": "sharing",
+      "subsection": "pedestrians",
       "revision": 1,
       "pages": "61",
       "title": "Someone crossing outside a crosswalk",

@@ -42,3 +42,12 @@ main
 - Test result: PASS.
 - CI status: pending until the integration branch is pushed.
 - Notes: pages 1 and 17 are image-only in the PDF. The in-app text is offline; the PDF is fetched on demand to keep the install small. Redistribution permission for the public release is still an open release-review item (see `docs/curriculum.md`).
+
+## Issue #77 — Organize Learn by the manual's chapters and named subsections
+
+- Branch: `issue-77-outline` (stacked on `issue-74-manual-pdf`)
+- Changes: `src/curriculum/outline.json` (all ten chapters and their 63 named subsections, transcribed from the contents on printed pp. 3–4, plus the Test Your Knowledge entry on p. 68); every concept now carries a `subsection` id; chapter titles and starting pages in `content.json` match the printed names; `src/curriculum/outline.ts` (outline helpers); `Learn` rebuilt as chapters → subsections with printed page and per-subsection progress and a Study button; chapter-level *Study chapter*; final *Test Your Knowledge* entry backed by `knowledge-check.json` (the manual's ten review questions and its printed answer key) and a new `#learn/knowledge-check` screen; lesson cards show chapter, subsection and progress; `#learn/manual/<page>` links from any subsection without a lesson.
+- Tests added: `tests/outline.test.mjs` (re-reads the table of contents from `manual-text.json` and compares it with `outline.json` chapter by chapter and subsection by subsection; every concept files under a real subsection of its own chapter), `tests/browser/outline.spec.ts` (ten chapters, finding Intersections/Changing Lanes/Pedestrians on an iPhone viewport with no horizontal overflow, chapter+subsection+progress on a lesson, save/resume, the p. 68 review).
+- Test result: PASS (41 unit tests, 8 browser tests in this batch, full suite green before the commit).
+- CI status: pending until the integration branch is pushed.
+- Notes: chapter titles now use the printed Title Case ("Be in Shape to Drive"), so the browser specs that looked for the old lower-case headings were updated. 54 of the 63 printed subsections carry a lesson at this point; the other nine stay visible in Learn with a *Read p. N* link and are the coverage inventory's opening gap list (#81), which #79 and #80 shrink.

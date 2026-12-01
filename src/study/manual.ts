@@ -21,6 +21,13 @@ export function clampPage(page: number, total: number): number {
   return Math.min(Math.max(Math.round(page), manualWindow.first), total)
 }
 
+/** The printed page requested by a reader link such as `#learn/manual/35`. */
+export function pageFromHash(hash: string): number | undefined {
+  const segment = hash.split('/')[2]
+  if (!segment || !/^\d+$/.test(segment)) return undefined
+  return Number(segment)
+}
+
 /** Printed page range covered by a chapter, from its table-of-contents pages. */
 export function chapterRange(sectionId: string, chapters: readonly Chapter[]): [number, number] {
   const chapter = chapters.find(candidate => candidate.id === sectionId)

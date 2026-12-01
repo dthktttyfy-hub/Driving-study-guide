@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { curriculum } from '../curriculum'
 import type { Progress } from '../state/model'
 import { canResume } from './session'
-import { chapterForPage, clampPage, manualWindow, type ManualText } from './manual'
+import { chapterForPage, clampPage, manualWindow, pageFromHash, type ManualText } from './manual'
 
 const chapters = curriculum.sections
 
@@ -14,8 +14,18 @@ const lastPage = manualWindow.last
 export function ManualReader({ progress, resume }: { progress: Progress; resume: () => void }) {
   const [text, setText] = useState<ManualText | null>(null)
   const [failed, setFailed] = useState(false)
-  const [page, setPage] = useState<number>(manualWindow.first)
+  const [page, setPage] = useState<number>(() => pageFromHash(location.hash) ?? manualWindow.first)
   const resumable = !!progress.run && canResume(progress.run)
+
+  useEffect(() => {
+    const openRequestedPage = () => {
+      const target = pageFromHash(location.hash)
+      if (target !== undefined) setPage(clampPage(target, manualWindow.last))
+    }
+    openRequestedPage()
+    window.addEventListener('hashchange', openRequestedPage)
+    return () => window.removeEventListener('hashchange', openRequestedPage)
+  }, [])
 
   useEffect(() => {
     let live = true

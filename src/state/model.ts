@@ -10,6 +10,8 @@ export type StudyRun = {
   id: string
   mode: Mode
   title: string
+  chapter?: string
+  subsection?: string
   items: Item[]
   cursor: number
   answers: (number | null)[]
