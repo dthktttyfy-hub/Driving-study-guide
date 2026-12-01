@@ -31,7 +31,8 @@ function mode(value: unknown): value is Mode {
 function item(value: unknown) {
   return object(value) && name(value.conceptId) && integer(value.revision, 1) &&
     (value.kind === 'practice' || value.kind === 'recall' || value.kind === 'variant') &&
-    (value.retry === undefined || typeof value.retry === 'boolean')
+    (value.retry === undefined || typeof value.retry === 'boolean') &&
+    (value.phase === undefined || value.phase === 'teach' || value.phase === 'check')
 }
 
 function form(value: unknown) { return value === 'A' || value === 'B' || value === 'C' }
@@ -56,7 +57,11 @@ function validRun(run: unknown): run is StudyRun {
   if (run.mode === 'exam') return form(run.form) && run.items.length === 25 &&
     new Set(run.items.map(item => item.conceptId)).size === run.items.length &&
     run.items.every(item => item.kind === 'variant' && item.retry === undefined)
-  return run.form === undefined && run.answers.slice(0, run.cursor).every(answer => answer !== null) &&
+  // A teaching card carries no answer, so only the checks before the cursor must be answered.
+  const teaching = (run.items as Item[]).map(entry => entry.phase === 'teach')
+  if (run.answers.some((answer, index) => teaching[index] && answer !== null)) return false
+  return run.form === undefined &&
+    run.answers.slice(0, run.cursor).every((answer, index) => teaching[index] || answer !== null) &&
     run.answers.slice(run.cursor + 1).every(answer => answer === null)
 }
 

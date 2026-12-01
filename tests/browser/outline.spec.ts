@@ -26,16 +26,17 @@ test('a subsection lesson shows its chapter, subsection and progress', async ({ 
   await subsection.getByRole('button', { name: 'Study', exact: true }).click()
 
   await expect(page.getByText('General Driving').first()).toBeVisible()
-  await expect(page.getByText('Changing Lanes · printed p. 45')).toBeVisible()
-  await expect(page.getByText('Concept 1 of 1')).toBeVisible()
+  await expect(page.getByText('General Driving · Changing Lanes')).toBeVisible()
+  await expect(page.getByText('Lesson 1 of 3')).toBeVisible()
+  await expect(page.getByText('Concept 1 of 3 · printed p. 45')).toBeVisible()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Check the blind spot')
 
   await page.getByRole('button', { name: 'Save and exit' }).click()
   await page.reload()
   await page.goto('/#today')
   await page.getByRole('button', { name: 'Resume activity' }).click()
-  await expect(page.getByText('Changing Lanes · printed p. 45')).toBeVisible()
-  await expect(page.getByText('General Driving').first()).toBeVisible()
+  await expect(page.getByText('General Driving · Changing Lanes')).toBeVisible()
+  await expect(page.getByText('Concept 1 of 3 · printed p. 45')).toBeVisible()
 })
 
 test('the manual review on page 68 is the final Learn entry and marks answers', async ({ page }) => {

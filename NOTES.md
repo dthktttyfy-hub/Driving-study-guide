@@ -108,3 +108,12 @@ main
 - Test result: PASS — 172 concepts, 478 prompts, 172 inventory objectives, 62 of 63 subsections with a lesson (the exception is About this Manual, reference-only with a destination), 0 missing; 51 unit tests.
 - CI status: pending until the integration branch is pushed.
 - Notes: the inventory is generated from the dataset rather than hand-written, so it cannot drift from the lessons; regenerating it is part of the release step after any content change. Redistribution permission for the bundled manual and crops stays open and is listed in the review document.
+
+## Integration verification (v0.3.0-integration)
+
+Merged the eight branches in stack order; all merges were clean. Two defects only appeared when everything ran together:
+
+1. **Backups rejected a paused grouped lesson** (`src/state/backup.ts`). `validRun` required every item before the cursor to have an answer, but a teaching card never has one, so a lesson paused mid-group failed the restore check. Teaching items are now validated as answer-free, and only checks must be answered before the cursor.
+2. **Offline repair stalled on the app shell** (`src/offline/worker.js`). The guard that stops an older worker from caching a newer shell required every precached `.js`/`.css` file to appear in `index.html`. The lazy `manual-text` chunk (#74) never does, so every repair after an eviction threw and the app reported an incomplete offline download forever. The guard now checks the direction that matters: every script and stylesheet the shell loads must exist in this release's precache. `OfflineStatus` also allows a longer verification and retries up to three times while online instead of leaving a repair stuck.
+
+Three browser assertions still expected the pre-#73 single-card lesson flow and were updated to the grouped flow (offline, outline ×2), and the cache-eviction readiness waits were raised to 20s because repairing 51 assets takes longer than the old defaults.
