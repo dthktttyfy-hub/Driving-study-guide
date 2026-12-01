@@ -247,5 +247,41 @@
       234,
       48
     ]
+  },
+  "work-zone-orange": {
+    "page": 34,
+    "alt": "Row of orange work-zone signs: Flagger Ahead, Workers Ahead, Road Construction 500 FT, One Lane Road 1000 FT and a Detour arrow.",
+    "file": "work-zone-signs",
+    "format": "jpeg",
+    "crop": [
+      41,
+      420,
+      539,
+      100
+    ]
+  },
+  "guide-signs": {
+    "page": 36,
+    "alt": "Green destination signs reading Spearfish 10 / Rapid City 59, 41st Street 1 Mile and Custer State Park 3 Miles.",
+    "file": "guide-signs",
+    "format": "jpeg",
+    "crop": [
+      74,
+      374,
+      465,
+      77
+    ]
+  },
+  "marking-purpose": {
+    "page": 36,
+    "alt": "Four road diagrams: a double yellow line with passing prohibited in both directions, a dashed yellow line with passing permitted on your side, a dashed yellow line with passing permitted for the other direction, and a one-way road with a dashed white line.",
+    "file": "marking-passing",
+    "format": "jpeg",
+    "crop": [
+      48,
+      545,
+      517,
+      100
+    ]
   }
 }

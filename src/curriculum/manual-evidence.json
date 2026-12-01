@@ -1086,5 +1086,196 @@
         "• When driving next to parked or stopped vehicles, pedestrians can walk out between these vehicles. Slow down and do not pass until you are sure there are no pedestrians crossing in front of it."
       ]
     }
+  ],
+  "yield-first-arrival": [
+    {
+      "page": 31,
+      "section": "Yielding Right-of-Way",
+      "excerpts": [
+        "no one should assume he or she automatically has the right-of-way",
+        "You should yield the right-of-way to:",
+        "The driver who is at or arrives before you at the intersection"
+      ]
+    }
+  ],
+  "pedestrian-hybrid-beacon": [
+    {
+      "page": 31,
+      "section": "Pedestrian Hybrid Beacon (PHB)",
+      "excerpts": [
+        "The beacon head consists of two red lenses above a single yellow lens.",
+        "The lenses remain \"dark\" until a pedestrian desiring to cross the street pushes the call button to activate the beacon.",
+        "The signal then initiates a yellow to red lighting sequence consisting of steady and flashing lights that direct motorists to slow and come to a stop.",
+        "Once the pedestrian has safely crossed, the hybrid beacon goes dark again."
+      ]
+    }
+  ],
+  "device-types": [
+    {
+      "page": 31,
+      "section": "Traffic Control Devices",
+      "excerpts": [
+        "Traffic control devices include traffic signals, signs, pavement markings, and directions provided by law enforcement, highway personnel, and school crossing guards."
+      ]
+    }
+  ],
+  "work-zone-orange": [
+    {
+      "page": 34,
+      "section": "Work Zone Signs",
+      "excerpts": [
+        "These are generally diamond or rectangular shaped and orange with black letters or symbols.",
+        "These construction, maintenance, or emergency operation signs alert of work zones ahead and warn that people are working on or near the roadway.",
+        "You may see a warning sign showing a symbol of a traffic signal. Stop at the white line, if present.",
+        "Fines for speeding in a work zone may be doubled."
+      ]
+    }
+  ],
+  "guide-signs": [
+    {
+      "page": 36,
+      "section": "Guide Signs",
+      "excerpts": [
+        "These signs are square or rectangular and are green, brown, or blue.",
+        "They give information on intersecting roads, help direct you to cities or towns, and show points of interest along the highway."
+      ]
+    },
+    {
+      "page": 36,
+      "section": "Service Signs",
+      "excerpts": [
+        "They show the location of various services such as rest areas, gas stations, campgrounds, or hospitals."
+      ]
+    }
+  ],
+  "marking-purpose": [
+    {
+      "page": 36,
+      "section": "Pavement Markings",
+      "excerpts": [
+        "Pavement markings are lines, arrows, words, or symbols painted on the roadway to give you directions or warnings.",
+        "They are used to divide lanes, tell you when you may pass other vehicles or change lanes, tell you which lanes to use for turns, define pedestrian walkways, and show where you must stop for signs or traffic signals."
+      ]
+    }
+  ],
+  "marking-turn-lanes": [
+    {
+      "page": 36,
+      "section": "Pavement Markings",
+      "excerpts": [
+        "They are used to divide lanes, tell you when you may pass other vehicles or change lanes, tell you which lanes to use for turns, define pedestrian walkways, and show where you must stop for signs or traffic signals."
+      ]
+    },
+    {
+      "page": 38,
+      "section": "Turning and Turnabouts",
+      "excerpts": [
+        "Identify and enter the lane from which you will turn.",
+        "Stay in that lane until the turn is completed."
+      ]
+    }
+  ],
+  "center-lane-paint": [
+    {
+      "page": 37,
+      "section": "Shared Center Lane",
+      "excerpts": [
+        "Shared center lanes are reserved for making left turns (or U-turns when they are permitted) by vehicles traveling in either direction.",
+        "These lanes are marked on each side by solid yellow and dashed yellow lines."
+      ]
+    }
+  ],
+  "center-lane-arrows": [
+    {
+      "page": 37,
+      "section": "Shared Center Lane",
+      "excerpts": [
+        "On the pavement, left-turn arrows for traffic in one direction alternate with left-turn arrows for traffic coming from the other direction."
+      ]
+    }
+  ],
+  "u-turn-limits": [
+    {
+      "page": 39,
+      "section": "U-Turns",
+      "excerpts": [
+        "A U-turn is a turn within the road, made in one smooth U-shaped motion, to end up traveling in the opposite direction.",
+        "At any intersection where a police officer is controlling traffic unless the officer instructs you to make a U-turn.",
+        "Upon a curve or upon the approach to or near the crest of a grade on any undivided highway where the vehicle cannot be seen by the driver of any other vehicle with 500 feet approaching from any direction."
+      ]
+    }
+  ],
+  "roundabout-emergency": [
+    {
+      "page": 40,
+      "section": "Emergency vehicles in a roundabout",
+      "excerpts": [
+        "Always yield to emergency vehicles",
+        "If you have not entered the roundabout, pull over and allow emergency vehicles to pass",
+        "If you have entered the roundabout, continue to your exit, then pull over and allow emergency vehicles to pass",
+        "Avoid stopping in the roundabout"
+      ]
+    }
+  ],
+  "ddi-crossing": [
+    {
+      "page": 42,
+      "section": "Navigating a Diverging Diamond Interchange (DDI)",
+      "excerpts": [
+        "Drivers follow the signs, signals, and pavement markings to cross through the intersection at the first set of traffic signals. Traffic appears as if on a one-way street.",
+        "All left turns onto the freeway are free flow, meaning vehicles do not stop to access the ramp.",
+        "Pedestrians travel on designated walkways and cross only at the crosswalks."
+      ]
+    }
+  ],
+  "school-bus-barrier": [
+    {
+      "page": 43,
+      "section": "Rules for School Buses",
+      "excerpts": [
+        "You must always stop for a school bus that has its red lights flashing or its stop arm extended at all times unless the roadway is separated by a physical barrier."
+      ]
+    }
+  ],
+  "rural-parking": [
+    {
+      "page": 43,
+      "section": "No-Parking Zones",
+      "excerpts": [
+        "If parked on a rural highway, there must be at least 15 feet of road width for other traffic to pass the vehicle. The vehicle must be visible for at least 500 feet in either direction. The parking lights and taillights must be on if it is dark outside."
+      ]
+    }
+  ],
+  "keep-pace": [
+    {
+      "page": 45,
+      "section": "Keep pace with traffic",
+      "excerpts": [
+        "Going much slower than other vehicles can be just as bad as speeding. It is dangerous and you can be ticketed for impeding traffic.",
+        "If vehicles are lined up behind you, pull over when safe to do so and let them pass."
+      ]
+    }
+  ],
+  "exit-ramp-slowdown": [
+    {
+      "page": 45,
+      "section": "Leaving traffic",
+      "excerpts": [
+        "Keep up with the speed of traffic if you are on the main road. If the road on which you are traveling has exit ramps, do not slow down until you move onto the exit ramp.",
+        "When you turn from a high speed, two-lane roadway, try not to slow down too early if you have traffic following you. Tap the brakes quickly but safely and reduce speed."
+      ]
+    }
+  ],
+  "enforcement-pull-off": [
+    {
+      "page": 46,
+      "section": "What a Driver Should Do During an Enforcement Stop",
+      "excerpts": [
+        "Acknowledge the officer's presence by turning on your right turn signal.",
+        "Move your vehicle to the right shoulder of the road. The officer will guide you using their patrol vehicle. Do not move onto the center median.",
+        "Do not stop in the center median of a freeway or on the opposite side of a two-lane roadway.",
+        "On a freeway, move completely onto the right shoulder, even if you're in the carpool/HOV lane."
+      ]
+    }
   ]
 }
