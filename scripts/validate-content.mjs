@@ -113,4 +113,52 @@ for (const [name, ids] of Object.entries(forms)) {
   assert.equal(covered.size, sections.length, name)
 }
 assert(prompts.size >= 150)
-console.log(`Validated ${concepts.length} cited concepts, ${prompts.size} distinct prompts, and ${Object.keys(forms).length} disjoint 25-item forms.`)
+
+// The coverage inventory is the reviewable map from printed subsection to lesson.
+const coverage = read('coverage.json')
+assert.equal(coverage.totals.concepts, concepts.length, 'coverage counts every concept')
+assert.equal(coverage.chapters.length, outline.chapters.length)
+const coveredObjectives = new Set()
+const objectiveIds = new Set()
+for (const chapter of coverage.chapters) {
+  const printed = outline.chapters.find(candidate => candidate.id === chapter.id)
+  assert(printed, chapter.id + ' is a printed chapter')
+  assert.equal(chapter.subsections.length, printed.subsections.length, chapter.id + ' coverage subsections')
+  chapter.subsections.forEach((subsection, index) => {
+    const expected = printed.subsections[index]
+    assert.equal(subsection.id, expected.id, chapter.id + ' subsection order')
+    assert.equal(subsection.title, expected.title, subsection.id + ' title')
+    assert.equal(subsection.page, expected.page, subsection.id + ' page')
+    assert(['covered', 'reference', 'partial', 'missing'].includes(subsection.status), subsection.id + ' status')
+    for (const objective of subsection.objectives) {
+      assert(!objectiveIds.has(objective.id), objective.id + ' objective id is unique')
+      objectiveIds.add(objective.id)
+      assert(['covered', 'reference', 'partial', 'missing'].includes(objective.status), objective.id + ' objective status')
+      assert(String(objective.page).trim(), objective.id + ' page')
+      assert(objective.title.trim(), objective.id + ' title')
+      if (objective.status === 'covered') {
+        assert(byId.has(objective.concept), objective.id + ' names a real concept')
+        assert(!coveredObjectives.has(objective.concept), objective.concept + ' is recorded once')
+        coveredObjectives.add(objective.concept)
+        assert(objective.instruction && objective.practice, objective.id + ' has instruction and practice')
+        assert.equal(objective.evidence >= 1, true, objective.id + ' cites manual evidence')
+        assert(objective.recall === true, objective.id + ' has a recall prompt')
+        if (objective.figure !== null) assert(figures[objective.figure], objective.id + ' figure')
+      } else {
+        assert(objective.rationale && objective.rationale.trim(), objective.id + ' documents why it is not covered')
+        assert(objective.concept === null, objective.id + ' has no concept')
+      }
+    }
+  })
+}
+assert.deepEqual([...coveredObjectives].sort(), [...byId.keys()].sort(), 'every concept appears once in the inventory')
+assert.equal(coverage.totals.subsectionsMissing, 0, 'no printed subsection is silently missing')
+assert.equal(coverage.totals.subsectionsWithLesson + coverage.totals.subsectionsReference, coverage.totals.subsectionsTotal)
+assert.equal(coverage.review.questions.length, reviews.length, 'every p. 68 review question is cross-checked')
+coverage.review.questions.forEach((entry, index) => {
+  assert.equal(entry.question, index + 1)
+  assert(byId.has(entry.concept), 'review question ' + entry.question + ' names a concept')
+  assert(coveredObjectives.has(entry.concept), 'review question ' + entry.question + ' is taught and practised')
+  assert(entry.instruction.includes('lesson') && entry.practice.includes('p. 68'))
+})
+console.log(`Validated ${concepts.length} cited concepts, ${prompts.size} distinct prompts, ${Object.keys(forms).length} disjoint 25-item forms, and ${coveredObjectives.size} inventory objectives.`)

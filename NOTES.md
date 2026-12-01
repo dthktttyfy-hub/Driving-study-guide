@@ -100,3 +100,11 @@ main
 - Test result: PASS — 172 cited concepts, 478 distinct prompts, 44 figures; 45 unit tests.
 - CI status: pending until the integration branch is pushed.
 - Notes: with this change every printed subsection except *About this Manual* carries a lesson; the coverage inventory (#81) records the per-objective status.
+
+## Issue #81 — Track manual coverage down to individual rules and verify the expanded curriculum
+
+- Branch: `issue-81-coverage` (stacked on `issue-80-expand-advanced`)
+- Changes: `src/curriculum/coverage.json` — one objective per distinct rule keyed by its stable concept ID, filed under its printed subsection with the printed page, instruction, practice item, recall prompt and figure; per-subsection status (`covered`, `reference`, `partial`, `missing`); the v0.2.0 baseline (117 concepts, 54 of 63 subsections) beside the v0.3.0 totals; and a cross-check of all ten manual review questions on p. 68. `docs/v0.3.0-coverage-review.md` publishes the baseline, the added coverage, the subsection-by-subsection map, the reference-only material with learner destinations, the outstanding gaps and a reviewer checklist. `scripts/validate-content.mjs` now fails the build when an objective names a missing concept, a concept is recorded twice, a printed subsection disappears, a non-covered objective lacks a rationale, or a p. 68 question maps to something that is not taught and practised. `tests/coverage.test.mjs` holds the same invariants in the test suite. `package.json` is now 0.3.0.
+- Test result: PASS — 172 concepts, 478 prompts, 172 inventory objectives, 62 of 63 subsections with a lesson (the exception is About this Manual, reference-only with a destination), 0 missing; 51 unit tests.
+- CI status: pending until the integration branch is pushed.
+- Notes: the inventory is generated from the dataset rather than hand-written, so it cannot drift from the lessons; regenerating it is part of the release step after any content change. Redistribution permission for the bundled manual and crops stays open and is listed in the review document.
