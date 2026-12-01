@@ -1,0 +1,2751 @@
+{
+ "milestone": "v0.3.0",
+ "source": {
+  "title": "South Dakota Driver’s License Manual",
+  "filename": "driver-license-manual-2025-english.pdf",
+  "edition": "Revised November 2024",
+  "sha256": "bd7897cddb86a4956d579c1c3b38664437a8fe3c126815496eae4ab6abc440ea",
+  "url": "https://www.sd.gov/sys_attachment.do?sys_id=d8e0b08e47bd0390a497127ba26d4348"
+ },
+ "baseline": {
+  "version": "0.2.0",
+  "concepts": 117,
+  "subsectionsWithLesson": 54,
+  "subsectionsTotal": 63,
+  "notes": "Baseline taken from the v0.2.0 dataset before the v0.3.0 expansion. The 117 concepts covered 54 of the 63 printed subsections; nine had no lesson."
+ },
+ "totals": {
+  "concepts": 172,
+  "subsectionsTotal": 63,
+  "subsectionsWithLesson": 62,
+  "subsectionsReference": 1,
+  "subsectionsMissing": 0,
+  "figures": 44
+ },
+ "chapters": [
+  {
+   "id": "license",
+   "title": "The Driver’s License",
+   "page": 5,
+   "subsections": [
+    {
+     "id": "about-this-manual",
+     "title": "About this Manual",
+     "page": 5,
+     "status": "reference",
+     "objectives": [
+      {
+       "id": "about-this-manual--purpose",
+       "title": "What the manual covers and who it is for",
+       "page": "5",
+       "status": "reference",
+       "concept": null,
+       "instruction": "manual page",
+       "practice": "none; read the manual page",
+       "rationale": "The introduction states the manual's purpose; it teaches no driving rule and asks no question."
+      }
+     ]
+    },
+    {
+     "id": "licensing-requirements",
+     "title": "Licensing Requirements",
+     "page": 5,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "license-in-car",
+       "title": "Carry the license",
+       "page": "5",
+       "status": "covered",
+       "concept": "license-in-car",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "new-resident-90-days",
+       "title": "New resident license deadlines",
+       "page": "5",
+       "status": "covered",
+       "concept": "new-resident-90-days",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "child-support-license-bar",
+       "title": "Child support arrearage bar",
+       "page": "7",
+       "status": "covered",
+       "concept": "child-support-license-bar",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "types-of-drivers-licenses-and-drivers-permits",
+     "title": "Types of Driver’s Licenses and Driver’s Permits",
+     "page": 8,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "permit-age",
+       "title": "First instruction permit",
+       "page": "8",
+       "status": "covered",
+       "concept": "permit-age",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "permit-adult",
+       "title": "Supervised driving",
+       "page": "8",
+       "status": "covered",
+       "concept": "permit-adult",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "permit-hours",
+       "title": "Supervised hours",
+       "page": "8",
+       "status": "covered",
+       "concept": "permit-hours",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "permit-phone",
+       "title": "Permit device restriction",
+       "page": "8",
+       "status": "covered",
+       "concept": "permit-phone",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "permit-wait",
+       "title": "Holding period",
+       "page": "8",
+       "status": "covered",
+       "concept": "permit-wait",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "restricted-passengers",
+       "title": "Initial passenger limits",
+       "page": "8",
+       "status": "covered",
+       "concept": "restricted-passengers",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "required-noncommercial-license-tests",
+     "title": "Required Noncommercial License Tests",
+     "page": 10,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "cheating-retest-wait",
+       "title": "Cheating on the knowledge test",
+       "page": "10",
+       "status": "covered",
+       "concept": "cheating-retest-wait",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 2,
+       "recall": true
+      },
+      {
+       "id": "skill-test-vehicle",
+       "title": "Drive test vehicle and riders",
+       "page": "10",
+       "status": "covered",
+       "concept": "skill-test-vehicle",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "license-options",
+     "title": "License Options",
+     "page": 11,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "donor-sixty-lives",
+       "title": "Organ donor designation",
+       "page": "11",
+       "status": "covered",
+       "concept": "donor-sixty-lives",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "driver-license-renewal",
+     "title": "Driver License Renewal",
+     "page": 12,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "renewal-five-year-term",
+       "title": "License term and renewal tests",
+       "page": "12",
+       "status": "covered",
+       "concept": "renewal-five-year-term",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "renewal-180-day-window",
+       "title": "Renewal window and online option",
+       "page": "12",
+       "status": "covered",
+       "concept": "renewal-180-day-window",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "loss-of-driving-privileges",
+     "title": "Loss of Driving Privileges",
+     "page": 12,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "revocation-reinstatement-tests",
+       "title": "Reinstatement after revocation or suspension",
+       "page": "12",
+       "status": "covered",
+       "concept": "revocation-reinstatement-tests",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 2,
+       "recall": true
+      },
+      {
+       "id": "minor-suspension-30-days",
+       "title": "Suspension for drivers under 16",
+       "page": "13",
+       "status": "covered",
+       "concept": "minor-suspension-30-days",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "vehicle-registration-and-titles",
+     "title": "Vehicle Registration and Titles",
+     "page": 13,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "registration-90-days",
+       "title": "Registering a vehicle",
+       "page": "13",
+       "status": "covered",
+       "concept": "registration-90-days",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "financial-responsibility",
+     "title": "Financial Responsibility",
+     "page": 13,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "financial-proof",
+       "title": "Carry proof of financial responsibility",
+       "page": "13-14",
+       "status": "covered",
+       "concept": "financial-proof",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "sr22-penalty",
+       "title": "Penalty for no proof of insurance",
+       "page": "14",
+       "status": "covered",
+       "concept": "sr22-penalty",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fitness",
+   "title": "Be in Shape to Drive",
+   "page": 18,
+   "subsections": [
+    {
+     "id": "vision",
+     "title": "Vision",
+     "page": 18,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "vision",
+       "title": "Vision and driving",
+       "page": "18",
+       "status": "covered",
+       "concept": "vision",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "hearing",
+     "title": "Hearing",
+     "page": 18,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "hearing-loss-records",
+       "title": "Hearing and safe driving",
+       "page": "18",
+       "status": "covered",
+       "concept": "hearing-loss-records",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "fatigue",
+     "title": "Fatigue",
+     "page": 18,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "fatigue",
+       "title": "Drive rested",
+       "page": "18-19",
+       "status": "covered",
+       "concept": "fatigue",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "driver-distractions",
+     "title": "Driver Distractions",
+     "page": 19,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "distraction",
+       "title": "Put distractions away",
+       "page": "19",
+       "status": "covered",
+       "concept": "distraction",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "aggressive-driving",
+     "title": "Aggressive Driving",
+     "page": 19,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "aggression",
+       "title": "De-escalate",
+       "page": "19,52",
+       "status": "covered",
+       "concept": "aggression",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "alcohol-other-drugs-and-driving",
+     "title": "Alcohol, Other Drugs, and Driving",
+     "page": 19,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "alcohol",
+       "title": "Alcohol and judgment",
+       "page": "20",
+       "status": "covered",
+       "concept": "alcohol",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "zero-tolerance",
+       "title": "Under-21 zero tolerance",
+       "page": "20-21",
+       "status": "covered",
+       "concept": "zero-tolerance",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "other-impairing-drugs-and-driving",
+     "title": "Other Impairing Drugs and Driving",
+     "page": 21,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "medications",
+       "title": "Check medicine labels",
+       "page": "21",
+       "status": "covered",
+       "concept": "medications",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "emotions",
+     "title": "Emotions",
+     "page": 22,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "strong-emotions",
+       "title": "Drive with a clear head",
+       "page": "22",
+       "status": "covered",
+       "concept": "strong-emotions",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "health",
+     "title": "Health",
+     "page": 22,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "insulin-blackout-risk",
+       "title": "Diabetes and insulin reactions",
+       "page": "22",
+       "status": "covered",
+       "concept": "insulin-blackout-risk",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "before",
+   "title": "Before You Drive",
+   "page": 23,
+   "subsections": [
+    {
+     "id": "inspecting-your-vehicle",
+     "title": "Inspecting Your Vehicle",
+     "page": 23,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "tire-tread",
+       "title": "Check tire tread",
+       "page": "23-24",
+       "status": "covered",
+       "concept": "tire-tread",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "tire-tread",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "windows",
+       "title": "Clear your view",
+       "page": "24",
+       "status": "covered",
+       "concept": "windows",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "tire-pressure",
+       "title": "Use the recommended tire pressure",
+       "page": "24",
+       "status": "covered",
+       "concept": "tire-pressure",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "wiper-care",
+       "title": "Maintain windshield wipers",
+       "page": "24",
+       "status": "covered",
+       "concept": "wiper-care",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "exhaust-gas-danger",
+       "title": "Leaky exhaust and carbon monoxide",
+       "page": "24",
+       "status": "covered",
+       "concept": "exhaust-gas-danger",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "adjusting-your-seat",
+     "title": "Adjusting Your Seat",
+     "page": 25,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "seat-position",
+       "title": "Sit for control",
+       "page": "25",
+       "status": "covered",
+       "concept": "seat-position",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "seat-position",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "head-restraint",
+       "title": "Adjust your head restraint",
+       "page": "25",
+       "status": "covered",
+       "concept": "head-restraint",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "adjusting-your-mirrors",
+     "title": "Adjusting Your Mirrors",
+     "page": 25,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "mirrors",
+       "title": "Adjust mirrors first",
+       "page": "25",
+       "status": "covered",
+       "concept": "mirrors",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "mirrors",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "mirror-12-degrees",
+       "title": "Setting outside mirrors wide",
+       "page": "25",
+       "status": "covered",
+       "concept": "mirror-12-degrees",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "using-seatbelts",
+     "title": "Using Seatbelts",
+     "page": 25,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "seat-belt",
+       "title": "Wear the belt correctly",
+       "page": "25",
+       "status": "covered",
+       "concept": "seat-belt",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "seat-belt",
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "air-bags",
+     "title": "Air Bags",
+     "page": 26,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "airbag",
+       "title": "Air bags and belts",
+       "page": "26",
+       "status": "covered",
+       "concept": "airbag",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "child-passenger-safety-laws",
+     "title": "Child Passenger Safety Laws",
+     "page": 26,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "rear-facing",
+       "title": "Protect rear-facing passengers",
+       "page": "26",
+       "status": "covered",
+       "concept": "rear-facing",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "child-rear",
+       "title": "Restrain children in the rear seat",
+       "page": "26-27",
+       "status": "covered",
+       "concept": "child-rear",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "child-rear",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "under-five-restraint",
+       "title": "Restraints for children under five",
+       "page": "27",
+       "status": "covered",
+       "concept": "under-five-restraint",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "secure-your-load",
+     "title": "Secure Your Load",
+     "page": 28,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "secure-load",
+       "title": "Secure cargo",
+       "page": "28",
+       "status": "covered",
+       "concept": "secure-load",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "load-secure-standard",
+       "title": "Penalty for an unsecured load",
+       "page": "28",
+       "status": "covered",
+       "concept": "load-secure-standard",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "trip-planning",
+     "title": "Trip Planning",
+     "page": 28,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "route-planning",
+       "title": "Plan and combine trips",
+       "page": "28",
+       "status": "covered",
+       "concept": "route-planning",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "combine-trips",
+       "title": "Cutting down on driving",
+       "page": "28",
+       "status": "covered",
+       "concept": "combine-trips",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "basic",
+   "title": "Basic Driving",
+   "page": 29,
+   "subsections": [
+    {
+     "id": "starting-the-engine",
+     "title": "Starting the Engine",
+     "page": 29,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "start",
+       "title": "Start in the right gear",
+       "page": "29",
+       "status": "covered",
+       "concept": "start",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "parking-brake-start",
+       "title": "Setting up before starting",
+       "page": "29",
+       "status": "covered",
+       "concept": "parking-brake-start",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "moving-the-vehicle",
+     "title": "Moving the Vehicle",
+     "page": 29,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "acceleration",
+       "title": "Accelerate smoothly",
+       "page": "29",
+       "status": "covered",
+       "concept": "acceleration",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "spin-on-slippery",
+       "title": "Moving off smoothly",
+       "page": "29",
+       "status": "covered",
+       "concept": "spin-on-slippery",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "stopping-the-vehicle",
+     "title": "Stopping the Vehicle",
+     "page": 29,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "stopping",
+       "title": "Brake smoothly",
+       "page": "29",
+       "status": "covered",
+       "concept": "stopping",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "steady-brake-check",
+       "title": "Checking before you stop",
+       "page": "29",
+       "status": "covered",
+       "concept": "steady-brake-check",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "steering",
+     "title": "Steering",
+     "page": 29,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "steering",
+       "title": "Steady hand position",
+       "page": "29",
+       "status": "covered",
+       "concept": "steering",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "steering",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "wheel-position",
+       "title": "Keep hands at 3 and 9",
+       "page": "29",
+       "status": "covered",
+       "concept": "wheel-position",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "controlling-speed",
+     "title": "Controlling Speed",
+     "page": 29,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "speed-control",
+       "title": "Control speed by conditions",
+       "page": "29,35",
+       "status": "covered",
+       "concept": "speed-control",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 2,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "backing-up",
+     "title": "Backing Up",
+     "page": 30,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "back-up",
+       "title": "Look and back slowly",
+       "page": "30",
+       "status": "covered",
+       "concept": "back-up",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "back-up",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "pre-entry-back-check",
+       "title": "Steering and mirrors in reverse",
+       "page": "30",
+       "status": "covered",
+       "concept": "pre-entry-back-check",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Rules of the Road",
+   "page": 31,
+   "subsections": [
+    {
+     "id": "yielding-right-of-way",
+     "title": "Yielding Right-of-Way",
+     "page": 31,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "equal-arrival",
+       "title": "At the same time",
+       "page": "31",
+       "status": "covered",
+       "concept": "equal-arrival",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "equal-arrival",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "private-drive",
+       "title": "Enter a public road safely",
+       "page": "31",
+       "status": "covered",
+       "concept": "private-drive",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "procession",
+       "title": "Give funeral processions space",
+       "page": "31",
+       "status": "covered",
+       "concept": "procession",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "yield-first-arrival",
+       "title": "Who arrived first",
+       "page": "31",
+       "status": "covered",
+       "concept": "yield-first-arrival",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "traffic-control-devices",
+     "title": "Traffic Control Devices",
+     "page": 31,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "pedestrian-hybrid-beacon",
+       "title": "Pedestrian hybrid beacon",
+       "page": "31",
+       "status": "covered",
+       "concept": "pedestrian-hybrid-beacon",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "device-types",
+       "title": "What counts as a device",
+       "page": "31",
+       "status": "covered",
+       "concept": "device-types",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "traffic-signals",
+     "title": "Traffic Signals",
+     "page": 32,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "flash-red",
+       "title": "Flashing red",
+       "page": "32",
+       "status": "covered",
+       "concept": "flash-red",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "flash-red",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "flash-yellow",
+       "title": "Flashing yellow",
+       "page": "32",
+       "status": "covered",
+       "concept": "flash-yellow",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "flash-yellow",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "red-turn",
+       "title": "Right on red",
+       "page": "32",
+       "status": "covered",
+       "concept": "red-turn",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "yellow-turn",
+       "title": "Flashing yellow arrow",
+       "page": "32",
+       "status": "covered",
+       "concept": "yellow-turn",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "yellow-turn",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "steady-yellow",
+       "title": "Steady yellow",
+       "page": "32",
+       "status": "covered",
+       "concept": "steady-yellow",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "steady-yellow",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "red-arrow",
+       "title": "Red arrow",
+       "page": "32",
+       "status": "covered",
+       "concept": "red-arrow",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "red-arrow",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "dark-signal",
+       "title": "Dark traffic signal",
+       "page": "32",
+       "status": "covered",
+       "concept": "dark-signal",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "green-arrow",
+       "title": "Follow a green arrow",
+       "page": "32",
+       "status": "covered",
+       "concept": "green-arrow",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "green-arrow",
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "traffic-signs",
+     "title": "Traffic Signs",
+     "page": 33,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "stop-sign",
+       "title": "STOP",
+       "page": "35",
+       "status": "covered",
+       "concept": "stop-sign",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "stop-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "yield-sign",
+       "title": "YIELD",
+       "page": "35",
+       "status": "covered",
+       "concept": "yield-sign",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "yield-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "warn-sign",
+       "title": "Cross road ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "warn-sign",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "warn-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "rr-sign",
+       "title": "Railroad warning",
+       "page": "33",
+       "status": "covered",
+       "concept": "rr-sign",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "rr-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "railroad-gate",
+       "title": "Respect crossing gates",
+       "page": "34",
+       "status": "covered",
+       "concept": "railroad-gate",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "one-way",
+       "title": "One-way signs",
+       "page": "35",
+       "status": "covered",
+       "concept": "one-way",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "flagger",
+       "title": "Follow a work-zone flagger",
+       "page": "34",
+       "status": "covered",
+       "concept": "flagger",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "divided-highway-begins",
+       "title": "Divided highway begins",
+       "page": "33",
+       "status": "covered",
+       "concept": "divided-highway-begins",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "divided-highway-begins",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "sharp-curve-sign",
+       "title": "Sharp curve warning",
+       "page": "33",
+       "status": "covered",
+       "concept": "sharp-curve-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "sharp-curve-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "regulatory-signs",
+       "title": "Recognize a regulatory sign",
+       "page": "35",
+       "status": "covered",
+       "concept": "regulatory-signs",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "regulatory-signs",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "work-zone-orange",
+       "title": "Orange means work zone",
+       "page": "34",
+       "status": "covered",
+       "concept": "work-zone-orange",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "work-zone-orange",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "guide-signs",
+       "title": "Guide signs point the way",
+       "page": "36",
+       "status": "covered",
+       "concept": "guide-signs",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "guide-signs",
+       "evidence": 2,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "pavement-markings",
+     "title": "Pavement Markings",
+     "page": 36,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "center-lines",
+       "title": "Yellow center lines",
+       "page": "36",
+       "status": "covered",
+       "concept": "center-lines",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "center-lines",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "white-lines",
+       "title": "White lane markings",
+       "page": "36",
+       "status": "covered",
+       "concept": "white-lines",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "white-lines",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "marking-purpose",
+       "title": "What markings do",
+       "page": "36",
+       "status": "covered",
+       "concept": "marking-purpose",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "marking-purpose",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "marking-turn-lanes",
+       "title": "Turn lanes are marked",
+       "page": "36,38",
+       "status": "covered",
+       "concept": "marking-turn-lanes",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 2,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "other-lane-controls",
+     "title": "Other Lane Controls",
+     "page": 37,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "center-turn",
+       "title": "Shared center lane",
+       "page": "37",
+       "status": "covered",
+       "concept": "center-turn",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "center-turn",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "stop-line",
+       "title": "Stop at the line",
+       "page": "37",
+       "status": "covered",
+       "concept": "stop-line",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "stop-line",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "center-lane-paint",
+       "title": "Shared center lane paint",
+       "page": "37",
+       "status": "covered",
+       "concept": "center-lane-paint",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "center-lane-arrows",
+       "title": "Alternating turn arrows",
+       "page": "37",
+       "status": "covered",
+       "concept": "center-lane-arrows",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "title": "General Driving",
+   "page": 38,
+   "subsections": [
+    {
+     "id": "turning-and-turnabouts",
+     "title": "Turning and Turnabouts",
+     "page": 38,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "right-turn",
+       "title": "Turn from the proper lane",
+       "page": "38",
+       "status": "covered",
+       "concept": "right-turn",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "turn-left",
+       "title": "Yield on left turns",
+       "page": "32,38",
+       "status": "covered",
+       "concept": "turn-left",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "u-turn-limits",
+       "title": "Where U-turns are banned",
+       "page": "39",
+       "status": "covered",
+       "concept": "u-turn-limits",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "intersections",
+     "title": "Intersections",
+     "page": 39,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "roundabout",
+       "title": "Roundabout entries",
+       "page": "39-40",
+       "status": "covered",
+       "concept": "roundabout",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "roundabout",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "roundabout-exit",
+       "title": "Signal when exiting",
+       "page": "40",
+       "status": "covered",
+       "concept": "roundabout-exit",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "roundabout-exit",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "roundabout-emergency",
+       "title": "Emergency vehicles in roundabouts",
+       "page": "40",
+       "status": "covered",
+       "concept": "roundabout-emergency",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "ddi-crossing",
+       "title": "Diverging diamond interchange",
+       "page": "42",
+       "status": "covered",
+       "concept": "ddi-crossing",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "rules-for-school-buses",
+     "title": "Rules for School Buses",
+     "page": 43,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "school-bus",
+       "title": "Stopped school bus",
+       "page": "43",
+       "status": "covered",
+       "concept": "school-bus",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "school-bus",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "school-bus-barrier",
+       "title": "The physical barrier exception",
+       "page": "43",
+       "status": "covered",
+       "concept": "school-bus-barrier",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "parking",
+     "title": "Parking",
+     "page": 43,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "parking-hill",
+       "title": "Uphill with a curb",
+       "page": "43",
+       "status": "covered",
+       "concept": "parking-hill",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "parking-hill",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "downhill-parking",
+       "title": "Downhill parking",
+       "page": "43",
+       "status": "covered",
+       "concept": "downhill-parking",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "downhill-parking",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "rural-parking",
+       "title": "Parking on a rural highway",
+       "page": "43",
+       "status": "covered",
+       "concept": "rural-parking",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "changing-lanes",
+     "title": "Changing Lanes",
+     "page": 45,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "lane-change",
+       "title": "Check the blind spot",
+       "page": "45,49",
+       "status": "covered",
+       "concept": "lane-change",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "adjusting-to-traffic-and-interstate-driving",
+     "title": "Adjusting to Traffic and Interstate Driving",
+     "page": 45,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "ramp",
+       "title": "Merge into traffic",
+       "page": "45",
+       "status": "covered",
+       "concept": "ramp",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "missed-exit",
+       "title": "Missed exit",
+       "page": "42",
+       "status": "covered",
+       "concept": "missed-exit",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "pass-return",
+       "title": "Return after passing",
+       "page": "46",
+       "status": "covered",
+       "concept": "pass-return",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "no-shoulder-pass",
+       "title": "Keep passing off the shoulder",
+       "page": "46",
+       "status": "covered",
+       "concept": "no-shoulder-pass",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "keep-pace",
+       "title": "Keep pace with traffic",
+       "page": "45",
+       "status": "covered",
+       "concept": "keep-pace",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "exit-ramp-slowdown",
+       "title": "Wait to slow for exits",
+       "page": "45",
+       "status": "covered",
+       "concept": "exit-ramp-slowdown",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "what-a-driver-should-do-during-an-enforcement-stop",
+     "title": "What a Driver Should Do During an Enforcement Stop",
+     "page": 46,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "officer-stop",
+       "title": "Respond to a traffic stop",
+       "page": "47,64-65",
+       "status": "covered",
+       "concept": "officer-stop",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 2,
+       "recall": true
+      },
+      {
+       "id": "enforcement-pull-off",
+       "title": "Acknowledge and pull right",
+       "page": "46",
+       "status": "covered",
+       "concept": "enforcement-pull-off",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "title": "Safe Driving Tips",
+   "page": 48,
+   "subsections": [
+    {
+     "id": "visual-search",
+     "title": "Visual Search",
+     "page": 48,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "scan",
+       "title": "Look well ahead",
+       "page": "48",
+       "status": "covered",
+       "concept": "scan",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "deer",
+       "title": "Watch for more deer",
+       "page": "50",
+       "status": "covered",
+       "concept": "deer",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "deer",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "ahead-window",
+       "title": "Look 20 to 30 seconds ahead",
+       "page": "48",
+       "status": "covered",
+       "concept": "ahead-window",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "blocked-view-creep",
+       "title": "Creep forward for a blocked view",
+       "page": "48",
+       "status": "covered",
+       "concept": "blocked-view-creep",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "speed-management",
+     "title": "Speed Management",
+     "page": 50,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "hydroplaning",
+       "title": "Standing water",
+       "page": "50",
+       "status": "covered",
+       "concept": "hydroplaning",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "curve-entry",
+       "title": "Slow before entering a curve",
+       "page": "50",
+       "status": "covered",
+       "concept": "curve-entry",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "stopping-distance",
+     "title": "Stopping Distance",
+     "page": 50,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "reaction-stop",
+       "title": "Stopping distance",
+       "page": "50-51",
+       "status": "covered",
+       "concept": "reaction-stop",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "brake-feet",
+       "title": "Braking distance at 50 mph",
+       "page": "50",
+       "status": "covered",
+       "concept": "brake-feet",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 2,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "cushion-of-space-space-management",
+     "title": "Cushion of Space (Space Management)",
+     "page": 51,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "following",
+       "title": "Four-second following distance",
+       "page": "51",
+       "status": "covered",
+       "concept": "following",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "slick-space",
+       "title": "Extra space when slick",
+       "page": "51",
+       "status": "covered",
+       "concept": "slick-space",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "tailgater",
+       "title": "Manage a tailgater",
+       "page": "51-52",
+       "status": "covered",
+       "concept": "tailgater",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "tailgater",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "blind-space",
+       "title": "Avoid lingering in blind spots",
+       "page": "52",
+       "status": "covered",
+       "concept": "blind-space",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "incline-gap",
+       "title": "Extra room on an incline",
+       "page": "51",
+       "status": "covered",
+       "concept": "incline-gap",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "pass-gap",
+       "title": "Passing sight distance",
+       "page": "53",
+       "status": "covered",
+       "concept": "pass-gap",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "communicating",
+     "title": "Communicating",
+     "page": 54,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "signal-distance",
+       "title": "Signal before turning",
+       "page": "56",
+       "status": "covered",
+       "concept": "signal-distance",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "hand-right",
+       "title": "Hand signal for a right turn",
+       "page": "56",
+       "status": "covered",
+       "concept": "hand-right",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "hand-right",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "stop-hand-signal",
+       "title": "Arm signal for stopping",
+       "page": "56",
+       "status": "covered",
+       "concept": "stop-hand-signal",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "pass-signal",
+       "title": "Signal before you pass",
+       "page": "56",
+       "status": "covered",
+       "concept": "pass-signal",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emergencies",
+   "title": "Emergency Situations and Avoiding Crashes",
+   "page": 57,
+   "subsections": [
+    {
+     "id": "emergencies-and-avoiding-crashes",
+     "title": "Emergencies and Avoiding Crashes",
+     "page": 57,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "abs",
+       "title": "Brake with ABS",
+       "page": "57",
+       "status": "covered",
+       "concept": "abs",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "skid",
+       "title": "Recover traction",
+       "page": "57",
+       "status": "covered",
+       "concept": "skid",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "skid",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "shoulder-drop",
+       "title": "Wheels off the pavement",
+       "page": "57",
+       "status": "covered",
+       "concept": "shoulder-drop",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "vehicle-malfunctions",
+     "title": "Vehicle Malfunctions",
+     "page": 58,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "tire-blowout",
+       "title": "Tire blowout",
+       "page": "58",
+       "status": "covered",
+       "concept": "tire-blowout",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "breakdown",
+       "title": "Make a breakdown visible",
+       "page": "58",
+       "status": "covered",
+       "concept": "breakdown",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "headlight-failure",
+       "title": "Headlights go out",
+       "page": "58",
+       "status": "covered",
+       "concept": "headlight-failure",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "brake-warning",
+       "title": "Do not drive with a brake warning",
+       "page": "58",
+       "status": "covered",
+       "concept": "brake-warning",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "brake-failure",
+       "title": "When the brakes fail",
+       "page": "58",
+       "status": "covered",
+       "concept": "brake-failure",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "stuck-accelerator",
+       "title": "Stuck accelerator response",
+       "page": "58",
+       "status": "covered",
+       "concept": "stuck-accelerator",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "crashes",
+     "title": "Crashes",
+     "page": 59,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "crash-injury",
+       "title": "Injury at a crash",
+       "page": "59",
+       "status": "covered",
+       "concept": "crash-injury",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "parked-crash",
+       "title": "Contact the owner after a parking crash",
+       "page": "60",
+       "status": "covered",
+       "concept": "parked-crash",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "crash-duty",
+       "title": "Stop after a crash",
+       "page": "59-60",
+       "status": "covered",
+       "concept": "crash-duty",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 2,
+       "recall": true
+      },
+      {
+       "id": "rear-impact",
+       "title": "Brace for a rear hit",
+       "page": "59",
+       "status": "covered",
+       "concept": "rear-impact",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sharing",
+   "title": "Sharing the Road",
+   "page": 61,
+   "subsections": [
+    {
+     "id": "pedestrians",
+     "title": "Pedestrians",
+     "page": 61,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "crosswalk",
+       "title": "People crossing",
+       "page": "31,61",
+       "status": "covered",
+       "concept": "crosswalk",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "crosswalk",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "white-cane",
+       "title": "Stop for a white cane or guide dog",
+       "page": "61",
+       "status": "covered",
+       "concept": "white-cane",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "midblock-pedestrian",
+       "title": "Someone crossing outside a crosswalk",
+       "page": "61",
+       "status": "covered",
+       "concept": "midblock-pedestrian",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "green-pedestrian",
+       "title": "Pedestrians in the intersection",
+       "page": "61",
+       "status": "covered",
+       "concept": "green-pedestrian",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "bicyclists",
+     "title": "Bicyclists",
+     "page": 61,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "bicycle",
+       "title": "Give cyclists room",
+       "page": "61-62",
+       "status": "covered",
+       "concept": "bicycle",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 2,
+       "recall": true
+      },
+      {
+       "id": "bike-door",
+       "title": "Look before opening the door",
+       "page": "62",
+       "status": "covered",
+       "concept": "bike-door",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "bicycle-gap",
+       "title": "Know the minimum bicycle gap",
+       "page": "46,62",
+       "status": "covered",
+       "concept": "bicycle-gap",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "bicycle-gap",
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "motorcyclists",
+     "title": "Motorcyclists",
+     "page": 62,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "motorcycle",
+       "title": "Motorcycle lane space",
+       "page": "62",
+       "status": "covered",
+       "concept": "motorcycle",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "motorcycle-signal",
+       "title": "Wait for the motorcycle to turn",
+       "page": "62",
+       "status": "covered",
+       "concept": "motorcycle-signal",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "large-trucks-and-buses",
+     "title": "Large Trucks and Buses",
+     "page": 62,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "truck-blind",
+       "title": "Truck blind areas",
+       "page": "63",
+       "status": "covered",
+       "concept": "truck-blind",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "truck-blind",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "truck-turn",
+       "title": "Give trucks turning space",
+       "page": "63",
+       "status": "covered",
+       "concept": "truck-turn",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "truck-front-gap",
+       "title": "Room in front of trucks",
+       "page": "63",
+       "status": "covered",
+       "concept": "truck-front-gap",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "emergency-vehicles",
+     "title": "Emergency Vehicles",
+     "page": 64,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "emergency-moving",
+       "title": "Moving emergency vehicle",
+       "page": "64",
+       "status": "covered",
+       "concept": "emergency-moving",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "emergency-moving",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "emergency-red",
+       "title": "Stopped emergency vehicle with red lights",
+       "page": "2",
+       "status": "covered",
+       "concept": "emergency-red",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "warning-amber",
+       "title": "Stopped vehicle with yellow, amber, or blue lights",
+       "page": "2",
+       "status": "covered",
+       "concept": "warning-amber",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "no-chase",
+       "title": "Never flee a stop",
+       "page": "65",
+       "status": "covered",
+       "concept": "no-chase",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "slow-moving-vehicles",
+     "title": "Slow-Moving Vehicles",
+     "page": 65,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "slow-triangle",
+       "title": "Slow-moving vehicle emblem",
+       "page": "65",
+       "status": "covered",
+       "concept": "slow-triangle",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "slow-triangle",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "horses",
+       "title": "Pass horses with care",
+       "page": "65",
+       "status": "covered",
+       "concept": "horses",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "farm-hearing",
+       "title": "Farm equipment cannot hear you",
+       "page": "65",
+       "status": "covered",
+       "concept": "farm-hearing",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special Driving Situations",
+   "page": 66,
+   "subsections": [
+    {
+     "id": "night-driving",
+     "title": "Night Driving",
+     "page": 66,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "night-beams",
+       "title": "Dim high beams",
+       "page": "66",
+       "status": "covered",
+       "concept": "night-beams",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "fog",
+       "title": "Low beams in poor visibility",
+       "page": "66",
+       "status": "covered",
+       "concept": "fog",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "night-glare",
+       "title": "Manage glare at night",
+       "page": "66",
+       "status": "covered",
+       "concept": "night-glare",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "work-zones",
+     "title": "Work Zones",
+     "page": 66,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "work-zone",
+       "title": "Give work zones room",
+       "page": "66",
+       "status": "covered",
+       "concept": "work-zone",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "work-zone",
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "winter-driving-safety-tips",
+     "title": "Winter Driving Safety Tips",
+     "page": 67,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "winter-cruise",
+       "title": "Slippery road control",
+       "page": "67",
+       "status": "covered",
+       "concept": "winter-cruise",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "snowplow",
+       "title": "Snowplow space",
+       "page": "67",
+       "status": "covered",
+       "concept": "snowplow",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": "snowplow",
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    },
+    {
+     "id": "rural-road-driving",
+     "title": "Rural Road Driving",
+     "page": 67,
+     "status": "covered",
+     "objectives": [
+      {
+       "id": "rural-gravel",
+       "title": "Adapt to gravel",
+       "page": "67",
+       "status": "covered",
+       "concept": "rural-gravel",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "rural-visibility",
+       "title": "Restricted sight lines",
+       "page": "67",
+       "status": "covered",
+       "concept": "rural-visibility",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "rural-bridge",
+       "title": "Take turns on narrow bridges",
+       "page": "67",
+       "status": "covered",
+       "concept": "rural-bridge",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "review": {
+  "page": 68,
+  "title": "Test Your Knowledge",
+  "questions": [
+   {
+    "question": 1,
+    "topic": "Alcohol and other impairing drugs:",
+    "concept": "alcohol",
+    "instruction": "lesson: Alcohol and judgment",
+    "practice": "review question 1 on p. 68 plus the concept's own practice item"
+   },
+   {
+    "question": 2,
+    "topic": "A yellow dashed line on your side of the roadway only means:",
+    "concept": "center-lines",
+    "instruction": "lesson: Yellow center lines",
+    "practice": "review question 2 on p. 68 plus the concept's own practice item"
+   },
+   {
+    "question": 3,
+    "topic": "If you arrive at a four-way intersection controlled by stop signs at the same time as another driver, you should:",
+    "concept": "equal-arrival",
+    "instruction": "lesson: At the same time",
+    "practice": "review question 3 on p. 68 plus the concept's own practice item"
+   },
+   {
+    "question": 4,
+    "topic": "Which sign warns a divided highway begins?",
+    "concept": "divided-highway-begins",
+    "instruction": "lesson: Divided highway begins",
+    "practice": "review question 4 on p. 68 plus the concept's own practice item"
+   },
+   {
+    "question": 5,
+    "topic": "This road sign means:",
+    "concept": "sharp-curve-sign",
+    "instruction": "lesson: Sharp curve warning",
+    "practice": "review question 5 on p. 68 plus the concept's own practice item"
+   },
+   {
+    "question": 6,
+    "topic": "Regulatory signs are:",
+    "concept": "regulatory-signs",
+    "instruction": "lesson: Recognize a regulatory sign",
+    "practice": "review question 6 on p. 68 plus the concept's own practice item"
+   },
+   {
+    "question": 7,
+    "topic": "If a pedestrian is crossing in the middle of the street, not at a crosswalk, even if it is illegal, you:",
+    "concept": "midblock-pedestrian",
+    "instruction": "lesson: Someone crossing outside a crosswalk",
+    "practice": "review question 7 on p. 68 plus the concept's own practice item"
+   },
+   {
+    "question": 8,
+    "topic": "Motorcycle operators have the right to:",
+    "concept": "motorcycle",
+    "instruction": "lesson: Motorcycle lane space",
+    "practice": "review question 8 on p. 68 plus the concept's own practice item"
+   },
+   {
+    "question": 9,
+    "topic": "When approaching or passing a bicyclist, you should:",
+    "concept": "bicycle",
+    "instruction": "lesson: Give cyclists room",
+    "practice": "review question 9 on p. 68 plus the concept's own practice item"
+   },
+   {
+    "question": 10,
+    "topic": "When driving at night use your high beams when:",
+    "concept": "night-beams",
+    "instruction": "lesson: Dim high beams",
+    "practice": "review question 10 on p. 68 plus the concept's own practice item"
+   }
+  ]
+ }
+}
