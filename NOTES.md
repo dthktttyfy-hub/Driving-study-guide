@@ -123,3 +123,7 @@ Three browser assertions still expected the pre-#73 single-card lesson flow and 
 - Pull request: #82, "v0.3.0: Manual-aligned curriculum", base `main`, head `v0.3.0-integration`, not a draft.
 - GitHub Actions on the first integration push: **CI / verify — success** and **iOS Simulator / Safari on iPhone 16 — success**.
 - Local verification on the same commit: `npm run check`, `npm test` (51 tests), `npm run validate` (172 concepts, 478 prompts, 172 inventory objectives), `npm run build` (51 precached files), Playwright 113/114 (the one audio-cue failure on the iPhone profile reproduces on untouched `main` on this machine).
+
+### iOS Simulator flake (recorded)
+
+The iOS Simulator workflow passed on commit `6ff0758` and then failed on the docs-only follow-up `bb96615` while waiting for the pedestrian passage in the Story Mode feedback. The app code was identical; the passage and its figure load correctly on the iPhone-profile WebKit run of the same flow locally (`#practice/story` → wrong answer → try again → correct → open the manual passage → blockquote contains "Always be prepared to yield to pedestrians" and the image decodes). Recorded as an Appium/simulator timing flake and re-run on the next push.
