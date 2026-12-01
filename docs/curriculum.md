@@ -14,6 +14,16 @@ After an answer, **Read the manual passage** opens the quotation, section, page,
 
 The figure catalog records each crop's printed page and an accessible visual description. The PNG files contain cropped renderings from the supplied official PDF. A shared figure can point to the same PNG from more than one concept. Images containing annotations that explain the answer appear only in review. Animated and hotspot activities retain their interactive scenario and show the corresponding source figure in the answer review when the manual supplies one. The selected text and figures are included as attributed excerpts from the provided source for study and review. Confirm redistribution permissions for a public release.
 
+## Reading the full manual (issue #74)
+
+Learn opens with **Read the full manual**, available before any lesson starts. The entry routes to `#learn/manual`, which offers the complete pinned edition three ways: **Open the PDF**, **Download the PDF** (so an iPhone learner can keep it in Files and open it in Books), and the state's own download. The PDF ships in `public/manual/` and the test suite confirms its SHA-256 equals the hash pinned in the curriculum, so the app never presents a different edition than the lessons cite.
+
+The same screen reads the manual inside the app by printed page, using `src/curriculum/manual-text.json`: the extracted text of all 73 PDF pages, keyed by printed page number, with the chapter label taken from the table of contents. Printed pages 1 and 17 carry no text layer in the PDF, so the reader points the learner to the PDF for those two pages.
+
+Leaving a lesson to read the manual does not lose work. The active activity stays in saved progress; the reader offers **Resume your activity** and Today continues to show the paused run. The page-specific citation links in answer feedback are unchanged.
+
+The extracted page text is precached with the rest of the app, so the in-app reader works offline. The PDF itself is deliberately excluded from the precache (`scripts/build-pwa.mjs`) to keep the install small; it opens from the network or the learner's Files copy. Regenerate the text after a manual update with `pymupdf`/`pdftotext` against the new PDF, then rerun `npm test`, which checks page coverage, chapter labels, and the file hash.
+
 ## Updating the manual
 
 Confirm the supplied file hash. Compare the revised manual with the previous edition, keeping stable concept IDs. Update page references and the source edition. Increase a concept’s revision only when its teaching meaning changes. Add new concepts and retain distinct, balanced exam forms. Rerun content validation and review every changed lesson, option, illustration, and scenario against the manual. The structural validator checks mapping and integrity. A release review checks accuracy and remaining coverage gaps against the manual section by section.

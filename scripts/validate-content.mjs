@@ -30,7 +30,8 @@ for (const [id, { page, alt, file = id, review }] of Object.entries(figures)) {
   assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', id + ' figure PNG')
   figureFiles.add(filename)
 }
-assert.deepEqual(readdirSync(figureDirectory).sort(), [...figureFiles].sort(), 'Every bundled figure must have a source mapping')
+assert.deepEqual(readdirSync(figureDirectory).filter(name => name.endsWith('.png')).sort(), [...figureFiles].sort(), 'Every bundled figure must have a source mapping')
+assert(readFileSync(new URL('driver-license-manual-2025-english.pdf', figureDirectory)).subarray(0, 5).toString() === '%PDF-', 'The pinned manual PDF must ship with the app')
 const prompts = new Set()
 for (const concept of concepts) {
   assert.match(concept.id, /^[a-z]+[a-z0-9-]*$/)
