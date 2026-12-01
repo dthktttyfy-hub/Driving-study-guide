@@ -70,3 +70,13 @@ main
 - Test result: PASS (45 unit tests; three illustration tests green on desktop Chromium and iPhone WebKit; validator green with 41 figures).
 - CI status: pending until the integration branch is pushed.
 - Notes: photographs are JPEG (225 KB for nine crops) because PNG re-encodings ran 7× larger. The catalog now covers 41 concepts; the remaining concepts are either non-visual (paperwork, impairment) or record a documented reason in the coverage inventory (#81). Every figure is a crop of the pinned edition, shown at its printed page.
+
+## Issue #78 — Expand Rules of the Road and General Driving with illustrated decision scenarios
+
+- Branch: `issue-78-expand-rules` (stacked on `issue-72-illustrations`)
+- Changes: 17 new concepts across printed pp. 31–47, one to two per subsection — who yields on arrival, pedestrian hybrid beacons, what counts as a traffic control device, orange work-zone signs, guide signs, what markings are for, marked turn lanes, shared center lane paint and alternating arrows, where U-turns are banned, emergency vehicles in roundabouts, diverging diamond interchanges, the school-bus physical-barrier exception, rural parking, keeping pace with traffic, waiting to slow for an exit ramp, and pulling right for an enforcement stop. Three new figures: the work-zone sign row (p. 34), the green destination signs (p. 36) and the four passing-markings diagrams (p. 36). Content version 5.
+- Contrast pairs the manual draws are now tested directly: stop-controlled versus uncontrolled arrival, entering versus exiting a roundabout, turning versus changing lanes, barrier versus no barrier at a school bus.
+- Tests added: covered by the shared content validator (schema, verbatim evidence on the cited page, three distinct options with the correct one first, unique prompts) and by the outline tests (every new concept files under a real printed subsection).
+- Test result: PASS — 134 cited concepts, 364 distinct prompts, 44 figures; 45 unit tests.
+- CI status: pending until the integration branch is pushed.
+- Notes: every Rules of the Road and General Driving subsection now carries at least one lesson. Body-text-only pages (no figure) stay text-only by design.

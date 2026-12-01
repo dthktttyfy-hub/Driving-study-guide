@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "source": {
     "title": "South Dakota Driver’s License Manual",
     "filename": "driver-license-manual-2025-english.pdf",
@@ -2728,6 +2728,431 @@
           "Stop and let them cross safely",
           "Keep going because there is no crosswalk",
           "Honk and drive around them without slowing"
+        ]
+      }
+    },
+    {
+      "id": "yield-first-arrival",
+      "section": "rules",
+      "subsection": "yielding-right-of-way",
+      "revision": 1,
+      "pages": "31",
+      "title": "Who arrived first",
+      "lesson": "You must yield to the driver who is at the intersection or who arrives before you. Yielding rules only decide who goes first, and no driver should assume they automatically have the right-of-way. When two vehicles do reach an all-way stop at the same moment, the driver on the left yields to the driver on the right.",
+      "practice": {
+        "prompt": "You reach an intersection a moment after another vehicle got there. Who must yield?",
+        "options": [
+          "You, because the other driver arrived first",
+          "The other driver, because you are on the right",
+          "Neither, because both vehicles must stop"
+        ]
+      },
+      "variant": {
+        "prompt": "A car is already waiting at the intersection when you arrive. How do the right-of-way rules apply?",
+        "options": [
+          "You yield to the driver already at the intersection",
+          "You go first because you are still moving",
+          "The driver who signals first goes first"
+        ]
+      }
+    },
+    {
+      "id": "pedestrian-hybrid-beacon",
+      "section": "rules",
+      "subsection": "traffic-control-devices",
+      "revision": 1,
+      "pages": "31",
+      "title": "Pedestrian hybrid beacon",
+      "lesson": "A pedestrian hybrid beacon has two red lenses above a single yellow lens and stays dark until a pedestrian pushes the call button. It then runs a yellow-to-red sequence of steady and flashing lights that directs motorists to slow and come to a stop while the pedestrian signal shows WALK. Once the pedestrian has safely crossed, the beacon goes dark again.",
+      "practice": {
+        "prompt": "A pedestrian has pressed the call button and the hybrid beacon is running its yellow-to-red sequence. What must you do?",
+        "options": [
+          "Slow down and come to a stop",
+          "Continue through at the same speed",
+          "Stop only if the pedestrian is already in your lane"
+        ]
+      },
+      "variant": {
+        "prompt": "The pedestrian has safely finished crossing at a hybrid beacon. What does the beacon do next?",
+        "options": [
+          "It goes dark again",
+          "It holds a steady red until a car arrives",
+          "It flashes yellow until the next pedestrian"
+        ]
+      }
+    },
+    {
+      "id": "device-types",
+      "section": "rules",
+      "subsection": "traffic-control-devices",
+      "revision": 1,
+      "pages": "31",
+      "title": "What counts as a device",
+      "lesson": "The manual counts four kinds of traffic control devices: signals, signs, pavement markings, and directions given by law enforcement, highway personnel, and school crossing guards. Directions from those people carry the same authority as a painted line or a signal head, so you must follow them.",
+      "practice": {
+        "prompt": "Which of these does the manual list as a traffic control device?",
+        "options": [
+          "Pavement markings",
+          "A roadside billboard",
+          "A parking meter"
+        ]
+      },
+      "variant": {
+        "prompt": "A highway worker waves your lane through a work zone. How does the manual classify that direction?",
+        "options": [
+          "A traffic control device",
+          "A guide sign",
+          "A warning sign"
+        ]
+      }
+    },
+    {
+      "id": "work-zone-orange",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "34",
+      "title": "Orange means work zone",
+      "lesson": "Work zone signs are generally diamond or rectangular and orange with black letters or symbols. They warn of construction, maintenance, or emergency operations ahead such as workers, reduced speed, detours, slow-moving equipment, or poor pavement, and fines for speeding in a work zone may be doubled.",
+      "practice": {
+        "prompt": "What do orange diamond or rectangular signs warn you about?",
+        "options": [
+          "People working on or near the roadway",
+          "A school crossing ahead",
+          "Services such as fuel and lodging"
+        ]
+      },
+      "variant": {
+        "prompt": "A work zone warning sign shows a symbol of a traffic signal, and a white line is painted across your lane. What should you do?",
+        "options": [
+          "Stop at the white line",
+          "Ignore the sign because the signal is temporary",
+          "Follow the car ahead without stopping"
+        ]
+      }
+    },
+    {
+      "id": "guide-signs",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "36",
+      "title": "Guide signs point the way",
+      "lesson": "Guide signs are square or rectangular and green, brown, or blue. They name intersecting roads, direct you to cities and towns, and show points of interest, while the blue service versions mark rest areas, gas stations, campgrounds, and hospitals.",
+      "practice": {
+        "prompt": "What do green, brown, or blue rectangular signs give you?",
+        "options": [
+          "Directions, destinations, and services",
+          "Legal speed limits",
+          "Warnings about curves and hills"
+        ]
+      },
+      "variant": {
+        "prompt": "A brown rectangular sign gives the distance to a national park. What is the sign doing?",
+        "options": [
+          "Showing a point of interest and its distance",
+          "Setting a speed limit for the park road",
+          "Warning of a hazard at the park entrance"
+        ]
+      }
+    },
+    {
+      "id": "marking-purpose",
+      "section": "rules",
+      "subsection": "pavement-markings",
+      "revision": 1,
+      "pages": "36",
+      "title": "What markings do",
+      "lesson": "Pavement markings are lines, arrows, words, or symbols painted on the roadway to give directions or warnings. They divide lanes, tell you when you may pass or change lanes, show which lanes to use for turns, define pedestrian walkways, and mark where you must stop for signs or signals.",
+      "practice": {
+        "prompt": "Besides dividing lanes, what do pavement markings tell a driver?",
+        "options": [
+          "Where passing, turning, and stopping are allowed",
+          "The legal speed limit for each lane",
+          "Whether a road is public or private"
+        ]
+      },
+      "variant": {
+        "prompt": "A painted arrow appears in a lane approaching an intersection. What is it doing?",
+        "options": [
+          "Showing the lane to use for that turn",
+          "Warning that the lane ends ahead",
+          "Marking a place to park"
+        ]
+      }
+    },
+    {
+      "id": "marking-turn-lanes",
+      "section": "rules",
+      "subsection": "pavement-markings",
+      "revision": 1,
+      "pages": "36,38",
+      "title": "Turn lanes are marked",
+      "lesson": "Pavement markings tell you which lanes to use for turns, so choose the marked turn lane before you reach the intersection. Once you are in that lane, stay in it until the turn is completed instead of drifting into the lane beside you.",
+      "practice": {
+        "prompt": "Pavement arrows and lane lines mark two left-turn lanes. How should you make the turn?",
+        "options": [
+          "Enter the correct turn lane early and stay in it through the turn",
+          "Start in either lane and change lanes inside the intersection",
+          "Use whichever turn lane is shortest at the moment"
+        ]
+      },
+      "variant": {
+        "prompt": "You are turning left from the inside of two marked left-turn lanes. May you move to the outside lane partway through the turn?",
+        "options": [
+          "No, stay in your lane until the turn is completed",
+          "Yes, if the outside lane looks empty",
+          "Yes, once you have signaled"
+        ]
+      }
+    },
+    {
+      "id": "center-lane-paint",
+      "section": "rules",
+      "subsection": "other-lane-controls",
+      "revision": 1,
+      "pages": "37",
+      "title": "Shared center lane paint",
+      "lesson": "A shared center lane is reserved for left turns by vehicles traveling in either direction. It is marked on each side by solid yellow and dashed yellow lines rather than by an ordinary center line, so the paired markings identify a turn lane and not a lane for travel or passing.",
+      "practice": {
+        "prompt": "How is a shared center lane marked along each side?",
+        "options": [
+          "Solid yellow and dashed yellow lines",
+          "White dashed lines",
+          "Double white lines"
+        ]
+      },
+      "variant": {
+        "prompt": "You pass a lane bordered by solid and dashed yellow lines with turn arrows painted inside it. What is that lane?",
+        "options": [
+          "A shared left-turn lane for both directions",
+          "A passing lane for your direction only",
+          "A bicycle lane"
+        ]
+      }
+    },
+    {
+      "id": "center-lane-arrows",
+      "section": "rules",
+      "subsection": "other-lane-controls",
+      "revision": 1,
+      "pages": "37",
+      "title": "Alternating turn arrows",
+      "lesson": "Inside a shared center lane, left-turn arrows for traffic in one direction alternate with left-turn arrows for traffic coming from the other direction. Those alternating arrows warn that an oncoming driver may be using the same lane, so check before you pull in.",
+      "practice": {
+        "prompt": "Why do the left-turn arrows in a shared center lane alternate direction along the pavement?",
+        "options": [
+          "Traffic from both directions uses the lane",
+          "The lane reverses direction with rush hour",
+          "The lane doubles as a passing lane"
+        ]
+      },
+      "variant": {
+        "prompt": "You pull into a shared center lane and see an arrow pointing back toward you painted in the same lane. What does it tell you?",
+        "options": [
+          "A driver from the opposite direction may turn there too",
+          "You have entered the lane going the wrong way",
+          "The lane is closed beyond this point"
+        ]
+      }
+    },
+    {
+      "id": "u-turn-limits",
+      "section": "general",
+      "subsection": "turning-and-turnabouts",
+      "revision": 1,
+      "pages": "39",
+      "title": "Where U-turns are banned",
+      "lesson": "A U-turn is one smooth U-shaped turn that sends you in the opposite direction, and the manual bans it where signs prohibit it, mid-block in a business district or on a residential through highway, at an officer-controlled intersection unless the officer directs it, and on a curve or near a grade crest where you cannot be seen for 500 feet on an undivided highway. It is also prohibited anywhere it cannot be made safely without interfering with other traffic.",
+      "practice": {
+        "prompt": "Where does the manual prohibit a U-turn even when the road looks clear?",
+        "options": [
+          "On a curve or near a grade crest where you cannot be seen for 500 feet",
+          "At any intersection controlled by a traffic signal",
+          "On any street that has a painted center line"
+        ]
+      },
+      "variant": {
+        "prompt": "An officer is directing traffic at an intersection and has not told you to turn around. May you make a U-turn there?",
+        "options": [
+          "No, unless the officer instructs you to",
+          "Yes, if traffic is light",
+          "Yes, after signaling and yielding"
+        ]
+      }
+    },
+    {
+      "id": "roundabout-emergency",
+      "section": "general",
+      "subsection": "intersections",
+      "revision": 1,
+      "pages": "40",
+      "title": "Emergency vehicles in roundabouts",
+      "lesson": "Always yield to emergency vehicles at a roundabout, but where you yield depends on whether you have entered. If you have not entered yet, pull over and let them pass; if you are already circulating, continue to your exit and then pull over, and never stop inside the roundabout.",
+      "practice": {
+        "prompt": "An emergency vehicle approaches while you are already circulating in a roundabout. What should you do?",
+        "options": [
+          "Continue to your exit, then pull over",
+          "Stop immediately where you are",
+          "Back up toward the entrance you passed"
+        ]
+      },
+      "variant": {
+        "prompt": "You are approaching a roundabout entrance when an emergency vehicle with lights comes up behind you. What is correct?",
+        "options": [
+          "Pull over before entering and let it pass",
+          "Enter the circle and stop inside it",
+          "Speed up to stay ahead of it"
+        ]
+      }
+    },
+    {
+      "id": "ddi-crossing",
+      "section": "general",
+      "subsection": "intersections",
+      "revision": 1,
+      "pages": "42",
+      "title": "Diverging diamond interchange",
+      "lesson": "In a diverging diamond interchange you follow the signs, signals, and pavement markings across the first set of signals, where traffic appears to run as if on a one-way street. Left turns onto the freeway are free flow, so vehicles do not stop to reach the ramp, and pedestrians cross only on designated walkways and crosswalks.",
+      "practice": {
+        "prompt": "In a diverging diamond interchange, what does free flow mean for a left turn onto the freeway?",
+        "options": [
+          "You do not stop to enter the ramp",
+          "You must stop before the ramp",
+          "Left turns onto the freeway are prohibited"
+        ]
+      },
+      "variant": {
+        "prompt": "Where do pedestrians cross in a diverging diamond interchange?",
+        "options": [
+          "On designated walkways at crosswalks",
+          "Anywhere along the interchange they choose",
+          "Along the freeway on-ramp"
+        ]
+      }
+    },
+    {
+      "id": "school-bus-barrier",
+      "section": "general",
+      "subsection": "rules-for-school-buses",
+      "revision": 1,
+      "pages": "43",
+      "title": "The physical barrier exception",
+      "lesson": "You must stop for a school bus with its red lights flashing or its stop arm extended unless the roadway is separated by a physical barrier. A physical barrier releases oncoming traffic from the stop, but a bus ahead of you in your own direction still requires you to stop and wait.",
+      "practice": {
+        "prompt": "A school bus on the far side of a divided highway behind a physical barrier flashes its red lights. Must you stop?",
+        "options": [
+          "No, because a physical barrier separates the roadways",
+          "Yes, at all times",
+          "Only if children are visible near the bus"
+        ]
+      },
+      "variant": {
+        "prompt": "A school bus ahead of you in your own lane extends its stop arm on a divided highway. What do you do?",
+        "options": [
+          "Stop and wait for the red lights and stop arm to end",
+          "Pass slowly using the left lane",
+          "Continue because the highway is divided"
+        ]
+      }
+    },
+    {
+      "id": "rural-parking",
+      "section": "general",
+      "subsection": "parking",
+      "revision": 1,
+      "pages": "43",
+      "title": "Parking on a rural highway",
+      "lesson": "If you park on a rural highway, at least 15 feet of road width must remain for other traffic to pass, and the vehicle must be visible for at least 500 feet in either direction. Parking lights and taillights must be on if it is dark outside.",
+      "practice": {
+        "prompt": "How much road width must remain for traffic to pass a vehicle parked on a rural highway?",
+        "options": [
+          "At least 15 feet",
+          "At least 8 feet",
+          "At least 25 feet"
+        ]
+      },
+      "variant": {
+        "prompt": "You leave a vehicle parked on a rural highway after dark. What must be turned on?",
+        "options": [
+          "The parking lights and taillights",
+          "The hazard flashers only",
+          "The high-beam headlights"
+        ]
+      }
+    },
+    {
+      "id": "keep-pace",
+      "section": "general",
+      "subsection": "adjusting-to-traffic-and-interstate-driving",
+      "revision": 1,
+      "pages": "45",
+      "title": "Keep pace with traffic",
+      "lesson": "Going much slower than surrounding traffic is as dangerous as speeding: it bunches vehicles up behind you, forces other drivers to pass, and you can be ticketed for impeding traffic. If vehicles are lined up behind you, pull over when it is safe and let them pass.",
+      "practice": {
+        "prompt": "Cars are lined up behind you because you are driving far below the pace of traffic. What should you do?",
+        "options": [
+          "Pull over when it is safe and let them pass",
+          "Hold your speed because you are under the limit",
+          "Wave them around without changing your speed"
+        ]
+      },
+      "variant": {
+        "prompt": "Can a driver be ticketed for traveling much slower than other traffic?",
+        "options": [
+          "Yes, for impeding traffic",
+          "No, as long as the speed is under the posted limit",
+          "Only on an interstate highway"
+        ]
+      }
+    },
+    {
+      "id": "exit-ramp-slowdown",
+      "section": "general",
+      "subsection": "adjusting-to-traffic-and-interstate-driving",
+      "revision": 1,
+      "pages": "45",
+      "title": "Wait to slow for exits",
+      "lesson": "Keep up with the speed of traffic while you are on the main road, and do not slow down until you have moved onto the exit ramp. If traffic is following you on a high-speed two-lane road, avoid braking early: tap the brakes quickly but safely and reduce speed.",
+      "practice": {
+        "prompt": "When should you begin slowing for an exit ramp off a high-speed road?",
+        "options": [
+          "After you move onto the exit ramp",
+          "A quarter mile before the ramp",
+          "As soon as the exit sign appears"
+        ]
+      },
+      "variant": {
+        "prompt": "Traffic is close behind you on a high-speed two-lane road and you are about to turn off. What does the manual suggest?",
+        "options": [
+          "Tap the brakes quickly but safely and reduce speed",
+          "Brake hard early so the driver behind sees you",
+          "Stop in the lane before starting the turn"
+        ]
+      }
+    },
+    {
+      "id": "enforcement-pull-off",
+      "section": "general",
+      "subsection": "what-a-driver-should-do-during-an-enforcement-stop",
+      "revision": 1,
+      "pages": "46",
+      "title": "Acknowledge and pull right",
+      "lesson": "Acknowledge the officer by turning on your right turn signal, then move to the right shoulder where the patrol vehicle guides you. Never stop in the center median of a freeway or on the opposite side of a two-lane road, and on a freeway move completely onto the right shoulder even from the carpool lane.",
+      "practice": {
+        "prompt": "An officer signals you to stop while you are in the freeway carpool lane. Where do you stop?",
+        "options": [
+          "Completely on the right shoulder",
+          "In the center median",
+          "In the carpool lane where you are"
+        ]
+      },
+      "variant": {
+        "prompt": "What does your right turn signal accomplish when an officer is stopping you?",
+        "options": [
+          "It acknowledges that you have seen the officer",
+          "It gives you permission to keep moving",
+          "It replaces the need to pull off the road"
         ]
       }
     }
