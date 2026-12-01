@@ -33,11 +33,11 @@ test('the extracted manual covers every printed page learners can cite', () => {
 
 test('the reader labels pages by their printed chapter', () => {
   assert.equal(chapterForPage(2, chapters), 'Front matter')
-  assert.equal(chapterForPage(5, chapters), 'The driver’s license')
-  assert.equal(chapterForPage(17, chapters), 'The driver’s license')
-  assert.equal(chapterForPage(18, chapters), 'Be in shape to drive')
-  assert.equal(chapterForPage(31, chapters), 'Rules of the road')
-  assert.equal(chapterForPage(47, chapters), 'General driving')
+  assert.equal(chapterForPage(5, chapters), 'The Driver’s License')
+  assert.equal(chapterForPage(17, chapters), 'The Driver’s License')
+  assert.equal(chapterForPage(18, chapters), 'Be in Shape to Drive')
+  assert.equal(chapterForPage(31, chapters), 'Rules of the Road')
+  assert.equal(chapterForPage(47, chapters), 'General Driving')
   assert.equal(chapterForPage(68, chapters), 'Test your knowledge')
   assert.equal(chapterForPage(70, chapters), 'Back matter')
 })

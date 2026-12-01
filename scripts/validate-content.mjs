@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 
+const read = name => JSON.parse(readFileSync(new URL('../src/curriculum/' + name, import.meta.url), 'utf8'))
 const data = JSON.parse(readFileSync(new URL('../src/curriculum/content.json', import.meta.url), 'utf8'))
 const { source, sections, concepts, forms, version } = data
 const evidence = JSON.parse(readFileSync(new URL('../src/curriculum/manual-evidence.json', import.meta.url), 'utf8'))
 const figures = JSON.parse(readFileSync(new URL('../src/curriculum/manual-figures.json', import.meta.url), 'utf8'))
 const figureDirectory = new URL('../public/manual/', import.meta.url)
 const recall = JSON.parse(readFileSync(new URL('../src/curriculum/recall.json', import.meta.url), 'utf8'))
+const outline = read('outline.json')
+const knowledgeCheck = read('knowledge-check.json')
 assert.equal(Object.keys(recall).length, concepts.length)
 assert(Number.isInteger(version) && version > 0)
 assert.match(source.sha256, /^[a-f0-9]{64}$/)
@@ -19,7 +22,7 @@ const byId = new Map(concepts.map(c => [c.id, c]))
 assert.equal(byId.size, concepts.length)
 assert.deepEqual(Object.keys(evidence).sort(), [...byId.keys()].sort(), 'Every concept must have manual evidence')
 const figureFiles = new Set()
-for (const [id, { page, alt, file = id, review }] of Object.entries(figures)) {
+for (const [id, { page, alt, file = id, review, format }] of Object.entries(figures)) {
   assert(byId.has(id), id + ' figure question')
   assert(Number.isInteger(page) && page >= 2 && page <= 67, id + ' figure page')
   assert(typeof alt === 'string' && alt.trim(), id + ' figure description')
@@ -59,6 +62,43 @@ for (const concept of concepts) {
   }
 }
 for (const section of sections) assert(concepts.filter(c => c.section === section.id).length >= 5, section.id)
+
+// The printed outline (pp. 3-4) is the navigation authority for Learn.
+assert.deepEqual(outline.chapters.map(chapter => chapter.id), sections.map(section => section.id), 'Chapters follow printed order')
+assert.equal(outline.review.page, 68)
+const subsectionIds = new Set()
+for (const chapter of outline.chapters) {
+  const section = sections.find(candidate => candidate.id === chapter.id)
+  assert.equal(chapter.title, section.title, chapter.id + ' chapter title')
+  assert.equal(chapter.page, chapter.subsections[0].page, chapter.id + ' chapter page')
+  let previousPage = chapter.page
+  for (const subsection of chapter.subsections) {
+    assert.match(subsection.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, chapter.id + ' subsection id')
+    assert(!subsectionIds.has(subsection.id), subsection.id + ' is unique')
+    subsectionIds.add(subsection.id)
+    assert(subsection.title.trim(), subsection.id + ' title')
+    assert(Number.isInteger(subsection.page) && subsection.page >= previousPage, subsection.id + ' printed page order')
+    previousPage = subsection.page
+  }
+  assert(chapter.subsections.length >= 3, chapter.id + ' has named subsections')
+}
+for (const concept of concepts) {
+  const chapter = outline.chapters.find(candidate => candidate.id === concept.section)
+  assert(chapter.subsections.some(subsection => subsection.id === concept.subsection), concept.id + ' subsection belongs to its chapter')
+}
+const reviews = knowledgeCheck.questions
+assert.equal(knowledgeCheck.page, 68)
+assert.equal(reviews.length, 10)
+reviews.forEach((question, index) => {
+  assert.equal(question.n, index + 1)
+  assert(question.prompt.trim())
+  assert([0, 1, 2].includes(question.answer), 'review answer ' + question.n)
+  if (question.options !== null) {
+    assert.equal(question.options.length, 3, 'review options ' + question.n)
+    assert(new Set(question.options).size, 'review options ' + question.n)
+  }
+  assert(question.concepts.length && question.concepts.every(id => byId.has(id)), 'review concept ' + question.n)
+})
 assert.deepEqual(Object.keys(forms), ['A', 'B', 'C'])
 const assigned = new Set()
 for (const [name, ids] of Object.entries(forms)) {

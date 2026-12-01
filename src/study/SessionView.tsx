@@ -27,19 +27,22 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
   const retryWillBeAdded = (run.mode === 'quiz' || run.mode === 'daily' || run.mode === 'review') && !item.retry && answer !== null && answer !== 0
   const last = run.cursor === run.items.length - 1 && !retryWillBeAdded
   const options = displayOptions(concept, item.kind, run.id)
+  const where = run.chapter ? run.chapter + (run.subsection && run.subsection !== run.chapter ? ' · ' + run.subsection : '') : run.title
   async function save(action: () => Promise<void>) {
     setSaving(true)
     try { await action() } catch { /* Storage displays a retry message. */ }
     finally { setSaving(false) }
   }
   return <article className="session stack">
-    <header className="session-top"><button className="action secondary" onClick={close}>Save and exit</button><span>{run.cursor + 1} / {run.items.length}</span></header>
+    <header className="session-top"><button className="action secondary" onClick={close}>Save and exit</button><span>Concept {run.cursor + 1} of {run.items.length}</span></header>
     <progress aria-label="Activity progress" value={run.cursor + 1} max={run.items.length} />
     {!showPrompt && answer === null ? <section className="panel lesson-card">
-      <p className="eyebrow">{run.title}</p><h1 ref={heading} tabIndex={-1}>{concept.title}</h1><p>{concept.lesson}</p><p className="source">{citation(concept)}</p>
+      <p className="eyebrow">{run.chapter ? run.chapter : run.title}</p>
+      {run.chapter && <p className="source">{run.subsection} · printed p. {concept.pages}</p>}
+      <h1 ref={heading} tabIndex={-1}>{concept.title}</h1><p>{concept.lesson}</p><p className="source">{citation(concept)}</p>
       <button className="action" onClick={() => setShowPrompt(true)}>Check what I learned</button>
     </section> : <section className="panel lesson-card stack">
-      <div><p className="eyebrow">{item.retry ? 'TRY A NEW ANGLE' : run.title}</p><h1 ref={heading} tabIndex={-1}>{prompt.prompt}</h1></div>
+      <div><p className="eyebrow">{item.retry ? 'TRY A NEW ANGLE' : where}</p><h1 ref={heading} tabIndex={-1}>{prompt.prompt}</h1></div>
       <ManualFigure id={concept.id} />
       <div className="answers">{options.map(({ index, text }, position) =>
         <button key={index} className={'answer ' + answerHighlight(answer, index)} disabled={answer !== null || saving}

@@ -1,0 +1,80 @@
+{
+ "page": 68,
+ "title": "Test Your Knowledge",
+ "intro": "The manual's own review, printed on page 68. Choose a, b or c for each question. The answer key is the one printed beside question 10.",
+ "answerKey": "1. a; 2. c; 3. b; 4. a; 5. c; 6. c; 7. a; 8. a; 9. a; 10. c",
+ "questions": [
+  {
+   "n": 1,
+   "prompt": "Alcohol and other impairing drugs:",
+   "options": ["reduce your judgment.", "decrease your reaction time.", "improve your ability to focus."],
+   "answer": 0,
+   "concepts": ["alcohol"]
+  },
+  {
+   "n": 2,
+   "prompt": "A yellow dashed line on your side of the roadway only means:",
+   "options": ["passing is prohibited on both sides.", "passing is permitted on both sides.", "passing is permitted on your side."],
+   "answer": 2,
+   "concepts": ["center-lines"]
+  },
+  {
+   "n": 3,
+   "prompt": "If you arrive at a four-way intersection controlled by stop signs at the same time as another driver, you should:",
+   "options": ["continue through the intersection.", "yield the right-of-way to the driver on your right.", "let the driver on your left go first."],
+   "answer": 1,
+   "concepts": ["equal-arrival"]
+  },
+  {
+   "n": 4,
+   "prompt": "Which sign warns a divided highway begins?",
+   "options": null,
+   "answer": 0,
+   "concepts": ["divided-highway-begins"],
+   "note": "The manual shows three sign pictures for this question. Compare them on p. 68."
+  },
+  {
+   "n": 5,
+   "prompt": "This road sign means:",
+   "options": ["right curve.", "curvy road ahead.", "sharp curve ahead."],
+   "answer": 2,
+   "concepts": ["sharp-curve-sign"],
+   "note": "The question refers to the sign picture printed on p. 68."
+  },
+  {
+   "n": 6,
+   "prompt": "Regulatory signs are:",
+   "options": ["Green.", "Yellow.", "White."],
+   "answer": 2,
+   "concepts": ["regulatory-signs"]
+  },
+  {
+   "n": 7,
+   "prompt": "If a pedestrian is crossing in the middle of the street, not at a crosswalk, even if it is illegal, you:",
+   "options": ["must stop for them.", "do not have to stop for them.", "should honk your horn at them."],
+   "answer": 0,
+   "concepts": ["midblock-pedestrian"]
+  },
+  {
+   "n": 8,
+   "prompt": "Motorcycle operators have the right to:",
+   "options": ["use a complete traffic lane.", "share a traffic lane with a vehicle.", "use the shoulder of a roadway."],
+   "answer": 0,
+   "concepts": ["motorcycle"]
+  },
+  {
+   "n": 9,
+   "prompt": "When approaching or passing a bicyclist, you should:",
+   "options": ["slow down and allow as much space as possible.", "sound your horn to alert your presence.", "speed up and quickly pass the bicyclist."],
+   "answer": 0,
+   "concepts": ["bicycle"]
+  },
+  {
+   "n": 10,
+   "prompt": "When driving at night use your high beams when:",
+   "options": ["fog, rain, or snow is present.", "following another vehicle.", "there is no oncoming traffic approaching."],
+   "answer": 2,
+   "concepts": ["night-beams"]
+  }
+ ]
+}
