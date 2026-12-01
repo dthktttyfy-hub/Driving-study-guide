@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "source": {
     "title": "South Dakota Driver’s License Manual",
     "filename": "driver-license-manual-2025-english.pdf",
@@ -3153,6 +3153,556 @@
           "It acknowledges that you have seen the officer",
           "It gives you permission to keep moving",
           "It replaces the need to pull off the road"
+        ]
+      }
+    },
+    {
+      "id": "new-resident-90-days",
+      "section": "license",
+      "subsection": "licensing-requirements",
+      "revision": 1,
+      "pages": "5",
+      "title": "New resident license deadlines",
+      "lesson": "A new resident who holds a valid out-of-state non-commercial license must apply for a South Dakota license within 90 days of establishing residency. A CDL holder faces a shorter deadline of 30 days.",
+      "practice": {
+        "prompt": "A new resident holds a valid out-of-state CDL. How long do they have to obtain a South Dakota license?",
+        "options": [
+          "30 days",
+          "90 days",
+          "180 days"
+        ]
+      },
+      "variant": {
+        "prompt": "A new resident arrives with a valid out-of-state non-commercial license. What is the deadline to apply for a South Dakota license?",
+        "options": [
+          "90 days",
+          "30 days",
+          "One year"
+        ]
+      }
+    },
+    {
+      "id": "child-support-license-bar",
+      "section": "license",
+      "subsection": "licensing-requirements",
+      "revision": 1,
+      "pages": "7",
+      "title": "Child support arrearage bar",
+      "lesson": "An applicant who owes $1,000 or more in child support arrearages cannot be issued a South Dakota driver license. Such a person may be eligible for one 6-month temporary license.",
+      "practice": {
+        "prompt": "How much child support arrearage disqualifies an applicant from a South Dakota driver license?",
+        "options": [
+          "$1,000 or more",
+          "$500 or more",
+          "$5,000 or more"
+        ]
+      },
+      "variant": {
+        "prompt": "How many temporary licenses may a person with $1,000 or more in child support arrearages receive?",
+        "options": [
+          "One 6-month temporary license",
+          "Two 6-month temporary licenses",
+          "One 12-month temporary license"
+        ]
+      }
+    },
+    {
+      "id": "cheating-retest-wait",
+      "section": "license",
+      "subsection": "required-noncommercial-license-tests",
+      "revision": 1,
+      "pages": "10",
+      "title": "Cheating on the knowledge test",
+      "lesson": "An applicant caught cheating on the knowledge test is not allowed to re-test the following day and must wait a minimum of two weeks. A failed test cannot be retaken before the next working day, and each fee paid allows 3 attempts within a 6-month period.",
+      "practice": {
+        "prompt": "An applicant is caught cheating on the knowledge test. What minimum wait applies before retesting?",
+        "options": [
+          "Two weeks",
+          "One week",
+          "30 days"
+        ]
+      },
+      "variant": {
+        "prompt": "A driver has already failed the knowledge test twice on one fee. How many attempts does that fee allow in total?",
+        "options": [
+          "3 attempts within 6 months",
+          "2 attempts within 3 months",
+          "Unlimited attempts within a year"
+        ]
+      }
+    },
+    {
+      "id": "skill-test-vehicle",
+      "section": "license",
+      "subsection": "required-noncommercial-license-tests",
+      "revision": 1,
+      "pages": "10",
+      "title": "Drive test vehicle and riders",
+      "lesson": "Applicants must furnish their own safe vehicle for the on-the-road skill test and cooperate fully with the examiner. Pets and passengers are not allowed in the vehicle during the test.",
+      "practice": {
+        "prompt": "Who may ride in the vehicle during the on-the-road skill test?",
+        "options": [
+          "No one; pets and passengers are not allowed",
+          "One adult passenger",
+          "A licensed driver and a pet"
+        ]
+      },
+      "variant": {
+        "prompt": "What vehicle must an applicant provide for the on-the-road skill test?",
+        "options": [
+          "Their own safe vehicle",
+          "Any vehicle supplied by the examiner",
+          "A vehicle with a licensed driver aboard"
+        ]
+      }
+    },
+    {
+      "id": "donor-sixty-lives",
+      "section": "license",
+      "subsection": "license-options",
+      "revision": 1,
+      "pages": "11",
+      "title": "Organ donor designation",
+      "lesson": "A single organ and tissue donor can save or improve the lives of up to 60 people. Recovery is a surgical procedure in which donors are treated with great care and dignity, and it does not prevent an open casket funeral.",
+      "practice": {
+        "prompt": "According to the manual, how many lives can one organ and tissue donor save or improve?",
+        "options": [
+          "Up to 60",
+          "Up to 10",
+          "Up to 100"
+        ]
+      },
+      "variant": {
+        "prompt": "Does choosing to be an organ donor prevent an open casket funeral?",
+        "options": [
+          "No, an open casket is still possible",
+          "Yes, it prevents one",
+          "Only for tissue donors"
+        ]
+      }
+    },
+    {
+      "id": "renewal-five-year-term",
+      "section": "license",
+      "subsection": "driver-license-renewal",
+      "revision": 1,
+      "pages": "12",
+      "title": "License term and renewal tests",
+      "lesson": "A South Dakota driver license is valid for 5 years and expires on your birthday, or 30 days after it if you are turning 21. A vision test is required at renewal, and a surrendered expired license also requires a knowledge test.",
+      "practice": {
+        "prompt": "Which test is required of every driver license renewal applicant?",
+        "options": [
+          "Vision test",
+          "Knowledge test",
+          "Driving test"
+        ]
+      },
+      "variant": {
+        "prompt": "An applicant renews a license that has already expired. Which extra test does the manual require?",
+        "options": [
+          "Knowledge test",
+          "Driving test",
+          "Hearing test"
+        ]
+      }
+    },
+    {
+      "id": "renewal-180-day-window",
+      "section": "license",
+      "subsection": "driver-license-renewal",
+      "revision": 1,
+      "pages": "12",
+      "title": "Renewal window and online option",
+      "lesson": "You may renew anytime up to 180 days before the license expires, unless you will be turning 21 on that renewal. Effective July 1, 2014, license renewals, duplicates and restricted minor's permit upgrades may also be completed online.",
+      "practice": {
+        "prompt": "How early before expiration may a license normally be renewed?",
+        "options": [
+          "180 days",
+          "90 days",
+          "30 days"
+        ]
+      },
+      "variant": {
+        "prompt": "Which transactions may be completed online under the manual's 'SKIP THE TRIP' option?",
+        "options": [
+          "Driver license renewals, duplicates and restricted minor's permit upgrades",
+          "Only address changes",
+          "Only commercial license renewals"
+        ]
+      }
+    },
+    {
+      "id": "revocation-reinstatement-tests",
+      "section": "license",
+      "subsection": "loss-of-driving-privileges",
+      "revision": 1,
+      "pages": "12",
+      "title": "Reinstatement after revocation or suspension",
+      "lesson": "After a revocation, all applicable tests are required again along with the application fee and a $50-$225 reinstatement fee. After a suspension, no testing is required unless the license has expired, and a $50 reinstatement fee applies.",
+      "practice": {
+        "prompt": "After a revocation, which requirements apply before a driver may be licensed again?",
+        "options": [
+          "All applicable tests plus the application fee and a $50-$225 reinstatement fee",
+          "Only a $50 fee, with no tests",
+          "Only a vision test"
+        ]
+      },
+      "variant": {
+        "prompt": "After a suspension, when will testing be required?",
+        "options": [
+          "Only if the license has expired",
+          "Always",
+          "Never, under any circumstance"
+        ]
+      }
+    },
+    {
+      "id": "minor-suspension-30-days",
+      "section": "license",
+      "subsection": "loss-of-driving-privileges",
+      "revision": 1,
+      "pages": "13",
+      "title": "Suspension for drivers under 16",
+      "lesson": "A minor under 16 convicted of a traffic violation, or of violating permit restrictions, has driving privileges suspended for thirty days. A second such violation brings a suspension of 180 days or until the driver's 16th birthday, whichever is longer.",
+      "practice": {
+        "prompt": "A minor under 16 is convicted of a traffic violation. What suspension period does the manual state?",
+        "options": [
+          "Thirty days",
+          "Sixty days",
+          "Six months"
+        ]
+      },
+      "variant": {
+        "prompt": "What suspension applies to a second traffic violation while driving on an instruction or restricted minor's permit?",
+        "options": [
+          "180 days or the 16th birthday, whichever is longer",
+          "30 days",
+          "One year exactly"
+        ]
+      }
+    },
+    {
+      "id": "registration-90-days",
+      "section": "license",
+      "subsection": "vehicle-registration-and-titles",
+      "revision": 1,
+      "pages": "13",
+      "title": "Registering a vehicle",
+      "lesson": "Vehicles owned by South Dakota residents and operated on public highways must be registered with the County Treasurer of their residence. A vehicle brought in from another state must be registered within 90 days.",
+      "practice": {
+        "prompt": "How long do you have to register a vehicle brought in from another state?",
+        "options": [
+          "90 days",
+          "30 days",
+          "180 days"
+        ]
+      },
+      "variant": {
+        "prompt": "Which document must always be carried in the vehicle, as opposed to kept in a safe place?",
+        "options": [
+          "The registration certificate",
+          "The certificate of title",
+          "The bill of sale"
+        ]
+      }
+    },
+    {
+      "id": "sr22-penalty",
+      "section": "license",
+      "subsection": "financial-responsibility",
+      "revision": 1,
+      "pages": "14",
+      "title": "Penalty for no proof of insurance",
+      "lesson": "Failure to maintain proof of financial responsibility is a Class 2 misdemeanor carrying 30 days in jail, a $100 fine, or both. It also brings a license suspension of 30 days to one year and requires an SR22 filing for 3 years from the eligibility date.",
+      "practice": {
+        "prompt": "What penalty does a conviction for failing to maintain proof of financial responsibility carry?",
+        "options": [
+          "A Class 2 misdemeanor with a license suspension of 30 days to one year",
+          "A Class 1 misdemeanor with a 90-day suspension",
+          "A petty offense with a $20 fine"
+        ]
+      },
+      "variant": {
+        "prompt": "If proof of insurance is not filed after such a conviction, what does the manual say happens?",
+        "options": [
+          "Suspension of vehicle registration, license plates and driver license",
+          "A $500 fine only",
+          "Loss of the vehicle title"
+        ]
+      }
+    },
+    {
+      "id": "hearing-loss-records",
+      "section": "fitness",
+      "subsection": "hearing",
+      "revision": 1,
+      "pages": "18",
+      "title": "Hearing and safe driving",
+      "lesson": "Hearing warns you of horns, sirens and screeching tires, but hearing loss does not make a driver unsafe. Drivers who know they are deaf learn to rely more on vision and stay more alert, and studies show their driving records are just as good as those of drivers with good hearing.",
+      "practice": {
+        "prompt": "How do the driving records of hearing-impaired drivers compare, according to the manual?",
+        "options": [
+          "Just as good as drivers with good hearing",
+          "Twice as many crashes",
+          "Slightly worse in city traffic"
+        ]
+      },
+      "variant": {
+        "prompt": "How do drivers who know they are deaf adjust to their hearing loss?",
+        "options": [
+          "They rely more on vision and stay more alert",
+          "They drive only in daylight",
+          "They avoid all highways"
+        ]
+      }
+    },
+    {
+      "id": "insulin-blackout-risk",
+      "section": "fitness",
+      "subsection": "health",
+      "revision": 1,
+      "pages": "22",
+      "title": "Diabetes and insulin reactions",
+      "lesson": "A diabetic who takes insulin should not drive when there is any chance of an insulin reaction, blackout, convulsion or shock, which can follow a skipped meal or a wrong dose. Epilepsy under medical control is generally not dangerous, but heart conditions that could cause a blackout mean staying out from behind the wheel.",
+      "practice": {
+        "prompt": "When should a diabetic who takes insulin avoid driving?",
+        "options": [
+          "Whenever there is any chance of an insulin reaction, blackout, convulsion or shock",
+          "Only after dark",
+          "Only on long trips"
+        ]
+      },
+      "variant": {
+        "prompt": "What does the manual say about epilepsy that is under medical control?",
+        "options": [
+          "It generally is not dangerous",
+          "Driving is prohibited for life",
+          "Only night driving is allowed"
+        ]
+      }
+    },
+    {
+      "id": "exhaust-gas-danger",
+      "section": "before",
+      "subsection": "inspecting-your-vehicle",
+      "revision": 1,
+      "pages": "24",
+      "title": "Leaky exhaust and carbon monoxide",
+      "lesson": "Gases from a leaky exhaust can cause death inside a vehicle in a very short time, and many leaks are not easily heard. Never run the motor in a closed garage, and open a window if you sit with the engine running for a long period.",
+      "practice": {
+        "prompt": "Why does the manual warn against running the motor in a closed garage?",
+        "options": [
+          "Leaky exhaust gases can cause death inside the vehicle",
+          "It wastes fuel",
+          "It damages the catalytic converter"
+        ]
+      },
+      "variant": {
+        "prompt": "You must sit in a parked vehicle with the engine running for a long time. What should you do?",
+        "options": [
+          "Open a window",
+          "Close all the windows",
+          "Run the air conditioning instead"
+        ]
+      }
+    },
+    {
+      "id": "mirror-12-degrees",
+      "section": "before",
+      "subsection": "adjusting-your-mirrors",
+      "revision": 1,
+      "pages": "25",
+      "title": "Setting outside mirrors wide",
+      "lesson": "Set the left mirror with your head resting against the closed window so the mirror barely shows the edge of the vehicle, and set the right mirror by leaning until your head is below the rearview mirror. You will not see the sides of your own vehicle, but each side gains 12 to 16 degrees of viewing area.",
+      "practice": {
+        "prompt": "How much additional viewing area does the recommended outside-mirror setting add on each side?",
+        "options": [
+          "12 to 16 degrees",
+          "5 to 10 degrees",
+          "20 to 25 degrees"
+        ]
+      },
+      "variant": {
+        "prompt": "Where should the driver's head be when setting the left outside mirror?",
+        "options": [
+          "Resting against the closed window",
+          "Directly above the center console",
+          "Touching the rearview mirror"
+        ]
+      }
+    },
+    {
+      "id": "under-five-restraint",
+      "section": "before",
+      "subsection": "child-passenger-safety-laws",
+      "revision": 1,
+      "pages": "27",
+      "title": "Restraints for children under five",
+      "lesson": "An operator transporting a child under five must properly secure the child in a child passenger restraint system according to its manufacturer's instructions. A child under five who weighs at least forty pounds satisfies the requirement by being secured in a seatbelt.",
+      "practice": {
+        "prompt": "For a child under five, what weight allows the restraint requirement to be met with a seatbelt?",
+        "options": [
+          "At least forty pounds",
+          "At least twenty pounds",
+          "At least sixty pounds"
+        ]
+      },
+      "variant": {
+        "prompt": "What must an operator use to transport a child under five in a passenger vehicle?",
+        "options": [
+          "A child passenger restraint system used per manufacturer instructions",
+          "A lap belt only",
+          "A booster cushion only"
+        ]
+      }
+    },
+    {
+      "id": "load-secure-standard",
+      "section": "before",
+      "subsection": "secure-your-load",
+      "revision": 1,
+      "pages": "28",
+      "title": "Penalty for an unsecured load",
+      "lesson": "A load is secure only when nothing can slide, shift, fall, or sift onto the roadway or become airborne. Driving with an unsecured load is against the law, and a driver who causes a crash may face a costly fine and jail time.",
+      "practice": {
+        "prompt": "What may a driver face when an unsecured load causes a crash?",
+        "options": [
+          "A costly fine and jail time",
+          "A written warning only",
+          "A $25 equipment ticket"
+        ]
+      },
+      "variant": {
+        "prompt": "Besides cargo, what does the secure-your-load checklist say must also be properly secured?",
+        "options": [
+          "Animals",
+          "Only liquids",
+          "Nothing else"
+        ]
+      }
+    },
+    {
+      "id": "combine-trips",
+      "section": "before",
+      "subsection": "trip-planning",
+      "revision": 1,
+      "pages": "28",
+      "title": "Cutting down on driving",
+      "lesson": "Trip planning can cut down on driving: use public transportation or carpools when they are available and combine errands into fewer trips. Avoid heavy traffic because it causes extra wear and tear on you and the vehicle, and call ahead to confirm what you need is ready.",
+      "practice": {
+        "prompt": "Why does the manual advise against driving during heavy traffic?",
+        "options": [
+          "It causes extra wear and tear on you and the vehicle",
+          "It improves fuel economy",
+          "It shortens the trip"
+        ]
+      },
+      "variant": {
+        "prompt": "Why does the manual suggest calling ahead before a trip?",
+        "options": [
+          "To confirm they have what you need or that it is ready",
+          "To reserve a parking space",
+          "To check the weather forecast"
+        ]
+      }
+    },
+    {
+      "id": "parking-brake-start",
+      "section": "basic",
+      "subsection": "starting-the-engine",
+      "revision": 1,
+      "pages": "29",
+      "title": "Setting up before starting",
+      "lesson": "Put your right foot on the brake, confirm the gear selector is in park, and check that the parking brake is on before starting. A manual transmission must not be in gear, and some vehicles require the clutch to be depressed.",
+      "practice": {
+        "prompt": "What must be true of the parking brake before you start the engine?",
+        "options": [
+          "It must be on",
+          "It must be fully released",
+          "It must be pumped twice"
+        ]
+      },
+      "variant": {
+        "prompt": "What does the manual require of a manual transmission before starting the engine?",
+        "options": [
+          "It must not be in gear, and the clutch may need to be depressed",
+          "It must be in first gear",
+          "It must be in gear with the clutch released"
+        ]
+      }
+    },
+    {
+      "id": "spin-on-slippery",
+      "section": "basic",
+      "subsection": "moving-the-vehicle",
+      "revision": 1,
+      "pages": "29",
+      "title": "Moving off smoothly",
+      "lesson": "After shifting to drive, check ahead for a safe path plus traffic to the sides and behind, then signal before accelerating. Starting too fast can spin the drive wheels, especially on slippery surfaces, and make the vehicle slide.",
+      "practice": {
+        "prompt": "What can happen if you accelerate too fast from a stop on a slippery surface?",
+        "options": [
+          "The drive wheels can spin and the vehicle can slide",
+          "The engine will stall",
+          "The brakes will lock"
+        ]
+      },
+      "variant": {
+        "prompt": "What should you check immediately before moving the vehicle from a stop?",
+        "options": [
+          "A safe path ahead plus traffic to the sides and behind",
+          "Only the fuel gauge",
+          "Only the inside mirror"
+        ]
+      }
+    },
+    {
+      "id": "steady-brake-check",
+      "section": "basic",
+      "subsection": "stopping-the-vehicle",
+      "revision": 1,
+      "pages": "29",
+      "title": "Checking before you stop",
+      "lesson": "Before stopping, check your mirrors for traffic to the rear, then move your foot from the accelerator to the brake pedal and press with steady pressure. Stopping suddenly is dangerous, can cause a skid, and usually points to a driver who was not paying attention.",
+      "practice": {
+        "prompt": "What should you check before moving your foot to the brake pedal to stop?",
+        "options": [
+          "Mirrors for traffic to the rear",
+          "The fuel gauge",
+          "The gear selector position"
+        ]
+      },
+      "variant": {
+        "prompt": "According to the manual, what does a sudden stop usually indicate about the driver?",
+        "options": [
+          "That the driver was not paying attention",
+          "That the brakes are faulty",
+          "That the road is wet"
+        ]
+      }
+    },
+    {
+      "id": "pre-entry-back-check",
+      "section": "basic",
+      "subsection": "backing-up",
+      "revision": 1,
+      "pages": "30",
+      "title": "Steering and mirrors in reverse",
+      "lesson": "The vehicle is much harder to steer while you are backing up, so keep speed slow and steer slightly in the direction the rear should move. Mirrors help, but they do not show the area immediately behind the vehicle.",
+      "practice": {
+        "prompt": "What does the manual warn about steering while backing up?",
+        "options": [
+          "The vehicle is much harder to steer while backing up",
+          "Steering gets easier as speed drops",
+          "The wheel must be turned opposite the direction of travel"
+        ]
+      },
+      "variant": {
+        "prompt": "Which area do the mirrors fail to show when you are backing up?",
+        "options": [
+          "The area immediately behind the vehicle",
+          "The area far behind the vehicle",
+          "The area beside the front doors"
         ]
       }
     }
