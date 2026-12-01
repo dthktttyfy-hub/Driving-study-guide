@@ -117,3 +117,9 @@ Merged the eight branches in stack order; all merges were clean. Two defects onl
 2. **Offline repair stalled on the app shell** (`src/offline/worker.js`). The guard that stops an older worker from caching a newer shell required every precached `.js`/`.css` file to appear in `index.html`. The lazy `manual-text` chunk (#74) never does, so every repair after an eviction threw and the app reported an incomplete offline download forever. The guard now checks the direction that matters: every script and stylesheet the shell loads must exist in this release's precache. `OfflineStatus` also allows a longer verification and retries up to three times while online instead of leaving a repair stuck.
 
 Three browser assertions still expected the pre-#73 single-card lesson flow and were updated to the grouped flow (offline, outline ×2), and the cache-eviction readiness waits were raised to 20s because repairing 51 assets takes longer than the old defaults.
+
+## CI and pull request
+
+- Pull request: #82, "v0.3.0: Manual-aligned curriculum", base `main`, head `v0.3.0-integration`, not a draft.
+- GitHub Actions on the first integration push: **CI / verify — success** and **iOS Simulator / Safari on iPhone 16 — success**.
+- Local verification on the same commit: `npm run check`, `npm test` (51 tests), `npm run validate` (172 concepts, 478 prompts, 172 inventory objectives), `npm run build` (51 precached files), Playwright 113/114 (the one audio-cue failure on the iPhone profile reproduces on untouched `main` on this machine).
