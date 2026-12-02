@@ -65,8 +65,7 @@ async function verifySafari() {
     const locator = `//button[normalize-space(.)=${label} or span[not(@aria-hidden="true") and normalize-space(.)=${label}]]`
     // React can commit a re-render between resolving the node and clicking it, so a
     // replaced node fails the click. Retry only that race; every other error propagates.
-    let stale
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 1; ; attempt++) {
       const element = await waitFor(name, () => command('POST', path + '/element', {
         using: 'xpath', value: locator,
       }))
@@ -74,11 +73,11 @@ async function verifySafari() {
         await command('POST', path + '/element/' + element[elementKey] + '/click', {})
         return
       } catch (error) {
-        if (!/stale element reference|no longer attached/i.test(error.message)) throw error
-        stale ??= error
+        const stale = error.webdriverError === 'stale element reference' ||
+          /stale element reference|no longer attached/i.test(error.message)
+        if (!stale || attempt >= 3) throw error
       }
     }
-    throw stale
   }
 
   try {
@@ -88,6 +87,27 @@ async function verifySafari() {
     assert.match(platform.ua, /iPhone.*AppleWebKit.*Safari/)
     assert.equal(platform.secure, true, 'The simulator must use a secure context for Service Workers and IndexedDB-backed activity flows.')
     console.log(platform.ua)
+    await waitFor('three illustrated Today cards', () => web(
+      'return [...document.querySelectorAll(".today-art svg")].map(svg => svg.dataset.art).join(",") === "daily,lesson,route"',
+    ))
+
+    await navigate('practice/cards')
+    await button('Review flashcards')
+    await waitFor('answer hidden before reveal', () => web(
+      'return document.querySelector(".recall-back")?.inert === true',
+    ))
+    await button('Reveal answer')
+    await waitFor('flashcard answer focused and visible', () => web(
+      'const back = document.querySelector(".recall-back"); return back && document.activeElement === back && getComputedStyle(back).opacity === "1"',
+    ))
+    await text('.recall-back strong', 'At least four seconds')
+    await command('POST', path + '/refresh', {})
+    await button('Resume flashcards')
+    await waitFor('answer restored without animation', () => web(
+      'const card = document.querySelector(".recall-card"); return card?.dataset.flipped === "true" && card.dataset.motion === "instant"',
+    ))
+    await button('Next card')
+    await text('.recall-front h1', 'Which beams help limit glare in fog?')
 
     await navigate('settings')
     await text('h1', 'Settings')
@@ -149,7 +169,7 @@ async function verifySafari() {
     await button('Stop completely and yield before proceeding')
     await text('.feedback h2', 'Correct!')
 
-    console.log('iOS Safari passed: secure context, service worker, answer feedback, manual passage and figure, persistence after reload, route unlock and grouped lesson resume.')
+    console.log('iOS Safari passed: secure context, service worker, Today artwork, flashcard reveal and resume, answer feedback, manual passage and figure, persistence after reload, route unlock and grouped lesson resume.')
     if (summary) await writeFile(summary, 'Road Ready SD passed the iPhone 16 Safari smoke test on iOS 18.5.\n', { flag: 'a' })
   } finally {
     try {

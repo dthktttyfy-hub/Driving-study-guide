@@ -5,7 +5,6 @@ import type { StudyFeature, Tools } from '../study/types'
 import { shuffled } from '../study/shuffle'
 import { completeActivity, saveActivity } from '../state/activity'
 import { ActivityStatus, OpeningActivity, useActivity } from '../study/useActivity'
-import { shouldAnimateFlip } from './flashcards-motion'
 import './flashcards.css'
 
 const deck = ['following', 'fog', 'lane-change', 'abs', 'parking-hill', 'tire-blowout'].map(id => conceptsById.get(id)!)
@@ -20,46 +19,51 @@ function Flashcards({ tools, back }: { tools: Tools; back: () => void }) {
   const { activity, saving, error, commit, restart } = useActivity(tools, 'flashcards', 'flashcards', items, deck.length)
   const question = useRef<HTMLDivElement>(null)
   const answer = useRef<HTMLElement>(null)
-  const focusReveal = useRef(false)
-  const focusAdvance = useRef(false)
-  const [animated, setAnimated] = useState<number | null>(null)
+  const completion = useRef<HTMLHeadingElement>(null)
+  const focusAfterSave = useRef<string | null>(null)
+  const [animatedCheckpoint, setAnimatedCheckpoint] = useState<string | null>(null)
+  const checkpoint = activity ? activity.id + ':' + activity.version : null
   useLayoutEffect(() => {
-    if (!activity) return
-    if (activity.flipped && focusReveal.current) {
-      focusReveal.current = false
-      answer.current?.focus()
-    } else if (!activity.flipped && focusAdvance.current) {
-      focusAdvance.current = false
-      question.current?.focus()
-    }
-  }, [activity?.flipped, activity?.index])
+    if (!checkpoint || focusAfterSave.current !== checkpoint) return
+    focusAfterSave.current = null
+    const target = completion.current ?? (activity?.flipped ? answer.current : question.current)
+    target?.focus()
+  }, [checkpoint, activity?.flipped])
   if (!activity) return <OpeningActivity error={error} back={tools.leave} />
-  const { index, flipped } = activity
+  const { id, index, flipped, version } = activity
   const concept = deck[index]
-  const motion = animated === index ? 'full' : 'instant'
+  const nextCheckpoint = id + ':' + (version + 1)
+  const motion = flipped && animatedCheckpoint === checkpoint ? 'full' : 'instant'
+
   function reveal() {
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
-    setAnimated(shouldAnimateFlip({ resumed: false, reduceMotion }) ? index : null)
-    focusReveal.current = true
+    focusAfterSave.current = nextCheckpoint
+    setAnimatedCheckpoint(matchMedia('(prefers-reduced-motion: reduce)').matches ? null : nextCheckpoint)
     void commit((current, progress) => saveActivity(progress, 'flashcards', { ...current, flipped: true }))
-      .then(saved => { if (!saved) focusReveal.current = false })
+      .then(saved => {
+        if (saved) return
+        if (focusAfterSave.current === nextCheckpoint) focusAfterSave.current = null
+        setAnimatedCheckpoint(value => value === nextCheckpoint ? null : value)
+      })
   }
-  const advance = () => {
-    setAnimated(null)
-    if (index < deck.length - 1) focusAdvance.current = true
+
+  function advance() {
+    focusAfterSave.current = nextCheckpoint
     void commit((current, progress) => {
       const next = { ...current, flipped: false, index: index + 1, score: index + 1 }
       return index === deck.length - 1 ? completeActivity(progress, 'flashcards', next) : saveActivity(progress, 'flashcards', next)
-    }).then(saved => { if (!saved) focusAdvance.current = false })
+    }).then(saved => {
+      if (!saved && focusAfterSave.current === nextCheckpoint) focusAfterSave.current = null
+    })
   }
-  if (!concept) return <section className="session hero"><h1>Deck complete</h1><p>You reviewed {deck.length} driving concepts.</p><button className="action" onClick={tools.leave}>Back to Practice</button></section>
+
+  if (!concept) return <section className="session hero"><h1 ref={completion} tabIndex={-1}>Deck complete</h1><p>You reviewed {deck.length} driving concepts.</p><button className="action" onClick={tools.leave}>Back to Practice</button></section>
   return <section className="session stack">
     <header className="session-top"><button className="action secondary" onClick={back}>Back</button><ActivityStatus error={error} restart={() => void restart()} saving={saving} /><span>{index + 1} / {deck.length}</span></header>
     <progress value={index + 1} max={deck.length} aria-label="Deck progress" />
     <article className="panel recall-card" data-flipped={flipped} data-motion={motion}>
       <p className="recall-announcement" aria-live="polite" aria-atomic="true">{flipped ? 'Answer: ' + concept.practice.options[0] : ''}</p>
-      <div className="recall-flip">
-        <div ref={question} className="recall-face recall-front" tabIndex={-1} aria-label="Question" aria-hidden={flipped || undefined} inert={flipped}>
+      <div className="recall-flip" key={id + ':' + index}>
+        <div ref={question} className="recall-face recall-front" tabIndex={-1} role="group" aria-label="Question" aria-hidden={flipped || undefined} inert={flipped}>
           <p className="eyebrow">FLASHCARDS</p><h1>{concept.practice.prompt}</h1>
         </div>
         <section ref={answer} className="recall-face recall-back" tabIndex={-1} aria-label="Answer" aria-hidden={flipped ? undefined : true} inert={!flipped}>
@@ -69,7 +73,7 @@ function Flashcards({ tools, back }: { tools: Tools; back: () => void }) {
         </section>
       </div>
     </article>
-    {flipped ? <button className="action" disabled={saving} onClick={() => void advance()}>{index === deck.length - 1 ? 'Finish deck' : 'Next card'}</button>
+    {flipped ? <button className="action" disabled={saving} onClick={advance}>{index === deck.length - 1 ? 'Finish deck' : 'Next card'}</button>
       : <button className="action" disabled={saving} onClick={reveal}>Reveal answer</button>}
   </section>
 }
