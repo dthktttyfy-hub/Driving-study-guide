@@ -109,17 +109,6 @@ main
 - CI status: pending until the integration branch is pushed.
 - Notes: the inventory is generated from the dataset rather than hand-written, so it cannot drift from the lessons; regenerating it is part of the release step after any content change. Redistribution permission for the bundled manual and crops stays open and is listed in the review document.
 
-## Issue #75 — Add illustrations and icons to the Today screen cards
-
-- Branch: `wt/ms-75-add-illustrations-and-icons-to-the-t`
-- Changes: new `src/study/TodayArt.tsx` with three inline-SVG banners (`DailyChallengeArt`, `NextLessonArt`, `RouteArt`) and three matching icon chips (`DailyChallengeIcon`, `NextLessonIcon`, `RouteIcon`); each Today card now leads with its banner, a `.today-card-head` row holding the icon and existing `.eyebrow`, and then the unchanged heading, copy, progress bar and action; a small commented `.today-card` block in `src/style.css` clamps the banner height, keeps the chip look, lets long lesson titles wrap and preserves the 2.85rem action targets. Banners are wide short crops (`preserveAspectRatio="xMidYMid slice"`), and the three compositions stay distinct: daybreak with a calendar tally, an open manual turning into a road beside a route sign, and a winding highway through layered buttes with milestones.
-- Accessibility: all artwork is decorative — banners and icons carry `aria-hidden="true"`, `focusable="false"` and `role="presentation"`. No meaning lives only in a drawing; each card still states its purpose and action in text.
-- Why inline SVG: it bundles into the offline app shell, adds no binary assets or request, scales without distortion and draws from the existing `--panel`, `--border`, `--ink`, `--muted`, `--accent`, `--purple` and `--aqua` palette plus the established chip hexes.
-- Tests added: `tests/browser/today-art.spec.ts` — every card keeps its banner, icon, eyebrow, heading, control and progress label; the three banners have distinct markup and `data-art` values; Play daily challenge, Open lesson and View study route still run; the daily-complete state hides only the play button; and at 320px there is no horizontal overflow, every card control is at least 44px tall and a seeded long lesson title wraps.
-- Test result: PASS (desktop Chromium and iPhone WebKit for the new spec; full `check`, `test`, `validate`, `build`, and the Today-related regression specs also green).
-- CI status: not pushed from this branch.
-- Notes: the art is deliberately quiet so the existing typographic hierarchy still leads; the daily-complete state keeps the banner, icon and copy while only removing the play action.
-
 ## Integration verification (v0.3.0-integration)
 
 Merged the eight branches in stack order; all merges were clean. Two defects only appeared when everything ran together:
