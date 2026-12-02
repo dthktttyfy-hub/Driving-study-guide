@@ -1,6 +1,15 @@
-.recall-card{min-height:15rem}
-.recall-card>p,.recall-card>h1{margin:0}
-.recall-card h1{font-size:clamp(1.75rem,5vw,3rem)}
+.recall-card{position:relative;min-height:15rem;min-width:0;perspective:70rem}
+.recall-flip{display:grid;grid-template-columns:minmax(0,1fr);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.recall-face{grid-area:1/1;min-width:0;display:grid;gap:.75rem;align-content:start;overflow-wrap:anywhere;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.recall-front{transform:rotateY(0)}
+.recall-back{transform:rotateY(180deg)}
+.recall-card[data-flipped=true] .recall-front{transform:rotateY(-180deg)}
+.recall-card[data-flipped=true] .recall-back{transform:rotateY(0)}
+.recall-card[data-motion=full][data-flipped=true] .recall-face{transition:transform .52s ease}
+.recall-card[data-motion=instant] .recall-face{transition:none;transition-duration:0s!important}
+.recall-face>p,.recall-face>h1{margin:0}
+.recall-face h1{font-size:clamp(1.75rem,5vw,3rem)}
+.recall-announcement{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .memory-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
 .memory-card{min-height:6rem;justify-content:center;text-align:center;overflow-wrap:anywhere}
 .memory-card[data-visible=false]{background:repeating-linear-gradient(135deg,#31204e,#31204e 13px,#392554 13px,#392554 26px);color:var(--purple);font-size:1.5rem}

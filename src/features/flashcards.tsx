@@ -1,10 +1,11 @@
 import { ManualSource } from '../study/ManualSource'
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { conceptsById } from '../curriculum'
 import type { StudyFeature, Tools } from '../study/types'
 import { shuffled } from '../study/shuffle'
 import { completeActivity, saveActivity } from '../state/activity'
 import { ActivityStatus, OpeningActivity, useActivity } from '../study/useActivity'
+import { shouldAnimateFlip } from './flashcards-motion'
 import './flashcards.css'
 
 const deck = ['following', 'fog', 'lane-change', 'abs', 'parking-hill', 'tire-blowout'].map(id => conceptsById.get(id)!)
@@ -17,23 +18,59 @@ const recallPairs = [
 function Flashcards({ tools, back }: { tools: Tools; back: () => void }) {
   const items = deck.map(concept => ({ conceptId: concept.id, revision: concept.revision, kind: 'practice' as const }))
   const { activity, saving, error, commit, restart } = useActivity(tools, 'flashcards', 'flashcards', items, deck.length)
+  const question = useRef<HTMLDivElement>(null)
+  const answer = useRef<HTMLElement>(null)
+  const focusReveal = useRef(false)
+  const focusAdvance = useRef(false)
+  const [animated, setAnimated] = useState<number | null>(null)
+  useLayoutEffect(() => {
+    if (!activity) return
+    if (activity.flipped && focusReveal.current) {
+      focusReveal.current = false
+      answer.current?.focus()
+    } else if (!activity.flipped && focusAdvance.current) {
+      focusAdvance.current = false
+      question.current?.focus()
+    }
+  }, [activity?.flipped, activity?.index])
   if (!activity) return <OpeningActivity error={error} back={tools.leave} />
   const { index, flipped } = activity
   const concept = deck[index]
-  const advance = () => void commit((current, progress) => {
-    const next = { ...current, flipped: false, index: index + 1, score: index + 1 }
-    return index === deck.length - 1 ? completeActivity(progress, 'flashcards', next) : saveActivity(progress, 'flashcards', next)
-  })
+  const motion = animated === index ? 'full' : 'instant'
+  function reveal() {
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+    setAnimated(shouldAnimateFlip({ resumed: false, reduceMotion }) ? index : null)
+    focusReveal.current = true
+    void commit((current, progress) => saveActivity(progress, 'flashcards', { ...current, flipped: true }))
+      .then(saved => { if (!saved) focusReveal.current = false })
+  }
+  const advance = () => {
+    setAnimated(null)
+    if (index < deck.length - 1) focusAdvance.current = true
+    void commit((current, progress) => {
+      const next = { ...current, flipped: false, index: index + 1, score: index + 1 }
+      return index === deck.length - 1 ? completeActivity(progress, 'flashcards', next) : saveActivity(progress, 'flashcards', next)
+    }).then(saved => { if (!saved) focusAdvance.current = false })
+  }
   if (!concept) return <section className="session hero"><h1>Deck complete</h1><p>You reviewed {deck.length} driving concepts.</p><button className="action" onClick={tools.leave}>Back to Practice</button></section>
   return <section className="session stack">
     <header className="session-top"><button className="action secondary" onClick={back}>Back</button><ActivityStatus error={error} restart={() => void restart()} saving={saving} /><span>{index + 1} / {deck.length}</span></header>
     <progress value={index + 1} max={deck.length} aria-label="Deck progress" />
-    <article className="panel recall-card stack" aria-live="polite">
-      <p className="eyebrow">FLASHCARDS</p><h1>{concept.practice.prompt}</h1>
-      {flipped && <><strong>{concept.practice.options[0]}</strong><p>{concept.lesson}</p><ManualSource concept={concept} /></>}
+    <article className="panel recall-card" data-flipped={flipped} data-motion={motion}>
+      <p className="recall-announcement" aria-live="polite" aria-atomic="true">{flipped ? 'Answer: ' + concept.practice.options[0] : ''}</p>
+      <div className="recall-flip">
+        <div ref={question} className="recall-face recall-front" tabIndex={-1} aria-label="Question" aria-hidden={flipped || undefined} inert={flipped}>
+          <p className="eyebrow">FLASHCARDS</p><h1>{concept.practice.prompt}</h1>
+        </div>
+        <section ref={answer} className="recall-face recall-back" tabIndex={-1} aria-label="Answer" aria-hidden={flipped ? undefined : true} inert={!flipped}>
+          <strong>{concept.practice.options[0]}</strong>
+          <p>{concept.lesson}</p>
+          <ManualSource concept={concept} />
+        </section>
+      </div>
     </article>
     {flipped ? <button className="action" disabled={saving} onClick={() => void advance()}>{index === deck.length - 1 ? 'Finish deck' : 'Next card'}</button>
-      : <button className="action" disabled={saving} onClick={() => void commit((current, progress) => saveActivity(progress, 'flashcards', { ...current, flipped: true }))}>Reveal answer</button>}
+      : <button className="action" disabled={saving} onClick={reveal}>Reveal answer</button>}
   </section>
 }
 
