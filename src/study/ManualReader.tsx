@@ -9,7 +9,6 @@ const chapters = curriculum.sections
 const pdfPath = import.meta.env.BASE_URL + 'manual/driver-license-manual-2025-english.pdf'
 const pdfName = 'driver-license-manual-2025-english.pdf'
 const firstPage = manualWindow.first
-const lastPage = manualWindow.last
 
 export function ManualReader({ progress, resume }: { progress: Progress; resume: () => void }) {
   const [text, setText] = useState<ManualText | null>(null)
@@ -20,7 +19,7 @@ export function ManualReader({ progress, resume }: { progress: Progress; resume:
   useEffect(() => {
     const openRequestedPage = () => {
       const target = pageFromHash(location.hash)
-      if (target !== undefined) setPage(clampPage(target, manualWindow.last))
+      if (target !== undefined) setPage(clampPage(target, manualWindow.pageCount))
     }
     openRequestedPage()
     window.addEventListener('hashchange', openRequestedPage)
@@ -35,7 +34,7 @@ export function ManualReader({ progress, resume }: { progress: Progress; resume:
     return () => { live = false }
   }, [])
 
-  const total = text?.pages.length ?? lastPage
+  const total = text?.pages.length ?? manualWindow.pageCount
   const lines = useMemo(() => text?.pages.find(entry => entry.page === page)?.lines ?? [], [text, page])
   const heading = chapterForPage(page, chapters)
   const go = (target: number) => setPage(clampPage(target, total))
@@ -62,7 +61,7 @@ export function ManualReader({ progress, resume }: { progress: Progress; resume:
     <section className="panel stack">
       <div className="manual-page-head">
         <p className="eyebrow">READ IN THE APP</p>
-        <p className="source">{heading} · printed page {page} of {lastPage}</p>
+        <p className="source">{heading} · manual page {page} of {total}</p>
       </div>
       {failed ? <p>The page text could not be loaded. Open the PDF above, or check your connection and reload.</p>
         : !text ? <p className="muted">Loading the manual pages…</p>

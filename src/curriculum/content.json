@@ -4105,6 +4105,261 @@
           "Follow closely to pass at the first gap"
         ]
       }
+    },
+    {
+      "id": "steady-green",
+      "section": "rules",
+      "subsection": "traffic-signals",
+      "revision": 1,
+      "pages": "32",
+      "title": "Wait for a clear intersection on green",
+      "lesson": "When a circular light turns green, let crossing traffic clear before proceeding. If you are turning left, yield to oncoming traffic and turn only when it is safe. Watch for pedestrians when turning and yield to emergency vehicles.",
+      "practice": {
+        "prompt": "Your light turns green while vehicles are still crossing in front of you. What should you do?",
+        "options": [
+          "Wait until crossing traffic clears",
+          "Start forward so crossing vehicles stop",
+          "Use the horn and proceed immediately"
+        ]
+      }
+    },
+    {
+      "id": "steady-yellow-arrow",
+      "section": "rules",
+      "subsection": "traffic-signals",
+      "revision": 1,
+      "pages": "32",
+      "title": "When a protected turn is ending",
+      "lesson": "A steady yellow arrow tells you that the protection of the green arrow is ending. Prepare to stop and yield to oncoming traffic before turning. A flashing yellow left arrow permits a cautious left turn after yielding to traffic and pedestrians.",
+      "practice": {
+        "prompt": "Your protected left-turn arrow changes from green to steady yellow. What is it telling you to do?",
+        "options": [
+          "Prepare to stop and yield before turning",
+          "Speed up because the turn is still protected",
+          "Turn immediately and expect oncoming traffic to stop"
+        ]
+      }
+    },
+    {
+      "id": "multi-lane-turn",
+      "section": "general",
+      "subsection": "turning-and-turnabouts",
+      "revision": 1,
+      "pages": "38",
+      "title": "Stay in your lane through the turn",
+      "lesson": "When more than one lane can turn, choose your lane before entering the intersection and stay within it until the turn is complete. Check for traffic before changing lanes after the turn.",
+      "practice": {
+        "prompt": "Two lanes turn left at the same intersection. What should you do while turning?",
+        "options": [
+          "Stay in the lane you selected until the turn is complete",
+          "Move into the next lane halfway through the turn",
+          "Follow the widest path through the turn"
+        ]
+      }
+    },
+    {
+      "id": "two-point-turnabout",
+      "section": "general",
+      "subsection": "turning-and-turnabouts",
+      "revision": 1,
+      "pages": "38",
+      "title": "Use a driveway for a two-point turnabout",
+      "lesson": "Where driving around the block is impractical, a two-point turnabout uses a street, alley or driveway. In a reverse turnabout, signal, check to the sides and rear, and back slowly into the driveway. Stop, shift to drive, check both directions and signal before turning out.",
+      "practice": {
+        "prompt": "You have backed into a driveway in a reverse two-point turnabout. What should you do before pulling out?",
+        "options": [
+          "Stop, shift to drive, check both directions, and signal",
+          "Pull out as soon as the rear wheels are in the driveway",
+          "Stay in reverse and back all the way across the road"
+        ]
+      }
+    },
+    {
+      "id": "three-point-turnabout",
+      "section": "general",
+      "subsection": "turning-and-turnabouts",
+      "revision": 1,
+      "pages": "38",
+      "title": "Know when to use a three-point turn",
+      "lesson": "Use a three-point turnabout on a two-lane road only if it is too narrow for a U-turn and you cannot drive around the block. Pull right, signal and check before steering left across the road, back to the right after checking both sides, then signal and move forward into the new direction when clear.",
+      "practice": {
+        "prompt": "When is a three-point turnabout appropriate according to the manual?",
+        "options": [
+          "On a two-lane road too narrow for a U-turn when you cannot drive around the block",
+          "On a busy multi-lane highway whenever you miss a turn",
+          "At every intersection where you need to reverse direction"
+        ]
+      }
+    },
+    {
+      "id": "intersection-scan",
+      "section": "general",
+      "subsection": "intersections",
+      "revision": 1,
+      "pages": "39",
+      "title": "Scan across an intersection before entering",
+      "lesson": "Slow and look for controls, traffic, pedestrians, bicyclists, road conditions and blocked views. After stopping, check left, right, then left again. Wait for a clear path rather than treating a green light or another driver’s turn signal as proof that it is safe.",
+      "practice": {
+        "prompt": "You are stopped at an intersection and an approaching car signals a turn. What should you do before pulling out?",
+        "options": [
+          "Check both directions and wait until its path and your gap are clear",
+          "Pull out as soon as its signal starts flashing",
+          "Watch only the signal and proceed if it keeps flashing"
+        ]
+      }
+    },
+    {
+      "id": "roundabout-lane-choice",
+      "section": "general",
+      "subsection": "intersections",
+      "revision": 1,
+      "pages": "40",
+      "title": "Choose a roundabout lane before entry",
+      "lesson": "On approach to a multi-lane roundabout, read the posted signs and pavement arrows and select the lane marked for your destination. Check the markings even when going straight, because the correct through lane depends on that roundabout.",
+      "practice": {
+        "prompt": "You are approaching a two-lane roundabout and intend to go straight. How do you choose a lane?",
+        "options": [
+          "Follow the posted signs and pavement arrows for through traffic",
+          "Always use the left lane",
+          "Wait until you enter to pick a lane"
+        ]
+      }
+    },
+    {
+      "id": "roundabout-truck-apron",
+      "section": "general",
+      "subsection": "intersections",
+      "revision": 1,
+      "pages": "39",
+      "title": "Leave the truck apron for large trucks",
+      "lesson": "The paved ring on the inside of a roundabout provides extra room for the rear wheels of large trucks. Stay on the travel lane when driving a car, SUV or pickup.",
+      "practice": {
+        "prompt": "A pickup driver is approaching the paved apron inside a roundabout. Where should they drive?",
+        "options": [
+          "In the posted travel lane",
+          "On the apron as long as no truck is there",
+          "Across the apron to make the turn shorter"
+        ]
+      }
+    },
+    {
+      "id": "cloverleaf-weaving",
+      "section": "general",
+      "subsection": "intersections",
+      "revision": 1,
+      "pages": "41",
+      "title": "Watch for weaving at cloverleaf interchanges",
+      "lesson": "At a cloverleaf, drivers may be entering and exiting in the same short stretch between loop ramps. Watch for vehicles moving across your path, leave room for them, and slow appropriately for the tight loop curve.",
+      "practice": {
+        "prompt": "Why should you scan carefully between the two loop ramps at a cloverleaf?",
+        "options": [
+          "Vehicles can be entering and leaving in the same short stretch",
+          "Entering vehicles are separated from exiting traffic by a barrier",
+          "Loop ramps always require the same speed as the main highway"
+        ]
+      }
+    },
+    {
+      "id": "back-out-of-parking",
+      "section": "general",
+      "subsection": "parking",
+      "revision": 1,
+      "pages": "44",
+      "title": "Back straight before turning out of a parking space",
+      "lesson": "When backing out of an angled or perpendicular space, check for traffic in all directions. Continue scanning and back straight until your front bumper clears the vehicle next to you. Then turn the wheel in the direction the rear of your car needs to move.",
+      "practice": {
+        "prompt": "When should you start turning while backing out of a perpendicular parking space?",
+        "options": [
+          "After the front bumper clears the parked vehicle next to you",
+          "Immediately after shifting into reverse",
+          "As soon as the rear bumper crosses the line behind your space"
+        ]
+      }
+    },
+    {
+      "id": "parallel-park-position",
+      "section": "general",
+      "subsection": "parking",
+      "revision": 1,
+      "pages": "44",
+      "title": "Set up and finish a parallel park",
+      "lesson": "Signal and pull even with the vehicle in front of the space, about two feet away. Check all around while backing in, straighten and center the car, and finish within 12 inches of the curb or road edge with at least two feet from the parked vehicles.",
+      "practice": {
+        "prompt": "After parallel parking, how close should the vehicle be to the curb or road edge?",
+        "options": [
+          "Within 12 inches",
+          "Between 18 and 24 inches away",
+          "At least three feet away"
+        ]
+      }
+    },
+    {
+      "id": "lane-change-gap-signal",
+      "section": "general",
+      "subsection": "changing-lanes",
+      "revision": 1,
+      "pages": "45",
+      "title": "Recheck the gap after signaling",
+      "lesson": "Check mirrors and blind spots, identify a gap, signal, then look again in the direction you intend to move. Adjust your speed and steer over only if the gap is still safe. A signal communicates intent and does not reserve the gap.",
+      "practice": {
+        "prompt": "You found a gap and signaled a lane change. What comes before steering into it?",
+        "options": [
+          "Look again toward the new lane and confirm the gap is still clear",
+          "Steer into the gap so drivers can react to your signal",
+          "Brake sharply so other drivers give you room"
+        ]
+      }
+    },
+    {
+      "id": "headlights-for-visibility",
+      "section": "safe",
+      "subsection": "communicating",
+      "revision": 1,
+      "pages": "54",
+      "title": "Use headlights so other drivers can see you",
+      "lesson": "Switch on headlights whenever you have trouble seeing other vehicles, including when using wipers. Turn them on as it starts to get dark. Parking lights are for parked vehicles.",
+      "practice": {
+        "prompt": "Rain makes you turn on your wipers and makes other cars harder to see. Which lights should you use?",
+        "options": [
+          "Headlights so you can see and be seen",
+          "Parking lights alone",
+          "No lights until sunset"
+        ]
+      }
+    },
+    {
+      "id": "night-following-gap",
+      "section": "special",
+      "subsection": "night-driving",
+      "revision": 1,
+      "pages": "66",
+      "title": "Leave more following time at night",
+      "lesson": "At night give yourself at least one extra second of following time. Add at least two seconds when driving at night on an unfamiliar road.",
+      "practice": {
+        "prompt": "Compared with the daylight gap, how much extra following time does the manual call for on an unfamiliar road at night?",
+        "options": [
+          "At least two additional seconds",
+          "Half a second less",
+          "No additional time"
+        ]
+      }
+    },
+    {
+      "id": "uncontrolled-rural-intersection",
+      "section": "special",
+      "subsection": "rural-road-driving",
+      "revision": 1,
+      "pages": "67",
+      "title": "Expect crossing traffic without a stop sign",
+      "lesson": "An uncontrolled rural intersection may have neither yield nor stop signs. Slow down and be ready to stop for crossing or oncoming traffic. Crop rows, trees and hills can hide other vehicles.",
+      "practice": {
+        "prompt": "You approach a rural junction with no stop or yield signs and limited sight lines. How should you approach it?",
+        "options": [
+          "Slow down and be prepared to stop for crossing or oncoming traffic",
+          "Maintain speed because neither road has a sign",
+          "Assume the other road has a stop sign and continue"
+        ]
+      }
     }
   ],
   "forms": {

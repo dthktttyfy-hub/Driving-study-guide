@@ -84,6 +84,8 @@ async function verifyOfflineCache(download) {
 self.addEventListener('fetch', event => {
   const request = event.request
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return
+  // Let the browser request the original PDF, including byte ranges for its viewer.
+  if (new URL(request.url).pathname.endsWith('.pdf')) return
   if (request.mode === 'navigate') {
     event.respondWith(caches.open(CACHE).then(cache => cache.match(shellURL)).then(async hit => {
       const shell = hit ?? await fetch(request)

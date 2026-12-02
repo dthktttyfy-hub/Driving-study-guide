@@ -28,10 +28,14 @@
   {
    "n": 4,
    "prompt": "Which sign warns a divided highway begins?",
-   "options": null,
+   "options": [
+    "Yellow diamond with two arrows bending around a divider near the top",
+    "Yellow diamond with two arrows bending around a divider near the bottom",
+    "Yellow diamond with a straight left line and a right line that bends inward"
+   ],
+   "optionFigures": ["review-divided-begins.png", "review-divided-ends.png", "review-road-narrows.png"],
    "answer": 0,
-   "concepts": ["divided-highway-begins"],
-   "note": "The manual shows three sign pictures for this question. Compare them on p. 68."
+   "concepts": ["divided-highway-begins"]
   },
   {
    "n": 5,
@@ -39,7 +43,7 @@
    "options": ["right curve.", "curvy road ahead.", "sharp curve ahead."],
    "answer": 2,
    "concepts": ["sharp-curve-sign"],
-   "note": "The question refers to the sign picture printed on p. 68."
+   "figure": {"file": "review-chevron.png", "alt": "Yellow rectangle with a black chevron pointing right"}
   },
   {
    "n": 6,

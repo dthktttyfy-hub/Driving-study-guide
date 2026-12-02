@@ -53,6 +53,7 @@ test('run blocks keep teaching before each group check, and survive a legacy run
 
   const legacy = runBlocks([{}, {}, {}])
   assert.equal(legacy.length, 3, 'a run saved before grouping keeps one check per card')
+  assert.equal(phaseInfo([{}, {}, {}], 1), undefined, 'saved lessons and independent practice use their original flow')
 })
 
 test('the learner sees the teaching sequence and when the check begins', () => {

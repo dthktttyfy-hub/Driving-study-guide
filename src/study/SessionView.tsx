@@ -49,7 +49,7 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
       {info && <p className="source">{info.checkNext ? 'Last concept before the group check' : 'Concept ' + info.position + ' of ' + info.length} · printed p. {concept.pages}</p>}
       <h1 ref={heading} tabIndex={-1}>{concept.title}</h1>
       <p>{concept.lesson}</p>
-      <ManualFigure id={concept.id} />
+      <ManualFigure id={concept.id} teaching />
       <p className="source">{citation(concept)}</p>
       <button className="action" disabled={saving} onClick={() => void save(async () => {
         if (info) {

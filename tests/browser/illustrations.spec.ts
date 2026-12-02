@@ -28,8 +28,9 @@ test('an illustrated lesson keeps its figures in the group check and its feedbac
 
   // The same figure loads offline, from the installed cache.
   await context.setOffline(true)
+  await page.getByRole('link', { name: 'Today', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Resume activity' })).toBeVisible()
   await page.reload()
-  await page.goto('/#today')
   await page.getByRole('button', { name: 'Resume activity' }).click()
   const offlineBelt = page.locator('.lesson-card').getByRole('img', { name: /shoulder harness crossing the chest/ })
   await expect.poll(() => offlineBelt.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)

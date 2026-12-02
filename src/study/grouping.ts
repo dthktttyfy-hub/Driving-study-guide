@@ -46,12 +46,12 @@ export function lessonGroups<T extends { id: string }>(concepts: T[], pool: T[] 
   return groups
 }
 
-export type Block = { teaches: PhasedItem[]; checks: PhasedItem[] }
+export type Block<T extends PhasedItem> = { teaches: T[]; checks: T[] }
 export type PhaseInfo = { phase: 'teach' | 'check'; group: number; groups: number; position: number; length: number; checkNext: boolean }
 
 /** Group the items of a saved run, so resumes and repeats read the same way. */
-export function runBlocks(items: PhasedItem[]): Block[] {
-  const blocks: Block[] = []
+export function runBlocks<T extends PhasedItem>(items: T[]): Block<T>[] {
+  const blocks: Block<T>[] = []
   for (const item of items) {
     const phase = item.phase === 'teach' ? 'teach' : 'check'
     const last = blocks[blocks.length - 1]
@@ -68,6 +68,7 @@ export function runBlocks(items: PhasedItem[]): Block[] {
 
 /** Where the learner is in the teaching sequence, and whether the group check starts next. */
 export function phaseInfo(items: PhasedItem[], cursor: number): PhaseInfo | undefined {
+  if (!items[cursor]?.phase) return undefined
   const blocks = runBlocks(items)
   for (let group = 0; group < blocks.length; group++) {
     const block = blocks[group]

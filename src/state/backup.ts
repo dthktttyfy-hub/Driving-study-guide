@@ -1,3 +1,4 @@
+import { minimumGroup, runBlocks } from '../study/grouping.ts'
 import { validProfile } from '../profile/profile.ts'
 import { validCampaign } from '../story/campaign.ts'
 import { validActivities } from './activity-validation.ts'
@@ -40,6 +41,7 @@ function form(value: unknown) { return value === 'A' || value === 'B' || value =
 function validAttempt(value: unknown) {
   return object(value) && item(value) && name(value.sessionId) && mode(value.mode) &&
     integer(value.selected, 0, 2) && value.correct === (value.selected === 0) && timestamp(value.at) &&
+    (value.phase === undefined || (value.mode === 'lesson' && value.phase === 'check')) &&
     (value.mode !== 'exam' || (value.kind === 'variant' && value.retry === undefined))
 }
 
@@ -54,11 +56,20 @@ function validRun(run: unknown): run is StudyRun {
     !Array.isArray(run.items) || !Array.isArray(run.answers) || !integer(run.items.length, 1, 100) ||
     run.answers.length !== run.items.length || !integer(run.cursor, 0, run.items.length - 1) ||
     !run.items.every(item) || !run.answers.every(answer => answer === null || integer(answer, 0, 2))) return false
+  const items = run.items as Item[]
+  if (items.some(entry => entry.phase !== undefined)) {
+    if (run.mode !== 'lesson' || items.some(entry => !entry.phase || entry.kind !== 'practice' || entry.retry !== undefined)) return false
+    for (const { teaches, checks } of runBlocks(items)) {
+      if (teaches.length < minimumGroup || teaches.length !== checks.length ||
+        new Set(teaches.map(entry => entry.conceptId)).size !== teaches.length ||
+        !teaches.every((entry, index) => sameItem(entry, checks[index]))) return false
+    }
+  }
   if (run.mode === 'exam') return form(run.form) && run.items.length === 25 &&
     new Set(run.items.map(item => item.conceptId)).size === run.items.length &&
     run.items.every(item => item.kind === 'variant' && item.retry === undefined)
   // A teaching card carries no answer, so only the checks before the cursor must be answered.
-  const teaching = (run.items as Item[]).map(entry => entry.phase === 'teach')
+  const teaching = items.map(entry => entry.phase === 'teach')
   if (run.answers.some((answer, index) => teaching[index] && answer !== null)) return false
   return run.form === undefined &&
     run.answers.slice(0, run.cursor).every((answer, index) => teaching[index] || answer !== null) &&

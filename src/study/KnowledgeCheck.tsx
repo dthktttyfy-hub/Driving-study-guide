@@ -3,6 +3,7 @@ import { conceptsById, curriculum } from '../curriculum'
 import check from '../curriculum/knowledge-check.json'
 
 const letters = ['a', 'b', 'c']
+const manualImages = import.meta.env.BASE_URL + 'manual/'
 
 type Question = (typeof check.questions)[number]
 
@@ -17,15 +18,18 @@ function ReviewQuestion({ question, selected, choose }: { question: Question; se
   const answered = selected !== null
   return <li className="panel stack review-question">
     <div><p className="eyebrow">QUESTION {question.n} · MANUAL p. {check.page}</p><h2>{question.prompt}</h2></div>
-    {question.options ? <div className="answers">{question.options.map((option, index) =>
+    {question.figure && <img className="manual-figure" src={manualImages + question.figure.file} alt={question.figure.alt} />}
+    <div className="answers">{question.options.map((option, index) =>
       <button key={option} className={'answer ' + (answered ? (index === question.answer ? 'correct' : index === selected ? 'incorrect' : '') : '')}
         disabled={answered} onClick={() => choose(index)}>
-        <span className="answer-letter" aria-hidden="true">{letters[index].toUpperCase()}</span><span>{option}</span>
+        <span className="answer-letter" aria-hidden="true">{letters[index].toUpperCase()}</span>
+        {question.optionFigures
+          ? <img className="review-sign" src={manualImages + question.optionFigures[index]} alt={option} />
+          : <span>{option}</span>}
       </button>)}</div>
-      : <p className="muted">{question.note}</p>}
     {answered && <div className={'feedback ' + (selected === question.answer ? 'positive' : 'negative')} role="status">
       <p>{selected === question.answer ? 'Correct.' : 'The manual answers ' + letters[question.answer] + '.'}
-        {selected !== question.answer && question.options && ' You chose ' + letters[selected!] + ': ' + question.options[selected!]}</p>
+        {selected !== question.answer && ' You chose ' + letters[selected!] + ': ' + question.options[selected!]}</p>
       <TeachingLink id={question.concepts[0]} />
     </div>}
   </li>

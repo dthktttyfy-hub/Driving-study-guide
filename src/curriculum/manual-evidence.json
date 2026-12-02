@@ -1699,5 +1699,140 @@
         "Be alert for slow-moving vehicles, especially in rural areas."
       ]
     }
+  ],
+  "steady-green": [
+    {
+      "page": 32,
+      "section": "Traffic Signals",
+      "excerpts": [
+        "A steady GREEN traffic light means you can go through the intersection, but you must yield to emergency vehicles and others as required by law. If you are stopped and then the light turns green, you must allow crossing traffic to clear the intersection before you proceed. If turning left, a steady green traffic light means you may turn, but only when safe to do so. Oncoming traffic has the right-of-way. Be alert for signs that prohibit left turns. When turning right or left, watch for pedestrians crossing in front of the vehicle."
+      ]
+    }
+  ],
+  "steady-yellow-arrow": [
+    {
+      "page": 32,
+      "section": "Traffic Signals",
+      "excerpts": [
+        "A YELLOW arrow means that the protection of a green arrow is ending. If you are turning in the direction of the arrow, you should prepare to stop and give the right-of-way to oncoming traffic before turning. If you are turning left, a flashing YELLOW arrow traffic light means you may cautiously enter the intersection to make the turn indicated by the arrow when it is safe to do so after yielding to oncoming traffic and pedestrians. Oncoming traffic will have a green light."
+      ]
+    }
+  ],
+  "multi-lane-turn": [
+    {
+      "page": 38,
+      "section": "Turning and Turnabouts",
+      "excerpts": [
+        "Multiple lanes turning · Identify and enter the lane from which you will turn. · Stay in that lane until the turn is completed."
+      ]
+    }
+  ],
+  "two-point-turnabout": [
+    {
+      "page": 38,
+      "section": "Turning and Turnabouts",
+      "excerpts": [
+        "Two-Point Turnabout In this type of turn, a street, alley, or driveway is used to reverse the direction you are traveling when it is not practical or possible to drive around a block. Reverse Two-Point Turnabout--Signal your intention to turn right; stop and check traffic to the sides and rear of the vehicle. Move back until the rear bumper of the vehicle reaches the near edge of the driveway. While backing slowly, steer all the way to the right. As the vehicle enters the driveway, straighten the wheels and stop. Shift to drive and check both directions. If it is clear, signal and turn left into the proper lane and accelerate as appropriate. Forward Two-Point Turnabout--Check the mirrors and signal your intention to turn left. Move close to the center of the road and turn into the driveway or alley as near as possible to the right side. Stop as the rear of the vehicle clears the curb or edge of the driveway. Check in all directions for traffic, signal a right turn, and shift to reverse. When the path is clear, move slowly in reverse while turning the steering wheel quickly all the way to the right. As the vehicle enters the nearest lane, straighten the wheels, stop, shift to drive, cancel the right signal, and move forward."
+      ]
+    }
+  ],
+  "three-point-turnabout": [
+    {
+      "page": 38,
+      "section": "Turning and Turnabouts",
+      "excerpts": [
+        "Three-Point Turnabout (Y-Turn) Use this type of turnabout only when the road or street is too narrow to make a U-turn and it's not possible to go around the block. This type of turn should only be used on a two-lane roadway. To perform a three-point turnabout: · Check the mirrors and activate the right turn signal to communicate your intention to pull off to the right side of the road. Stop on the right side of the road. · Activate the left turn signal, check traffic, and check blind spots by looking over your left shoulder. When traffic is clear, turn hard left to the other side of the road and stop when you have reached the other side. · Place the vehicle in reverse, check traffic, and check blind spots on both sides by looking over your shoulders. When traffic is clear, turn hard right to the other side of the road and stop. · Place the vehicle in drive, activate the left turn signal, and check traffic and blind spots. Wen traffic is clear, turn hard left and drive forward into the right lane of traffic heading in the new direction. Check traffic and make sure the turn signal has cancelled. Continue driving straight in the new direction."
+      ]
+    }
+  ],
+  "intersection-scan": [
+    {
+      "page": 39,
+      "section": "Intersections",
+      "excerpts": [
+        "Do not rely on other road users to obey traffic control signal devices or signs. Some road users may not yield the right-of-way. Be prepared to avoid a crash. At all intersections, reduce speed and search for: · traffic control devices · oncoming and cross traffic · pedestrians and bicyclists · the roadway conditions · areas of limited visibility Before moving after stopping at an intersection, take the extra time to check for crossing traffic and bicyclists. It is recommended that you look left, then right, and then left again before entering the intersection. At a traffic signal when the light turns green, avoid immediately moving into the intersection. Take the time to make sure the path of travel is clear and that there is no crossing traffic. You will need a large enough gap to get the vehicle across the roadway, enough space to turn into the appropriate lane, and to get up to speed. Never assume another driver will share space with your vehicle or give your vehicle any additional space. Do not turn into a lane just because an approaching vehicle has a turn signal active. The driver with an active turn signal may plan to turn after they go past your vehicle or may have forgotten to turn the signal off from a prior turn."
+      ]
+    }
+  ],
+  "roundabout-lane-choice": [
+    {
+      "page": 40,
+      "section": "Intersections",
+      "excerpts": [
+        "Driving a roundabout with two or more lanes As you get closer to the roundabout entrance, it is very important to observe the signs and arrows to determine which lane to use before entering a roundabout. Black and white signs on the side of the road and white arrows on the road will show the correct lane to use. In general, if you want to make a left turn, you should be in the left lane or other lanes that are signed and marked as left turn lanes. If you want to make a right turn, you should be in the right lane or other lanes that are signed and marked as right turn lanes. If you want to go straight, observe the signs and arrows to see which lane is correct."
+      ]
+    }
+  ],
+  "roundabout-truck-apron": [
+    {
+      "page": 39,
+      "section": "Intersections",
+      "excerpts": [
+        "Truck Apron Large vehicles need more space when driving in a roundabout. A truck apron is a paved area on the inside of the roundabout for the rear wheels of large trucks to use when turning, sometimes referred to as off-tracking. Truck aprons are not to be used by cars, SUVs, or pickup trucks."
+      ]
+    }
+  ],
+  "cloverleaf-weaving": [
+    {
+      "page": 41,
+      "section": "Intersections",
+      "excerpts": [
+        "This is because of the issues that can occur in the weaving areas on a cloverleaf interchange with the short sections of freeway between the loop ramps. Here traffic is trying to enter the interstate lanes at the same time that other traffic is trying to exit. The ramp loops at these interchanges also often require a much lower speed to safely negotiate around the curves."
+      ]
+    }
+  ],
+  "back-out-of-parking": [
+    {
+      "page": 44,
+      "section": "Parking",
+      "excerpts": [
+        "When exiting a perpendicular or angle parking space: · Check for traffic in all directions · Continue to check traffic and move straight back until the front bumper clears the vehicle parked beside you · Turn the steering wheel sharply in the direction that the rear of the vehicle should move to · When the vehicle clears the parking area space, stop and shift to drive · Accelerate smoothly and steering as needed to straighten wheels"
+      ]
+    }
+  ],
+  "parallel-park-position": [
+    {
+      "page": 44,
+      "section": "Parking",
+      "excerpts": [
+        "Parallel Parking Observe other traffic, pedestrians, and fixed objects throughout the following steps. 1. Check traffic in rear-view mirrors as you slow. Put the appropriate turn signal on. Stop even with the vehicle in the parking space ahead and about 2 feet away from it. 2. Turn the wheels right and slowly back towards the vehicle in the parking space behind. As the front door passes the back bumper of the vehicle in the space ahead, straighten the wheels and continue to back straight. 3. When clear of the vehicle in the space ahead, turn the wheels sharply to the left and back slowly toward the vehicle in the space behind. Be looking towards the sidewalk area and towards the vehicle that is now behind you. 4. Turn the wheels to the right and pull toward the center of the parking space. Straighten the wheels (unless on a hill). When the maneuver is finished, the vehicle should be within 12 inches of the curb or edge of the road, and at least 2 feet away from the parked vehicles. To resume travel, put the turn signal on and then check mirrors and blind spots. When safe to do so, pull out into the traffic lane."
+      ]
+    }
+  ],
+  "lane-change-gap-signal": [
+    {
+      "page": 45,
+      "section": "Changing Lanes",
+      "excerpts": [
+        "When changing lanes: · Check any mirrors · Check any blind spots** · Identify a gap in traffic, signal, and then look again in the direction of the lane change. Adjust speed and steer into lane."
+      ]
+    }
+  ],
+  "headlights-for-visibility": [
+    {
+      "page": 54,
+      "section": "Communicating",
+      "excerpts": [
+        "Use headlights--Besides helping to see at night, headlights help other people see you at any time. Remember to turn on the headlights whenever you have trouble seeing others. If you have trouble seeing them, they will have trouble seeing you. On rainy, snowy, or foggy days it is sometimes hard for other drivers to see other vehicles. In these conditions, headlights make vehicles easier to see. A good rule to follow is if you turn on the wipers, turn on the headlights. Turn on the headlights when it begins to get dark. Even if you turn them on a little early, it will help other drivers to see you. Whenever it's necessary to drive with the lights on, use the headlights. Parking lights are for parked vehicles only."
+      ]
+    }
+  ],
+  "night-following-gap": [
+    {
+      "page": 66,
+      "section": "Night Driving",
+      "excerpts": [
+        "· Increase the following distance by adding at least one additional second for night driving conditions and at least two additional seconds for driving on unfamiliar roadways at night."
+      ]
+    }
+  ],
+  "uncontrolled-rural-intersection": [
+    {
+      "page": 67,
+      "section": "Rural Road Driving",
+      "excerpts": [
+        "Areas of reduced vision--Blind corners created by wooded areas, crops growing in fields, and steep hills can limit how far you can see. In areas with reduced vision always reduce speed and be prepared to stop. Uncontrolled intersections--Some intersections on rural roads are not controlled by yield or stop signs. These intersections can be very dangerous if you do not approach them with caution. When approaching an uncontrolled rural intersection, slow down and be prepared to stop for crossing or oncoming traffic."
+      ]
+    }
   ]
 }

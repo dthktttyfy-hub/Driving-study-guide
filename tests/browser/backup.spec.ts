@@ -67,3 +67,32 @@ test('rejects unsupported exam scores without changing readiness or saved progre
   await page.getByRole('button', { name: 'Resume activity' }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
 })
+
+test('restores an old lesson before its first knowledge check', async ({ page }) => {
+  await page.goto('/#settings')
+  const run = {
+    id: 'v020-lesson',
+    mode: 'lesson',
+    title: 'Rules of the road',
+    items: [{ conceptId: 'stop-sign', revision: 1, kind: 'practice' }],
+    cursor: 0,
+    answers: [null],
+  }
+  const backup = {
+    format: 'road-ready-sd-progress',
+    version: 1,
+    savedAt: Date.now(),
+    curriculumVersion: 3,
+    progress: { schema: 1, attempts: [], completed: [], run },
+  }
+  await page.getByLabel('Choose a backup file').setInputFiles({
+    name: 'v020-progress.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)),
+  })
+  await page.getByRole('button', { name: 'Restore saved progress' }).click()
+  await page.getByRole('link', { name: 'Today', exact: true }).click()
+  await page.getByRole('button', { name: 'Resume activity' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('STOP')
+  await page.getByRole('button', { name: 'Check what I learned' }).click()
+  await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
+  await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
+})

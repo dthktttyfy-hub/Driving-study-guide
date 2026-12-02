@@ -32,8 +32,9 @@ test('a subsection lesson shows its chapter, subsection and progress', async ({ 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Check the blind spot')
 
   await page.getByRole('button', { name: 'Save and exit' }).click()
+  await page.getByRole('link', { name: 'Today', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Resume activity' })).toBeVisible()
   await page.reload()
-  await page.goto('/#today')
   await page.getByRole('button', { name: 'Resume activity' }).click()
   await expect(page.getByText('General Driving · Changing Lanes')).toBeVisible()
   await expect(page.getByText('Concept 1 of 3 · printed p. 45')).toBeVisible()
@@ -50,6 +51,21 @@ test('the manual review on page 68 is the final Learn entry and marks answers', 
   await first.getByRole('button', { name: /reduce your judgment/ }).click()
   await expect(first.getByText('Correct.')).toBeVisible()
   await expect(page.getByText('1 of 10 answered')).toBeVisible()
+
+  const fourth = page.locator('li.review-question').nth(3)
+  const signOptions = fourth.getByRole('button')
+  await expect(fourth.getByRole('img')).toHaveCount(3)
+  for (const img of await fourth.getByRole('img').all()) {
+    await expect.poll(() => img.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+  }
+  await signOptions.first().click()
+  await expect(fourth.getByText('Correct.')).toBeVisible()
+
+  const fifth = page.locator('li.review-question').nth(4)
+  await expect(fifth.getByRole('img', { name: /black chevron/ })).toBeVisible()
+  await fifth.getByRole('button', { name: 'sharp curve ahead.' }).click()
+  await expect(fifth.getByText('Correct.')).toBeVisible()
+  await expect(page.getByText('3 of 10 answered')).toBeVisible()
 
   // The sixth question is answered with the manual's printed key, c (White).
   const sixth = page.locator('li.review-question').nth(5)

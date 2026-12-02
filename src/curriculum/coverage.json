@@ -15,12 +15,12 @@
   "notes": "Baseline taken from the v0.2.0 dataset before the v0.3.0 expansion. The 117 concepts covered 54 of the 63 printed subsections; nine had no lesson."
  },
  "totals": {
-  "concepts": 172,
+  "concepts": 187,
   "subsectionsTotal": 63,
   "subsectionsWithLesson": 62,
   "subsectionsReference": 1,
   "subsectionsMissing": 0,
-  "figures": 44
+  "figures": 52
  },
  "chapters": [
   {
@@ -1207,6 +1207,30 @@
        "figure": "green-arrow",
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "steady-green",
+       "title": "Wait for a clear intersection on green",
+       "page": "32",
+       "status": "covered",
+       "concept": "steady-green",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "steady-yellow-arrow",
+       "title": "When a protected turn is ending",
+       "page": "32",
+       "status": "covered",
+       "concept": "steady-yellow-arrow",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -1522,6 +1546,42 @@
        "figure": null,
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "multi-lane-turn",
+       "title": "Stay in your lane through the turn",
+       "page": "38",
+       "status": "covered",
+       "concept": "multi-lane-turn",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "multi-lane-turn",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "two-point-turnabout",
+       "title": "Use a driveway for a two-point turnabout",
+       "page": "38",
+       "status": "covered",
+       "concept": "two-point-turnabout",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "two-point-turnabout",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "three-point-turnabout",
+       "title": "Know when to use a three-point turn",
+       "page": "38",
+       "status": "covered",
+       "concept": "three-point-turnabout",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "three-point-turnabout",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -1576,6 +1636,54 @@
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
        "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "intersection-scan",
+       "title": "Scan across an intersection before entering",
+       "page": "39",
+       "status": "covered",
+       "concept": "intersection-scan",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "roundabout-lane-choice",
+       "title": "Choose a roundabout lane before entry",
+       "page": "40",
+       "status": "covered",
+       "concept": "roundabout-lane-choice",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "roundabout-lane-choice",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "roundabout-truck-apron",
+       "title": "Leave the truck apron for large trucks",
+       "page": "39",
+       "status": "covered",
+       "concept": "roundabout-truck-apron",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "roundabout-truck-apron",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "cloverleaf-weaving",
+       "title": "Watch for weaving at cloverleaf interchanges",
+       "page": "41",
+       "status": "covered",
+       "concept": "cloverleaf-weaving",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "cloverleaf-weaving",
        "evidence": 1,
        "recall": true
       }
@@ -1654,6 +1762,30 @@
        "figure": null,
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "back-out-of-parking",
+       "title": "Back straight before turning out of a parking space",
+       "page": "44",
+       "status": "covered",
+       "concept": "back-out-of-parking",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "back-out-of-parking",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "parallel-park-position",
+       "title": "Set up and finish a parallel park",
+       "page": "44",
+       "status": "covered",
+       "concept": "parallel-park-position",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "parallel-park-position",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -1671,6 +1803,18 @@
        "concept": "lane-change",
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "lane-change-gap-signal",
+       "title": "Recheck the gap after signaling",
+       "page": "45",
+       "status": "covered",
+       "concept": "lane-change-gap-signal",
+       "instruction": "lesson",
+       "practice": "practice and recall",
        "figure": null,
        "evidence": 1,
        "recall": true
@@ -2046,6 +2190,18 @@
        "concept": "pass-signal",
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "headlights-for-visibility",
+       "title": "Use headlights so other drivers can see you",
+       "page": "54",
+       "status": "covered",
+       "concept": "headlights-for-visibility",
+       "instruction": "lesson",
+       "practice": "practice and recall",
        "figure": null,
        "evidence": 1,
        "recall": true
@@ -2570,6 +2726,18 @@
        "figure": null,
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "night-following-gap",
+       "title": "Leave more following time at night",
+       "page": "66",
+       "status": "covered",
+       "concept": "night-following-gap",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -2661,6 +2829,18 @@
        "page": "67",
        "status": "covered",
        "concept": "rural-bridge",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "uncontrolled-rural-intersection",
+       "title": "Expect crossing traffic without a stop sign",
+       "page": "67",
+       "status": "covered",
+       "concept": "uncontrolled-rural-intersection",
        "instruction": "lesson",
        "practice": "practice and recall",
        "figure": null,

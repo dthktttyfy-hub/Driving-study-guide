@@ -2,7 +2,7 @@ export type ManualText = { edition: string; pages: { page: number; lines: string
 export type Chapter = { id: string; title: string; pages: readonly number[] }
 
 /** The printed pages of the pinned manual that carry instructional text. */
-export const manualWindow = { first: 1, last: 68 } as const
+export const manualWindow = { first: 1, last: 68, pageCount: 73 } as const
 
 /**
  * The chapter label for a printed manual page. Pages outside the ten

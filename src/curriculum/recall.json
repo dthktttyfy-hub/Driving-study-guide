@@ -170,5 +170,20 @@
   "green-pedestrian": "Whom must you be ready to yield to when turning on red?",
   "truck-front-gap": "Why should you not change lanes in front of a large vehicle?",
   "no-chase": "What does the manual say can result from a police chase?",
-  "farm-hearing": "Why can a farm equipment operator not react to your approach?"
+  "farm-hearing": "Why can a farm equipment operator not react to your approach?",
+  "steady-green": "What should you do on a new green light if crossing traffic has not cleared?",
+  "steady-yellow-arrow": "What action does a steady yellow turn arrow call for?",
+  "multi-lane-turn": "How should you use your chosen lane during a turn with multiple marked turn lanes?",
+  "two-point-turnabout": "Before turning out of a driveway after the reverse part of a two-point turnabout, what should you do?",
+  "three-point-turnabout": "Which conditions call for a three-point turnabout?",
+  "intersection-scan": "How should you decide when to pull out if another driver has a turn signal on?",
+  "roundabout-lane-choice": "What shows which lane to choose before entering a multi-lane roundabout?",
+  "roundabout-truck-apron": "Which part of the roundabout should a pickup driver use instead of the truck apron?",
+  "cloverleaf-weaving": "What traffic movements can happen together in a cloverleaf weaving area?",
+  "back-out-of-parking": "What must clear the adjacent vehicle before you steer while backing out of a parking space?",
+  "parallel-park-position": "What is the manual’s maximum distance from the curb after parallel parking?",
+  "lane-change-gap-signal": "What should you do after signaling and before steering into the new lane?",
+  "headlights-for-visibility": "Which lights help other drivers see your moving vehicle when visibility is poor?",
+  "night-following-gap": "How much extra following time should you allow on an unfamiliar road at night?",
+  "uncontrolled-rural-intersection": "How should you approach an uncontrolled rural intersection?"
 }

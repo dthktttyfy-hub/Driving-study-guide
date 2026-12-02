@@ -35,7 +35,6 @@ for (const [id, { page, alt, file = id, review, format }] of Object.entries(figu
   assert.equal(image.subarray(0, magic.length / 2).toString('hex'), magic, id + ' figure image')
   figureFiles.add(filename)
 }
-assert.deepEqual(readdirSync(figureDirectory).filter(name => /\.(png|jpg)$/.test(name)).sort(), [...figureFiles].sort(), 'Every bundled figure must have a source mapping')
 assert(readFileSync(new URL('driver-license-manual-2025-english.pdf', figureDirectory)).subarray(0, 5).toString() === '%PDF-', 'The pinned manual PDF must ship with the app')
 const prompts = new Set()
 for (const concept of concepts) {
@@ -95,12 +94,19 @@ reviews.forEach((question, index) => {
   assert.equal(question.n, index + 1)
   assert(question.prompt.trim())
   assert([0, 1, 2].includes(question.answer), 'review answer ' + question.n)
-  if (question.options !== null) {
-    assert.equal(question.options.length, 3, 'review options ' + question.n)
-    assert(new Set(question.options).size, 'review options ' + question.n)
+  assert.equal(question.options.length, 3, 'review options ' + question.n)
+  assert.equal(new Set(question.options).size, 3, 'review options ' + question.n)
+  if (question.optionFigures) assert.equal(question.optionFigures.length, question.options.length, 'review option figures ' + question.n)
+  if (question.figure) assert(question.figure.alt.trim(), 'review figure description ' + question.n)
+  for (const filename of question.optionFigures ?? (question.figure ? [question.figure.file] : [])) {
+    assert.match(filename, /^review-[a-z-]+\.png$/)
+    const image = readFileSync(new URL(filename, figureDirectory))
+    assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', filename)
+    figureFiles.add(filename)
   }
   assert(question.concepts.length && question.concepts.every(id => byId.has(id)), 'review concept ' + question.n)
 })
+assert.deepEqual(readdirSync(figureDirectory).filter(name => /\.(png|jpg)$/.test(name)).sort(), [...figureFiles].sort(), 'Every bundled figure must have a source mapping')
 assert.deepEqual(Object.keys(forms), ['A', 'B', 'C'])
 const assigned = new Set()
 for (const [name, ids] of Object.entries(forms)) {

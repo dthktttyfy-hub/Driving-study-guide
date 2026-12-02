@@ -283,5 +283,88 @@
       517,
       100
     ]
+  },
+  "multi-lane-turn": {
+    "page": 38,
+    "alt": "Overhead intersection with parallel dotted turn paths for cars in adjacent lanes",
+    "crop": [
+      367,
+      183,
+      184,
+      107
+    ],
+    "review": true
+  },
+  "two-point-turnabout": {
+    "page": 38,
+    "alt": "Overhead sequence of a car backing right from a road into a driveway",
+    "crop": [
+      36,
+      332,
+      61,
+      115
+    ]
+  },
+  "three-point-turnabout": {
+    "page": 38,
+    "alt": "Overhead sequence of four vehicle positions and curved paths across a two-lane road",
+    "crop": [
+      375,
+      628,
+      200,
+      105
+    ]
+  },
+  "roundabout-lane-choice": {
+    "page": 40,
+    "alt": "Two-lane roundabout with blue and red vehicle paths and a black-and-white lane diagram",
+    "crop": [
+      83,
+      300,
+      447,
+      450
+    ],
+    "review": true
+  },
+  "roundabout-truck-apron": {
+    "page": 39,
+    "alt": "Roundabout with an inner paved ring and travel paths around it",
+    "crop": [
+      265,
+      443,
+      311,
+      308
+    ],
+    "review": true
+  },
+  "cloverleaf-weaving": {
+    "page": 41,
+    "alt": "Aerial view of Interstate 90 and Interstate 29 crossing with four looping ramps",
+    "crop": [
+      36,
+      87,
+      540,
+      275
+    ]
+  },
+  "back-out-of-parking": {
+    "page": 44,
+    "alt": "Overhead view of cars in parking stalls and a car backing out at an angle",
+    "crop": [
+      443,
+      150,
+      133,
+      71
+    ]
+  },
+  "parallel-park-position": {
+    "page": 44,
+    "alt": "Four overhead stages showing a green car backing between two parked cars",
+    "crop": [
+      137,
+      436,
+      337,
+      178
+    ]
   }
 }

@@ -100,7 +100,7 @@ async function verifySafari() {
     await text('.feedback h2', 'Correct!')
     const manualDetails = '.feedback .manual-source details'
     await waitFor('manual source disclosure', () => web(
-      'const source = document.querySelector(arguments[0]); if (!source) return false; source.querySelector("summary").click(); return source.open',
+      'const source = document.querySelector(arguments[0]); if (!source) return false; if (source.open) return true; source.querySelector("summary").click(); return source.open',
       manualDetails,
     ))
     await text(manualDetails + ' blockquote', 'Always be prepared to yield to pedestrians')
@@ -115,7 +115,25 @@ async function verifySafari() {
     await text('li', 'Library route patch')
     await text('p', 'Route unlocked')
 
-    console.log('iOS Safari passed: secure context, service worker, answer feedback, manual passage and figure, persistence after reload and route unlock.')
+    await navigate('learn/manual/35')
+    await text('h1', 'Read the full manual')
+    await text('.manual-page', 'Yield Sign')
+    await navigate('today')
+    await button('Start studying')
+    await text('h1', 'STOP')
+    await button('Next concept')
+    await text('h1', 'YIELD')
+    await button('Save and exit')
+    await command('POST', path + '/refresh', {})
+    await button('Resume activity')
+    await text('h1', 'YIELD')
+    await button('Next concept')
+    await button('Next concept')
+    await button('Start the group check (4 questions)')
+    await button('Stop completely and yield before proceeding')
+    await text('.feedback', 'Correct!')
+
+    console.log('iOS Safari passed: secure context, service worker, answer feedback, manual passage and figure, persistence after reload, route unlock and grouped lesson resume.')
     if (summary) await writeFile(summary, 'Road Ready SD passed the iPhone 16 Safari smoke test on iOS 18.5.\n', { flag: 'a' })
   } finally {
     try {
