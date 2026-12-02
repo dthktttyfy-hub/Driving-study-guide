@@ -63,10 +63,22 @@ async function verifySafari() {
     const label = JSON.stringify(name)
     // Answer buttons include a separate, aria-hidden letter before the label.
     const locator = `//button[normalize-space(.)=${label} or span[not(@aria-hidden="true") and normalize-space(.)=${label}]]`
-    const element = await waitFor(name, () => command('POST', path + '/element', {
-      using: 'xpath', value: locator,
-    }))
-    await command('POST', path + '/element/' + element[elementKey] + '/click', {})
+    // React can commit a re-render between resolving the node and clicking it, so a
+    // replaced node fails the click. Retry only that race; every other error propagates.
+    let stale
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const element = await waitFor(name, () => command('POST', path + '/element', {
+        using: 'xpath', value: locator,
+      }))
+      try {
+        await command('POST', path + '/element/' + element[elementKey] + '/click', {})
+        return
+      } catch (error) {
+        if (!/stale element reference|no longer attached/i.test(error.message)) throw error
+        stale ??= error
+      }
+    }
+    throw stale
   }
 
   try {
