@@ -1,10 +1,11 @@
+import { startGroupCheck } from './lesson-flow'
 import { expect, test } from '@playwright/test'
 
 test('the installed app shell and saved lesson work offline', async ({ page, context }) => {
   await page.goto('/')
   await page.waitForFunction(() => !!navigator.serviceWorker.controller)
   await page.getByRole('button', { name: 'Start studying' }).click()
-  await page.getByRole('button', { name: 'Check what I learned' }).click()
+  await startGroupCheck(page)
   await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
   await context.setOffline(true)
@@ -16,5 +17,5 @@ test('the installed app shell and saved lesson work offline', async ({ page, con
   const figure = page.locator('.manual-source').getByRole('img', { name: 'Red octagon with white STOP lettering' })
   await expect.poll(() => figure.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   await page.getByRole('button', { name: 'Continue' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('YIELD')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What does a red-and-white downward-pointing triangular sign require?')
 })

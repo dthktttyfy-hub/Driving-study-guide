@@ -8,7 +8,7 @@ function cachedInstallation(worker: ServiceWorker, repair: boolean) {
       channel.port1.close()
       resolve(ready)
     }
-    const timeout = window.setTimeout(() => finish(false), 15000)
+    const timeout = window.setTimeout(() => finish(false), 30000)
     channel.port1.onmessage = event => finish(event.data?.ready === true)
     worker.postMessage({ type: 'VERIFY_OFFLINE_CACHE', repair }, [channel.port2])
   })
@@ -39,6 +39,8 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
     let installing: ServiceWorker | undefined
     let open = true
     let request = 0
+    let retries = 0
+    let retry: number | undefined
     async function checkCache() {
       const current = ++request
       const worker = workers.controller ?? registration?.active
@@ -47,6 +49,13 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
       setIssue(false)
       const complete = await cachedInstallation(worker, navigator.onLine).catch(() => false)
       if (open && current === request) { setReady(complete); setIssue(!complete) }
+      // A large offline download can outlast the first verification. Re-check while the
+      // learner is online instead of leaving a repair stuck on "incomplete".
+      if (open && !complete && navigator.onLine && retries < 3) {
+        retries += 1
+        window.clearTimeout(retry)
+        retry = window.setTimeout(() => { if (open) void checkCache() }, 3000)
+      }
     }
     verify.current = () => void checkCache()
     function checkWaiting() { if (open) setWaiting(registration?.waiting ?? null) }
@@ -81,6 +90,7 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
     }).catch(() => { if (open) setIssue(true) })
     return () => {
       open = false
+      window.clearTimeout(retry)
       workers.removeEventListener('controllerchange', controllerChanged)
       window.removeEventListener('focus', checkUpdate)
       window.removeEventListener('online', checkUpdate)

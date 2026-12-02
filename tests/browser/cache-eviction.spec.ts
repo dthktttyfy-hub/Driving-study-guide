@@ -1,10 +1,11 @@
+import { startGroupCheck } from './lesson-flow'
 import { expect, test, type Page } from '@playwright/test'
 
 async function saveLesson(page: Page) {
   await page.goto('/')
   await page.waitForFunction(() => !!navigator.serviceWorker.controller)
   await page.getByRole('button', { name: 'Start studying' }).click()
-  await page.getByRole('button', { name: 'Check what I learned' }).click()
+  await startGroupCheck(page)
   await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Save and exit' }).click()
@@ -53,12 +54,12 @@ test('online launch repairs an evicted cache and preserves the saved lesson offl
   expect(assets.length).toBeGreaterThan(4)
   await evict(page)
   await page.reload()
-  await expect(page.getByText(ready, { exact: true })).toBeVisible()
+  await expect(page.getByText(ready, { exact: true })).toBeVisible({ timeout: 20000 })
   expect(await cachedFiles(page)).toEqual(assets)
   expect(await history(page)).toEqual(before)
   await context.setOffline(true)
   await page.reload()
-  await expect(page.getByText(ready, { exact: true })).toBeVisible()
+  await expect(page.getByText(ready, { exact: true })).toBeVisible({ timeout: 20000 })
   await page.getByRole('link', { name: 'Today', exact: true }).click()
   await page.getByRole('button', { name: 'Resume activity' }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
@@ -80,7 +81,7 @@ test('offline eviction reports missing files and reconnecting repairs them in pl
   expect(await cachedFiles(page)).toEqual([])
   expect(await history(page)).toEqual(before)
   await context.setOffline(false)
-  await expect(page.getByText(ready, { exact: true })).toBeVisible()
+  await expect(page.getByText(ready, { exact: true })).toBeVisible({ timeout: 20000 })
   expect(await cachedFiles(page)).toEqual(assets)
   expect(await history(page)).toEqual(before)
   await context.setOffline(true)

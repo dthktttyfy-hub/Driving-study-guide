@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import { chromium, webkit, devices } from '@playwright/test'
 
 const url = new URL(process.argv[2])
-if (url.protocol !== 'https:' || !url.hostname.endsWith('.pages.dev')) throw new Error('Expected a Cloudflare Pages HTTPS URL')
+const pages = url.protocol === 'https:' && url.hostname.endsWith('.pages.dev')
+const localPreview = url.protocol === 'http:' && url.hostname === '127.0.0.1'
+if (!pages && !localPreview) throw new Error('Expected a Cloudflare Pages HTTPS URL or a local preview on 127.0.0.1')
 for (const [name, type, device] of [['Chromium', chromium, devices['Desktop Chrome']], ['iPhone WebKit', webkit, devices['iPhone 13']]]) {
   const browser = await type.launch()
   try {
@@ -11,7 +13,12 @@ for (const [name, type, device] of [['Chromium', chromium, devices['Desktop Chro
     await page.goto(url.href)
     await page.waitForFunction(() => !!navigator.serviceWorker.controller)
     await page.getByRole('button', { name: 'Start studying' }).click()
-    await page.getByRole('button', { name: 'Check what I learned' }).click()
+    const advance = page.getByRole('button', { name: /^(Next concept|Start the group check)/ })
+    for (let step = 0; step < 4; step++) {
+      const label = await advance.innerText()
+      await advance.click()
+      if (label.startsWith('Start the group check')) break
+    }
     await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
     await page.getByText('Correct!', { exact: true }).waitFor()
     await page.reload()

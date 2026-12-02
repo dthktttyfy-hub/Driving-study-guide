@@ -2,7 +2,7 @@
 
 The sole instructional source is the supplied South Dakota Driver’s License Manual, revised November 2024 (the document labeled driver-license-manual-2025-english.pdf in the workspace). The dataset records the official attachment URL and file hash. The current DPS download matches the PDF in the project workspace byte for byte. Page references are printed manual page numbers, which match the PDF page numbers.
 
-The coverage table lives in the dataset. Each concept belongs to one chapter, contains one teaching explanation, and has both a practice question and a separately worded recall prompt. The 75 exam concepts have an additional reserved scenario. A concept cited to page 2 covers the stopped emergency vehicle notice. In each question, the first stored option is the correct answer. The application shuffles its display order. Each practice form uses the variant for its 25 reserved concepts. The current question bank contains 117 concepts and 313 prompts. These are app-authored practice questions.
+The coverage table lives in the dataset. Each concept belongs to one chapter, contains one teaching explanation, and has both a practice question and a separately worded recall prompt. The 75 exam concepts have an additional reserved scenario. A concept cited to page 2 covers the stopped emergency vehicle notice. In each question, the first stored option is the correct answer. The application shuffles its display order. Each practice form uses the variant for its 25 reserved concepts. The current question bank contains 187 concepts and 508 prompts. These are app-authored practice questions.
 
 Licensing fees, document lists, renewal logistics, transplant donation, commercial and motorcycle licensing details, Office locations, charts intended for administrators, and general research statistics remain reference material. The graduated driver licensing pamphlet is outside the scored source.
 
@@ -12,7 +12,29 @@ Manual passages are bundled alongside the curriculum and keyed by stable concept
 
 After an answer, **Read the manual passage** opens the quotation, section, page, and edition. Exam reviews reveal these passages after submission. Sign matching and memory reveal sources for matched pairs. The passages and diagrams are included in the offline build.
 
-The figure catalog records each crop's printed page and an accessible visual description. The PNG files contain cropped renderings from the supplied official PDF. A shared figure can point to the same PNG from more than one concept. Images containing annotations that explain the answer appear only in review. Animated and hotspot activities retain their interactive scenario and show the corresponding source figure in the answer review when the manual supplies one. The selected text and figures are included as attributed excerpts from the provided source for study and review. Confirm redistribution permissions for a public release.
+The figure catalog records each crop's printed page and an accessible visual description. The PNG files contain cropped renderings from the supplied official PDF. A shared figure can point to the same PNG from more than one concept. Images containing annotations that explain the answer appear during teaching and answer review. The options for practice and exam questions appear without those figures. Animated and hotspot activities retain their interactive scenario and show the corresponding source figure in the answer review when the manual supplies one. The selected text and figures are included as attributed excerpts from the provided source for study and review. Confirm redistribution permissions for a public release.
+
+## Instructional illustrations (issue #72)
+
+A teaching card now shows its figure beside the passage it explains, before any question is asked: the Yield card shows the manual's inverted triangle, and the mirror, seatbelt, child-seat, hand-position, backing, passing and work-zone cards show the manual's own photographs and diagrams. The same figure appears with the group check's question and again in the answer review, where it is captioned with its printed page.
+
+Nine new crops come from embedded images in the pinned PDF. Each catalog entry records the printed page, the crop box in PDF points (`crop`), an accessible description that names what the picture shows without giving the answer away, and a JPEG rendering: photographs stay photographs, so `format: "jpeg"` selects `.jpg` in `ManualFigure` and the validator checks the matching magic bytes. Crops are rendered with PyMuPDF from the pinned file:
+
+```sh
+pymupdf page.get_pixmap(clip=Rect(x, y, x + w, y + h), dpi=width / (w / 72)).save(path, jpg_quality=72)
+```
+
+The nine additions total 225 KB, against 732 KB for the earlier 29 PNG crops. Figures are part of the offline build, and a browser test loads an illustrated lesson with the network disabled on the iPhone profile.
+
+## Reading the full manual (issue #74)
+
+Learn opens with **Read the full manual**, available before any lesson starts. The entry routes to `#learn/manual`, which offers the complete pinned edition three ways: **Open the PDF**, **Download the PDF** (so an iPhone learner can keep it in Files and open it in Books), and the state's own download. The PDF ships in `public/manual/` and the test suite confirms its SHA-256 equals the hash pinned in the curriculum, so the app never presents a different edition than the lessons cite.
+
+The same screen reads the manual inside the app by printed page, using `src/curriculum/manual-text.json`: the extracted text of all 73 PDF pages, keyed by printed page number, with the chapter label taken from the table of contents. Printed pages 1 and 17 carry no text layer in the PDF, so the reader points the learner to the PDF for those two pages.
+
+Leaving a lesson to read the manual does not lose work. The active activity stays in saved progress; the reader offers **Resume your activity** and Today continues to show the paused run. The page-specific citation links in answer feedback are unchanged.
+
+The extracted page text is precached with the rest of the app, so the in-app reader works offline. The PDF itself is deliberately excluded from the precache (`scripts/build-pwa.mjs`) to keep the install small; it opens from the network or the learner's Files copy. The service worker leaves PDF requests to the browser, including the byte-range requests used by PDF viewers. Regenerate the text after a manual update with `pymupdf`/`pdftotext` against the new PDF, then rerun `npm test`, which checks page coverage, chapter labels, and the file hash.
 
 ## Updating the manual
 

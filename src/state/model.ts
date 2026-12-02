@@ -4,12 +4,14 @@ import type { LearnerProfile } from '../profile/profile.ts'
 import type { Campaign } from '../story/campaign.ts'
 
 export type Mode = 'lesson' | 'quiz' | 'daily' | 'review' | 'exam' | 'diagnostic' | 'recall' | 'game'
-export type Item = { conceptId: string; revision: number; kind: ItemKind; retry?: boolean }
+export type Item = { conceptId: string; revision: number; kind: ItemKind; retry?: boolean; phase?: 'teach' | 'check' }
 export type Attempt = Item & { sessionId: string; mode: Mode; selected: number; correct: boolean; at: number }
 export type StudyRun = {
   id: string
   mode: Mode
   title: string
+  chapter?: string
+  subsection?: string
   items: Item[]
   cursor: number
   answers: (number | null)[]
@@ -52,9 +54,19 @@ export function advance(progress: Progress, runId: string, cursor: number, at: n
   return finishRun(progress, run, at)
 }
 
+/** Advance a teaching card. Teaching cards carry no answer, so they advance without one. */
+export function advanceTeaching(progress: Progress, runId: string, cursor: number, at: number): Progress {
+  const run = progress.run
+  if (!run || run.id !== runId || run.mode === 'exam' || run.cursor !== cursor) return progress
+  if (run.items[cursor]?.phase !== 'teach') return progress
+  if (cursor < run.items.length - 1) return { ...progress, run: { ...run, cursor: cursor + 1 } }
+  return finishRun(progress, run, at)
+}
+
 function finishRun(progress: Progress, run: StudyRun, at: number): Progress {
-  const score = run.answers.filter(answer => answer === 0).length
-  const completed = [...progress.completed, { id: run.id, mode: run.mode, at, score, total: run.items.length, ...(run.form ? { form: run.form } : {}) }]
+  const scored = run.items.filter(item => item.phase !== 'teach')
+  const score = run.answers.filter((answer, index) => answer === 0 && run.items[index].phase !== 'teach').length
+  const completed = [...progress.completed, { id: run.id, mode: run.mode, at, score, total: scored.length, ...(run.form ? { form: run.form } : {}) }]
   const attempts = run.mode === 'exam'
     ? [...progress.attempts, ...run.items.map((item, index) => ({ ...item, sessionId: run.id, mode: run.mode, selected: run.answers[index]!, correct: run.answers[index] === 0, at }))]
     : progress.attempts

@@ -68,9 +68,12 @@ async function verifyOfflineCache(download) {
     if (url === shellURL) {
       const html = await response.clone().text()
       // An older worker must not cache a newer release's HTML while an update
-      // waits. That shell may reference assets absent from this release.
-      const scripts = PRECACHE.filter(path => /\.(js|css)$/.test(path))
-      if (!scripts.every(path => html.includes(path))) throw new Error('An app update is needed to restore offline study')
+      // waits. That shell may reference assets absent from this release, so check
+      // the reverse direction: every script and stylesheet the shell loads must be
+      // precached here. Lazy chunks load on demand and need not be in the HTML.
+      const linked = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)]
+        .map(match => match[1].replace(/^\.?\//, '').split('?')[0])
+      if (!linked.length || !linked.every(path => PRECACHE.includes(path))) throw new Error('An app update is needed to restore offline study')
       await cache.put(url, navigationResponse(response))
     } else await cache.put(url, response)
   }))
@@ -81,6 +84,8 @@ async function verifyOfflineCache(download) {
 self.addEventListener('fetch', event => {
   const request = event.request
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return
+  // Let the browser request the original PDF, including byte ranges for its viewer.
+  if (new URL(request.url).pathname.endsWith('.pdf')) return
   if (request.mode === 'navigate') {
     event.respondWith(caches.open(CACHE).then(cache => cache.match(shellURL)).then(async hit => {
       const shell = hit ?? await fetch(request)

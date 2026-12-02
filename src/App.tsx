@@ -8,6 +8,8 @@ import { ProfileSettings } from './profile/LearnerProfile'
 import { AboutBuild } from './study/AboutBuild'
 import { Learn, Today } from './study/Screens'
 import { ExamRunView } from './study/ExamRunView'
+import { ManualReader } from './study/ManualReader'
+import { KnowledgeCheck } from './study/KnowledgeCheck'
 import { SessionView } from './study/SessionView'
 import { canResume } from './study/session'
 import type { StudyFeature, Tools } from './study/types'
@@ -137,6 +139,7 @@ export function App() {
   }
   const ActiveSession = displayedRun?.mode === 'exam' ? ExamRunView : SessionView
   const leave = () => { location.hash = screen; setActive(''); focusMain() }
+  const resumeRun = () => { if (progress?.run) { setPlaying(progress.run.id) } focusMain() }
   const tools: Tools | undefined = progress ? { progress, update, start, leave } : undefined
   return <Shell screen={screen}><div className="stack">
     {screen === 'settings' && <h1 className="settings-heading">Settings</h1>}
@@ -160,8 +163,10 @@ export function App() {
           focusMain()
         }} /> :
       finished ? <section className="hero"><p className="eyebrow">SESSION COMPLETE</p><h1>Nice work!</h1><p>{finished} is saved to your progress.</p><button className="action" onClick={() => { setFinished(''); location.hash = 'today'; focusMain() }}>Back to Today</button></section> :
-      screen === 'today' ? <Today progress={progress} start={start} resume={() => { if (progress.run) setPlaying(progress.run.id); focusMain() }} /> :
-      screen === 'learn' ? <Learn progress={progress} start={start} /> :
+      screen === 'today' ? <Today progress={progress} start={start} resume={resumeRun} /> :
+      screen === 'learn' ? (active === 'manual' ? <ManualReader progress={progress} resume={resumeRun} />
+        : active === 'knowledge-check' ? <KnowledgeCheck />
+        : <Learn progress={progress} start={start} />) :
       destination && tools ? <destination.View {...tools} /> :
       <section className="stack"><header><h1>{name}</h1>{available.length > 0 && <p className="muted">Pick an activity to work on your road skills.</p>}</header>
         <div className="activity-grid">{available.map(feature => <a className="panel activity-link" key={feature.id} href={'#' + screen + '/' + feature.id}>

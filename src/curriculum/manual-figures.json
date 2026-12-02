@@ -139,5 +139,232 @@
   "snowplow": {
     "page": 67,
     "alt": "Driver’s view of a snowplow ahead on a snowy roadway"
+  },
+  "seat-position": {
+    "page": 25,
+    "alt": "A driver’s right foot on the brake pedal with the heel resting on the floor.",
+    "file": "seat-position",
+    "format": "jpeg",
+    "crop": [
+      440,
+      117,
+      137,
+      89
+    ]
+  },
+  "mirrors": {
+    "page": 25,
+    "alt": "Diagram titled Enhanced Mirror Settings showing the rear view area and the wider left and right mirror views, with blind spots marked.",
+    "file": "mirror-settings",
+    "format": "jpeg",
+    "crop": [
+      384,
+      341,
+      188,
+      151
+    ]
+  },
+  "seat-belt": {
+    "page": 25,
+    "alt": "Two photos: the shoulder harness crossing the chest, and the lap belt sitting low across the hips.",
+    "file": "seatbelt",
+    "format": "jpeg",
+    "crop": [
+      327,
+      545,
+      232,
+      99
+    ]
+  },
+  "child-rear": {
+    "page": 27,
+    "alt": "An infant buckled into a rear-facing child passenger seat.",
+    "file": "child-seat",
+    "format": "jpeg",
+    "crop": [
+      397,
+      541,
+      176,
+      207
+    ]
+  },
+  "steering": {
+    "page": 29,
+    "alt": "A driver holding the steering wheel with hands at the nine and three o’clock positions.",
+    "file": "hand-position",
+    "format": "jpeg",
+    "crop": [
+      423,
+      427,
+      127,
+      84
+    ]
+  },
+  "back-up": {
+    "page": 30,
+    "alt": "A driver turned to look rearward through the back window while the vehicle reverses.",
+    "file": "backing-up",
+    "format": "jpeg",
+    "crop": [
+      477,
+      37,
+      98,
+      189
+    ]
+  },
+  "bicycle-gap": {
+    "page": 52,
+    "alt": "A car moving around a bicyclist with clear space left between them on a two-way road.",
+    "file": "passing-cyclist",
+    "format": "jpeg",
+    "crop": [
+      392,
+      37,
+      173,
+      239
+    ]
+  },
+  "tailgater": {
+    "page": 52,
+    "alt": "A car holding a steady speed with another vehicle following behind it.",
+    "file": "space-behind",
+    "format": "jpeg",
+    "crop": [
+      374,
+      361,
+      202,
+      140
+    ]
+  },
+  "work-zone": {
+    "page": 66,
+    "alt": "Construction equipment used in work zones: an excavator, a dump truck and a backhoe.",
+    "file": "work-zone",
+    "format": "jpeg",
+    "crop": [
+      342,
+      307,
+      234,
+      48
+    ]
+  },
+  "work-zone-orange": {
+    "page": 34,
+    "alt": "Row of orange work-zone signs: Flagger Ahead, Workers Ahead, Road Construction 500 FT, One Lane Road 1000 FT and a Detour arrow.",
+    "file": "work-zone-signs",
+    "format": "jpeg",
+    "crop": [
+      41,
+      420,
+      539,
+      100
+    ]
+  },
+  "guide-signs": {
+    "page": 36,
+    "alt": "Green destination signs reading Spearfish 10 / Rapid City 59, 41st Street 1 Mile and Custer State Park 3 Miles.",
+    "file": "guide-signs",
+    "format": "jpeg",
+    "crop": [
+      74,
+      374,
+      465,
+      77
+    ]
+  },
+  "marking-purpose": {
+    "page": 36,
+    "alt": "Four road diagrams: a double yellow line with passing prohibited in both directions, a dashed yellow line with passing permitted on your side, a dashed yellow line with passing permitted for the other direction, and a one-way road with a dashed white line.",
+    "file": "marking-passing",
+    "format": "jpeg",
+    "crop": [
+      48,
+      545,
+      517,
+      100
+    ]
+  },
+  "multi-lane-turn": {
+    "page": 38,
+    "alt": "Overhead intersection with parallel dotted turn paths for cars in adjacent lanes",
+    "crop": [
+      367,
+      183,
+      184,
+      107
+    ],
+    "review": true
+  },
+  "two-point-turnabout": {
+    "page": 38,
+    "alt": "Overhead sequence of a car backing right from a road into a driveway",
+    "crop": [
+      36,
+      332,
+      61,
+      115
+    ]
+  },
+  "three-point-turnabout": {
+    "page": 38,
+    "alt": "Overhead sequence of four vehicle positions and curved paths across a two-lane road",
+    "crop": [
+      375,
+      628,
+      200,
+      105
+    ]
+  },
+  "roundabout-lane-choice": {
+    "page": 40,
+    "alt": "Two-lane roundabout with blue and red vehicle paths and a black-and-white lane diagram",
+    "crop": [
+      83,
+      300,
+      447,
+      450
+    ],
+    "review": true
+  },
+  "roundabout-truck-apron": {
+    "page": 39,
+    "alt": "Roundabout with an inner paved ring and travel paths around it",
+    "crop": [
+      265,
+      443,
+      311,
+      308
+    ],
+    "review": true
+  },
+  "cloverleaf-weaving": {
+    "page": 41,
+    "alt": "Aerial view of Interstate 90 and Interstate 29 crossing with four looping ramps",
+    "crop": [
+      36,
+      87,
+      540,
+      275
+    ]
+  },
+  "back-out-of-parking": {
+    "page": 44,
+    "alt": "Overhead view of cars in parking stalls and a car backing out at an angle",
+    "crop": [
+      443,
+      150,
+      133,
+      71
+    ]
+  },
+  "parallel-park-position": {
+    "page": 44,
+    "alt": "Four overhead stages showing a green car backing between two parked cars",
+    "crop": [
+      137,
+      436,
+      337,
+      178
+    ]
   }
 }

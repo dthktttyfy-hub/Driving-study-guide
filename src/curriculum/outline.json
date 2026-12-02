@@ -1,0 +1,396 @@
+{
+ "sourcePage": "3-4",
+ "review": {
+  "title": "Test Your Knowledge",
+  "page": 68,
+  "chapter": "review"
+ },
+ "chapters": [
+  {
+   "id": "license",
+   "title": "The Driver’s License",
+   "page": 5,
+   "subsections": [
+    {
+     "title": "About this Manual",
+     "page": 5,
+     "id": "about-this-manual",
+     "reference": true
+    },
+    {
+     "title": "Licensing Requirements",
+     "page": 5,
+     "id": "licensing-requirements"
+    },
+    {
+     "title": "Types of Driver’s Licenses and Driver’s Permits",
+     "page": 8,
+     "id": "types-of-drivers-licenses-and-drivers-permits"
+    },
+    {
+     "title": "Required Noncommercial License Tests",
+     "page": 10,
+     "id": "required-noncommercial-license-tests"
+    },
+    {
+     "title": "License Options",
+     "page": 11,
+     "id": "license-options"
+    },
+    {
+     "title": "Driver License Renewal",
+     "page": 12,
+     "id": "driver-license-renewal"
+    },
+    {
+     "title": "Loss of Driving Privileges",
+     "page": 12,
+     "id": "loss-of-driving-privileges"
+    },
+    {
+     "title": "Vehicle Registration and Titles",
+     "page": 13,
+     "id": "vehicle-registration-and-titles"
+    },
+    {
+     "title": "Financial Responsibility",
+     "page": 13,
+     "id": "financial-responsibility"
+    }
+   ]
+  },
+  {
+   "id": "fitness",
+   "title": "Be in Shape to Drive",
+   "page": 18,
+   "subsections": [
+    {
+     "title": "Vision",
+     "page": 18,
+     "id": "vision"
+    },
+    {
+     "title": "Hearing",
+     "page": 18,
+     "id": "hearing"
+    },
+    {
+     "title": "Fatigue",
+     "page": 18,
+     "id": "fatigue"
+    },
+    {
+     "title": "Driver Distractions",
+     "page": 19,
+     "id": "driver-distractions"
+    },
+    {
+     "title": "Aggressive Driving",
+     "page": 19,
+     "id": "aggressive-driving"
+    },
+    {
+     "title": "Alcohol, Other Drugs, and Driving",
+     "page": 19,
+     "id": "alcohol-other-drugs-and-driving"
+    },
+    {
+     "title": "Other Impairing Drugs and Driving",
+     "page": 21,
+     "id": "other-impairing-drugs-and-driving"
+    },
+    {
+     "title": "Emotions",
+     "page": 22,
+     "id": "emotions"
+    },
+    {
+     "title": "Health",
+     "page": 22,
+     "id": "health"
+    }
+   ]
+  },
+  {
+   "id": "before",
+   "title": "Before You Drive",
+   "page": 23,
+   "subsections": [
+    {
+     "title": "Inspecting Your Vehicle",
+     "page": 23,
+     "id": "inspecting-your-vehicle"
+    },
+    {
+     "title": "Adjusting Your Seat",
+     "page": 25,
+     "id": "adjusting-your-seat"
+    },
+    {
+     "title": "Adjusting Your Mirrors",
+     "page": 25,
+     "id": "adjusting-your-mirrors"
+    },
+    {
+     "title": "Using Seatbelts",
+     "page": 25,
+     "id": "using-seatbelts"
+    },
+    {
+     "title": "Air Bags",
+     "page": 26,
+     "id": "air-bags"
+    },
+    {
+     "title": "Child Passenger Safety Laws",
+     "page": 26,
+     "id": "child-passenger-safety-laws"
+    },
+    {
+     "title": "Secure Your Load",
+     "page": 28,
+     "id": "secure-your-load"
+    },
+    {
+     "title": "Trip Planning",
+     "page": 28,
+     "id": "trip-planning"
+    }
+   ]
+  },
+  {
+   "id": "basic",
+   "title": "Basic Driving",
+   "page": 29,
+   "subsections": [
+    {
+     "title": "Starting the Engine",
+     "page": 29,
+     "id": "starting-the-engine"
+    },
+    {
+     "title": "Moving the Vehicle",
+     "page": 29,
+     "id": "moving-the-vehicle"
+    },
+    {
+     "title": "Stopping the Vehicle",
+     "page": 29,
+     "id": "stopping-the-vehicle"
+    },
+    {
+     "title": "Steering",
+     "page": 29,
+     "id": "steering"
+    },
+    {
+     "title": "Controlling Speed",
+     "page": 29,
+     "id": "controlling-speed"
+    },
+    {
+     "title": "Backing Up",
+     "page": 30,
+     "id": "backing-up"
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Rules of the Road",
+   "page": 31,
+   "subsections": [
+    {
+     "title": "Yielding Right-of-Way",
+     "page": 31,
+     "id": "yielding-right-of-way"
+    },
+    {
+     "title": "Traffic Control Devices",
+     "page": 31,
+     "id": "traffic-control-devices"
+    },
+    {
+     "title": "Traffic Signals",
+     "page": 32,
+     "id": "traffic-signals"
+    },
+    {
+     "title": "Traffic Signs",
+     "page": 33,
+     "id": "traffic-signs"
+    },
+    {
+     "title": "Pavement Markings",
+     "page": 36,
+     "id": "pavement-markings"
+    },
+    {
+     "title": "Other Lane Controls",
+     "page": 37,
+     "id": "other-lane-controls"
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "title": "General Driving",
+   "page": 38,
+   "subsections": [
+    {
+     "title": "Turning and Turnabouts",
+     "page": 38,
+     "id": "turning-and-turnabouts"
+    },
+    {
+     "title": "Intersections",
+     "page": 39,
+     "id": "intersections"
+    },
+    {
+     "title": "Rules for School Buses",
+     "page": 43,
+     "id": "rules-for-school-buses"
+    },
+    {
+     "title": "Parking",
+     "page": 43,
+     "id": "parking"
+    },
+    {
+     "title": "Changing Lanes",
+     "page": 45,
+     "id": "changing-lanes"
+    },
+    {
+     "title": "Adjusting to Traffic and Interstate Driving",
+     "page": 45,
+     "id": "adjusting-to-traffic-and-interstate-driving"
+    },
+    {
+     "title": "What a Driver Should Do During an Enforcement Stop",
+     "page": 46,
+     "id": "what-a-driver-should-do-during-an-enforcement-stop"
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "title": "Safe Driving Tips",
+   "page": 48,
+   "subsections": [
+    {
+     "title": "Visual Search",
+     "page": 48,
+     "id": "visual-search"
+    },
+    {
+     "title": "Speed Management",
+     "page": 50,
+     "id": "speed-management"
+    },
+    {
+     "title": "Stopping Distance",
+     "page": 50,
+     "id": "stopping-distance"
+    },
+    {
+     "title": "Cushion of Space (Space Management)",
+     "page": 51,
+     "id": "cushion-of-space-space-management"
+    },
+    {
+     "title": "Communicating",
+     "page": 54,
+     "id": "communicating"
+    }
+   ]
+  },
+  {
+   "id": "emergencies",
+   "title": "Emergency Situations and Avoiding Crashes",
+   "page": 57,
+   "subsections": [
+    {
+     "title": "Emergencies and Avoiding Crashes",
+     "page": 57,
+     "id": "emergencies-and-avoiding-crashes"
+    },
+    {
+     "title": "Vehicle Malfunctions",
+     "page": 58,
+     "id": "vehicle-malfunctions"
+    },
+    {
+     "title": "Crashes",
+     "page": 59,
+     "id": "crashes"
+    }
+   ]
+  },
+  {
+   "id": "sharing",
+   "title": "Sharing the Road",
+   "page": 61,
+   "subsections": [
+    {
+     "title": "Pedestrians",
+     "page": 61,
+     "id": "pedestrians"
+    },
+    {
+     "title": "Bicyclists",
+     "page": 61,
+     "id": "bicyclists"
+    },
+    {
+     "title": "Motorcyclists",
+     "page": 62,
+     "id": "motorcyclists"
+    },
+    {
+     "title": "Large Trucks and Buses",
+     "page": 62,
+     "id": "large-trucks-and-buses"
+    },
+    {
+     "title": "Emergency Vehicles",
+     "page": 64,
+     "id": "emergency-vehicles"
+    },
+    {
+     "title": "Slow-Moving Vehicles",
+     "page": 65,
+     "id": "slow-moving-vehicles"
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special Driving Situations",
+   "page": 66,
+   "subsections": [
+    {
+     "title": "Night Driving",
+     "page": 66,
+     "id": "night-driving"
+    },
+    {
+     "title": "Work Zones",
+     "page": 66,
+     "id": "work-zones"
+    },
+    {
+     "title": "Winter Driving Safety Tips",
+     "page": 67,
+     "id": "winter-driving-safety-tips"
+    },
+    {
+     "title": "Rural Road Driving",
+     "page": 67,
+     "id": "rural-road-driving"
+    }
+   ]
+  }
+ ]
+}

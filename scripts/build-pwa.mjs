@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const dist = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL('../dist/', import.meta.url))
 const paths = readdirSync(dist, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile())
   .map(entry => relative(dist, join(entry.parentPath, entry.name)).split('\\').join('/'))
-  .filter(path => path !== 'sw.js' && !path.startsWith('_')).sort()
+  .filter(path => path !== 'sw.js' && !path.startsWith('_') && !path.endsWith('.pdf')).sort()
 const worker = readFileSync(new URL('../src/offline/worker.js', import.meta.url), 'utf8')
 const hash = createHash('sha256').update(worker)
 for (const path of paths) hash.update(path).update(readFileSync(join(dist, path)))

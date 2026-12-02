@@ -1086,5 +1086,753 @@
         "• When driving next to parked or stopped vehicles, pedestrians can walk out between these vehicles. Slow down and do not pass until you are sure there are no pedestrians crossing in front of it."
       ]
     }
+  ],
+  "yield-first-arrival": [
+    {
+      "page": 31,
+      "section": "Yielding Right-of-Way",
+      "excerpts": [
+        "no one should assume he or she automatically has the right-of-way",
+        "You should yield the right-of-way to:",
+        "The driver who is at or arrives before you at the intersection"
+      ]
+    }
+  ],
+  "pedestrian-hybrid-beacon": [
+    {
+      "page": 31,
+      "section": "Pedestrian Hybrid Beacon (PHB)",
+      "excerpts": [
+        "The beacon head consists of two red lenses above a single yellow lens.",
+        "The lenses remain \"dark\" until a pedestrian desiring to cross the street pushes the call button to activate the beacon.",
+        "The signal then initiates a yellow to red lighting sequence consisting of steady and flashing lights that direct motorists to slow and come to a stop.",
+        "Once the pedestrian has safely crossed, the hybrid beacon goes dark again."
+      ]
+    }
+  ],
+  "device-types": [
+    {
+      "page": 31,
+      "section": "Traffic Control Devices",
+      "excerpts": [
+        "Traffic control devices include traffic signals, signs, pavement markings, and directions provided by law enforcement, highway personnel, and school crossing guards."
+      ]
+    }
+  ],
+  "work-zone-orange": [
+    {
+      "page": 34,
+      "section": "Work Zone Signs",
+      "excerpts": [
+        "These are generally diamond or rectangular shaped and orange with black letters or symbols.",
+        "These construction, maintenance, or emergency operation signs alert of work zones ahead and warn that people are working on or near the roadway.",
+        "You may see a warning sign showing a symbol of a traffic signal. Stop at the white line, if present.",
+        "Fines for speeding in a work zone may be doubled."
+      ]
+    }
+  ],
+  "guide-signs": [
+    {
+      "page": 36,
+      "section": "Guide Signs",
+      "excerpts": [
+        "These signs are square or rectangular and are green, brown, or blue.",
+        "They give information on intersecting roads, help direct you to cities or towns, and show points of interest along the highway."
+      ]
+    },
+    {
+      "page": 36,
+      "section": "Service Signs",
+      "excerpts": [
+        "They show the location of various services such as rest areas, gas stations, campgrounds, or hospitals."
+      ]
+    }
+  ],
+  "marking-purpose": [
+    {
+      "page": 36,
+      "section": "Pavement Markings",
+      "excerpts": [
+        "Pavement markings are lines, arrows, words, or symbols painted on the roadway to give you directions or warnings.",
+        "They are used to divide lanes, tell you when you may pass other vehicles or change lanes, tell you which lanes to use for turns, define pedestrian walkways, and show where you must stop for signs or traffic signals."
+      ]
+    }
+  ],
+  "marking-turn-lanes": [
+    {
+      "page": 36,
+      "section": "Pavement Markings",
+      "excerpts": [
+        "They are used to divide lanes, tell you when you may pass other vehicles or change lanes, tell you which lanes to use for turns, define pedestrian walkways, and show where you must stop for signs or traffic signals."
+      ]
+    },
+    {
+      "page": 38,
+      "section": "Turning and Turnabouts",
+      "excerpts": [
+        "Identify and enter the lane from which you will turn.",
+        "Stay in that lane until the turn is completed."
+      ]
+    }
+  ],
+  "center-lane-paint": [
+    {
+      "page": 37,
+      "section": "Shared Center Lane",
+      "excerpts": [
+        "Shared center lanes are reserved for making left turns (or U-turns when they are permitted) by vehicles traveling in either direction.",
+        "These lanes are marked on each side by solid yellow and dashed yellow lines."
+      ]
+    }
+  ],
+  "center-lane-arrows": [
+    {
+      "page": 37,
+      "section": "Shared Center Lane",
+      "excerpts": [
+        "On the pavement, left-turn arrows for traffic in one direction alternate with left-turn arrows for traffic coming from the other direction."
+      ]
+    }
+  ],
+  "u-turn-limits": [
+    {
+      "page": 39,
+      "section": "U-Turns",
+      "excerpts": [
+        "A U-turn is a turn within the road, made in one smooth U-shaped motion, to end up traveling in the opposite direction.",
+        "At any intersection where a police officer is controlling traffic unless the officer instructs you to make a U-turn.",
+        "Upon a curve or upon the approach to or near the crest of a grade on any undivided highway where the vehicle cannot be seen by the driver of any other vehicle with 500 feet approaching from any direction."
+      ]
+    }
+  ],
+  "roundabout-emergency": [
+    {
+      "page": 40,
+      "section": "Emergency vehicles in a roundabout",
+      "excerpts": [
+        "Always yield to emergency vehicles",
+        "If you have not entered the roundabout, pull over and allow emergency vehicles to pass",
+        "If you have entered the roundabout, continue to your exit, then pull over and allow emergency vehicles to pass",
+        "Avoid stopping in the roundabout"
+      ]
+    }
+  ],
+  "ddi-crossing": [
+    {
+      "page": 42,
+      "section": "Navigating a Diverging Diamond Interchange (DDI)",
+      "excerpts": [
+        "Drivers follow the signs, signals, and pavement markings to cross through the intersection at the first set of traffic signals. Traffic appears as if on a one-way street.",
+        "All left turns onto the freeway are free flow, meaning vehicles do not stop to access the ramp.",
+        "Pedestrians travel on designated walkways and cross only at the crosswalks."
+      ]
+    }
+  ],
+  "school-bus-barrier": [
+    {
+      "page": 43,
+      "section": "Rules for School Buses",
+      "excerpts": [
+        "You must always stop for a school bus that has its red lights flashing or its stop arm extended at all times unless the roadway is separated by a physical barrier."
+      ]
+    }
+  ],
+  "rural-parking": [
+    {
+      "page": 43,
+      "section": "No-Parking Zones",
+      "excerpts": [
+        "If parked on a rural highway, there must be at least 15 feet of road width for other traffic to pass the vehicle. The vehicle must be visible for at least 500 feet in either direction. The parking lights and taillights must be on if it is dark outside."
+      ]
+    }
+  ],
+  "keep-pace": [
+    {
+      "page": 45,
+      "section": "Keep pace with traffic",
+      "excerpts": [
+        "Going much slower than other vehicles can be just as bad as speeding. It is dangerous and you can be ticketed for impeding traffic.",
+        "If vehicles are lined up behind you, pull over when safe to do so and let them pass."
+      ]
+    }
+  ],
+  "exit-ramp-slowdown": [
+    {
+      "page": 45,
+      "section": "Leaving traffic",
+      "excerpts": [
+        "Keep up with the speed of traffic if you are on the main road. If the road on which you are traveling has exit ramps, do not slow down until you move onto the exit ramp.",
+        "When you turn from a high speed, two-lane roadway, try not to slow down too early if you have traffic following you. Tap the brakes quickly but safely and reduce speed."
+      ]
+    }
+  ],
+  "enforcement-pull-off": [
+    {
+      "page": 46,
+      "section": "What a Driver Should Do During an Enforcement Stop",
+      "excerpts": [
+        "Acknowledge the officer's presence by turning on your right turn signal.",
+        "Move your vehicle to the right shoulder of the road. The officer will guide you using their patrol vehicle. Do not move onto the center median.",
+        "Do not stop in the center median of a freeway or on the opposite side of a two-lane roadway.",
+        "On a freeway, move completely onto the right shoulder, even if you're in the carpool/HOV lane."
+      ]
+    }
+  ],
+  "new-resident-90-days": [
+    {
+      "page": 5,
+      "section": "Licensing Requirements",
+      "excerpts": [
+        "If you have a valid out of state non-commercial license, you are required to apply for a South Dakota driver license within 90 days of establishing residency in South Dakota. If you are a CDL holder, you must apply for a South Dakota license within 30 days of establishing residency in South Dakota."
+      ]
+    }
+  ],
+  "child-support-license-bar": [
+    {
+      "page": 7,
+      "section": "Who Can't Get a South Dakota Driver License?",
+      "excerpts": [
+        "Persons who have accumulated child support arrearages of $1,000 or more. (These people may be eligible for one 6-month temporary license.)"
+      ]
+    }
+  ],
+  "cheating-retest-wait": [
+    {
+      "page": 10,
+      "section": "Examination Procedures",
+      "excerpts": [
+        "If someone is caught cheating you will not be allowed to re-test the following day, you will be required to wait a minimum of two weeks before being allowed to test again."
+      ]
+    },
+    {
+      "page": 10,
+      "section": "Unsuccessful Examinations",
+      "excerpts": [
+        "If you fail any of the tests, you may not re-test before the next working day.",
+        "You are allowed 3 opportunities to test for each fee paid within a 6-month period."
+      ]
+    }
+  ],
+  "skill-test-vehicle": [
+    {
+      "page": 10,
+      "section": "Cooperation with Examiner",
+      "excerpts": [
+        "License applicants must furnish their own safe vehicle for the on-the-road skill test.",
+        "Pets or passengers will not be allowed in the vehicle during the on-the-road skill test."
+      ]
+    }
+  ],
+  "donor-sixty-lives": [
+    {
+      "page": 11,
+      "section": "Organ and Tissue Donation",
+      "excerpts": [
+        "One organ and tissue donor can save or improve the lives of up to 60 people.",
+        "Donors are treated with great care and dignity.",
+        "The donation process does not prevent an open casket funeral."
+      ]
+    }
+  ],
+  "renewal-five-year-term": [
+    {
+      "page": 12,
+      "section": "Driver License Renewal",
+      "excerpts": [
+        "Your driver license is valid for 5 years and will expire on your birthday or 30 days after your birthday if you are turning 21.",
+        "You will be required to take a vision test when renewing. If the driver license you surrender is expired, a knowledge test will also be required."
+      ]
+    }
+  ],
+  "renewal-180-day-window": [
+    {
+      "page": 12,
+      "section": "Driver License Renewal",
+      "excerpts": [
+        "You may renew the license anytime up to 180 days before it expires (unless you will be turning 21).",
+        "Effective July 1, 2014, driver license renewals, duplicates and the upgrade of a restricted minor's permit may be done online."
+      ]
+    }
+  ],
+  "revocation-reinstatement-tests": [
+    {
+      "page": 12,
+      "section": "Revocation",
+      "excerpts": [
+        "Following a revocation, all applicable tests will be required in addition to the application fee and a $50-$225 reinstatement fee."
+      ]
+    },
+    {
+      "page": 12,
+      "section": "Reinstatement from a Suspension",
+      "excerpts": [
+        "Following suspension, no testing will be required unless the license has expired."
+      ]
+    }
+  ],
+  "minor-suspension-30-days": [
+    {
+      "page": 13,
+      "section": "Instruction and Restricted Minor's Permit",
+      "excerpts": [
+        "If the Department receives record of a conviction for a traffic violation or a violation of the Instruction Permit, Restricted Permit or Driver License for a minor under 16 years of age, the driving privileges shall be suspended for a period of thirty days or as otherwise required by law.",
+        "If convicted of a second traffic violation, a violation of a Restricted Permit, or a Felony/Class 1 Misdemeanor while driving on an Instruction or Restricted Minor's Permit, the suspension period will be 180 days or the driver's 16th birthday, whichever is longer."
+      ]
+    }
+  ],
+  "registration-90-days": [
+    {
+      "page": 13,
+      "section": "Vehicle Registration and Titles",
+      "excerpts": [
+        "All motor vehicles, motorcycles, and trailers owned by South Dakota residents and operated on public highways must be registered with the County Treasurer of the applicants' residence.",
+        "You have 90 days to register a vehicle brought in from another state.",
+        "The registration certificate must always be carried in the vehicle."
+      ]
+    }
+  ],
+  "sr22-penalty": [
+    {
+      "page": 14,
+      "section": "Penalty",
+      "excerpts": [
+        "A conviction for failure to maintain proof of financial responsibility is a Class 2 Misdemeanor (30 days imprisonment in a county jail, $100 fine or both), driver license suspension for a period of not less than 30 days or more than one year and filing proof of insurance (SR22) with the State of South Dakota for 3 years from the date of eligibility.",
+        "Failure to file proof will result in suspension of vehicle registration, license plates and driver license."
+      ]
+    }
+  ],
+  "hearing-loss-records": [
+    {
+      "page": 18,
+      "section": "Hearing",
+      "excerpts": [
+        "The sound of horns, sirens, or screeching tires can warn you of danger.",
+        "Drivers who know they are deaf or have hearing problems can adjust and be safe drivers.",
+        "Studies have shown that the driving records of hearing-impaired drivers are just as good as those drivers with good hearing."
+      ]
+    }
+  ],
+  "insulin-blackout-risk": [
+    {
+      "page": 22,
+      "section": "Health",
+      "excerpts": [
+        "Diabetics who take insulin should not drive when there is any chance of an insulin reaction, blackout, convulsion or shock.",
+        "So long as it is under medical control, epilepsy generally is not dangerous.",
+        "People with heart diseases, high blood pressure, circulation problems, or those in danger of a blackout, fainting, or a heart attack should not get behind the wheel."
+      ]
+    }
+  ],
+  "exhaust-gas-danger": [
+    {
+      "page": 24,
+      "section": "Exhaust system",
+      "excerpts": [
+        "Gases from a leaky exhaust can cause death inside of a vehicle in a very short time. Never run the motor in a closed garage.",
+        "Some exhaust leaks are easily heard but many are not.",
+        "If sitting in a vehicle with the motor running for a long period of time, open a window."
+      ]
+    }
+  ],
+  "mirror-12-degrees": [
+    {
+      "page": 25,
+      "section": "Adjusting Your Mirrors",
+      "excerpts": [
+        "To set the left side mirror, the driver must rest his or her head against the closed window and set the mirror to barely show the edge of the vehicle.",
+        "To set the right-side mirror, the driver should lean to the right so his or her head is directly below the rearview mirror or above the center console.",
+        "The driver will not see the left and right sides of the vehicle when glancing in the outside mirrors; however, this adjustment adds 12 to 16 degrees of additional viewing area to each side of the vehicle."
+      ]
+    }
+  ],
+  "under-five-restraint": [
+    {
+      "page": 27,
+      "section": "32-37-1. Use of system required - Violations as petty offense.",
+      "excerpts": [
+        "Any operator of any passenger vehicle transporting a child under five years of age on the streets and highways of this state shall properly secure the child in a child passenger restraint system according to its manufacturer's instructions.",
+        "The requirements of this section are met if the child is under five years of age and is at least forty pounds in weight by securing the child in a seatbelt."
+      ]
+    }
+  ],
+  "load-secure-standard": [
+    {
+      "page": 28,
+      "section": "Secure Your Load",
+      "excerpts": [
+        "A load must be securely fastened and is only considered secure when nothing can slide, shift, fall, or sift onto the roadway or become airborne.",
+        "Drivers who fail to properly secure their load may face a costly fine and jail time if they cause a crash.",
+        "Don't forget that animals should also be properly secured"
+      ]
+    }
+  ],
+  "combine-trips": [
+    {
+      "page": 28,
+      "section": "Trip Planning",
+      "excerpts": [
+        "Plan, and then combine your trips. Make a list of the things you need and the places you need to go.",
+        "Take public transportation when it is available.",
+        "Use carpools or share rides whenever possible.",
+        "Avoid driving during heavy traffic. It causes extra wear and tear on you and the vehicle.",
+        "Call ahead to make sure that they have what you need or that what you are picking up is ready."
+      ]
+    }
+  ],
+  "parking-brake-start": [
+    {
+      "page": 29,
+      "section": "Starting the Engine",
+      "excerpts": [
+        "Make sure the parking brake is on before you start the vehicle. If the vehicle has a manual transmission, it must not be in gear and in some vehicles the clutch must be depressed."
+      ]
+    }
+  ],
+  "spin-on-slippery": [
+    {
+      "page": 29,
+      "section": "Moving the Vehicle",
+      "excerpts": [
+        "Check ahead for a safe path and check for traffic to the sides and behind the vehicle. Signal and if safe, move your foot to the accelerator and press gently.",
+        "Trying to start too fast can cause the drive wheels to spin, particularly on slippery surfaces, and cause the vehicle to slide."
+      ]
+    }
+  ],
+  "steady-brake-check": [
+    {
+      "page": 29,
+      "section": "Stopping the Vehicle",
+      "excerpts": [
+        "Check your mirrors for traffic to the rear of the vehicle.",
+        "Move your foot from the accelerator to the brake pedal. Press with steady pressure until the vehicle comes to a stop.",
+        "When you brake quickly, you could skid and lose control of your vehicle.",
+        "Stopping suddenly is dangerous and usually points to a driver who was not paying attention."
+      ]
+    }
+  ],
+  "pre-entry-back-check": [
+    {
+      "page": 30,
+      "section": "Backing Up",
+      "excerpts": [
+        "The vehicle is much harder to steer while you are backing up. Steer slightly in the direction the rear of the vehicle should move.",
+        "Use your mirrors for backing up but keep in mind that these mirrors do not show the area immediately behind the vehicle."
+      ]
+    }
+  ],
+  "ahead-window": [
+    {
+      "page": 48,
+      "section": "Look ahead",
+      "excerpts": [
+        "Ideally, you should try to look at what is occurring 20 to 30 seconds in front of the car.",
+        "Looking well down the planned path of travel will help you see the road, other road users, traffic conditions, and gives you time to adjust and plan your driving movements.",
+        "Avoid getting into situations that could limit how far you can see such as following too close to a larger vehicle. Adjust your speed and road position so you can see."
+      ]
+    }
+  ],
+  "blocked-view-creep": [
+    {
+      "page": 48,
+      "section": "Look to the sides",
+      "excerpts": [
+        "If you were stopped and your view of a cross street is blocked, edge forward slowly until you can see. By moving forward slowly, crossing drivers can see the front of your vehicle before you can see them. This gives them a chance to slow down and warn you if needed.",
+        "Make sure you can clearly see crossing traffic before entering an intersection."
+      ]
+    }
+  ],
+  "curve-entry": [
+    {
+      "page": 50,
+      "section": "Adjusting to Roadway Conditions",
+      "excerpts": [
+        "Always reduce speed before entering the curve to a safe speed (a speed that allows you to apply slight and constant acceleration through the curve). Reduce speed more when traction is poor, when following other vehicles, and when you cannot see the end of the curve. Hard braking after entry to a curve could cause the vehicle tires to lose traction."
+      ]
+    }
+  ],
+  "brake-feet": [
+    {
+      "page": 50,
+      "section": "Stopping Distance",
+      "excerpts": [
+        "Total stopping distance is the distance the vehicle travels, in ideal conditions, from the time you realize you must stop until the vehicle stops.",
+        "At 50 mph on dry pavement with good brakes, it can take about 158 feet."
+      ]
+    },
+    {
+      "page": 50,
+      "section": "Adjusting to Roadway Conditions",
+      "excerpts": [
+        "It will take longer to stop, and it will be harder to turn without skidding."
+      ]
+    }
+  ],
+  "incline-gap": [
+    {
+      "page": 51,
+      "section": "Space in Front",
+      "excerpts": [
+        "When stopped on a hill or incline. Leave extra space because the vehicle ahead may roll back when it starts moving."
+      ]
+    }
+  ],
+  "pass-gap": [
+    {
+      "page": 53,
+      "section": "Space to Pass",
+      "excerpts": [
+        "At a speed of 55 mph, you need about 10 seconds to pass. That means you need a 10 second gap in oncoming traffic and sight-distance to pass.",
+        "At 55 mph you will travel over 800 feet in 10 seconds. So will an oncoming vehicle. That means you need over 1600 feet or about one-third of a mile to pass safely.",
+        "Hills and curves-You must be able to see at least one-third of a mile or about 10 seconds ahead. Anytime the view is blocked by a curve or a hill, assume that there is an oncoming vehicle just out of sight. Therefore, treat a curve or a hill as you would an oncoming vehicle. This means you should not start to pass if you are within one-third of a mile of a hill or curve."
+      ]
+    }
+  ],
+  "stop-hand-signal": [
+    {
+      "page": 56,
+      "section": "Hand signals",
+      "excerpts": [
+        "Sometimes, in addition to using turn signals, hand and arm signals may be used. An example would be when bright sunlight can make it hard for other drivers to see flashing turn signals, or when driving an antique vehicle (one manufactured before July 1, 1958) that may not be equipped with turn signals.",
+        "Left turn: Hand pointing straight out.",
+        "Stop or slow down: Hand pointing down."
+      ]
+    }
+  ],
+  "pass-signal": [
+    {
+      "page": 56,
+      "section": "Signal before changing direction",
+      "excerpts": [
+        "You should use turn signals before you change lanes, turn right or left, merge into traffic, or park.",
+        "This includes signaling before beginning to pass another vehicle, and before completing the pass. Signal even when you do not see anyone else around. It is easy to miss someone who needs to know what you are doing.",
+        "After you have made a turn or lane change, make sure the turn signal shuts off. If you don't, others might think you plan to turn again."
+      ]
+    }
+  ],
+  "brake-failure": [
+    {
+      "page": 58,
+      "section": "Brake Failure",
+      "excerpts": [
+        "Pull on the parking brake handle in the center console or push the parking brake foot pedal slowly so you will not lock the rear wheels and cause a skid. Be ready to release the brake if the vehicle does start to skid.",
+        "If that does not work, turn off the engine and look for a safe place to slow to a stop.",
+        "Do not continue to drive the vehicle without working brakes."
+      ]
+    }
+  ],
+  "stuck-accelerator": [
+    {
+      "page": 58,
+      "section": "Stuck Accelerator",
+      "excerpts": [
+        "If the vehicle is accelerating out of control:",
+        "Turn off the engine.",
+        "Shift to neutral and search for an escape path.",
+        "Steer smoothly, brake gently, and pull off the roadway.",
+        "Have the pedal repaired at a service center before driving again."
+      ]
+    }
+  ],
+  "crash-duty": [
+    {
+      "page": 59,
+      "section": "Crashes",
+      "excerpts": [
+        "If you are involved in an accident, you must stop.",
+        "If any person is injured or killed, the police must be notified.",
+        "It is a crime for you to leave a crash site where your vehicle was involved if there is an injury or death before police have talked to you and gotten all the information they need about the crash."
+      ]
+    },
+    {
+      "page": 60,
+      "section": "Report the Accident",
+      "excerpts": [
+        "You must contact the police if there is an injury or a death."
+      ]
+    }
+  ],
+  "rear-impact": [
+    {
+      "page": 59,
+      "section": "Protect Yourself in Collisions",
+      "excerpts": [
+        "The most important thing you can do is to use the lap and shoulder belts.",
+        "If the vehicle is hit from the rear, your body will be thrown backwards. Press yourself against the back of the seat and put your head against the head restraint. Be ready to apply the brakes so that you will not be pushed into another vehicle."
+      ]
+    }
+  ],
+  "green-pedestrian": [
+    {
+      "page": 61,
+      "section": "Pedestrians",
+      "excerpts": [
+        "Yield the right-of-way to all pedestrians in the intersection even if the traffic light is green.",
+        "When making a right or left turn on red, be prepared to yield the right-of-way to pedestrians."
+      ]
+    }
+  ],
+  "truck-front-gap": [
+    {
+      "page": 63,
+      "section": "Front No-Zones",
+      "excerpts": [
+        "A loaded truck with good tires and properly adjusted brakes, under ideal conditions, traveling at 55 mph requires a minimum of 335 feet before coming to a complete stop, or greater than 1½ times the stopping distance of a car.",
+        "Therefore, it is essential not to enter a roadway in front of a large vehicle or change lanes in front of a large vehicle."
+      ]
+    }
+  ],
+  "no-chase": [
+    {
+      "page": 65,
+      "section": "Police and Traffic Stops",
+      "excerpts": [
+        "Never try to run from law enforcement. It is very dangerous, and many fatal crashes occur from police chases. The consequences of running from law enforcement are more severe than the initial traffic citation."
+      ]
+    }
+  ],
+  "farm-hearing": [
+    {
+      "page": 65,
+      "section": "Slow-Moving Vehicles",
+      "excerpts": [
+        "Farm machinery--Watch for tractors, combines, and other farm equipment moving across the road and traveling on state highways in rural areas. Pass with caution and remember that the operator of the farm machinery cannot hear approaching vehicles.",
+        "Be alert for slow-moving vehicles, especially in rural areas."
+      ]
+    }
+  ],
+  "steady-green": [
+    {
+      "page": 32,
+      "section": "Traffic Signals",
+      "excerpts": [
+        "A steady GREEN traffic light means you can go through the intersection, but you must yield to emergency vehicles and others as required by law. If you are stopped and then the light turns green, you must allow crossing traffic to clear the intersection before you proceed. If turning left, a steady green traffic light means you may turn, but only when safe to do so. Oncoming traffic has the right-of-way. Be alert for signs that prohibit left turns. When turning right or left, watch for pedestrians crossing in front of the vehicle."
+      ]
+    }
+  ],
+  "steady-yellow-arrow": [
+    {
+      "page": 32,
+      "section": "Traffic Signals",
+      "excerpts": [
+        "A YELLOW arrow means that the protection of a green arrow is ending. If you are turning in the direction of the arrow, you should prepare to stop and give the right-of-way to oncoming traffic before turning. If you are turning left, a flashing YELLOW arrow traffic light means you may cautiously enter the intersection to make the turn indicated by the arrow when it is safe to do so after yielding to oncoming traffic and pedestrians. Oncoming traffic will have a green light."
+      ]
+    }
+  ],
+  "multi-lane-turn": [
+    {
+      "page": 38,
+      "section": "Turning and Turnabouts",
+      "excerpts": [
+        "Multiple lanes turning · Identify and enter the lane from which you will turn. · Stay in that lane until the turn is completed."
+      ]
+    }
+  ],
+  "two-point-turnabout": [
+    {
+      "page": 38,
+      "section": "Turning and Turnabouts",
+      "excerpts": [
+        "Two-Point Turnabout In this type of turn, a street, alley, or driveway is used to reverse the direction you are traveling when it is not practical or possible to drive around a block. Reverse Two-Point Turnabout--Signal your intention to turn right; stop and check traffic to the sides and rear of the vehicle. Move back until the rear bumper of the vehicle reaches the near edge of the driveway. While backing slowly, steer all the way to the right. As the vehicle enters the driveway, straighten the wheels and stop. Shift to drive and check both directions. If it is clear, signal and turn left into the proper lane and accelerate as appropriate. Forward Two-Point Turnabout--Check the mirrors and signal your intention to turn left. Move close to the center of the road and turn into the driveway or alley as near as possible to the right side. Stop as the rear of the vehicle clears the curb or edge of the driveway. Check in all directions for traffic, signal a right turn, and shift to reverse. When the path is clear, move slowly in reverse while turning the steering wheel quickly all the way to the right. As the vehicle enters the nearest lane, straighten the wheels, stop, shift to drive, cancel the right signal, and move forward."
+      ]
+    }
+  ],
+  "three-point-turnabout": [
+    {
+      "page": 38,
+      "section": "Turning and Turnabouts",
+      "excerpts": [
+        "Three-Point Turnabout (Y-Turn) Use this type of turnabout only when the road or street is too narrow to make a U-turn and it's not possible to go around the block. This type of turn should only be used on a two-lane roadway. To perform a three-point turnabout: · Check the mirrors and activate the right turn signal to communicate your intention to pull off to the right side of the road. Stop on the right side of the road. · Activate the left turn signal, check traffic, and check blind spots by looking over your left shoulder. When traffic is clear, turn hard left to the other side of the road and stop when you have reached the other side. · Place the vehicle in reverse, check traffic, and check blind spots on both sides by looking over your shoulders. When traffic is clear, turn hard right to the other side of the road and stop. · Place the vehicle in drive, activate the left turn signal, and check traffic and blind spots. Wen traffic is clear, turn hard left and drive forward into the right lane of traffic heading in the new direction. Check traffic and make sure the turn signal has cancelled. Continue driving straight in the new direction."
+      ]
+    }
+  ],
+  "intersection-scan": [
+    {
+      "page": 39,
+      "section": "Intersections",
+      "excerpts": [
+        "Do not rely on other road users to obey traffic control signal devices or signs. Some road users may not yield the right-of-way. Be prepared to avoid a crash. At all intersections, reduce speed and search for: · traffic control devices · oncoming and cross traffic · pedestrians and bicyclists · the roadway conditions · areas of limited visibility Before moving after stopping at an intersection, take the extra time to check for crossing traffic and bicyclists. It is recommended that you look left, then right, and then left again before entering the intersection. At a traffic signal when the light turns green, avoid immediately moving into the intersection. Take the time to make sure the path of travel is clear and that there is no crossing traffic. You will need a large enough gap to get the vehicle across the roadway, enough space to turn into the appropriate lane, and to get up to speed. Never assume another driver will share space with your vehicle or give your vehicle any additional space. Do not turn into a lane just because an approaching vehicle has a turn signal active. The driver with an active turn signal may plan to turn after they go past your vehicle or may have forgotten to turn the signal off from a prior turn."
+      ]
+    }
+  ],
+  "roundabout-lane-choice": [
+    {
+      "page": 40,
+      "section": "Intersections",
+      "excerpts": [
+        "Driving a roundabout with two or more lanes As you get closer to the roundabout entrance, it is very important to observe the signs and arrows to determine which lane to use before entering a roundabout. Black and white signs on the side of the road and white arrows on the road will show the correct lane to use. In general, if you want to make a left turn, you should be in the left lane or other lanes that are signed and marked as left turn lanes. If you want to make a right turn, you should be in the right lane or other lanes that are signed and marked as right turn lanes. If you want to go straight, observe the signs and arrows to see which lane is correct."
+      ]
+    }
+  ],
+  "roundabout-truck-apron": [
+    {
+      "page": 39,
+      "section": "Intersections",
+      "excerpts": [
+        "Truck Apron Large vehicles need more space when driving in a roundabout. A truck apron is a paved area on the inside of the roundabout for the rear wheels of large trucks to use when turning, sometimes referred to as off-tracking. Truck aprons are not to be used by cars, SUVs, or pickup trucks."
+      ]
+    }
+  ],
+  "cloverleaf-weaving": [
+    {
+      "page": 41,
+      "section": "Intersections",
+      "excerpts": [
+        "This is because of the issues that can occur in the weaving areas on a cloverleaf interchange with the short sections of freeway between the loop ramps. Here traffic is trying to enter the interstate lanes at the same time that other traffic is trying to exit. The ramp loops at these interchanges also often require a much lower speed to safely negotiate around the curves."
+      ]
+    }
+  ],
+  "back-out-of-parking": [
+    {
+      "page": 44,
+      "section": "Parking",
+      "excerpts": [
+        "When exiting a perpendicular or angle parking space: · Check for traffic in all directions · Continue to check traffic and move straight back until the front bumper clears the vehicle parked beside you · Turn the steering wheel sharply in the direction that the rear of the vehicle should move to · When the vehicle clears the parking area space, stop and shift to drive · Accelerate smoothly and steering as needed to straighten wheels"
+      ]
+    }
+  ],
+  "parallel-park-position": [
+    {
+      "page": 44,
+      "section": "Parking",
+      "excerpts": [
+        "Parallel Parking Observe other traffic, pedestrians, and fixed objects throughout the following steps. 1. Check traffic in rear-view mirrors as you slow. Put the appropriate turn signal on. Stop even with the vehicle in the parking space ahead and about 2 feet away from it. 2. Turn the wheels right and slowly back towards the vehicle in the parking space behind. As the front door passes the back bumper of the vehicle in the space ahead, straighten the wheels and continue to back straight. 3. When clear of the vehicle in the space ahead, turn the wheels sharply to the left and back slowly toward the vehicle in the space behind. Be looking towards the sidewalk area and towards the vehicle that is now behind you. 4. Turn the wheels to the right and pull toward the center of the parking space. Straighten the wheels (unless on a hill). When the maneuver is finished, the vehicle should be within 12 inches of the curb or edge of the road, and at least 2 feet away from the parked vehicles. To resume travel, put the turn signal on and then check mirrors and blind spots. When safe to do so, pull out into the traffic lane."
+      ]
+    }
+  ],
+  "lane-change-gap-signal": [
+    {
+      "page": 45,
+      "section": "Changing Lanes",
+      "excerpts": [
+        "When changing lanes: · Check any mirrors · Check any blind spots** · Identify a gap in traffic, signal, and then look again in the direction of the lane change. Adjust speed and steer into lane."
+      ]
+    }
+  ],
+  "headlights-for-visibility": [
+    {
+      "page": 54,
+      "section": "Communicating",
+      "excerpts": [
+        "Use headlights--Besides helping to see at night, headlights help other people see you at any time. Remember to turn on the headlights whenever you have trouble seeing others. If you have trouble seeing them, they will have trouble seeing you. On rainy, snowy, or foggy days it is sometimes hard for other drivers to see other vehicles. In these conditions, headlights make vehicles easier to see. A good rule to follow is if you turn on the wipers, turn on the headlights. Turn on the headlights when it begins to get dark. Even if you turn them on a little early, it will help other drivers to see you. Whenever it's necessary to drive with the lights on, use the headlights. Parking lights are for parked vehicles only."
+      ]
+    }
+  ],
+  "night-following-gap": [
+    {
+      "page": 66,
+      "section": "Night Driving",
+      "excerpts": [
+        "· Increase the following distance by adding at least one additional second for night driving conditions and at least two additional seconds for driving on unfamiliar roadways at night."
+      ]
+    }
+  ],
+  "uncontrolled-rural-intersection": [
+    {
+      "page": 67,
+      "section": "Rural Road Driving",
+      "excerpts": [
+        "Areas of reduced vision--Blind corners created by wooded areas, crops growing in fields, and steep hills can limit how far you can see. In areas with reduced vision always reduce speed and be prepared to stop. Uncontrolled intersections--Some intersections on rural roads are not controlled by yield or stop signs. These intersections can be very dangerous if you do not approach them with caution. When approaching an uncontrolled rural intersection, slow down and be prepared to stop for crossing or oncoming traffic."
+      ]
+    }
   ]
 }
