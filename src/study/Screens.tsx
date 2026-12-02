@@ -6,6 +6,7 @@ import type { Progress, StudyRun } from '../state/model'
 import { canResume, lessonRun, nextLesson, quickQuiz, reviewRun, studied } from './session'
 import { learningRewards } from './rewards.ts'
 import { localStudyDay } from './review'
+import { DailyChallengeArt, DailyChallengeIcon, NextLessonArt, NextLessonIcon, RouteArt, RouteIcon } from './TodayArt'
 import { useStudyClock } from './useStudyClock'
 
 export function Today({ progress, start, resume }: { progress: Progress; start: (run: StudyRun) => void; resume: () => void }) {
@@ -29,11 +30,27 @@ export function Today({ progress, start, resume }: { progress: Progress; start: 
     {progress.run && !resumable && <p className="notice">The curriculum changed a question in your paused activity. Start a fresh activity to use the updated questions. Your recorded answers are still saved.</p>}
     <a className="panel home-stats" href="#progress"><span>LEVEL {rewards.level}</span><strong>{rewards.xp} XP</strong><span>{rewards.streak.current} day streak</span></a>
     <div className="home-grid">
-      <section className="panel"><p className="eyebrow">DAILY CHALLENGE</p><h2>{dailyDone ? 'Complete for today' : 'Four questions for today'}</h2>
+      <section className="panel today-card">
+        <div className="today-art" aria-hidden="true"><DailyChallengeArt /></div>
+        <div className="today-card-head"><span className="today-icon"><DailyChallengeIcon /></span><p className="eyebrow">DAILY CHALLENGE</p></div>
+        <h2>{dailyDone ? 'Complete for today' : 'Four questions for today'}</h2>
         <p className="muted">{dailyDone ? 'Come back tomorrow for another challenge.' : 'A quick mix of new material and concepts worth revisiting.'}</p>
-        {!dailyDone && <button className="action secondary" onClick={() => start(quickQuiz(progress, 'daily'))}>Play daily challenge</button>}</section>
-      <section className="panel"><p className="eyebrow">NEXT LESSON</p><h2>{next.title}</h2><p className="muted">{next.chapter} · up to four short lessons, with guidance as you go.</p><button className="action secondary" onClick={() => start(next)}>Open lesson</button></section>
-      <section className="panel"><p className="eyebrow">YOUR ROUTE</p><h2>{completed} of {curriculum.concepts.length} concepts</h2><progress value={completed} max={curriculum.concepts.length} aria-label="Concepts answered correctly" /><a className="action secondary" href="#learn">View study route</a></section>
+        {!dailyDone && <button className="action secondary" onClick={() => start(quickQuiz(progress, 'daily'))}>Play daily challenge</button>}
+      </section>
+      <section className="panel today-card">
+        <div className="today-art" aria-hidden="true"><NextLessonArt /></div>
+        <div className="today-card-head"><span className="today-icon"><NextLessonIcon /></span><p className="eyebrow">NEXT LESSON</p></div>
+        <h2>{next.title}</h2>
+        <p className="muted">{next.chapter} · up to four short lessons, with guidance as you go.</p>
+        <button className="action secondary" onClick={() => start(next)}>Open lesson</button>
+      </section>
+      <section className="panel today-card">
+        <div className="today-art" aria-hidden="true"><RouteArt /></div>
+        <div className="today-card-head"><span className="today-icon"><RouteIcon /></span><p className="eyebrow">YOUR ROUTE</p></div>
+        <h2>{completed} of {curriculum.concepts.length} concepts</h2>
+        <progress value={completed} max={curriculum.concepts.length} aria-label="Concepts answered correctly" />
+        <a className="action secondary" href="#learn">View study route</a>
+      </section>
     </div>
   </div>
 }
