@@ -5,7 +5,11 @@
 .recall-back{transform:rotateY(180deg)}
 .recall-card[data-flipped=true] .recall-front{transform:rotateY(-180deg)}
 .recall-card[data-flipped=true] .recall-back{transform:rotateY(0)}
-.recall-card[data-motion=full][data-flipped=true] .recall-face{transition:transform .52s ease}
+.recall-card .recall-back{visibility:hidden;opacity:0}
+.recall-card[data-flipped=true] .recall-back{visibility:visible;opacity:1}
+.recall-card[data-flipped=true] .recall-front{visibility:hidden}
+.recall-card[data-motion=full][data-flipped=true] .recall-front{transition:transform .52s ease,visibility 0s .26s}
+.recall-card[data-motion=full][data-flipped=true] .recall-back{transition:transform .52s ease,opacity 0s .26s}
 .recall-card[data-motion=instant] .recall-face{transition:none;transition-duration:0s!important}
 .recall-face>p,.recall-face>h1{margin:0}
 .recall-face h1{font-size:clamp(1.75rem,5vw,3rem)}

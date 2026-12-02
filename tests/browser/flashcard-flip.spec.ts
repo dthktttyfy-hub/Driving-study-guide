@@ -10,13 +10,34 @@ function transformAngle(locator: Locator) {
   })
 }
 
+function transitionFor(locator: Locator, property: string) {
+  return locator.evaluate((node, target) => {
+    const style = getComputedStyle(node)
+    const properties = style.transitionProperty.split(',').map(value => value.trim())
+    const index = properties.indexOf(target)
+    if (index === -1) return null
+    const seconds = (value: string | undefined) => {
+      if (!value) return Number.NaN
+      const amount = Number.parseFloat(value)
+      return value.endsWith('ms') ? amount / 1000 : amount
+    }
+    return {
+      duration: seconds(style.transitionDuration.split(',')[index]),
+      delay: seconds(style.transitionDelay.split(',')[index]),
+    }
+  }, property)
+}
+
 test('keeps the answer inert until a learner reveal and focuses the cited answer', async ({ page, browserName }) => {
   await page.goto('/#practice/cards')
   await page.getByRole('button', { name: 'Review flashcards', exact: true }).click()
   const card = page.locator('.recall-card')
+  const front = card.locator('.recall-front')
   const back = card.locator('.recall-back')
   await expect(card).toHaveAttribute('data-flipped', 'false')
   await expect(card).toHaveAttribute('data-motion', 'instant')
+  await expect(front).toBeVisible()
+  await expect(back).toBeHidden()
   await expect(back).toHaveAttribute('inert', '')
   await expect(back).toHaveAttribute('aria-hidden', 'true')
 
@@ -27,12 +48,16 @@ test('keeps the answer inert until a learner reveal and focuses the cited answer
   await expect(page.getByRole('button', { name: 'Reveal answer', exact: true })).toBeFocused()
 
   await page.getByRole('button', { name: 'Reveal answer', exact: true }).click()
-  const front = card.locator('.recall-front')
   await expect.poll(() => front.evaluate(node => node.getAnimations().some(animation => animation.playState === 'running'))).toBe(true)
   await expect(card).toHaveAttribute('data-flipped', 'true')
   await expect(card).toHaveAttribute('data-motion', 'full')
   await expect.poll(() => transformAngle(front)).toBe(180)
   await expect.poll(() => transformAngle(back)).toBe(0)
+  expect(await transitionFor(front, 'visibility')).toEqual({ duration: 0, delay: 0.26 })
+  // The incoming face stays focusable while it is held back from painting.
+  expect(await transitionFor(back, 'opacity')).toEqual({ duration: 0, delay: 0.26 })
+  await expect(front).toBeHidden()
+  await expect(back).toBeVisible()
   expect(await back.evaluate(node => node.hasAttribute('inert'))).toBe(false)
   expect(await back.evaluate(node => node.hasAttribute('aria-hidden'))).toBe(false)
   await expect(back).toBeFocused()
