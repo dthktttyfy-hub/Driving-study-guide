@@ -31,7 +31,12 @@ async function transact(update?: (value: Progress) => Progress) {
       const previous: Progress = request.result ?? emptyProgress()
       try {
         next = update ? update(previous) : previous
-        if (update && next !== previous) store.put(next, 'student')
+        // Same-reference updaters write nothing. Any real write advances the
+        // device-local revision so a later restore can detect intervening writes.
+        if (update && next !== previous) {
+          next = { ...next, rev: (previous.rev ?? 0) + 1 }
+          store.put(next, 'student')
+        }
       } catch (error) {
         failure = error
         transaction.abort()
@@ -62,9 +67,11 @@ export function useProgress() {
       setProgress(value)
       setProblem('')
       broadcast?.postMessage('changed')
-    } catch {
+    } catch (error) {
       setProblem('That change could not be saved. Try again.')
-      throw new Error('Progress could not be saved.')
+      // Keep the updater's own error so callers can distinguish a conflict
+      // (for example a restore) from a generic storage failure.
+      throw error instanceof Error ? error : new Error('Progress could not be saved.')
     }
   }, [])
   return { progress, problem, refresh, update }

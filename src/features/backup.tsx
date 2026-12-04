@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { conceptsById, curriculum } from '../curriculum'
-import { backupLimit, decodeBackup, encodeBackup, hasProgress, restoreCompatible } from '../state/backup.ts'
+import { backupLimit, decodeBackup, encodeBackup, hasProgress, isProgressChangedError, restoreCompatible, restoreProgress, revisionOf } from '../state/backup.ts'
 import { localStudyDay } from '../study/review'
 import type { StudyFeature, Tools } from '../study/types'
 
-type Preview = ReturnType<typeof decodeBackup> & { pausedActivityUpdated: boolean }
+type Preview = ReturnType<typeof decodeBackup> & { pausedActivityUpdated: boolean; confirmedRev: number }
 
 function download(file: File) {
   const url = URL.createObjectURL(file)
@@ -51,7 +51,7 @@ function Backup(tools: Tools) {
       if (file.size > backupLimit) throw new Error('This file is too large to be a Road Ready SD backup.')
       const decoded = decodeBackup(await file.text(), curriculum.version)
       const compatible = restoreCompatible(decoded.progress, id => conceptsById.get(id)?.revision)
-      setPreview({ savedAt: decoded.savedAt, ...compatible })
+      setPreview({ savedAt: decoded.savedAt, ...compatible, confirmedRev: revisionOf(tools.progress) })
     } catch (error) {
       setProblem(error instanceof Error ? error.message : 'The backup could not be read.')
     } finally { setBusy(false) }
@@ -62,14 +62,16 @@ function Backup(tools: Tools) {
     setBusy(true)
     setProblem('')
     try {
-      await tools.update(current => {
-        if (!replacing && hasProgress(current)) throw new Error('Progress changed while the file was open.')
-        return preview.progress
-      })
+      await tools.update(current => restoreProgress(current, preview))
       setPreview(undefined)
       setMessage('Progress restored from the saved backup.')
-    } catch {
-      setProblem('The file could not be restored. Check your progress and try again.')
+    } catch (error) {
+      if (isProgressChangedError(error)) {
+        setPreview(undefined)
+        setProblem('Your progress changed while this file was open. Choose the backup file again to restore it.')
+      } else {
+        setProblem('The file could not be restored. Check your progress and try again.')
+      }
     } finally { setBusy(false) }
   }
 

@@ -147,6 +147,35 @@ export function restoreCompatible(progress: Progress, revisionFor: (id: string) 
   return { pausedActivityUpdated: pausedActivityUpdated || Boolean(activityUpdated), progress: { ...progress, ...(pausedActivityUpdated ? { run: null } : {}), ...(activities ? { activities } : {}) } }
 }
 
+export const progressChangedMessage = 'Progress changed while the file was open.'
+
+export type RestoreCandidate = { progress: Progress; confirmedRev: number }
+
+export function revisionOf(progress: Progress) {
+  return progress.rev ?? 0
+}
+
+export function progressChangedSince(progress: Progress, confirmedRev: number) {
+  return revisionOf(progress) !== confirmedRev
+}
+
+/**
+ * Prepare a restore inside the write transaction. Returning `current` means
+ * there is no confirmed snapshot, so the storage layer performs no write.
+ * The backup file's own rev is deliberately discarded: the revision must
+ * advance from this device's persisted record so a stale file cannot hide a
+ * later conflict.
+ */
+export function restoreProgress(current: Progress, candidate: RestoreCandidate | undefined): Progress {
+  if (!candidate) return current
+  if (progressChangedSince(current, candidate.confirmedRev)) throw new Error(progressChangedMessage)
+  return { ...candidate.progress, rev: revisionOf(current) + 1 }
+}
+
+export function isProgressChangedError(error: unknown) {
+  return error instanceof Error && error.message === progressChangedMessage
+}
+
 export function hasProgress(progress: Progress) {
   return Boolean(progress.profile || progress.campaign?.checkpoint || progress.campaign?.completed.length || progress.run || Object.keys(progress.activities ?? {}).length || progress.attempts.length || progress.completed.length)
 }

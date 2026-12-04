@@ -20,6 +20,8 @@ export type StudyRun = {
 export type Completion = { id: string; mode: Mode; at: number; score: number; total: number; form?: Form }
 export type Progress = {
   schema: 1
+  /** Monotonic device-local revision. Absent on records written before revisions existed, which counts as 0. */
+  rev?: number
   campaign?: Campaign
   profile?: LearnerProfile
   activities?: Record<string, Activity>
