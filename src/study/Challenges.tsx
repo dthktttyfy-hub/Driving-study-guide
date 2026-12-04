@@ -9,12 +9,15 @@ import { answerHighlight } from './answer-feedback'
 import { shuffled } from './shuffle'
 import { completeActivity, saveActivity } from '../state/activity'
 import { ActivityStatus, OpeningActivity, useActivity } from './useActivity'
+import { RoadScene } from './RoadScene'
+import type { RoadSceneId } from './road-scene'
 
 export type Scene = {
   conceptId: string
   prompt: string
   choices: readonly [string, string, string]
-  visual: (choose: (index: number) => void, answer: number | null) => ReactNode
+  visual?: (choose: (index: number) => void, answer: number | null) => ReactNode
+  scene?: RoadSceneId
 }
 
 export function Challenge({ title, scenes, tools }: { title: string; scenes: Scene[]; tools: Tools }) {
@@ -55,7 +58,7 @@ export function Challenge({ title, scenes, tools }: { title: string; scenes: Sce
     <progress aria-label="Challenge progress" value={round + 1} max={scenes.length} />
     <article className="panel lesson-card stack">
       <div><p className="eyebrow">{title}</p><h1 ref={heading} tabIndex={-1}>{scene.prompt}</h1></div>
-      {scene.visual(choose, answer)}
+      {scene.scene ? <RoadScene id={scene.scene} answered={answer !== null} /> : scene.visual?.(choose, answer)}
       <div className="answers">{order.map(index => <button className={'answer ' + answerHighlight(answer, index)} key={index} disabled={answer !== null || saving} onClick={() => choose(index)}>{scene.choices[index]}</button>)}</div>
       {answer !== null && <div ref={feedback} tabIndex={-1} className={'feedback ' + (answer === 0 ? 'positive' : 'negative')} aria-live="polite">
         <AnswerOutcome correct={answer === 0} />

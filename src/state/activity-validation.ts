@@ -37,6 +37,7 @@ export function validActivities(progress: Progress) {
     'challenge:Sign recognition': 'challenge',
     'challenge:Intersection decisions': 'challenge',
     'challenge:Hazard hunt': 'challenge',
+    'challenge:Road scene replay': 'challenge',
     'matching:Match the road signs': 'matching',
     memory: 'memory',
     flashcards: 'flashcards',
