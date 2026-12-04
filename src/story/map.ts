@@ -83,7 +83,8 @@ type CheckpointDetails = {
 
 function readCompleted(campaign?: Campaign | null): ChapterId[] {
   const completed = campaign?.completed
-  return Array.isArray(completed) ? completed.filter((id): id is ChapterId => typeof id === 'string') : []
+  if (!Array.isArray(completed)) return []
+  return chapters.map(chapter => chapter.id).filter(id => completed.includes(id))
 }
 
 function readCheckpoint(campaign?: Campaign | null): CheckpointDetails | null {
@@ -159,9 +160,8 @@ export function routeMap(campaign?: Campaign | null): RouteMap {
     lastChoice: activeCheckpoint.lastChoice,
   } : null
 
-  const next = currentStops.find(stop => stop.action === 'start')
+  const available = currentStops.find(stop => stop.status === 'available')
   const reached = [...currentStops].reverse().find(stop => stop.status === 'completed')
-  const fallback = next ?? reached ?? currentStops.find(stop => stop.status === 'available')
   const destination: RouteDestination | null = checkpointStop
     ? {
       stopId: checkpointStop.chapterId,
@@ -170,13 +170,29 @@ export function routeMap(campaign?: Campaign | null): RouteMap {
       detail: checkpointStop.blurb,
       action: 'resume',
     }
-    : fallback ? {
-      stopId: fallback.chapterId,
-      place: fallback.place,
-      label: next ? `Next stop: ${fallback.place}` : `Destination reached: ${fallback.place}`,
-      detail: fallback.blurb,
-      action: next ? 'start' : reached?.action ?? null,
-    } : null
+    : available && !available.playable
+      ? {
+        stopId: available.chapterId,
+        place: available.place,
+        label: `Next stop: ${available.place}`,
+        detail: 'This trip is being prepared. The library trip is ready to replay now.',
+        action: null,
+      }
+      : available
+        ? {
+          stopId: available.chapterId,
+          place: available.place,
+          label: `Next stop: ${available.place}`,
+          detail: available.blurb,
+          action: 'start',
+        }
+        : reached ? {
+          stopId: reached.chapterId,
+          place: reached.place,
+          label: `Destination reached: ${reached.place}`,
+          detail: reached.blurb,
+          action: reached.action,
+        } : null
 
   return { stops: currentStops, destination, checkpoint: checkpointInfo }
 }

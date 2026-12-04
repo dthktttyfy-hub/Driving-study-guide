@@ -59,6 +59,9 @@ test('a completed library trip shows Completed, Replay trip and the unlocked pra
   await expect(stops.nth(1)).toContainText('Available now')
   await expect(stops.nth(1)).not.toContainText('Locked')
   await expect(page.getByText('Finish the trip to the library to unlock this stop.')).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 2, name: 'Next stop: the prairie highway' })).toBeVisible()
+  await expect(page.getByText('This trip is being prepared. The library trip is ready to replay now.')).toBeVisible()
+  await expect(page.getByText('Destination reached: the library')).toHaveCount(0)
 })
 
 test('a checkpoint survives a lesson detour and resumes at the saved decision', async ({ page }) => {
@@ -71,6 +74,9 @@ test('a checkpoint survives a lesson detour and resumes at the saved decision', 
   await expect(page.getByRole('heading', { name: 'Correct!' })).toBeVisible()
 
   await page.getByRole('link', { name: 'Learn', exact: true }).click()
+  const row = page.locator('li.subsection-row').filter({ has: page.getByRole('heading', { level: 3, name: 'Using Seatbelts', exact: true }) })
+  await row.getByRole('button', { name: 'Study', exact: true }).click()
+  await expect(page.locator('.lesson-card')).toBeVisible()
   await page.goto('/#today')
   const entry = page.locator('section.story-entry')
   await expect(entry.getByRole('heading', { level: 2, name: 'Next stop: the library' })).toBeVisible()

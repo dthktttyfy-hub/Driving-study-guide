@@ -47,9 +47,27 @@ test('a completed library trip reports completed, offers replay and unlocks the 
   assert.equal(prairie.action, null)
   assert.equal(prairie.unlockCondition, null)
   assert.equal(prairie.current, true)
-  assert.equal(route.destination.label, 'Destination reached: the library')
-  assert.equal(route.destination.stopId, 'library-trip')
-  assert.equal(route.destination.action, 'replay')
+  assert.deepEqual(route.destination, {
+    stopId: 'prairie-highway',
+    place: 'the prairie highway',
+    label: 'Next stop: the prairie highway',
+    detail: 'This trip is being prepared. The library trip is ready to replay now.',
+    action: null,
+  })
+})
+
+test('unknown completed ids are ignored and do not unlock later stops', () => {
+  const route = routeMap({ completed: ['unknown-trip'], checkpoint: null })
+  const [library, prairie] = route.stops
+  assert.equal(library.status, 'available')
+  assert.equal(library.action, 'start')
+  assert.equal(prairie.status, 'locked')
+  assert.equal(prairie.action, null)
+
+  assert.deepEqual(
+    routeMap({ completed: ['library-trip', 'unknown-trip'], checkpoint: null }),
+    routeMap({ completed: ['library-trip'], checkpoint: null }),
+  )
 })
 
 test('a saved checkpoint marks the stop in progress and points the destination at it', () => {
