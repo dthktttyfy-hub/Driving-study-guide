@@ -1,26 +1,27 @@
 import type { Progress } from '../state/model.ts'
 import { day, localStudyDay } from './review.ts'
 
+const millisecondsPerDay = 86_400_000
+
+function dayIndex(key: string) {
+  const [year, month, date] = key.split('-').map(Number)
+  return Date.UTC(year, month - 1, date) / millisecondsPerDay
+}
+
 export function studyStreak(dates: number[], now = Date.now()) {
-  const days = new Set(dates.map(localStudyDay))
-  const cursor = new Date(now)
-  const previousDay = () => cursor.setDate(cursor.getDate() - 1)
-  if (!days.has(localStudyDay(now))) previousDay()
+  const seen = new Set(dates.map(localStudyDay))
+  const indices = [...seen].map(dayIndex).sort((a, b) => a - b)
+  const todayKey = localStudyDay(now)
+  const today = dayIndex(todayKey)
+  const anchor = seen.has(todayKey) ? today : today - 1
   let current = 0
-  while (days.has(localStudyDay(cursor.getTime()))) {
-    current++
-    previousDay()
-  }
   let best = 0
-  for (const key of days) {
-    const [year, month, date] = key.split('-').map(Number)
-    cursor.setFullYear(year, month - 1, date)
-    let length = 0
-    while (days.has(localStudyDay(cursor.getTime()))) {
-      length++
-      previousDay()
-    }
-    best = Math.max(best, length)
+  let runStart = 0
+  for (let i = 0; i < indices.length; i++) {
+    if (i === 0 || indices[i] !== indices[i - 1] + 1) runStart = i
+    const length = i - runStart + 1
+    if (length > best) best = length
+    if (indices[i] === anchor) current = length
   }
   return { current, best }
 }
