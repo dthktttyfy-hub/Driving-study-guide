@@ -13,6 +13,7 @@ type ArtProps = {
   progress: number
   clue?: string
   sequence?: boolean
+  decorative?: boolean
 }
 
 function LimeCar({ x, y, angle = 0 }: { x: number; y: number; angle?: number }) {
@@ -27,6 +28,7 @@ function JunctionArt({ spec, x, y, angle, clue, sequence }: ArtProps) {
   return <>
     <rect width="400" height="222" fill="#31454a" />
     <path d="M0 111h400M200 0v222" stroke="#252a3c" strokeWidth="75" />
+    <path d="M322 95h-206" stroke="#c69dff" strokeWidth="2" strokeDasharray="5 6" opacity=".45" />
     <path d="M0 111h160m80 0h160M200 0v72m0 78v72" stroke="#ebc271" strokeWidth="2" strokeDasharray="8 5" />
     <path d="M203 153h34m4-40v32" stroke="#eee9ff" strokeWidth="3" />
     <g fill="#d24758" stroke="#ffddd9">
@@ -78,8 +80,8 @@ function HazardArt({ spec, x, y, angle, progress, clue, sequence }: ArtProps) {
   </>
 }
 
-function SceneArt({ spec, sequence, ...position }: ArtProps) {
-  return <svg className="road-scene-art" role="img" aria-label={spec.label} viewBox="0 0 400 222">
+function SceneArt({ spec, sequence, decorative, ...position }: ArtProps) {
+  return <svg className="road-scene-art" role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : spec.label} aria-hidden={decorative ? 'true' : undefined} viewBox="0 0 400 222">
     {spec.id === 'junction' ? <JunctionArt spec={spec} sequence={sequence} {...position} /> : <HazardArt spec={spec} sequence={sequence} {...position} />}
   </svg>
 }
@@ -184,7 +186,7 @@ export function RoadScene({ id, answered, className }: { id: RoadSceneId; answer
     </div>}
     {answered && reducedMotion && <ol className="road-scene-sequence">
       {frames.map((frame, index) => <li key={index} data-frame={index}>
-        <SceneArt spec={spec} x={frame.x} y={frame.y} angle={frame.angle} progress={last > 0 ? index / last : 1} sequence />
+        <SceneArt spec={spec} x={frame.x} y={frame.y} angle={frame.angle} progress={last > 0 ? index / last : 1} sequence decorative />
         <p>{frame.caption}</p>
       </li>)}
     </ol>}

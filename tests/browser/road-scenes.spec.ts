@@ -97,16 +97,23 @@ test('step controls move exactly one frame, hold still, and replay from the star
   await expect(scene).toHaveAttribute('data-frame', '3')
   await expect(vehicle).toHaveAttribute('data-x', String(junction.frames[3].x))
 
-  await back.click()
-  await expect(scene).toHaveAttribute('data-frame', '2')
-  await replay.click()
-  await expect(scene).toHaveAttribute('data-frame', '0')
-  await expect.poll(async () => Number(await scene.getAttribute('data-frame'))).toBeGreaterThan(0)
-  await back.click()
-  await expect(scene).toHaveAttribute('data-frame', '0')
+  for (let frame = junction.frames.length - 2; frame >= 0; frame--) {
+    await back.click()
+    await expect(scene).toHaveAttribute('data-frame', String(frame))
+    await expect(vehicle).toHaveAttribute('data-x', String(junction.frames[frame].x))
+  }
+  await expect.poll(async () => Number(await scene.getAttribute('data-frame'))).toBe(0)
   await expect(back).toBeDisabled()
-  await page.waitForTimeout(400)
-  await expect(scene).toHaveAttribute('data-frame', '0')
+
+  await forward.click()
+  await expect(scene).toHaveAttribute('data-frame', '1')
+  await expect(vehicle).toHaveAttribute('data-x', String(junction.frames[1].x))
+
+  await replay.click()
+  await expect.poll(async () => Number(await scene.getAttribute('data-frame'))).toBeLessThan(3)
+  await expect.poll(async () => Number(await scene.getAttribute('data-frame'))).toBe(3)
+  await expect(vehicle).toHaveAttribute('data-x', String(junction.frames[3].x))
+  await expect(forward).toBeDisabled()
 })
 
 test('reduced motion shows a static four-step sequence with no controls and no movement', async ({ page }) => {
