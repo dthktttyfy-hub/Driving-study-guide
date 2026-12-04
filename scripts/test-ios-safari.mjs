@@ -24,8 +24,8 @@ async function command(method, path, body, timeout = 30_000) {
   return value
 }
 
-async function waitFor(description, check) {
-  const expires = Date.now() + 30_000
+async function waitFor(description, check, timeout = 30_000) {
+  const expires = Date.now() + timeout
   do {
     try {
       const result = await check()
@@ -55,10 +55,11 @@ async function verifySafari() {
   const path = '/session/' + session.sessionId
   const web = (script, ...args) => command('POST', path + '/execute/sync', { script, args })
   const navigate = route => command('POST', path + '/url', { url: preview + '/#' + route })
-  const text = (selector, expected) => waitFor(expected, () => web(
+  const hasText = (selector, expected) => () => web(
     'return Array.from(document.querySelectorAll(arguments[0])).some(node => node.innerText.includes(arguments[1]))',
     selector, expected,
-  ))
+  )
+  const text = (selector, expected) => waitFor(expected, hasText(selector, expected))
   async function button(name) {
     const label = JSON.stringify(name)
     // Answer buttons include a separate, aria-hidden letter before the label.
@@ -76,6 +77,29 @@ async function verifySafari() {
         const stale = error.webdriverError === 'stale element reference' ||
           /stale element reference|no longer attached/i.test(error.message)
         if (!stale || attempt >= 3) throw error
+      }
+    }
+  }
+
+  // Appium answers 200 for a tap on a node React has already replaced, so a tap can be
+  // lost with no error at all. Never trust a tap on its own: re-tap until the expected
+  // state actually appears. Checks must be monotonic (a state that only moves forward),
+  // so a slow render never causes an extra tap that skips a step.
+  async function tapUntil(name, description, check, attempts = 4) {
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+      // The expected state may already be on screen; only tap when it is not.
+      if (attempt === 1) {
+        try {
+          if (await check()) return
+        } catch (error) {
+          if (!['no such element', 'stale element reference'].includes(error.webdriverError)) throw error
+        }
+      }
+      await button(name)
+      try {
+        return await waitFor(description, check, attempt === attempts ? 30_000 : 5_000)
+      } catch (error) {
+        if (attempt === attempts || !error.message.startsWith('Timed out waiting')) throw error
       }
     }
   }
@@ -134,15 +158,22 @@ async function verifySafari() {
     await command('POST', path + '/refresh', {})
     await text('.feedback h2', 'Correct!')
     const manualDetails = '.feedback .manual-source details'
-    await waitFor('manual source disclosure', () => web(
-      'const source = document.querySelector(arguments[0]); if (!source) return false; if (source.open) return true; source.querySelector("summary").click(); return source.open',
-      manualDetails,
+    // Content inside a closed <details> is not rendered, so innerText is empty and images
+    // never load. A React commit can close it again after the tap, so every read re-opens
+    // it instead of opening once and trusting that state to survive.
+    const inDisclosure = (description, expression, ...args) => waitFor(description, () => web(
+      'const source = document.querySelector(arguments[0]); if (!source) return false; if (!source.open) source.querySelector("summary").click(); ' + expression,
+      manualDetails, ...args,
     ))
-    await text(manualDetails + ' blockquote', 'Always be prepared to yield to pedestrians')
-    await waitFor('manual figure loaded', () => web(
-      'const image = document.querySelector(arguments[0]); return image && image.complete && image.naturalWidth > 0',
-      manualDetails + ' figure img',
-    ))
+    await inDisclosure(
+      'manual passage text',
+      'const quote = source.querySelector("blockquote"); return !!quote && quote.innerText.includes(arguments[1])',
+      'Always be prepared to yield to pedestrians',
+    )
+    await inDisclosure(
+      'manual figure loaded',
+      'const image = source.querySelector("figure img"); return !!image && image.complete && image.naturalWidth > 0',
+    )
 
     await button('Next decision')
     await button('The driver with a vehicle to their right')
@@ -162,8 +193,15 @@ async function verifySafari() {
     await command('POST', path + '/refresh', {})
     await button('Resume activity')
     await text('h1', 'YIELD')
-    await button('Next concept')
-    await button('Next concept')
+    // Back-to-back taps on the same label is exactly where a lost tap hides: the card
+    // re-renders, the second tap lands on the detached node, and the run stalls one
+    // concept behind. Wait for the counter to move instead of tapping twice blind.
+    await tapUntil('Next concept', 'the lesson to leave concept 2', () => web(
+      'return !Array.from(document.querySelectorAll(".lesson-card .source")).some(node => node.innerText.includes("Concept 2 of 4"))',
+    ))
+    await tapUntil('Next concept', 'the group check button', () => web(
+      'return Array.from(document.querySelectorAll("button")).some(node => node.innerText.includes("Start the group check"))',
+    ))
     await button('Start the group check (4 questions)')
     await text('.session-top', 'Check 1 of 4')
     await button('Stop completely and yield before proceeding')
