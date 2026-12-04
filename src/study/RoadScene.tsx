@@ -32,10 +32,10 @@ function JunctionArt({ spec, x, y, angle, clue, sequence }: ArtProps) {
     <path d="M0 111h160m80 0h160M200 0v72m0 78v72" stroke="#ebc271" strokeWidth="2" strokeDasharray="8 5" />
     <path d="M203 153h34m4-40v32" stroke="#eee9ff" strokeWidth="3" />
     <g fill="#d24758" stroke="#ffddd9">
-      <path d="M245 171h9l6 6v9l-6 6h-9l-6-6v-9z" />
-      <path d="M260 79h9l6 6v9l-6 6h-9l-6-6v-9z" />
-      <path d="M139 171h9l6 6v9l-6 6h-9l-6-6v-9z" />
-      <path d="M124 79h9l6 6v9l-6 6h-9l-6-6v-9z" />
+      <path d="M146 58h9l6 6v9l-6 6h-9l-6-6v-9z" />
+      <path d="M254 58h9l6 6v9l-6 6h-9l-6-6v-9z" />
+      <path d="M146 182h9l6 6v9l-6 6h-9l-6-6v-9z" />
+      <path d="M254 182h9l6 6v9l-6 6h-9l-6-6v-9z" />
     </g>
     <LimeCar x={200} y={176} />
     <g className={subject} transform={'translate(' + x + ' ' + y + ') rotate(' + angle + ')'} data-x={sequence ? undefined : x} data-y={sequence ? undefined : y}>
