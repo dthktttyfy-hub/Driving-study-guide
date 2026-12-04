@@ -7,7 +7,10 @@ import { canResume, lessonRun, nextLesson, quickQuiz, reviewRun, studied } from 
 import { learningRewards } from './rewards.ts'
 import { localStudyDay } from './review'
 import { DailyChallengeArt, DailyChallengeIcon, NextLessonArt, NextLessonIcon, RouteArt, RouteIcon } from './TodayArt'
+import { routeMap } from '../story/map'
+import { StoryMapArt } from '../story/StoryArt'
 import { useStudyClock } from './useStudyClock'
+import '../story/story.css'
 
 export function Today({ progress, start, resume }: { progress: Progress; start: (run: StudyRun) => void; resume: () => void }) {
   const now = useStudyClock(progress)
@@ -17,6 +20,7 @@ export function Today({ progress, start, resume }: { progress: Progress; start: 
   const resumable = !!progress.run && canResume(progress.run)
   const dailyDone = progress.completed.some(entry => entry.mode === 'daily' && localStudyDay(entry.at) === localStudyDay(now))
   const completed = curriculum.concepts.filter(c => studied(progress, c)).length
+  const story = routeMap(progress.campaign)
   return <div className="stack home">
     <section className="hero home-hero">
       <div className="hero-copy"><p className="eyebrow">SOUTH DAKOTA DRIVER PREP</p>
@@ -29,6 +33,20 @@ export function Today({ progress, start, resume }: { progress: Progress; start: 
     <LearnerBadge profile={progress.profile} />
     {progress.run && !resumable && <p className="notice">The curriculum changed a question in your paused activity. Start a fresh activity to use the updated questions. Your recorded answers are still saved.</p>}
     <a className="panel home-stats" href="#progress"><span>LEVEL {rewards.level}</span><strong>{rewards.xp} XP</strong><span>{rewards.streak.current} day streak</span></a>
+    <section className="panel story-entry" aria-labelledby="today-story-heading">
+      <div className="story-entry-art" aria-hidden="true"><StoryMapArt /></div>
+      <div className="story-entry-copy">
+        <p className="eyebrow">STORY MODE</p>
+        <h2 id="today-story-heading">{story.destination?.label ?? 'Explore the South Dakota route'}</h2>
+        <p className="muted">{story.destination?.detail ?? 'Take short trips across the state and practice real driving decisions.'}</p>
+        <div className="story-entry-actions">
+          {story.checkpoint
+            ? <a className="action" href="#practice/story/trip">Resume trip</a>
+            : <a className="action" href="#practice/story">Explore the route map</a>}
+          {story.checkpoint && <a className="action secondary" href="#practice/story">View route map</a>}
+        </div>
+      </div>
+    </section>
     <div className="home-grid">
       <section className="panel today-card">
         <div className="today-art" aria-hidden="true"><DailyChallengeArt /></div>

@@ -10,6 +10,12 @@ Finishing clears the checkpoint and records the chapter in one transaction. Rout
 
 Keep released chapter, decision and reward IDs stable. Preserve the order and meaning of released decisions or migrate and validate them when changing a chapter. Define new routes in `src/story/campaign.ts`. Invalid chapter order or checkpoint fields reject the import before the learner is asked to replace progress.
 
+## Route map
+
+Story Mode opens on an illustrated, portrait-first route map. Today links to the same map and shows the current destination, with a direct Resume trip action while a checkpoint is saved. Stops appear in route order: Completed, In progress, Available now or Locked. A locked stop states the exact trip that unlocks it, and the map marks the current stop with `aria-current="step"`.
+
+A stop offers Replay trip when completed, Start trip when available and playable, and Resume trip when its checkpoint exists. The trip screen keeps the existing decision player and adds View route map so a learner can inspect the route without clearing the checkpoint. All landmark art is inline SVG drawn from the app palette, so it renders offline without a network request. The decorative route marker animates only when `prefers-reduced-motion: no-preference`; under `prefers-reduced-motion: reduce` it is static and every stop stays readable.
+
 ## Verify locally
 
 Run `npm run check`, `npm test`, `npm run validate`, `npm run build` and `npm run test:browser`. The campaign unit tests cover legacy backups, stale transactions, replay and malformed data. The browser check exports while offline, rejects an invalid import, advances a trip, then restores the exported choice and finishes the route in Chromium and iPhone-profile WebKit.

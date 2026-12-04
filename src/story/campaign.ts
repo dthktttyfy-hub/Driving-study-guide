@@ -13,7 +13,7 @@ export const chapters = [
   { id: 'prairie-highway', title: 'Prairie highway', reward: null, decisions: [] },
 ] as const
 
-type ChapterId = typeof chapters[number]['id']
+export type ChapterId = typeof chapters[number]['id']
 
 export type StoryCheckpoint = {
   token: string
