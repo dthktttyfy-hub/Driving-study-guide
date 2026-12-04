@@ -1,5 +1,22 @@
 import { startGroupCheck } from './lesson-flow'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+
+async function storedProgress(page: Page) {
+  return page.evaluate(async () => {
+    const database = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open('road-ready-sd', 1)
+      request.onsuccess = () => resolve(request.result)
+      request.onerror = () => reject(request.error)
+    })
+    try {
+      return await new Promise<{ profile?: { firstName: string }; attempts: unknown[]; rev?: number }>((resolve, reject) => {
+        const request = database.transaction('progress').objectStore('progress').get('student')
+        request.onsuccess = () => resolve(request.result)
+        request.onerror = () => reject(request.error)
+      })
+    } finally { database.close() }
+  })
+}
 
 test('exports and restores a saved lesson into a fresh browser', async ({ page, browser, baseURL }) => {
   await page.addInitScript(() => { Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => false }) })
@@ -95,4 +112,41 @@ test('restores an old lesson before its first knowledge check', async ({ page })
   await page.getByRole('button', { name: 'Check what I learned' }).click()
   await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
+})
+
+test('refuses a restore when another tab changes progress after the file is chosen', async ({ page, context }) => {
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => false }) })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Start studying' }).click()
+  await startGroupCheck(page)
+  await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
+  await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Settings' }).click()
+  const downloading = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Back Up Progress' }).click()
+  const path = await (await downloading).path()
+  const buffer = await import('node:fs/promises').then(fs => fs.readFile(path!))
+
+  // Tab A chooses the backup and captures the revision it confirmed.
+  await page.getByLabel('Choose a backup file').setInputFiles({ name: 'progress.json', mimeType: 'application/json', buffer })
+  await expect(page.getByRole('button', { name: 'Replace progress with backup' })).toBeVisible()
+
+  const other = await context.newPage()
+  try {
+    // Tab B writes progress after A inspected the file but before A confirms.
+    await other.goto('/#settings')
+    await other.getByLabel('First name').fill('Jordan')
+    await other.getByRole('button', { name: 'Save profile' }).click()
+    await expect(other.getByText('Profile saved.')).toBeVisible()
+    const newer = await storedProgress(other)
+    expect(newer.profile?.firstName).toBe('Jordan')
+
+    await page.getByRole('button', { name: 'Replace progress with backup' }).click()
+    await expect(page.getByRole('alert').filter({ hasText: 'progress changed' })).toBeVisible()
+    await expect(page.getByRole('button', { name: /Replace progress with backup|Restore saved progress/ })).toHaveCount(0)
+
+    // The refused restore must not have rolled back tab B's write.
+    expect(await storedProgress(page)).toEqual(newer)
+    expect(await storedProgress(other)).toEqual(newer)
+  } finally { await other.close() }
 })

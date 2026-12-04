@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { decodeBackup, encodeBackup, restoreCompatible } from '../src/state/backup.ts'
+import { decodeBackup, encodeBackup, restoreCompatible, restoreProgress, revisionOf } from '../src/state/backup.ts'
 import { advance, emptyProgress, recordAnswer, setExamAnswer, submitExam } from '../src/state/model.ts'
 
 const at = 1745500000000
@@ -124,4 +124,57 @@ test('backups round-trip activities produced by the study state transitions', ()
   value = { ...value, run: { ...value.run, answers: Array(25).fill(0) } }
   value = submitExam(value, 'new-exam', at)
   assert.deepEqual(roundTrip(value), value)
+})
+
+test('a restore is refused when an existing saved record changed after the file was chosen', () => {
+  const confirmed = { ...progress, rev: 3 }
+  const newer = {
+    ...confirmed,
+    attempts: [...confirmed.attempts, { ...confirmed.attempts[0], sessionId: 'newer' }],
+    rev: 4,
+  }
+  const untouched = structuredClone(newer)
+  assert.throws(() => restoreProgress(newer, { progress: roundTrip(progress), confirmedRev: revisionOf(confirmed) }),
+    /Progress changed while the file was open/)
+  assert.deepEqual(newer, untouched, 'the refused write must leave the newer record untouched')
+})
+
+test('a restore is refused when an empty device gained progress after the file was chosen', () => {
+  const empty = emptyProgress()
+  const populated = { ...empty, attempts: [progress.attempts[0]], rev: 1 }
+  const untouched = structuredClone(populated)
+  assert.throws(() => restoreProgress(populated, { progress: roundTrip(progress), confirmedRev: revisionOf(empty) }),
+    /Progress changed while the file was open/)
+  assert.deepEqual(populated, untouched)
+})
+
+test('a restore proceeds when the confirmed record is unchanged', () => {
+  const current = { ...progress, rev: 5 }
+  const restored = restoreProgress(current, { progress: roundTrip(progress), confirmedRev: revisionOf(current) })
+  assert.deepEqual(restored, { ...roundTrip(progress), rev: 6 })
+  assert.deepEqual(roundTrip({ ...progress, rev: 9 }), { ...progress, rev: 9 }, 'an optional revision still round-trips')
+})
+
+test('cancelling before a file is confirmed performs no write', () => {
+  const current = { ...progress, rev: 2 }
+  assert.equal(restoreProgress(current, undefined), current)
+})
+
+test('an imported backup uses a device-local revision even when the file revision is stale or missing', () => {
+  const local = { ...progress, rev: 12 }
+  const importedContent = roundTrip(progress)
+  for (const fileRev of [undefined, 1, 99]) {
+    const file = fileRev === undefined ? importedContent : { ...importedContent, rev: fileRev }
+    const imported = restoreProgress(local, { progress: file, confirmedRev: 12 })
+    assert.equal(imported.rev, 13, `file revision ${String(fileRev)} must not be trusted`)
+    assert.deepEqual({ ...imported, rev: undefined }, { ...importedContent, rev: undefined })
+
+    // A later write advances the device-local revision. Even a file carrying a
+    // very high stale revision cannot make the next comparison miss the change.
+    const newer = { ...imported, rev: 14, completed: [...imported.completed, { id: 'later', mode: 'game', total: 1, score: 1, at }] }
+    const untouched = structuredClone(newer)
+    assert.throws(() => restoreProgress(newer, { progress: { ...importedContent, rev: 999 }, confirmedRev: 13 }),
+      /Progress changed while the file was open/)
+    assert.deepEqual(newer, untouched)
+  }
 })
