@@ -124,6 +124,12 @@ Three browser assertions still expected the pre-#73 single-card lesson flow and 
 - GitHub Actions on the first integration push: **CI / verify — success** and **iOS Simulator / Safari on iPhone 16 — success**.
 - Local verification on the same commit: `npm run check`, `npm test` (51 tests), `npm run validate` (172 concepts, 478 prompts, 172 inventory objectives), `npm run build` (51 precached files), Playwright 113/114 (the one audio-cue failure on the iPhone profile reproduces on untouched `main` on this machine).
 
-### iOS Simulator flake (recorded)
+### iOS Simulator flake — root-caused and fixed in #89
 
-The iOS Simulator workflow passed on commit `6ff0758` and then failed on the docs-only follow-up `bb96615` while waiting for the pedestrian passage in the Story Mode feedback. The app code was identical; the passage and its figure load correctly on the iPhone-profile WebKit run of the same flow locally (`#practice/story` → wrong answer → try again → correct → open the manual passage → blockquote contains "Always be prepared to yield to pedestrians" and the image decodes). Recorded as an Appium/simulator timing flake and re-run on the next push.
+The workflow failed twice on 2026-12-04, on two unrelated branches in one batch, at different waits: `Start the group check (4 questions)` on #87 and `Always be prepared to yield to pedestrians` on #88. Both were the harness, proven from the run artifacts rather than inferred:
+
+- **#87** — the captured simulator screenshot shows the lesson on *Concept 3 of 4* with a **Next concept** button, one concept behind. `appium.log` shows the tap posted to element `:wdc:1796354475634`, then the *same* element id tapped again 30 ms later and answered `200` in 6 ms. Appium reports success for a tap on a node React already replaced, so the tap was silently lost. `button()` retried only on a thrown `stale element reference`, never on a no-op that returns success.
+- **#88** — the screenshot shows the app correct. The disclosure wait opened `<details>` once and returned true; `ManualSource` renders the excerpts *inside* that `<details>`, and content in a closed `<details>` is not rendered, so `innerText` stayed empty for the full 30 s poll after a re-render closed it again.
+
+Both are now verified instead of assumed: `tapUntil()` re-taps until a monotonic post-condition appears, and `inDisclosure()` re-opens the `<details>` on every poll. #89 merged with CI and iOS Simulator green, then #87 and #88 were rebased onto it and both went green and merged. Do not treat an iOS Simulator failure as flake without reading `safari.png` and `appium.log` from the `ios-safari-simulator` artifact first — both failures here were diagnosable in under a minute from those two files.
+
