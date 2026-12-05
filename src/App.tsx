@@ -65,7 +65,7 @@ export function useScreen() {
   return screen
 }
 
-const features = Object.values(import.meta.glob<StudyFeature>(['./features/*.tsx', '!./features/StoryArt.tsx'], { eager: true, import: 'default' }))
+const features = Object.values(import.meta.glob<StudyFeature>(['./features/*.tsx', '!./features/StoryArt.tsx', '!./features/FieldKit.tsx'], { eager: true, import: 'default' }))
 
 export function App() {
   const screen = useScreen()

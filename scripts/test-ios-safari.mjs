@@ -182,8 +182,11 @@ async function verifySafari() {
     await button('Tap Child walking behind the car')
     await button('Finish trip')
     await button('Add route patch')
+    await text('h1', 'Library route patch')
+    await button('Skip reveal')
+    await text('h1', 'The South Dakota route')
     await text('li', 'Library route patch')
-    await text('p', 'Route unlocked')
+    await text('p', 'Available now')
 
     await navigate('learn/manual/35')
     await text('h1', 'Read the full manual')

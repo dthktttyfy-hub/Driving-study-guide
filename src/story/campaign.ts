@@ -20,8 +20,8 @@ export type StoryCheckpoint = {
 /** One decision the learner answered with a driver skill's help. */
 export type StoryAssist = { chapterId: ChapterId; decisionId: string; skill: SkillId }
 
-/** Story Mode collection state: abilities tried and decisions marked assisted. */
-export type StoryCollection = { tried: SkillId[]; assists: StoryAssist[] }
+/** Story Mode collection state: abilities tried, decisions assisted and the equipped patch. */
+export type StoryCollection = { tried: SkillId[]; assists: StoryAssist[]; equippedPatch: string | null }
 
 export type Campaign = { completed: ChapterId[]; checkpoint: StoryCheckpoint | null; collection?: StoryCollection }
 
@@ -30,6 +30,7 @@ export function readCollection(campaign?: Campaign | null): StoryCollection {
   return {
     tried: Array.isArray(collection?.tried) ? collection.tried : [],
     assists: Array.isArray(collection?.assists) ? collection.assists : [],
+    equippedPatch: typeof collection?.equippedPatch === 'string' ? collection.equippedPatch : null,
   }
 }
 
@@ -62,9 +63,27 @@ export function useSkill(progress: Progress, token: string, skillId: SkillId, no
   const tried = collection.tried.includes(skillId)
   if (assisted && tried) return progress
   return { ...progress, campaign: { ...campaign, collection: {
+    ...collection,
     tried: tried ? collection.tried : [...collection.tried, skillId],
     assists: assisted ? collection.assists : [...collection.assists, { chapterId: checkpoint.chapterId, decisionId: checkpoint.decisionId, skill: skillId }],
   } } }
+}
+
+/**
+ * Equip one earned route patch, or clear the equipped patch with null.
+ * Only a patch from a completed chapter can be equipped; idempotent.
+ */
+export function equipPatch(progress: Progress, rewardId: string | null): Progress {
+  const campaign = progress.campaign
+  if (!campaign) return progress
+  const collection = readCollection(campaign)
+  if (rewardId === null) {
+    if (collection.equippedPatch === null) return progress
+    return { ...progress, campaign: { ...campaign, collection: { ...collection, equippedPatch: null } } }
+  }
+  const chapter = chapters.find(entry => entry.reward?.id === rewardId && entry.reward.kind === 'patch' && campaign.completed.includes(entry.id))
+  if (!chapter || collection.equippedPatch === rewardId) return progress
+  return { ...progress, campaign: { ...campaign, collection: { ...collection, equippedPatch: rewardId } } }
 }
 
 /** The skills used on one decision, for the assisted marker and the debrief recap. */
@@ -161,6 +180,12 @@ export function validCampaign(value: unknown): boolean {
       const key = assist.decisionId + ':' + skill.id
       if (seen.has(key)) return false
       seen.add(key)
+    }
+    const equipped = collection.equippedPatch
+    if (equipped !== undefined && equipped !== null) {
+      if (typeof equipped !== 'string') return false
+      const earned = playable.slice(0, completed.length).find(entry => entry.reward?.id === equipped && entry.reward.kind === 'patch')
+      if (!earned) return false
     }
   }
 
