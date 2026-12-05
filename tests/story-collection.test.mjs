@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { emptyProgress } from '../src/state/model.ts'
 import { decodeBackup, encodeBackup } from '../src/state/backup.ts'
-import { beginChapter, equipPatch, readCollection, validCampaign } from '../src/story/campaign.ts'
+import { beginChapter, continueStory, equipPatch, readCollection, validCampaign } from '../src/story/campaign.ts'
 import { chapters } from '../src/story/chapters.ts'
 import { collectionItems, collectionState, itemArtKey, notebookClues } from '../src/story/collection.ts'
 import { learningRewards } from '../src/study/rewards.ts'
@@ -66,6 +66,24 @@ test('equipping a patch never writes attempts, completions, run state or rewards
   assert.deepEqual(equipped.completed, completed.completed)
   assert.equal(equipped.run, completed.run)
   assert.deepEqual(learningRewards(equipped), learningRewards(completed))
+})
+
+test('finishing or replaying a trip preserves the equipped patch and skill history', () => {
+  const collection = {
+    equippedPatch: 'library-route-patch',
+    tried: ['hazard-scan'],
+    assists: [{ chapterId: 'library-trip', decisionId: 'library-crosswalk', skill: 'hazard-scan' }],
+  }
+  const checkpoint = {
+    token: 'prairie-debrief', chapterId: 'prairie-highway', decisionId: 'prairie-gravel',
+    lastChoice: null, stage: 'debrief',
+  }
+  const progress = { ...emptyProgress(), campaign: { completed: ['library-trip'], checkpoint, collection } }
+  const finished = continueStory(progress, checkpoint.token, 'finished')
+  assert.deepEqual(finished.campaign, { completed: ['library-trip', 'prairie-highway'], checkpoint: null, collection })
+  const replay = { ...finished, campaign: { ...finished.campaign, checkpoint } }
+  assert.deepEqual(continueStory(replay, checkpoint.token, 'replayed'), finished)
+  assert.deepEqual(decodeBackup(encodeBackup(finished, 1), 1).progress, finished)
 })
 
 test('the notebook collects clues from completed chapters and the trip being played', () => {

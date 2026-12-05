@@ -5,7 +5,7 @@ import type { Campaign, ChapterId } from './campaign.ts'
 export type LandmarkKey = 'library' | 'highway' | 'badlands'
 
 /** The route map art grows as chapters are completed: town, prairie, then the Badlands. */
-export type StoryMapStage = 'library' | 'prairie' | 'badlands'
+export type StoryMapStage = 'library' | 'prairie' | 'badlands' | 'finished'
 
 /** Display copy for one chapter, keyed by its stable chapter ID. */
 export type RouteStopMeta = {
@@ -205,7 +205,8 @@ export function routeMap(campaign?: Campaign | null): RouteMap {
           action: reached.action,
         } : null
 
-  const stage: StoryMapStage = completed.length >= 2 ? 'badlands' : completed.length >= 1 ? 'prairie' : 'library'
+  const stages = ['library', 'prairie', 'badlands', 'finished'] as const
+  const stage = stages[completed.length] ?? 'finished'
 
   return { stops: currentStops, destination, checkpoint: checkpointInfo, stage }
 }

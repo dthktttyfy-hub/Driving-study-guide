@@ -14,7 +14,7 @@ import { collectionItems, collectionState, itemArtKey, notebookClues } from '../
 import type { CollectionItem } from '../story/collection'
 import { routeMap } from '../story/map'
 import type { LandmarkKey, RouteAction } from '../story/map'
-import { skills, skillStates } from '../story/skills'
+import { skills, skillStates, supportsSkill } from '../story/skills'
 import type { SkillDefinition, SkillId } from '../story/skills'
 import { BadlandsLandmark, LibraryLandmark, PrairieLandmark, RouteMarkerIcon, StoryMapArt } from '../story/StoryArt'
 import type { Progress } from '../state/model'
@@ -57,8 +57,7 @@ function usePrefersReducedMotion() {
 }
 
 /** Reveal a scan cue sequence one step at a time, or all at once for reduced motion. */
-function useScanReveal(active: boolean, cues = 3) {
-  const reduced = usePrefersReducedMotion()
+function useScanReveal(active: boolean, reduced: boolean, cues = 3) {
   const [revealed, setRevealed] = useState(0)
   useEffect(() => {
     if (!active) { setRevealed(0); return }
@@ -73,9 +72,17 @@ function useScanReveal(active: boolean, cues = 3) {
   return revealed
 }
 
+function ScanAnnouncement({ choices, revealed, reduced }: { choices: readonly string[]; revealed: number; reduced: boolean }) {
+  return <p className="story-sr-only" role="status">
+    {revealed === 0 ? '' : reduced ? `Hazard scan cues: ${choices.join('; ')}`
+      : `Hazard scan cue ${revealed} of ${choices.length}: ${choices[revealed - 1]}`}
+  </p>
+}
+
 function SkillTrial({ skill, onClose }: { skill: SkillDefinition; onClose: () => void }) {
   const [run, setRun] = useState(skill.id === 'replay-coach')
-  const revealed = useScanReveal(skill.id === 'hazard-scan' && run)
+  const reduced = usePrefersReducedMotion()
+  const revealed = useScanReveal(skill.id === 'hazard-scan' && run, reduced)
   const scene = skill.id === 'hazard-scan' ? chapters[0].scenes[0] : chapters[0].scenes[1]
   return <section className="panel stack story-trial" aria-labelledby={'story-trial-' + skill.id}>
     <div>
@@ -85,13 +92,11 @@ function SkillTrial({ skill, onClose }: { skill: SkillDefinition; onClose: () =>
     </div>
     {skill.id === 'hazard-scan' ? <>
       <StoryArt scene={scene} answer={null} choose={() => undefined} disabled scan={run ? { revealed } : undefined} />
-      <p className="story-sr-only" role="status">
-        {run && revealed > 0 ? `Hazard scan cue ${revealed} of ${scene.choices.length}: ${scene.choices[revealed - 1]}` : ''}
-      </p>
+      <ScanAnnouncement choices={scene.choices} revealed={run ? revealed : 0} reduced={reduced} />
       <button className="action secondary" disabled={run} onClick={() => setRun(true)}>{run ? 'Cues revealed' : 'Run the scan'}</button>
     </> : <div className="story-compare-paths" aria-label="Replay Coach trial comparison">
-      <article data-path="chosen"><h4>Path A: {scene.choices[0]}</h4><p>{scene.outcomes[0]}</p></article>
-      <article data-path="safest"><h4>Path B: {scene.choices[1]}</h4><p>{scene.outcomes[1]}</p></article>
+      <article data-path="chosen"><h4>Example choice: {scene.choices[1]}</h4><p>{scene.outcomes[1]}</p></article>
+      <article data-path="safest"><h4>Safest path: {scene.choices[0]}</h4><p>{scene.outcomes[0]}</p></article>
     </div>}
     <button className="action" onClick={onClose}>Done</button>
   </section>
@@ -121,7 +126,7 @@ function Story({ progress, update, leave }: Tools) {
   const skillById = new Map(skillState.map(entry => [entry.skill.id, entry]))
   const tried = new Set(readCollection(progress.campaign).tried)
   const trialSkill = trial ? skills.find(skill => skill.id === trial) : undefined
-  const scanReveal = useScanReveal(scanning && checkpoint?.lastChoice === null)
+  const scanReveal = useScanReveal(scanning && checkpoint?.lastChoice === null, reducedMotion)
   const notebookEarned = collectionState(progress.campaign).items.some(item => item.id === 'observation-notebook' && item.earned)
   const clues = notebookClues(progress.campaign)
 
@@ -228,7 +233,7 @@ function Story({ progress, update, leave }: Tools) {
       {destination && <section className="panel story-next" aria-label="Next destination">
         <h2>Next destination</h2>
         <h3>{destination.title}</h3>
-        <p>{destination.summary} Add the route patch to open it.</p>
+        <p>{destination.summary} {isTool ? 'Add the notebook to open it.' : 'Add the route patch to open it.'}</p>
       </section>}
       <button className="action" disabled={saving} onClick={() => void completeTrip()}>{isTool ? 'Add to field kit' : 'Add route patch'}</button>
       <div className="story-trip-actions">
@@ -262,7 +267,7 @@ function Story({ progress, update, leave }: Tools) {
   if (tripActive && chapter && scene && concept) {
     const choice = checkpoint.lastChoice
     const order = scene.interaction === 'predict' ? shuffled([0, 1, 2], scene.id) : [0, 1, 2]
-    const hazardScan = skillById.get('hazard-scan')
+    const canScan = choice === null && supportsSkill(scene, 'hazard-scan') && skillById.get('hazard-scan')?.earned
     const replayCoach = skillById.get('replay-coach')
     const sceneAssists = assistedSkills(progress.campaign, scene.id)
     return <section className="panel stack story-scene-panel">
@@ -279,20 +284,18 @@ function Story({ progress, update, leave }: Tools) {
         </div>
         <p>{scene.passengerLine}</p>
       </section>
-      {(choice === null && hazardScan?.earned) || notebookEarned ? <div className="story-abilities">
-        {choice === null && hazardScan?.earned && <button className="action secondary" disabled={saving || scanning} onClick={() => void activateScan()}>
+      {canScan || notebookEarned ? <div className="story-abilities">
+        {canScan && <button className="action secondary" disabled={saving || scanning} onClick={() => void activateScan()}>
           {scanning ? 'Scanning…' : 'Hazard Scan'}{!tried.has('hazard-scan') && <span className="story-new">NEW</span>}
         </button>}
         {notebookEarned && <button className="action secondary" aria-expanded={notebookOpen} onClick={() => setNotebookOpen(open => !open)}>Open notebook</button>}
-        {choice === null && hazardScan?.earned && <span className="source">Reveals the observation cues one at a time.</span>}
+        {canScan && <span className="source">Reveals the observation cues one at a time.</span>}
       </div> : null}
       <StoryArt scene={scene} answer={choice} choose={selected => {
         if (choice !== null || saving) return
         void save(current => saveStoryChoice(current, checkpoint.token, selected, crypto.randomUUID()), selected === 0 ? 'correct' : 'incorrect')
       }} disabled={saving || choice !== null} scan={scanning && choice === null ? { revealed: scanReveal } : undefined} />
-      {scanning && choice === null && <p className="story-sr-only" role="status">
-        {scanReveal > 0 ? `Hazard scan cue ${scanReveal} of ${scene.choices.length}: ${scene.choices[scanReveal - 1]}` : ''}
-      </p>}
+      {canScan && <ScanAnnouncement choices={scene.choices} revealed={scanning ? scanReveal : 0} reduced={reducedMotion} />}
       {notebookOpen && <section className="panel stack story-notebook" aria-label="Observation notebook">
         <h2>Observation notebook</h2>
         {clues.length === 0

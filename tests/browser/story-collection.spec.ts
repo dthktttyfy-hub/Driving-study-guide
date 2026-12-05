@@ -118,8 +118,10 @@ test('the field kit equips a patch on the route map and keeps it through an offl
   await expect(kitItem(page, 'Library route patch')).toHaveAttribute('data-equipped', 'true')
 })
 
-test('the observation notebook opens on a later trip and shows earlier clues', async ({ page }) => {
+test('the Badlands trip revisits notebook clues and keeps an equipped patch after the finale', async ({ page }) => {
   await seedAndReload(page, { ...emptyProgress(), campaign: { completed: ['library-trip', 'prairie-highway'], checkpoint: null } })
+  await kitItem(page, 'Library route patch').getByRole('button', { name: 'Equip patch' }).click()
+  await expect(kitItem(page, 'Library route patch')).toHaveAttribute('data-equipped', 'true')
   await page.getByRole('button', { name: 'Start trip', exact: true }).click()
 
   await expect(page.getByRole('heading', { name: 'Rain is coming over the buttes. What do you look for first?' })).toBeVisible()
@@ -136,4 +138,17 @@ test('the observation notebook opens on a later trip and shows earlier clues', a
   await page.getByRole('button', { name: 'Open notebook' }).click()
   await expect(notebook.locator('.story-notebook-clues li')).toHaveCount(7)
   await expect(notebook.getByText(/Hills and curves hide what is ahead/)).toBeVisible()
+
+  await page.getByRole('button', { name: 'Low beams', exact: true }).click()
+  await page.getByRole('button', { name: 'Next decision', exact: true }).click()
+  await page.getByRole('button', { name: 'Tap Standing water in your lane', exact: true }).click()
+  await page.getByRole('button', { name: 'Next decision', exact: true }).click()
+  await page.getByRole('button', { name: 'Slow down and look toward the right edge of your lane', exact: true }).click()
+  await page.getByRole('button', { name: 'Finish trip', exact: true }).click()
+  await page.getByRole('button', { name: 'Add route patch', exact: true }).click()
+  await page.getByRole('button', { name: 'Skip reveal', exact: true }).click()
+
+  await expect(page.locator('.story-map-art [data-stage-art="finished"]')).toHaveCount(1)
+  await expect(kitItem(page, 'Badlands weather patch')).toHaveAttribute('data-earned', 'true')
+  await expect(kitItem(page, 'Library route patch')).toHaveAttribute('data-equipped', 'true')
 })

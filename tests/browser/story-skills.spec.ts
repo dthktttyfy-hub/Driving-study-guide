@@ -78,6 +78,11 @@ test('Hazard Scan runs on a spot scene, marks the decision assisted and leaves s
   await page.goto('/#progress')
   await expect(page.getByText('100 XP')).toBeVisible()
   await expect(page.locator('.stat').filter({ hasText: 'Level' }).locator('strong')).toHaveText('2')
+
+  await page.goto('/#practice/story/trip')
+  await page.getByRole('button', { name: 'Next decision' }).click()
+  await expect(page.getByRole('heading', { name: /moves first/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Hazard Scan/ })).toHaveCount(0)
 })
 
 test('Hazard Scan is not offered before it is earned and the map shows the progress toward it', async ({ page }) => {
@@ -136,4 +141,8 @@ test('reduced motion reveals every scan cue at once', async ({ page }) => {
   }, '/#practice/story/trip')
   await page.getByRole('button', { name: /Hazard Scan/ }).click()
   await expect(page.locator('.story-scan-cue')).toHaveCount(3)
+  const announcement = page.getByRole('status').filter({ hasText: 'Hazard scan cues:' })
+  for (const cue of ['Person stepping out between the parked cars', 'Empty parked car', 'Tree on the lawn']) {
+    await expect(announcement).toContainText(cue)
+  }
 })

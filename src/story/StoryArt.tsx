@@ -108,7 +108,7 @@ export function RouteMarkerIcon() {
  * A wide map banner: the library on the left, the prairie highway ahead.
  * `stage` adds a distinctive layer per completed chapter — a windmill and
  * fence line for the prairie, a striped butte wall and storm for the
- * Badlands — so the map visibly changes as the learner travels.
+ * Badlands, and a finish flag after the final trip.
  */
 export function StoryMapArt({ stage = 'library' }: { stage?: StoryMapStage }) {
   return <svg {...mapProps} data-art="story-map" data-stage={stage}>
@@ -167,13 +167,18 @@ export function StoryMapArt({ stage = 'library' }: { stage?: StoryMapStage }) {
         <path d="M0 5 0-3M0 5 8 1M0 5 0 13M0 5-8 1" />
       </g>
     </g>}
-    {stage === 'badlands' && <g data-stage-art="badlands">
+    {(stage === 'badlands' || stage === 'finished') && <g data-stage-art="badlands">
       <path d="M190 50 206 38 222 46 238 34 254 46 270 36 286 46 302 38 320 48v6H190Z" fill="#8a5f47" opacity=".85" />
       <path d="M190 50h130" stroke="#e2b08f" strokeWidth="1" opacity=".6" />
       <g transform="translate(18 6)" stroke="#7fb4d6" strokeWidth="1.4" strokeLinecap="round" fill="none">
         <path d="M0 8q0-7 7-7 2-5 8-3 5-3 9 2 7-1 7 8Z" fill="#2b2c40" stroke="none" />
         <path d="M5 12 3 19m9-7-2 7m9-7-2 7" />
       </g>
+    </g>}
+    {stage === 'finished' && <g data-stage-art="finished" transform="translate(254 58)">
+      <path d="M0 0v20" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M1 1h21l-4 6 4 6H1Z" fill="var(--accent)" />
+      <path d="m5 7 3 3 6-6" fill="none" stroke="var(--panel)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </g>}
   </svg>
 }

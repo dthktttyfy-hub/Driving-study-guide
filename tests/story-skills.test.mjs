@@ -108,6 +108,17 @@ test('useSkill records one assist and the trial on a supported scene only', () =
   assert.equal(useSkill(unearned, unearned.campaign.checkpoint.token, 'hazard-scan'), unearned)
 })
 
+test('Hazard Scan requires an unanswered decision and Replay Coach requires an answer', () => {
+  const scanStart = beginChapter(withLevel(hazard), 'library-trip', 'start')
+  const scanAnswered = saveStoryChoice(scanStart, 'start', 0, 'answered')
+  assert.equal(useSkill(scanAnswered, 'answered', 'hazard-scan'), scanAnswered)
+
+  const coachStart = beginChapter(withLevel(coach), 'library-trip', 'start')
+  assert.equal(useSkill(coachStart, 'start', 'replay-coach'), coachStart)
+  const coachAnswered = saveStoryChoice(coachStart, 'start', 0, 'answered')
+  assert.deepEqual(readCollection(useSkill(coachAnswered, 'answered', 'replay-coach').campaign).tried, ['replay-coach'])
+})
+
 test('a debrief checkpoint refuses skill use', () => {
   const base = { ...withLevel(hazard), campaign: { completed: [], checkpoint: null } }
   let progress = beginChapter(base, 'library-trip', 'start')

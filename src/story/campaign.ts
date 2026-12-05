@@ -58,6 +58,8 @@ export function useSkill(progress: Progress, token: string, skillId: SkillId, no
   const chapter = chapters.find(entry => entry.id === checkpoint.chapterId)
   const scene = chapter?.scenes.find(entry => entry.id === checkpoint.decisionId)
   if (!scene || !supportsSkill(scene, skillId)) return progress
+  const answered = checkpoint.lastChoice !== null
+  if (skillId === 'replay-coach' ? !answered : answered) return progress
   const collection = readCollection(campaign)
   const assisted = collection.assists.some(entry => entry.decisionId === checkpoint.decisionId && entry.skill === skillId)
   const tried = collection.tried.includes(skillId)
@@ -125,7 +127,7 @@ export function continueStory(progress: Progress, token: string, nextToken: stri
   if (checkpoint.stage === 'debrief') {
     if (checkpoint.lastChoice !== null || chapter.scenes.at(-1)?.id !== checkpoint.decisionId) return progress
     const completed = campaign.completed.includes(chapter.id) ? campaign.completed : [...campaign.completed, chapter.id]
-    return { ...progress, campaign: { completed, checkpoint: null } }
+    return { ...progress, campaign: { ...campaign, completed, checkpoint: null } }
   }
 
   if (checkpoint.lastChoice === null) return progress

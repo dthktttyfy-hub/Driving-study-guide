@@ -83,7 +83,7 @@ test('finishing every chapter reports the destination reached with replays avail
   const route = routeMap({ completed: ['library-trip', 'prairie-highway', 'badlands-weather'], checkpoint: null })
   assert.deepEqual(route.stops.map(stop => stop.status), ['completed', 'completed', 'completed'])
   assert.deepEqual(route.stops.map(stop => stop.action), ['replay', 'replay', 'replay'])
-  assert.equal(route.stage, 'badlands')
+  assert.equal(route.stage, 'finished')
   assert.equal(route.destination.label, 'Destination reached: the Badlands')
   assert.equal(route.destination.action, 'replay')
 })
