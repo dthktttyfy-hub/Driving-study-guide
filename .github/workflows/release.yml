@@ -6,6 +6,10 @@ on:
         description: Full 40-character commit SHA from main
         required: true
         type: string
+      version:
+        description: Expected app version for this release (for example, 0.5.0)
+        required: true
+        type: string
       target:
         description: Deploy to the device-test preview or to production
         required: true
@@ -63,6 +67,20 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Verify the selected release version
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+
+          const expected = process.env.RELEASE_VERSION
+          const manifest = JSON.parse(readFileSync('package.json', 'utf8'))
+          const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'))
+          if (!expected || [manifest.version, lock.version, lock.packages['']?.version].some(version => version !== expected)) {
+            throw new Error('The requested release version must match package.json and both version fields in package-lock.json.')
+          }
+          JS
       - name: Resolve the Pages project and target branch
         id: pages_target
         shell: bash
@@ -91,6 +109,18 @@ jobs:
       - run: npm test
       - run: npm run validate
       - run: npm run build
+      - name: Verify the built app version
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+
+          const { version } = JSON.parse(readFileSync('dist/build-info.json', 'utf8'))
+          if (version !== process.env.RELEASE_VERSION) {
+            throw new Error('The built app version does not match the requested release version.')
+          }
+          JS
       - run: npx playwright install --with-deps chromium webkit
       - name: Test the built app
         id: browser
@@ -139,11 +169,7 @@ jobs:
 
           # The stable alias can briefly serve the preceding deployment.
           # Compare the complete worker and public build metadata to this run's dist.
-          files=(sw.js)
-          if [[ -f dist/build-info.json ]]; then
-            files+=(build-info.json)
-          fi
-          for file in "${files[@]}"; do
+          for file in sw.js build-info.json; do
             for attempt in {1..10}; do
               if curl --fail --silent --show-error --max-time 10 "$public_url/$file" -o "$verification_dir/$file" \
                 && cmp -s "dist/$file" "$verification_dir/$file"; then
@@ -162,8 +188,6 @@ jobs:
           grep -q 'Road Ready SD' "$verification_dir/index.html"
           node scripts/verify-hosted.mjs "$public_url"
           printf 'Road Ready SD (%s) deployed to %s\n' "$RELEASE_TARGET" "$public_url" >> "$GITHUB_STEP_SUMMARY"
-          if [[ -f dist/build-info.json ]]; then
-            printf '\nBuild metadata\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
-            cat dist/build-info.json >> "$GITHUB_STEP_SUMMARY"
-            printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
-          fi
+          printf '\nBuild metadata\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+          cat dist/build-info.json >> "$GITHUB_STEP_SUMMARY"
+          printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"

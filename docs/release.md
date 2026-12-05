@@ -8,9 +8,13 @@
 
 [Cloudflare Direct Upload with GitHub Actions](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)
 
+## Version each release
+
+Set the intended release version in both npm files before merging the release. Run `npm version <version> --no-git-tag-version` to update `package.json` and `package-lock.json` together. When starting the Cloudflare workflow, enter the intended release version and the verified commit SHA. The workflow checks that version against the package files and built metadata before uploading, then checks the deployed metadata. Confirm the version in Settings under **About this build**.
+
 ## Device preview
 
-Use **Actions → Release to Cloudflare Pages → Run workflow** and select workflow branch `main`. Enter the verified commit SHA from `main` and choose `preview`. This deploys to the stable `device-qa` preview alias and leaves the production branch untouched. Share the preview URL only with the learner and device tester. Use the stable alias for both sessions so Safari retains the same app origin and progress.
+Use **Actions → Release to Cloudflare Pages → Run workflow** and select workflow branch `main`. Enter the verified commit SHA from `main` and the intended version, then choose `preview`. This deploys to the stable `device-qa` preview alias and leaves the production branch untouched. Share the preview URL only with the learner and device tester. Use the stable alias for both sessions so Safari retains the same app origin and progress.
 
 - **Session 1.** In Safari on the learner’s iPhone, use Share → Add to Home Screen. Open the app from the icon, wait for Settings to show offline readiness, and complete a lesson or practice activity without coaching. Use the baseline check from Progress before beginning recall testing. Record iPhone and iOS version, commit SHA, date, and any usability problems without recording the student’s name.
 - **Session 2, 48–72 hours later.** Open the installed app in airplane mode. Resume an activity, verify the saved progress, and take the delayed recall check. For update verification, deploy a newer verified build to the same preview alias. Check that the update waits during a session, then apply it between activities and verify progress.
@@ -20,7 +24,7 @@ Use **Actions → Release to Cloudflare Pages → Run workflow** and select work
 
 The release workflow also opens the actual hosted URL in fresh Chromium and iPhone-profile WebKit sessions, waits for service worker control, reloads online, and relaunches offline with a saved lesson answer. Run the same check manually with `node scripts/verify-hosted.mjs https://device-qa.road-ready-sd.pages.dev`. HTTP checks alone cannot verify navigation through a service worker.
 
-CI uploads its tested build as an Actions artifact. The release workflow builds the selected commit, tests that output, and uploads it to Pages. It compares the hosted service worker and any bundled build metadata with the tested files before the hosted browser checks. On a browser test failure, look for the `playwright-failure` artifact on either workflow run.
+CI uploads its tested build as an Actions artifact. The release workflow builds the selected commit, tests that output, and uploads it to Pages. It compares the hosted service worker and build metadata with the tested files before the hosted browser checks. On a browser test failure, look for the `playwright-failure` artifact on either workflow run.
 
 When upgrading the preview from the worker deployed before #30, keep an existing preview tab open with a saved answer, deploy the new verified build, and trigger an update by focusing the tab or reopening online. Verify reload works while the update waits, apply the update between activities, then relaunch offline and resume the saved answer. Record the old and new SHAs and both browser results. The automated redirect-host regression reproduces that old worker, but does not replace this real-preview upgrade check or the physical iPhone sessions.
 
@@ -28,9 +32,9 @@ Record checks and the tested SHA in issue #14. Keep production gated on those ch
 
 ## Publish or roll back
 
-Run the workflow manually with the approved SHA and select `production`. Confirm the iPhone and content checks in the workflow input. CI builds and tests the exact commit, uploads an artifact, and deploys to the project's production alias. Verify the run summary, public URL, no-index header, and Home Screen launch. Export the learner's backup from the preview before switching to the production URL. Restore it from Settings on production so the learner can continue with the same progress.
+Run the workflow manually with the approved SHA and version, and select `production`. Confirm the iPhone and content checks in the workflow input. CI builds and tests the exact commit, uploads an artifact, and deploys to the project's production alias. Verify the run summary, public URL, no-index header, and Home Screen launch. Export the learner's backup from the preview before switching to the production URL. Restore it from Settings on production so the learner can continue with the same progress.
 
-For a rollback, use the last verified production deployment in the Cloudflare dashboard or rerun the release workflow with that commit SHA. Retain its GitHub Actions build artifact and record which commit is live. A rollback keeps the same production origin.
+For a rollback, use the last verified production deployment in the Cloudflare dashboard or rerun the release workflow with that commit SHA and its recorded version when the build includes version metadata. Retain its GitHub Actions build artifact and record which commit is live. A rollback keeps the same production origin.
 
 ## iOS Simulator checks
 
