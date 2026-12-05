@@ -7,11 +7,13 @@ import { answerHighlight } from '../study/answer-feedback'
 import { ManualSource } from '../study/ManualSource'
 import { shuffled } from '../study/shuffle'
 import { conceptsById } from '../curriculum'
-import { beginChapter, campaignStatus, continueStory, saveStoryChoice } from '../story/campaign'
+import { assistedSkills, beginChapter, campaignStatus, continueStory, readCollection, saveStoryChoice, trySkill, useSkill } from '../story/campaign'
 import { chapters, nextChapter } from '../story/chapters'
 import type { ChapterId } from '../story/campaign'
 import { routeMap } from '../story/map'
 import type { LandmarkKey, RouteAction } from '../story/map'
+import { skills, skillStates } from '../story/skills'
+import type { SkillDefinition, SkillId } from '../story/skills'
 import { BadlandsLandmark, LibraryLandmark, PrairieLandmark, RouteMarkerIcon, StoryMapArt } from '../story/StoryArt'
 import type { Progress } from '../state/model'
 import type { StudyFeature, Tools } from '../study/types'
@@ -22,6 +24,7 @@ import '../story/story.css'
 const mapHash = '#practice/story'
 const tripHash = '#practice/story/trip'
 const onTripRoute = () => location.hash === tripHash
+const skillTitles = new Map(skills.map(skill => [skill.id, skill.title]))
 
 function actionLabel(action: Exclude<RouteAction, null>) {
   return action === 'resume' ? 'Resume trip' : action === 'replay' ? 'Replay trip' : 'Start trip'
@@ -31,13 +34,72 @@ function destinationLabel(action: Exclude<RouteAction, null>, place: string) {
   return action === 'resume' ? `Resume ${place} trip` : action === 'replay' ? `Replay ${place} trip` : `Start ${place} trip`
 }
 
+function assistedLabel(ids: SkillId[]) {
+  return ids.map(id => skillTitles.get(id) ?? id).join(', ')
+}
+
 function Landmark({ landmark }: { landmark: LandmarkKey }) {
   return landmark === 'library' ? <LibraryLandmark /> : landmark === 'highway' ? <PrairieLandmark /> : <BadlandsLandmark />
+}
+
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches)
+  useEffect(() => {
+    const query = matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setReduced(query.matches)
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [])
+  return reduced
+}
+
+/** Reveal a scan cue sequence one step at a time, or all at once for reduced motion. */
+function useScanReveal(active: boolean, cues = 3) {
+  const reduced = usePrefersReducedMotion()
+  const [revealed, setRevealed] = useState(0)
+  useEffect(() => {
+    if (!active) { setRevealed(0); return }
+    if (reduced) { setRevealed(cues); return }
+    setRevealed(1)
+    const timer = setInterval(() => setRevealed(current => {
+      if (current >= cues) { clearInterval(timer); return cues }
+      return current + 1
+    }), 1100)
+    return () => clearInterval(timer)
+  }, [active, reduced, cues])
+  return revealed
+}
+
+function SkillTrial({ skill, onClose }: { skill: SkillDefinition; onClose: () => void }) {
+  const [run, setRun] = useState(skill.id === 'replay-coach')
+  const revealed = useScanReveal(skill.id === 'hazard-scan' && run)
+  const scene = skill.id === 'hazard-scan' ? chapters[0].scenes[0] : chapters[0].scenes[1]
+  return <section className="panel stack story-trial" aria-labelledby={'story-trial-' + skill.id}>
+    <div>
+      <p className="eyebrow">DRIVER SKILL</p>
+      <h3 id={'story-trial-' + skill.id}>{skill.title} trial</h3>
+      <p className="muted">{skill.ability}</p>
+    </div>
+    {skill.id === 'hazard-scan' ? <>
+      <StoryArt scene={scene} answer={null} choose={() => undefined} disabled scan={run ? { revealed } : undefined} />
+      <p className="story-sr-only" role="status">
+        {run && revealed > 0 ? `Hazard scan cue ${revealed} of ${scene.choices.length}: ${scene.choices[revealed - 1]}` : ''}
+      </p>
+      <button className="action secondary" disabled={run} onClick={() => setRun(true)}>{run ? 'Cues revealed' : 'Run the scan'}</button>
+    </> : <div className="story-compare-paths" aria-label="Replay Coach trial comparison">
+      <article data-path="chosen"><h4>Path A: {scene.choices[0]}</h4><p>{scene.outcomes[0]}</p></article>
+      <article data-path="safest"><h4>Path B: {scene.choices[1]}</h4><p>{scene.outcomes[1]}</p></article>
+    </div>}
+    <button className="action" onClick={onClose}>Done</button>
+  </section>
 }
 
 function Story({ progress, update, leave }: Tools) {
   const [saving, setSaving] = useState(false)
   const [tripRoute, setTripRoute] = useState(onTripRoute)
+  const [scanning, setScanning] = useState(false)
+  const [comparison, setComparison] = useState(false)
+  const [trial, setTrial] = useState<SkillId | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const feedback = useRef<HTMLDivElement>(null)
   const checkpoint = progress.campaign?.checkpoint
@@ -50,6 +112,11 @@ function Story({ progress, update, leave }: Tools) {
   const destination = route.destination
   const destinationAction = destination?.action ?? null
   const { rewards } = campaignStatus(progress.campaign)
+  const skillState = skillStates(progress)
+  const skillById = new Map(skillState.map(entry => [entry.skill.id, entry]))
+  const tried = new Set(readCollection(progress.campaign).tried)
+  const trialSkill = trial ? skills.find(skill => skill.id === trial) : undefined
+  const scanReveal = useScanReveal(scanning && checkpoint?.lastChoice === null)
 
   useEffect(() => {
     const sync = () => setTripRoute(onTripRoute())
@@ -62,6 +129,10 @@ function Story({ progress, update, leave }: Tools) {
     if (tripActive && checkpoint?.lastChoice != null) feedback.current?.focus()
     else heading.current?.focus()
   }, [tripRoute, tripActive, checkpoint?.stage, checkpoint?.lastChoice, scene?.id])
+
+  useEffect(() => { setScanning(false) }, [checkpoint?.decisionId])
+  useEffect(() => { if (checkpoint?.lastChoice != null) setScanning(false) }, [checkpoint?.lastChoice])
+  useEffect(() => { setComparison(false) }, [checkpoint?.decisionId, checkpoint?.lastChoice])
 
   async function save(apply: (current: Progress) => Progress, cue?: Cue) {
     setSaving(true)
@@ -83,6 +154,23 @@ function Story({ progress, update, leave }: Tools) {
   async function choose(action: RouteAction, chapterId: ChapterId) {
     if (action === 'resume' || ((action === 'start' || action === 'replay') &&
       await save(current => beginChapter(current, chapterId, crypto.randomUUID()), 'ignition'))) location.hash = tripHash
+  }
+
+  async function activateScan() {
+    if (!checkpoint) return
+    setScanning(true)
+    await save(current => useSkill(current, checkpoint.token, 'hazard-scan'))
+  }
+
+  async function activateCoach() {
+    if (!checkpoint) return
+    setComparison(true)
+    await save(current => useSkill(current, checkpoint.token, 'replay-coach'))
+  }
+
+  function openTrial(skillId: SkillId) {
+    setTrial(skillId)
+    void save(current => trySkill(current, skillId))
   }
 
   if (tripActive && checkpoint.stage === 'debrief' && chapter?.reward) {
@@ -108,9 +196,11 @@ function Story({ progress, update, leave }: Tools) {
         <ul className="story-recap">
           {chapter.scenes.map(entry => {
             const entryConcept = conceptsById.get(entry.conceptId)!
+            const entryAssists = assistedSkills(progress.campaign, entry.id)
             return <li key={entry.id}>
               <h3>{entry.location.name}</h3>
               <p className="muted">You spotted: {entry.choices[0]}</p>
+              {entryAssists.length > 0 && <p className="story-assist">Assisted · {assistedLabel(entryAssists)}</p>}
               <p><strong>The clue:</strong> {entry.clue}</p>
               <ManualSource concept={entryConcept} />
             </li>
@@ -133,6 +223,9 @@ function Story({ progress, update, leave }: Tools) {
   if (tripActive && chapter && scene && concept) {
     const choice = checkpoint.lastChoice
     const order = scene.interaction === 'predict' ? shuffled([0, 1, 2], scene.id) : [0, 1, 2]
+    const hazardScan = skillById.get('hazard-scan')
+    const replayCoach = skillById.get('replay-coach')
+    const sceneAssists = assistedSkills(progress.campaign, scene.id)
     return <section className="panel stack story-scene-panel">
       <LearnerBadge profile={progress.profile} />
       <div className="story-scene-head">
@@ -147,10 +240,19 @@ function Story({ progress, update, leave }: Tools) {
         </div>
         <p>{scene.passengerLine}</p>
       </section>
+      {choice === null && hazardScan?.earned && <div className="story-abilities">
+        <button className="action secondary" disabled={saving || scanning} onClick={() => void activateScan()}>
+          {scanning ? 'Scanning…' : 'Hazard Scan'}{!tried.has('hazard-scan') && <span className="story-new">NEW</span>}
+        </button>
+        <span className="source">Reveals the observation cues one at a time.</span>
+      </div>}
       <StoryArt scene={scene} answer={choice} choose={selected => {
         if (choice !== null || saving) return
         void save(current => saveStoryChoice(current, checkpoint.token, selected, crypto.randomUUID()), selected === 0 ? 'correct' : 'incorrect')
-      }} disabled={saving || choice !== null} />
+      }} disabled={saving || choice !== null} scan={scanning && choice === null ? { revealed: scanReveal } : undefined} />
+      {scanning && choice === null && <p className="story-sr-only" role="status">
+        {scanReveal > 0 ? `Hazard scan cue ${scanReveal} of ${scene.choices.length}: ${scene.choices[scanReveal - 1]}` : ''}
+      </p>}
       {scene.interaction === 'predict' && <div className="answers">{order.map(index =>
         <button key={index} className={'answer ' + answerHighlight(choice, index)} aria-pressed={choice === index} disabled={saving || choice !== null}
           onClick={() => void save(current => saveStoryChoice(current, checkpoint.token, index, crypto.randomUUID()), index === 0 ? 'correct' : 'incorrect')}>{scene.choices[index]}</button>
@@ -159,11 +261,22 @@ function Story({ progress, update, leave }: Tools) {
         <div>
           <AnswerOutcome correct={choice === 0} />
           {choice !== 0 && <AnswerCorrection selected={scene.choices[choice]} correct={scene.choices[0]} />}
+          {sceneAssists.length > 0 && <p className="story-assist">Assisted · {assistedLabel(sceneAssists)}</p>}
           <p className="story-consequence">{scene.outcomes[choice]}</p>
           <p className="story-clue"><strong>The clue:</strong> {scene.clue}</p>
           <p>{concept.lesson}</p>
           <ManualSource concept={concept} />
         </div>
+        {replayCoach?.earned && !comparison && <button className="action secondary" disabled={saving} onClick={() => void activateCoach()}>
+          Replay Coach{!tried.has('replay-coach') && <span className="story-new">NEW</span>}
+        </button>}
+        {comparison && <section className="story-compare" aria-label="Replay Coach comparison">
+          <h3>Replay Coach</h3>
+          <div className="story-compare-paths">
+            <article data-path="chosen"><h4>Your path: {scene.choices[choice]}</h4><p>{scene.outcomes[choice]}</p></article>
+            <article data-path="safest"><h4>Safest path: {scene.choices[0]}</h4><p>{scene.outcomes[0]}</p></article>
+          </div>
+        </section>}
         <button className="action" disabled={saving} onClick={() => void save(current => continueStory(current, checkpoint.token, crypto.randomUUID()))}>
           {choice !== 0 ? 'Try again' : sceneIndex === chapter.scenes.length - 1 ? 'Finish trip' : 'Next decision'}
         </button>
@@ -226,6 +339,31 @@ function Story({ progress, update, leave }: Tools) {
           </li>
         })}
       </ol>
+    </section>
+    <section className="stack" aria-labelledby="story-skills-heading">
+      <h2 id="story-skills-heading">Driver skills</h2>
+      <p className="muted">Abilities you earn as you level up and master their concepts. Use them on a trip for a hint; assisted decisions are marked and never change your study evidence.</p>
+      <ul className="story-skills">
+        {skillState.map(({ skill, earned, level, masteredCount, total, concepts }) => <li className="panel story-skill" key={skill.id} data-earned={earned}>
+          <span className="story-skill-symbol" aria-hidden="true">{skill.symbol}</span>
+          <div className="story-skill-copy">
+            <h3>{skill.title}</h3>
+            <p className="muted">{skill.ability}</p>
+            {earned
+              ? <p className="story-skill-state">{tried.has(skill.id) ? 'Earned · tried' : 'Earned · ready to try'}</p>
+              : <p className="story-skill-progress">Level {skill.level} · you are level {level} · {masteredCount} of {total} concepts mastered</p>}
+            <ul className="story-skill-concepts" aria-label={'Concepts for ' + skill.title}>
+              {concepts.map(concept => <li key={concept.id} data-mastered={concept.mastered}>
+                {conceptsById.get(concept.id)?.title ?? concept.id}{concept.mastered ? ' ✓' : ''}
+              </li>)}
+            </ul>
+          </div>
+          {earned && <button className="action secondary" disabled={saving} onClick={() => openTrial(skill.id)}>
+            {tried.has(skill.id) ? 'Practice again' : 'Try it now'}
+          </button>}
+        </li>)}
+      </ul>
+      {trialSkill && <SkillTrial skill={trialSkill} onClose={() => setTrial(null)} />}
     </section>
     {rewards.length > 0 && <section className="panel"><h2>Earned rewards</h2><ul>{rewards.map(reward => <li key={reward.id}>{reward.title}</li>)}</ul></section>}
   </section>

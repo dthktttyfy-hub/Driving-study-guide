@@ -313,21 +313,27 @@ const sceneDrawings: Record<string, ComponentType<{ answer: number | null; answe
   'badlands-night': BadlandsNight,
 }
 
-export function StoryArt({ scene, answer, choose, disabled }: {
+export function StoryArt({ scene, answer, choose, disabled, scan }: {
   scene: StoryScene
   answer: number | null
   choose: (index: number) => void
   disabled: boolean
+  scan?: { revealed: number }
 }) {
   const answered = answer !== null
   const positions = hotspotPosition[scene.id] ?? hotspotPosition['library-crosswalk']
   const Drawing = sceneDrawings[scene.location.id] ?? LibraryLot
-  return <div className="story-stage" data-location={scene.location.id}>
+  return <div className="story-stage" data-location={scene.location.id} data-scanning={scan ? 'true' : undefined}>
     <Drawing answer={answer} answered={answered} />
     {scene.interaction === 'spot' && positions.map(([x, y], index) =>
       <button key={scene.choices[index]} className={'answer hotspot story-hotspot ' + answerHighlight(answer, index)} style={{ left: x + '%', top: y + '%' }}
         disabled={disabled || answered} aria-pressed={answer === index} aria-label={'Tap ' + scene.choices[index]}
         onClick={() => choose(index)}>{index + 1}</button>
+    )}
+    {scan && scene.interaction === 'spot' && positions.slice(0, scan.revealed).map(([x, y], index) =>
+      <span key={scene.choices[index]} className="story-scan-cue" style={{ left: x + '%', top: y + '%' }} aria-hidden="true">
+        <span className="story-scan-ring" />{index + 1} · {scene.choices[index]}
+      </span>
     )}
   </div>
 }

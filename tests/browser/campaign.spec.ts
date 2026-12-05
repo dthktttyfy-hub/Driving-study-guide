@@ -9,7 +9,7 @@ test('plays the library trip with a wrong hotspot, a saved checkpoint, a debrief
   await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: () => false }))
   await page.goto('/#practice')
   await page.getByRole('link', { name: /Story Mode/ }).click()
-  await expect(page.getByText('About 4 minutes')).toBeVisible()
+  await expect(page.getByText('About 4 minutes').first()).toBeVisible()
   await expect(page.getByText('Finish the trip to the library to unlock this stop.')).toBeVisible()
   await page.getByRole('button', { name: 'Start trip', exact: true }).click()
   await expect(page.getByRole('heading', { name: crosswalkPrompt })).toBeVisible()

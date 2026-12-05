@@ -177,5 +177,7 @@ export function isProgressChangedError(error: unknown) {
 }
 
 export function hasProgress(progress: Progress) {
-  return Boolean(progress.profile || progress.campaign?.checkpoint || progress.campaign?.completed.length || progress.run || Object.keys(progress.activities ?? {}).length || progress.attempts.length || progress.completed.length)
+  return Boolean(progress.profile || progress.campaign?.checkpoint || progress.campaign?.completed.length ||
+    progress.campaign?.collection?.tried.length || progress.campaign?.collection?.assists.length ||
+    progress.run || Object.keys(progress.activities ?? {}).length || progress.attempts.length || progress.completed.length)
 }
