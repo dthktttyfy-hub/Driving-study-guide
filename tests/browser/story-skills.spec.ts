@@ -44,11 +44,16 @@ const crosswalkCheckpoint = {
   token: 'seed-token', chapterId: 'library-trip' as const, decisionId: 'library-crosswalk', lastChoice: null, stage: 'scene' as const,
 }
 
-/** Seed the database, then reload so React reads it before the next route change. */
-async function seedAndReload(page: Page, progress: Progress) {
+/**
+ * Seed the database, then boot with a full document load at the route. A
+ * same-document hash change can outrun the app's hashchange listener on a
+ * slow runner, which would leave the page on Today.
+ */
+async function seedAndReload(page: Page, progress: Progress, route = '/#practice/story') {
   await page.goto('/')
   await seed(page, progress)
-  await page.reload()
+  const [path, hash = ''] = route.split('#')
+  await page.goto(path + '?seed=' + Date.now() + '#' + hash)
 }
 
 test('Hazard Scan runs on a spot scene, marks the decision assisted and leaves study evidence alone', async ({ page }) => {
@@ -57,8 +62,7 @@ test('Hazard Scan runs on a spot scene, marks the decision assisted and leaves s
     ...emptyProgress(),
     attempts: mastery(hazardConcepts, 10, now),
     campaign: { completed: [], checkpoint: crosswalkCheckpoint },
-  })
-  await page.goto('/#practice/story/trip')
+  }, '/#practice/story/trip')
 
   const scan = page.getByRole('button', { name: /Hazard Scan/ })
   await expect(scan).toBeVisible()
@@ -82,15 +86,13 @@ test('Hazard Scan is not offered before it is earned and the map shows the progr
   await expect(page.getByText('Level 2 · you are level 1 · 0 of 3 concepts mastered')).toBeVisible()
   await expect(page.getByRole('button', { name: /Hazard Scan/ })).toHaveCount(0)
 
-  await seedAndReload(page, { ...emptyProgress(), campaign: { completed: [], checkpoint: crosswalkCheckpoint } })
-  await page.goto('/#practice/story/trip')
+  await seedAndReload(page, { ...emptyProgress(), campaign: { completed: [], checkpoint: crosswalkCheckpoint } }, '/#practice/story/trip')
   await expect(page.getByRole('button', { name: /Hazard Scan/ })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Tap Person stepping out between the parked cars', exact: true })).toBeVisible()
 })
 
 test('an earned ability can be tried immediately from the map and is marked as tried', async ({ page }) => {
   await seedAndReload(page, { ...emptyProgress(), attempts: mastery(hazardConcepts, 10, Date.now()) })
-  await page.goto('/#practice/story')
 
   await expect(page.getByText('Earned · ready to try')).toBeVisible()
   await page.getByRole('button', { name: 'Try it now' }).click()
@@ -108,8 +110,7 @@ test('Replay Coach compares both paths after an answer and marks the decision as
     ...emptyProgress(),
     attempts: mastery(coachConcepts, 20, Date.now()),
     campaign: { completed: [], checkpoint: crosswalkCheckpoint },
-  })
-  await page.goto('/#practice/story/trip')
+  }, '/#practice/story/trip')
 
   await page.getByRole('button', { name: 'Tap Empty parked car', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Incorrect' })).toBeVisible()
@@ -132,8 +133,7 @@ test('reduced motion reveals every scan cue at once', async ({ page }) => {
     ...emptyProgress(),
     attempts: mastery(hazardConcepts, 10, Date.now()),
     campaign: { completed: [], checkpoint: crosswalkCheckpoint },
-  })
-  await page.goto('/#practice/story/trip')
+  }, '/#practice/story/trip')
   await page.getByRole('button', { name: /Hazard Scan/ }).click()
   await expect(page.locator('.story-scan-cue')).toHaveCount(3)
 })

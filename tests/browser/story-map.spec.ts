@@ -48,7 +48,8 @@ test('Today offers the illustrated Story Mode entry and keeps the primary study 
 test('a completed library trip shows Completed, Replay trip and the unlocked prairie stop', async ({ page }) => {
   await page.goto('/')
   await seed(page, { ...emptyProgress(), campaign: { completed: ['library-trip'], checkpoint: null } })
-  await page.goto('/#practice/story')
+  // Boot with a full document load at the route so the map always renders with the seed.
+  await page.goto('/?seed=' + Date.now() + '#practice/story')
 
   const stops = routeStops(page)
   await expect(stops).toHaveCount(3)
@@ -70,7 +71,7 @@ test('a completed library trip shows Completed, Replay trip and the unlocked pra
 test('completing the prairie changes the map stage and opens the Badlands finale', async ({ page }) => {
   await page.goto('/')
   await seed(page, { ...emptyProgress(), campaign: { completed: ['library-trip', 'prairie-highway'], checkpoint: null } })
-  await page.goto('/#practice/story')
+  await page.goto('/?seed=' + Date.now() + '#practice/story')
 
   await expect(page.locator('.story-map-art svg')).toHaveAttribute('data-stage', 'badlands')
   await expect(page.locator('.story-map-art [data-stage-art="badlands"]')).toHaveCount(1)

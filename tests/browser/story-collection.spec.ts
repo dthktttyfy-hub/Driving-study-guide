@@ -27,7 +27,7 @@ async function seed(page: Page, progress: Progress) {
   }, progress)
 }
 
-async function seedAndReload(page: Page, progress: Progress) {
+async function seedAndReload(page: Page, progress: Progress, route = '/#practice/story') {
   await page.goto('/')
   // The offline relaunch later in these tests needs an active worker that controls this page.
   await page.waitForFunction(async () => {
@@ -35,7 +35,11 @@ async function seedAndReload(page: Page, progress: Progress) {
     return Boolean(navigator.serviceWorker.controller)
   })
   await seed(page, progress)
-  await page.reload()
+  // Boot with a full document load at the route. A same-document hash change can
+  // outrun the app's hashchange listener on a slow runner, and a reload straight
+  // after one can be interrupted by the app's own redirect.
+  const [path, hash = ''] = route.split('#')
+  await page.goto(path + '?seed=' + Date.now() + '#' + hash)
 }
 
 const debriefCheckpoint = {
@@ -45,8 +49,7 @@ const debriefCheckpoint = {
 const kitItem = (page: Page, title: string) => page.locator('.story-kit-item').filter({ hasText: title })
 
 test('the first award plays a skippable reveal and grants the route patch once', async ({ page }) => {
-  await seedAndReload(page, { ...emptyProgress(), campaign: { completed: [], checkpoint: debriefCheckpoint } })
-  await page.goto('/#practice/story/trip')
+  await seedAndReload(page, { ...emptyProgress(), campaign: { completed: [], checkpoint: debriefCheckpoint } }, '/#practice/story/trip')
 
   await expect(page.getByRole('heading', { name: 'Books returned, route learned' })).toBeVisible()
   await page.getByRole('button', { name: 'Add route patch', exact: true }).click()
@@ -65,8 +68,7 @@ test('the first award plays a skippable reveal and grants the route patch once',
 
 test('reduced motion shows the first award without animation and still grants it', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await seedAndReload(page, { ...emptyProgress(), campaign: { completed: [], checkpoint: debriefCheckpoint } })
-  await page.goto('/#practice/story/trip')
+  await seedAndReload(page, { ...emptyProgress(), campaign: { completed: [], checkpoint: debriefCheckpoint } }, '/#practice/story/trip')
   await page.getByRole('button', { name: 'Add route patch', exact: true }).click()
 
   const reveal = page.locator('.story-reveal')
@@ -82,7 +84,6 @@ test('reduced motion shows the first award without animation and still grants it
 test('the field kit equips a patch on the route map and keeps it through an offline relaunch and a restore', async ({ page, context }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => false }))
   await seedAndReload(page, { ...emptyProgress(), campaign: { completed: ['library-trip', 'prairie-highway'], checkpoint: null } })
-  await page.goto('/#practice/story')
 
   await expect(kitItem(page, 'Library route patch')).toHaveAttribute('data-earned', 'true')
   await expect(kitItem(page, 'Observation notebook')).toHaveAttribute('data-earned', 'true')
@@ -119,7 +120,6 @@ test('the field kit equips a patch on the route map and keeps it through an offl
 
 test('the observation notebook opens on a later trip and shows earlier clues', async ({ page }) => {
   await seedAndReload(page, { ...emptyProgress(), campaign: { completed: ['library-trip', 'prairie-highway'], checkpoint: null } })
-  await page.goto('/#practice/story')
   await page.getByRole('button', { name: 'Start trip', exact: true }).click()
 
   await expect(page.getByRole('heading', { name: 'Rain is coming over the buttes. What do you look for first?' })).toBeVisible()
