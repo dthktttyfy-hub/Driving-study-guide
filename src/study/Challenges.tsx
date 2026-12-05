@@ -58,7 +58,7 @@ export function Challenge({ title, scenes, tools }: { title: string; scenes: Sce
     <progress aria-label="Challenge progress" value={round + 1} max={scenes.length} />
     <article className="panel lesson-card stack">
       <div><p className="eyebrow">{title}</p><h1 ref={heading} tabIndex={-1}>{scene.prompt}</h1></div>
-      {scene.scene ? <RoadScene id={scene.scene} answered={answer !== null} /> : scene.visual?.(choose, answer)}
+      {scene.scene ? <RoadScene key={id + ':' + round} id={scene.scene} answered={answer !== null} /> : scene.visual?.(choose, answer)}
       <div className="answers">{order.map(index => <button className={'answer ' + answerHighlight(answer, index)} key={index} disabled={answer !== null || saving} onClick={() => choose(index)}>{scene.choices[index]}</button>)}</div>
       {answer !== null && <div ref={feedback} tabIndex={-1} className={'feedback ' + (answer === 0 ? 'positive' : 'negative')} aria-live="polite">
         <AnswerOutcome correct={answer === 0} />

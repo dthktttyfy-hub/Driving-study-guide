@@ -160,6 +160,20 @@ test('replaying never awards more XP and a scored answer stays locked', async ({
   await expect(scene).toHaveCount(0)
 })
 
+test('the next scene animates after resuming an already answered round', async ({ page }) => {
+  await openExercise(page)
+  await answerCorrectly(page)
+  await page.reload()
+  const scene = page.locator('.road-scene')
+  await expect(scene).toHaveAttribute('data-motion', 'instant')
+  await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
+  await expect(scene).toHaveAttribute('data-scene', 'hazard')
+  await expect(scene).toHaveAttribute('data-motion', 'idle')
+  await page.getByRole('button', { name: 'Stop and let the pedestrian cross', exact: true }).click()
+  await expect(scene).toHaveAttribute('data-motion', 'full')
+  await expect(scene).toHaveAttribute('data-frame', '3')
+})
+
 test('a saved lesson shows the road scene only in its check card and starts on the answer', async ({ page }) => {
   const conceptIds = ['crosswalk', 'equal-arrival', 'stop-sign']
   const revision = (id: string) => curriculum.concepts.find(concept => concept.id === id)!.revision
