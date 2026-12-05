@@ -57,7 +57,7 @@ export function Today({ progress, start, resume }: { progress: Progress; start: 
       </section>
     </div>
     <section className="panel story-entry" aria-labelledby="today-story-heading">
-      <div className="story-entry-art" aria-hidden="true"><StoryMapArt /></div>
+      <div className="story-entry-art" aria-hidden="true"><StoryMapArt stage={story.stage} /></div>
       <div className="story-entry-copy">
         <p className="eyebrow">STORY MODE</p>
         <h2 id="today-story-heading">{story.destination?.label ?? 'Explore the South Dakota route'}</h2>

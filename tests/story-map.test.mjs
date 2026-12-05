@@ -8,13 +8,14 @@ test('the route metadata covers every chapter in route order', () => {
   assert.deepEqual(Object.keys(routeStops), chapters.map(chapter => chapter.id))
   assert.equal(routeStops['library-trip'].landmark, 'library')
   assert.equal(routeStops['prairie-highway'].landmark, 'highway')
+  assert.equal(routeStops['badlands-weather'].landmark, 'badlands')
 })
 
-test('a fresh campaign shows the library available and the prairie locked with its exact condition', () => {
+test('a fresh campaign shows the library available, the later stops locked with their exact conditions, and the town map stage', () => {
   for (const campaign of [undefined, { completed: [], checkpoint: null }]) {
     const route = routeMap(campaign)
-    assert.deepEqual(route.stops.map(stop => stop.chapterId), ['library-trip', 'prairie-highway'])
-    const [library, prairie] = route.stops
+    assert.deepEqual(route.stops.map(stop => stop.chapterId), ['library-trip', 'prairie-highway', 'badlands-weather'])
+    const [library, prairie, badlands] = route.stops
     assert.equal(library.status, 'available')
     assert.equal(library.stateLabel, 'Available now')
     assert.equal(library.action, 'start')
@@ -25,6 +26,10 @@ test('a fresh campaign shows the library available and the prairie locked with i
     assert.equal(prairie.action, null)
     assert.equal(prairie.unlockCondition, 'Finish the trip to the library to unlock this stop.')
     assert.equal(prairie.current, false)
+    assert.equal(badlands.status, 'locked')
+    assert.equal(badlands.action, null)
+    assert.equal(badlands.unlockCondition, 'Finish the trip to the prairie highway to unlock this stop.')
+    assert.equal(route.stage, 'library')
     assert.deepEqual(route.destination, {
       stopId: 'library-trip',
       place: 'the library',
@@ -36,24 +41,51 @@ test('a fresh campaign shows the library available and the prairie locked with i
   }
 })
 
-test('a completed library trip reports completed, offers replay and unlocks the prairie stop', () => {
+test('a completed library trip reports completed, offers replay and unlocks the playable prairie stop', () => {
   const route = routeMap({ completed: ['library-trip'], checkpoint: null })
-  const [library, prairie] = route.stops
+  const [library, prairie, badlands] = route.stops
   assert.equal(library.status, 'completed')
   assert.equal(library.stateLabel, 'Completed')
   assert.equal(library.action, 'replay')
   assert.equal(prairie.status, 'available')
   assert.equal(prairie.stateLabel, 'Available now')
-  assert.equal(prairie.action, null)
+  assert.equal(prairie.action, 'start')
   assert.equal(prairie.unlockCondition, null)
   assert.equal(prairie.current, true)
+  assert.equal(badlands.status, 'locked')
+  assert.equal(badlands.unlockCondition, 'Finish the trip to the prairie highway to unlock this stop.')
+  assert.equal(route.stage, 'prairie')
   assert.deepEqual(route.destination, {
     stopId: 'prairie-highway',
     place: 'the prairie highway',
     label: 'Next stop: the prairie highway',
-    detail: 'This trip is being prepared. The library trip is ready to replay now.',
-    action: null,
+    detail: routeStops['prairie-highway'].blurb,
+    action: 'start',
   })
+})
+
+test('completing the prairie opens the Badlands finale and the Badlands map stage', () => {
+  const route = routeMap({ completed: ['library-trip', 'prairie-highway'], checkpoint: null })
+  const [library, prairie, badlands] = route.stops
+  assert.equal(library.status, 'completed')
+  assert.equal(prairie.status, 'completed')
+  assert.equal(prairie.action, 'replay')
+  assert.equal(badlands.status, 'available')
+  assert.equal(badlands.action, 'start')
+  assert.equal(badlands.current, true)
+  assert.equal(route.stage, 'badlands')
+  assert.equal(route.destination.stopId, 'badlands-weather')
+  assert.equal(route.destination.label, 'Next stop: the Badlands')
+  assert.equal(route.destination.action, 'start')
+})
+
+test('finishing every chapter reports the destination reached with replays available', () => {
+  const route = routeMap({ completed: ['library-trip', 'prairie-highway', 'badlands-weather'], checkpoint: null })
+  assert.deepEqual(route.stops.map(stop => stop.status), ['completed', 'completed', 'completed'])
+  assert.deepEqual(route.stops.map(stop => stop.action), ['replay', 'replay', 'replay'])
+  assert.equal(route.stage, 'finished')
+  assert.equal(route.destination.label, 'Destination reached: the Badlands')
+  assert.equal(route.destination.action, 'replay')
 })
 
 test('unknown completed ids are ignored and do not unlock later stops', () => {
@@ -94,6 +126,25 @@ test('a saved checkpoint marks the stop in progress and points the destination a
 
   const answered = saveStoryChoice(started, 'start', 1, 'answered')
   assert.equal(routeMap(answered.campaign).checkpoint.lastChoice, 1)
+})
+
+test('a checkpoint in a later chapter still resumes with its chapter stage', () => {
+  let progress = emptyProgress()
+  for (const chapter of chapters.slice(0, 2)) {
+    progress = beginChapter(progress, chapter.id, chapter.id + ':start')
+    for (const scene of chapter.scenes) {
+      const checkpoint = progress.campaign.checkpoint
+      progress = saveStoryChoice(progress, checkpoint.token, 0, scene.id + ':right')
+      progress = continueStory(progress, scene.id + ':right', scene.id + ':next')
+    }
+    progress = continueStory(progress, progress.campaign.checkpoint.token, chapter.id + ':done')
+  }
+  progress = beginChapter(progress, 'badlands-weather', 'badlands-start')
+  const route = routeMap(progress.campaign)
+  assert.equal(route.stage, 'badlands')
+  assert.equal(route.stops[2].status, 'in-progress')
+  assert.equal(route.destination.label, 'Next stop: the Badlands')
+  assert.equal(route.checkpoint.chapterId, 'badlands-weather')
 })
 
 test('a replayed completed trip still reports completed', () => {

@@ -1,3 +1,57 @@
+# v0.6.0 milestone — audit trail
+
+Repository: `dthktttyfy-hub/Driving-study-guide` (local `C:/Users/pullm/code/personal/Driving-study-guide`).
+Milestone: **v0.6.0 — Story Mode progression**, issues #50, #55, #56, #57.
+
+## Branch model
+
+One branch, `milestone/v0.6.0`, from `origin/main` (`2d0195b`), with one commit per issue:
+
+| Issue | Commit | Subject |
+| --- | --- | --- |
+| #57 | `854b250` | Add the prairie and Badlands trips with a multi-scene weather finale |
+| #55 | `95b9e9f` | Earn driver skills that change how a story scene can be read |
+| #56 | `54f806a` | Collect route patches and open the field kit on the road |
+
+## Issue #57 — Unlock progressively harder trips and a multi-scene chapter finale
+
+- Changes: `src/story/chapters.ts` gains the prairie chapter (`prairie-highway`; deer at dusk, a safe passing gap, gravel-road traction) and the four-scene Badlands chapter (`badlands-weather`; storm front, fog, standing water and a night-glare finale that combines the deer clue with the weather decisions). Each chapter has a destination, a passenger reason, a collectible and a debrief. `src/story/map.ts` covers three stops, states the learner-facing unlock rule for each locked stop and derives a map stage (`library`, `prairie`, `badlands`) from the completed chapters. `src/story/StoryArt.tsx` adds the Badlands landmark and stage layers; `src/features/StoryArt.tsx` adds seven scene drawings with accessible labels and hotspot positions; `src/features/story.tsx` renders the third stop and the new destinations.
+- Tests added/updated: `tests/story-chapter.test.mjs` (three chapters, per-scene manual evidence on its cited page, reserved knowledge-check prompts, every scene concept playable from the curriculum, in-order completion and replay rewards, finale clue combination), `tests/story-map.test.mjs` (three stops, unlock conditions, stage transitions), `tests/campaign.test.mjs` (badlands checkpoint and finale backup round trip, impossible completion orders), browser `story-map.spec.ts` and `campaign.spec.ts`.
+- Test result: PASS (91 unit tests at this commit; validator and typecheck clean).
+- CI status: pending until the milestone branch is pushed.
+
+## Issue #55 — Earn driver skills that unlock new ways to inspect a scene
+
+- Changes: `src/story/skills.ts` defines Hazard Scan (level 2; concepts `crosswalk`, `back-up`, `scan`) and Replay Coach (level 3; concepts `equal-arrival`, `following`, `slick-space`), the mastery rule (first, unassisted, non-diagnostic correct answers) and the supported encounters (Hazard Scan on spot scenes, Replay Coach after any answer). `src/story/campaign.ts` adds `campaign.collection.tried` and `.assists` with `trySkill`, `useSkill` and `assistedSkills`; using an ability records one assist and the trial in one write and never writes attempts, completions, run state or rewards. `src/features/story.tsx` shows progress toward each ability, an immediate trial on unlock, the Hazard Scan cue sequence (timed; all cues at once under reduced motion, announced in a live region), the Replay Coach path comparison and the `Assisted` marker in the feedback and the debrief recap.
+- Tests added: `tests/story-skills.test.mjs` (unlock boundary before and after level 2 and level 3, retries and diagnostic answers never master, repeated claims, assisted retries, debrief refusal, evidence untouched, backup round trip, impossible collection state) and browser `story-skills.spec.ts` (scan on a scene, assist marker, no XP change, trial from the map, Replay Coach comparison, reduced-motion scan).
+- Test result: PASS (101 unit tests at this commit; Playwright story-skills 10/10).
+- CI status: pending until the milestone branch is pushed.
+
+## Issue #56 — Collect route patches and equip useful items in a driver's field kit
+
+- Changes: `src/story/collection.ts` derives one collectible per chapter with original art key, source, effect and unlock text, plus the notebook clue list (completed chapters and the scenes already passed in the trip being played). `src/story/campaign.ts` adds `equippedPatch` with `equipPatch` and strict import validation. `src/features/FieldKit.tsx` renders the kit (equip on the route map; display-only on Progress). The first award shows a short skippable reveal after `Add route patch` with a reduced-motion equivalent; the grant happens in the completion transaction, so a skipped reveal still grants the item once and replays cannot duplicate it. The observation notebook opens from a mission. `src/features/StoryArt.tsx` gains the Badlands patch variant and the notebook art.
+- Tests added: `tests/story-collection.test.mjs` (kit contents, earn/equip rules, notebook clues, backup round trip, impossible kit state) and browser `story-collection.spec.ts` (first-award reveal with and without reduced motion, equip through an offline relaunch and a Files restore, notebook on a later trip); `campaign.spec.ts` and `scripts/test-ios-safari.mjs` updated for the reveal.
+- Test result: PASS (109 unit tests; Playwright story-collection 8/8 after the offline-relaunch wait was moved to first load).
+- CI status: pending until the milestone branch is pushed.
+
+## Local verification
+
+| Command | Result |
+| --- | --- |
+| `npm run check` | PASS |
+| `npm test` | PASS — 109 tests |
+| `npm run validate` | PASS — 187 cited concepts, 508 distinct prompts, 3 disjoint 25-item forms, 187 inventory objectives |
+| `npm run build` | PASS — offline release, 63 precached files |
+| `npm run test:browser` | PASS except the known iPhone-profile audio cue failure, which reproduces on untouched `main` on this machine (same as the v0.5.0 review note) |
+| iOS Simulator | Not available on Windows; the updated smoke script runs in the GitHub macOS workflow |
+
+## CI and pull request
+
+- Pull request: #92, "v0.6.0: Story Mode progression", base `main`, head `milestone/v0.6.0`, draft while CI ran.
+- GitHub Actions on head `4df8c43`: **CI / verify — success** ([47552811757](https://github.com/dthktttyfy-hub/Driving-study-guide/actions/runs/47552811757)) and **iOS Simulator / Safari on iPhone 16 — success** ([47552811805](https://github.com/dthktttyfy-hub/Driving-study-guide/actions/runs/47552811805)).
+- The first CI run failed in the browser step: a seeded story spec navigated by a same-document hash change right after a reload, and on the slower CI runner the hash change could outrun the app's `hashchange` listener, leaving the page on Today. The three story specs now seed and then load their route as a full document navigation; the rerun passed. This was a test-harness race, not a product defect.
+- Local verification on the same head: `npm ci`, `npm audit --omit=dev --audit-level=high`, `npm run check`, `npm test` (109 tests), `npm run validate`, `npm run build`, `npm run test:browser` (197 passed; the one iPhone-profile audio cue failure reproduces on untouched `main` on this machine).
+
 # v0.3.0 milestone — audit trail
 
 Repository: `dthktttyfy-hub/Driving-study-guide` (local `C:/Users/pullm/code/personal/Driving-study-guide`).

@@ -48,20 +48,41 @@ test('Today offers the illustrated Story Mode entry and keeps the primary study 
 test('a completed library trip shows Completed, Replay trip and the unlocked prairie stop', async ({ page }) => {
   await page.goto('/')
   await seed(page, { ...emptyProgress(), campaign: { completed: ['library-trip'], checkpoint: null } })
-  await page.goto('/#practice/story')
+  // Boot with a full document load at the route so the map always renders with the seed.
+  await page.goto('/?seed=' + Date.now() + '#practice/story')
 
   const stops = routeStops(page)
-  await expect(stops).toHaveCount(2)
+  await expect(stops).toHaveCount(3)
   await expect(stops.nth(0)).toContainText('Trip to the library')
   await expect(stops.nth(0)).toContainText('Completed')
   await expect(stops.nth(0).getByRole('button', { name: 'Replay trip', exact: true })).toBeVisible()
   await expect(stops.nth(1)).toContainText('Prairie highway')
   await expect(stops.nth(1)).toContainText('Available now')
   await expect(stops.nth(1)).not.toContainText('Locked')
+  await expect(stops.nth(1).getByRole('button', { name: 'Start trip', exact: true })).toBeVisible()
+  await expect(stops.nth(2)).toContainText('Badlands weather')
+  await expect(stops.nth(2)).toContainText('Locked')
+  await expect(stops.nth(2)).toContainText('Finish the trip to the prairie highway to unlock this stop.')
   await expect(page.getByText('Finish the trip to the library to unlock this stop.')).toHaveCount(0)
   await expect(page.getByRole('heading', { level: 2, name: 'Next stop: the prairie highway' })).toBeVisible()
-  await expect(page.getByText('This trip is being prepared. The library trip is ready to replay now.')).toBeVisible()
   await expect(page.getByText('Destination reached: the library')).toHaveCount(0)
+})
+
+test('completing the prairie changes the map stage and opens the Badlands finale', async ({ page }) => {
+  await page.goto('/')
+  await seed(page, { ...emptyProgress(), campaign: { completed: ['library-trip', 'prairie-highway'], checkpoint: null } })
+  await page.goto('/?seed=' + Date.now() + '#practice/story')
+
+  await expect(page.locator('.story-map-art svg')).toHaveAttribute('data-stage', 'badlands')
+  await expect(page.locator('.story-map-art [data-stage-art="badlands"]')).toHaveCount(1)
+  const stops = routeStops(page)
+  await expect(stops).toHaveCount(3)
+  await expect(stops.nth(0)).toContainText('Completed')
+  await expect(stops.nth(1)).toContainText('Completed')
+  await expect(stops.nth(2)).toContainText('Badlands weather')
+  await expect(stops.nth(2)).toContainText('Available now')
+  await expect(stops.nth(2).getByRole('button', { name: 'Start trip', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'Next stop: the Badlands' })).toBeVisible()
 })
 
 test('a checkpoint survives a lesson detour and resumes at the saved decision', async ({ page }) => {
@@ -129,7 +150,7 @@ test('reduced motion leaves the travel marker static', async ({ page }) => {
   const marker = page.locator('.story-travel')
   await expect(marker).toHaveCount(1)
   await expect.poll(() => marker.evaluate(element => getComputedStyle(element).animationName)).toBe('none')
-  await expect(routeStops(page)).toHaveCount(2)
+  await expect(routeStops(page)).toHaveCount(3)
 })
 
 test('the route map and landmark art render offline', async ({ page, context }) => {
@@ -140,7 +161,7 @@ test('the route map and landmark art render offline', async ({ page, context }) 
   await page.reload()
   await expect(page.getByRole('heading', { level: 1, name: 'The South Dakota route' })).toBeVisible()
   await expect(page.locator('.story-map-art svg')).toHaveCount(1)
-  await expect(page.locator('.story-stop-landmark svg')).toHaveCount(2)
+  await expect(page.locator('.story-stop-landmark svg')).toHaveCount(3)
   await context.setOffline(false)
 })
 

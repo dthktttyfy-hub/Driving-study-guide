@@ -4,6 +4,7 @@ import { ReadinessPanel } from '../study/ReadinessPanel'
 import { studied } from '../study/session'
 import { useStudyClock } from '../study/useStudyClock'
 import type { StudyFeature, Tools } from '../study/types'
+import { FieldKit } from './FieldKit'
 import './progress.css'
 
 function ProgressView(tools: Tools) {
@@ -25,6 +26,7 @@ function ProgressView(tools: Tools) {
         return <li key={section.id}><span>{section.title}</span><progress aria-label={section.title} value={done} max={concepts.length} /><strong>{done} / {concepts.length}</strong></li>
       })}
     </ul><a className="action secondary" href="#learn">Continue learning</a></section>
+    <FieldKit progress={progress} />
     <section className="panel"><h2>Milestone badges</h2>
       <ul className="badge-grid">{rewards.badges.map(badge => <li key={badge.title} className="badge" data-earned={badge.earned}>
         <div className="badge-icon" aria-hidden="true">{badge.symbol}</div><div><strong>{badge.title}</strong><p>{badge.description}</p><span>{badge.earned ? 'Earned' : 'Locked'}</span></div>

@@ -10,6 +10,7 @@ const content = JSON.parse(readFileSync(new URL('../src/curriculum/content.json'
 const manual = JSON.parse(readFileSync(new URL('../src/curriculum/manual-text.json', import.meta.url), 'utf8'))
 const knowledge = JSON.parse(readFileSync(new URL('../src/curriculum/knowledge-check.json', import.meta.url), 'utf8'))
 const library = chapters[0]
+const playable = chapters.filter(chapter => chapter.scenes.length > 0)
 const normalized = (value) => String(value).replace(/\s+/g, ' ').trim()
 
 function pages(value) {
@@ -25,12 +26,8 @@ function passage(page) {
   return normalized(manual.pages.find(entry => entry.page === page).lines.join(' '))
 }
 
-function advance(progress, token, choice, nextToken) {
-  return continueStory(saveStoryChoice(progress, token, choice, nextToken), nextToken, nextToken + ':next')
-}
-
-function complete(progress) {
-  for (const scene of library.scenes) {
+function completeChapter(progress, chapter) {
+  for (const scene of chapter.scenes) {
     const checkpoint = progress.campaign.checkpoint
     assert.equal(checkpoint.decisionId, scene.id)
     progress = saveStoryChoice(progress, checkpoint.token, 0, scene.id + ':chosen')
@@ -41,9 +38,9 @@ function complete(progress) {
   return continueStory(progress, checkpoint.token, 'completed')
 }
 
-test('the library chapter is a three-stop neighborhood trip with a passenger, reward and debrief', () => {
-  assert.equal(chapters.length, 2)
-  assert.deepEqual(chapters.map(chapter => chapter.id), ['library-trip', 'prairie-highway'])
+test('the route is three chapters, each with a destination, reward, passenger and debrief', () => {
+  assert.equal(chapters.length, 3)
+  assert.deepEqual(chapters.map(chapter => chapter.id), ['library-trip', 'prairie-highway', 'badlands-weather'])
   assert.equal(library.id, 'library-trip')
   assert.equal(library.title, 'Trip to the library')
   assert.equal(library.duration, 'About 4 minutes')
@@ -54,6 +51,7 @@ test('the library chapter is a three-stop neighborhood trip with a passenger, re
   assert.match(library.passenger.reason, /six/i)
   assert.deepEqual(library.reward, {
     id: 'library-route-patch',
+    kind: 'patch',
     title: 'Library route patch',
     description: library.reward.description,
   })
@@ -64,13 +62,43 @@ test('the library chapter is a three-stop neighborhood trip with a passenger, re
   assert.deepEqual(library.scenes.map(scene => scene.id), ['library-crosswalk', 'library-junction', 'library-backup'])
   assert.deepEqual(library.scenes.map(scene => scene.interaction), ['spot', 'predict', 'spot'])
   assert.equal(new Set(library.scenes.map(scene => scene.location.id)).size, 3)
+
+  const prairie = chapters[1]
+  assert.equal(prairie.title, 'Prairie highway')
+  assert.equal(prairie.destination, 'the lake place')
+  assert.equal(prairie.reward.kind, 'tool')
+  assert.equal(prairie.reward.id, 'observation-notebook')
+  assert.deepEqual(prairie.scenes.map(scene => scene.id), ['prairie-deer', 'prairie-pass', 'prairie-gravel'])
+  assert.deepEqual(prairie.scenes.map(scene => scene.interaction), ['spot', 'predict', 'spot'])
+  assert.equal(new Set(prairie.scenes.map(scene => scene.location.id)).size, 3)
+
+  const badlands = chapters[2]
+  assert.equal(badlands.title, 'Badlands weather')
+  assert.equal(badlands.destination, 'the Badlands')
+  assert.equal(badlands.reward.kind, 'patch')
+  assert.equal(badlands.reward.id, 'badlands-weather-patch')
+  assert.deepEqual(badlands.scenes.map(scene => scene.id), ['badlands-storm', 'badlands-fog', 'badlands-wet', 'badlands-finale'])
+  assert.deepEqual(badlands.scenes.map(scene => scene.interaction), ['spot', 'predict', 'spot', 'predict'])
+  assert.equal(new Set(badlands.scenes.map(scene => scene.location.id)).size, 4)
+
+  for (const chapter of chapters) {
+    assert(chapter.destination.trim())
+    assert(chapter.duration.trim())
+    assert(chapter.summary.trim())
+    assert(chapter.debrief.title.trim())
+    assert(chapter.debrief.summary.trim())
+    assert(chapter.debrief.passengerLine.trim())
+    assert.equal(chapter.passenger.id, 'nora')
+    assert(chapter.reward && chapter.reward.title.trim() && chapter.reward.description.trim())
+  }
+
   assert.equal(nextChapter('library-trip').id, 'prairie-highway')
-  assert.equal(chapters[1].scenes.length, 0)
-  assert.equal(nextChapter('prairie-highway'), undefined)
+  assert.equal(nextChapter('prairie-highway').id, 'badlands-weather')
+  assert.equal(nextChapter('badlands-weather'), undefined)
 })
 
 test('every story explanation has non-empty copy and is grounded on its cited manual page', () => {
-  for (const scene of library.scenes) {
+  for (const scene of playable.flatMap(chapter => chapter.scenes)) {
     const concept = content.concepts.find(entry => entry.id === scene.conceptId)
     assert(concept, scene.id + ' concept')
     assert(scene.location.name.trim())
@@ -92,9 +120,18 @@ test('every story explanation has non-empty copy and is grounded on its cited ma
   }
 })
 
+test('every scene concept is independently playable from the curriculum', () => {
+  for (const scene of playable.flatMap(chapter => chapter.scenes)) {
+    const concept = content.concepts.find(entry => entry.id === scene.conceptId)
+    assert(concept, scene.id + ' names a real concept')
+    assert(concept.practice.prompt.trim(), scene.id + ' has a practice item')
+    assert(concept.lesson.trim(), scene.id + ' has a lesson')
+  }
+})
+
 test('story prompts and options stay reserved from the knowledge check', () => {
   const reserved = new Set(knowledge.questions.flatMap(question => [question.prompt, ...question.options]).map(normalized))
-  for (const scene of library.scenes) {
+  for (const scene of playable.flatMap(chapter => chapter.scenes)) {
     for (const value of [scene.prompt, ...scene.choices]) {
       assert(value.trim())
       assert(!reserved.has(normalized(value)), scene.id + ' reuses a knowledge-check value')
@@ -123,7 +160,7 @@ test('the correct path reaches the debrief, completes once and records one route
   assert.deepEqual(campaignStatus(progress.campaign).rewards.map(reward => reward.id), ['library-route-patch'])
   assert.equal(continueStory(progress, debrief.token, 'duplicate-finish'), progress)
 
-  progress = complete(beginChapter(progress, 'library-trip', 'replay'))
+  progress = completeChapter(beginChapter(progress, 'library-trip', 'replay'), library)
   assert.deepEqual(progress.campaign.completed, ['library-trip'])
   assert.equal(campaignStatus(progress.campaign).rewards.length, 1)
   assert.deepEqual(progress.attempts, [])
@@ -151,15 +188,7 @@ test('each wrong choice retries in place and the debrief refuses a choice', () =
     }
   }
 
-  const debriefProgress = (() => {
-    let progress = beginChapter(emptyProgress(), 'library-trip', 'start')
-    for (const scene of library.scenes) {
-      const checkpoint = progress.campaign.checkpoint
-      progress = saveStoryChoice(progress, checkpoint.token, 0, scene.id + ':right')
-      progress = continueStory(progress, scene.id + ':right', scene.id + ':next')
-    }
-    return progress
-  })()
+  const debriefProgress = completeChapterInProgress()
   const debrief = debriefProgress.campaign.checkpoint
   assert.equal(debrief.stage, 'debrief')
   const stale = saveStoryChoice(debriefProgress, debrief.token, 0, 'debrief-choice')
@@ -167,6 +196,16 @@ test('each wrong choice retries in place and the debrief refuses a choice', () =
   const selected = saveStoryChoice(debriefProgress, debrief.token, 1, 'debrief-wrong')
   assert.equal(selected, debriefProgress)
 })
+
+function completeChapterInProgress() {
+  let progress = beginChapter(emptyProgress(), 'library-trip', 'start')
+  for (const scene of library.scenes) {
+    const checkpoint = progress.campaign.checkpoint
+    progress = saveStoryChoice(progress, checkpoint.token, 0, scene.id + ':right')
+    progress = continueStory(progress, scene.id + ':right', scene.id + ':next')
+  }
+  return progress
+}
 
 test('mid-scene backups preserve the saved feedback and legacy checkpoints still resume', () => {
   const answered = saveStoryChoice(beginChapter(emptyProgress(), 'library-trip', 'start'), 'start', 1, 'answered')
@@ -188,4 +227,41 @@ test('mid-scene backups preserve the saved feedback and legacy checkpoints still
   const resumed = saveStoryChoice(retried, 'retry', 0, 'resumed')
   assert.equal(resumed.campaign.checkpoint.lastChoice, 0)
   assert.equal(resumed.campaign.checkpoint.stage, 'scene')
+})
+
+test('later chapters complete in order, award each collectible once and open the next destination', () => {
+  let progress = completeChapter(beginChapter(emptyProgress(), 'library-trip', 'start'), library)
+  assert.deepEqual(campaignStatus(progress.campaign).rewards.map(reward => reward.id), ['library-route-patch'])
+
+  const prairie = chapters[1]
+  assert.deepEqual(campaignStatus(progress.campaign).unlocked.map(chapter => chapter.id), ['library-trip', 'prairie-highway'])
+  progress = completeChapter(beginChapter(progress, 'prairie-highway', 'prairie-start'), prairie)
+  assert.deepEqual(progress.campaign.completed, ['library-trip', 'prairie-highway'])
+  assert.deepEqual(campaignStatus(progress.campaign).rewards.map(reward => reward.id), ['library-route-patch', 'observation-notebook'])
+
+  const badlands = chapters[2]
+  assert.deepEqual(campaignStatus(progress.campaign).unlocked.map(chapter => chapter.id), ['library-trip', 'prairie-highway', 'badlands-weather'])
+  progress = completeChapter(beginChapter(progress, 'badlands-weather', 'badlands-start'), badlands)
+  assert.deepEqual(progress.campaign.completed, ['library-trip', 'prairie-highway', 'badlands-weather'])
+  assert.deepEqual(campaignStatus(progress.campaign).rewards.map(reward => reward.id), ['library-route-patch', 'observation-notebook', 'badlands-weather-patch'])
+
+  progress = completeChapter(beginChapter(progress, 'badlands-weather', 'badlands-replay'), badlands)
+  assert.deepEqual(progress.campaign.completed, ['library-trip', 'prairie-highway', 'badlands-weather'])
+  assert.equal(campaignStatus(progress.campaign).rewards.length, 3)
+  assert.deepEqual(progress.attempts, [])
+  assert.deepEqual(progress.completed, [])
+})
+
+test('the finale combines the earlier deer clue with the glare and weather decisions', () => {
+  const badlands = chapters[2]
+  const [storm, fog, wet, finale] = badlands.scenes
+  assert.equal(finale.conceptId, 'night-glare')
+  assert.match(finale.clue, /deer/i)
+  assert.match(finale.prompt, /deer country/i)
+  assert.equal(storm.conceptId, 'rural-visibility')
+  assert.equal(fog.conceptId, 'fog')
+  assert.equal(wet.conceptId, 'hydroplaning')
+  assert.deepEqual(finale.evidence.map(entry => entry.page), [66])
+  assert.deepEqual(fog.evidence.map(entry => entry.page), [66, 66])
+  assert.deepEqual(wet.evidence.map(entry => entry.page), [50])
 })

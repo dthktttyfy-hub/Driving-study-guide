@@ -2,7 +2,10 @@ import { campaignStatus, chapters } from './campaign.ts'
 import type { Campaign, ChapterId } from './campaign.ts'
 
 /** The landmark drawing shown beside each stop on the route map. */
-export type LandmarkKey = 'library' | 'highway'
+export type LandmarkKey = 'library' | 'highway' | 'badlands'
+
+/** The route map art grows as chapters are completed: town, prairie, then the Badlands. */
+export type StoryMapStage = 'library' | 'prairie' | 'badlands' | 'finished'
 
 /** Display copy for one chapter, keyed by its stable chapter ID. */
 export type RouteStopMeta = {
@@ -26,7 +29,14 @@ export const routeStops: Record<ChapterId, RouteStopMeta> = {
     name: 'Prairie highway',
     place: 'the prairie highway',
     landmark: 'highway',
-    blurb: 'Open grassland, long sight lines and a road through the buttes.',
+    blurb: 'Open grassland, long sight lines and a gravel road out to the water.',
+  },
+  'badlands-weather': {
+    chapterId: 'badlands-weather',
+    name: 'Badlands weather',
+    place: 'the Badlands',
+    landmark: 'badlands',
+    blurb: 'Storm light over the wall, a fog bank and wet switchbacks after dark.',
   },
 }
 
@@ -65,6 +75,7 @@ export type RouteMap = {
   stops: RouteStop[]
   destination: RouteDestination | null
   checkpoint: RouteCheckpoint | null
+  stage: StoryMapStage
 }
 
 const stateLabels: Record<RouteStatus, string> = {
@@ -194,5 +205,8 @@ export function routeMap(campaign?: Campaign | null): RouteMap {
           action: reached.action,
         } : null
 
-  return { stops: currentStops, destination, checkpoint: checkpointInfo }
+  const stages = ['library', 'prairie', 'badlands', 'finished'] as const
+  const stage = stages[completed.length] ?? 'finished'
+
+  return { stops: currentStops, destination, checkpoint: checkpointInfo, stage }
 }
