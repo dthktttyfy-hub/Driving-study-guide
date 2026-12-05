@@ -94,7 +94,7 @@ function readCheckpoint(campaign?: Campaign | null): CheckpointDetails | null {
   if (!chapter) return null
   const decisionId = checkpoint.decisionId
   if (typeof decisionId !== 'string') return null
-  const decisionIndex = chapter.decisions.findIndex(decision => decision.id === decisionId)
+  const decisionIndex = chapter.scenes.findIndex(decision => decision.id === decisionId)
   if (decisionIndex === -1) return null
   const lastChoice = checkpoint.lastChoice
   return {
@@ -130,7 +130,7 @@ export function routeMap(campaign?: Campaign | null): RouteMap {
     const isUnlocked = unlocked.some(entry => entry.id === chapter.id)
     const isCheckpoint = activeCheckpoint?.chapterId === chapter.id
     const status: RouteStatus = complete ? 'completed' : !isUnlocked ? 'locked' : isCheckpoint ? 'in-progress' : 'available'
-    const playable = chapter.decisions.length > 0
+    const playable = chapter.scenes.length > 0
     const action: RouteAction = isCheckpoint ? 'resume' : complete ? 'replay' : isUnlocked && playable ? 'start' : null
     return {
       ...meta,
