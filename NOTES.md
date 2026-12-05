@@ -47,8 +47,10 @@ One branch, `milestone/v0.6.0`, from `origin/main` (`2d0195b`), with one commit 
 
 ## CI and pull request
 
-- Pull request: pending.
-- GitHub Actions: pending.
+- Pull request: #92, "v0.6.0: Story Mode progression", base `main`, head `milestone/v0.6.0`, draft while CI ran.
+- GitHub Actions on head `4df8c43`: **CI / verify — success** ([47552811757](https://github.com/dthktttyfy-hub/Driving-study-guide/actions/runs/47552811757)) and **iOS Simulator / Safari on iPhone 16 — success** ([47552811805](https://github.com/dthktttyfy-hub/Driving-study-guide/actions/runs/47552811805)).
+- The first CI run failed in the browser step: a seeded story spec navigated by a same-document hash change right after a reload, and on the slower CI runner the hash change could outrun the app's `hashchange` listener, leaving the page on Today. The three story specs now seed and then load their route as a full document navigation; the rerun passed. This was a test-harness race, not a product defect.
+- Local verification on the same head: `npm ci`, `npm audit --omit=dev --audit-level=high`, `npm run check`, `npm test` (109 tests), `npm run validate`, `npm run build`, `npm run test:browser` (197 passed; the one iPhone-profile audio cue failure reproduces on untouched `main` on this machine).
 
 # v0.3.0 milestone — audit trail
 
