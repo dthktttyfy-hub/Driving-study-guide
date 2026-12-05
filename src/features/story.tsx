@@ -9,14 +9,35 @@ import { shuffled } from '../study/shuffle'
 import { conceptsById } from '../curriculum'
 import { beginChapter, campaignStatus, continueStory, saveStoryChoice } from '../story/campaign'
 import { chapters, nextChapter } from '../story/chapters'
-import type { StoryChapter, StoryScene } from '../story/chapters'
+import type { ChapterId } from '../story/campaign'
+import { routeMap } from '../story/map'
+import type { LandmarkKey, RouteAction } from '../story/map'
+import { LibraryLandmark, PrairieLandmark, RouteMarkerIcon, StoryMapArt } from '../story/StoryArt'
 import type { Progress } from '../state/model'
 import type { StudyFeature, Tools } from '../study/types'
 import { PatchArt, StoryArt } from './StoryArt'
 import './story.css'
+import '../story/story.css'
+
+const mapHash = '#practice/story'
+const tripHash = '#practice/story/trip'
+const onTripRoute = () => location.hash === tripHash
+
+function actionLabel(action: Exclude<RouteAction, null>) {
+  return action === 'resume' ? 'Resume trip' : action === 'replay' ? 'Replay trip' : 'Start trip'
+}
+
+function destinationLabel(action: Exclude<RouteAction, null>, place: string) {
+  return action === 'resume' ? `Resume ${place} trip` : action === 'replay' ? `Replay ${place} trip` : `Start ${place} trip`
+}
+
+function Landmark({ landmark }: { landmark: LandmarkKey }) {
+  return landmark === 'library' ? <LibraryLandmark /> : <PrairieLandmark />
+}
 
 function Story({ progress, update, leave }: Tools) {
   const [saving, setSaving] = useState(false)
+  const [tripRoute, setTripRoute] = useState(onTripRoute)
   const heading = useRef<HTMLHeadingElement>(null)
   const feedback = useRef<HTMLDivElement>(null)
   const checkpoint = progress.campaign?.checkpoint
@@ -24,13 +45,23 @@ function Story({ progress, update, leave }: Tools) {
   const sceneIndex = chapter?.scenes.findIndex(scene => scene.id === checkpoint?.decisionId) ?? -1
   const scene = chapter && sceneIndex >= 0 ? chapter.scenes[sceneIndex] : undefined
   const concept = scene && conceptsById.get(scene.conceptId)
-  const { unlocked, rewards } = campaignStatus(progress.campaign)
+  const tripActive = tripRoute && checkpoint != null && concept != null
+  const route = routeMap(progress.campaign)
+  const destination = route.destination
+  const destinationAction = destination?.action ?? null
+  const { rewards } = campaignStatus(progress.campaign)
 
   useEffect(() => {
-    if (checkpoint?.stage === 'debrief') heading.current?.focus()
-    else if (checkpoint?.lastChoice != null) feedback.current?.focus()
+    const sync = () => setTripRoute(onTripRoute())
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+
+  useEffect(() => {
+    if (tripRoute && !tripActive) { location.replace(mapHash); return }
+    if (tripActive && checkpoint?.lastChoice != null) feedback.current?.focus()
     else heading.current?.focus()
-  }, [checkpoint?.chapterId, checkpoint?.stage, checkpoint?.lastChoice, checkpoint?.decisionId, scene?.id])
+  }, [tripRoute, tripActive, checkpoint?.stage, checkpoint?.lastChoice, scene?.id])
 
   async function save(apply: (current: Progress) => Progress, cue?: Cue) {
     setSaving(true)
@@ -42,11 +73,19 @@ function Story({ progress, update, leave }: Tools) {
         return next
       })
       if (changed && cue) playCue(cue)
+      return changed
     } catch { /* Storage shows the retry message. */ }
     finally { setSaving(false) }
   }
 
-  if (checkpoint?.stage === 'debrief' && chapter?.reward) {
+  function openMap() { location.hash = mapHash }
+
+  async function choose(action: RouteAction, chapterId: ChapterId) {
+    if (action === 'resume' || ((action === 'start' || action === 'replay') &&
+      await save(current => beginChapter(current, chapterId, crypto.randomUUID()), 'ignition'))) location.hash = tripHash
+  }
+
+  if (tripActive && checkpoint.stage === 'debrief' && chapter?.reward) {
     const destination = nextChapter(chapter.id)
     return <section className="panel stack story-debrief">
       <LearnerBadge profile={progress.profile} />
@@ -84,11 +123,14 @@ function Story({ progress, update, leave }: Tools) {
         <p>{destination.id === 'prairie-highway' ? 'Prairie highway opens when you add the route patch.' : destination.summary}</p>
       </section>}
       <button className="action" disabled={saving} onClick={() => void save(current => continueStory(current, checkpoint.token, crypto.randomUUID()), 'reward')}>Add route patch</button>
-      <button className="action secondary" onClick={leave}>Back to Practice</button>
+      <div className="story-trip-actions">
+        <button className="action secondary" onClick={openMap}>View route map</button>
+        <button className="action secondary" onClick={leave}>Back to Practice</button>
+      </div>
     </section>
   }
 
-  if (checkpoint && chapter && scene && concept) {
+  if (tripActive && chapter && scene && concept) {
     const choice = checkpoint.lastChoice
     const order = scene.interaction === 'predict' ? shuffled([0, 1, 2], scene.id) : [0, 1, 2]
     return <section className="panel stack story-scene-panel">
@@ -126,40 +168,66 @@ function Story({ progress, update, leave }: Tools) {
           {choice !== 0 ? 'Try again' : sceneIndex === chapter.scenes.length - 1 ? 'Finish trip' : 'Next decision'}
         </button>
       </div>}
-      <button className="action secondary" onClick={leave}>Back to Practice</button>
+      <div className="story-trip-actions">
+        <button className="action secondary" onClick={openMap}>View route map</button>
+        <button className="action secondary" onClick={leave}>Back to Practice</button>
+      </div>
     </section>
   }
 
-  return <section className="stack">
-    <header><h1 ref={heading} tabIndex={-1}>Story Mode</h1><p>Make driving decisions on short trips across South Dakota.</p></header>
+  return <section className="stack story-map-screen">
+    <header>
+      <p className="eyebrow">STORY MODE</p>
+      <h1 ref={heading} tabIndex={-1}>The South Dakota route</h1>
+      <p className="muted">Make driving decisions on short trips across South Dakota. Your trip checkpoint is saved as you go.</p>
+    </header>
     <LearnerBadge profile={progress.profile} />
-    {chapters.map(entry => {
-      const available = unlocked.some(chapter => chapter.id === entry.id)
-      const complete = progress.campaign?.completed.includes(entry.id)
-      return <section className="panel stack story-chapter" key={entry.id}>
-        <div>
-          <p className="eyebrow">{entry.duration}</p>
-          <h2>{entry.title}</h2>
-          <p>{entry.summary}</p>
-        </div>
-        {entry.scenes.length > 0 && <>
-          <section className="story-dialogue" aria-label={'Passenger ' + entry.passenger.name}>
-            <div className="story-dialogue-head">
-              <span className="story-avatar" aria-hidden="true">N</span>
-              <div><strong>{entry.passenger.name}</strong><span>{entry.passenger.role}</span></div>
+    <div className="story-map-art" aria-hidden="true"><StoryMapArt /></div>
+    {destination && <section className="panel story-destination" aria-labelledby="story-destination-heading">
+      <div className="story-destination-head">
+        <span className="story-destination-marker" aria-hidden="true"><RouteMarkerIcon /></span>
+        <div><p className="eyebrow">YOUR DESTINATION</p><h2 id="story-destination-heading">{destination.label}</h2></div>
+      </div>
+      <p className="muted">{destination.detail}</p>
+      {destinationAction && <button className="action" disabled={saving}
+        onClick={() => void choose(destinationAction, destination.stopId)}>{destinationLabel(destinationAction, destination.place)}</button>}
+    </section>}
+    <section className="stack" aria-labelledby="story-route-heading">
+      <h2 id="story-route-heading">Route stops</h2>
+      <ol className="story-route" aria-label="Story route">
+        {route.stops.map((stop, index) => {
+          const entry = chapters[index]
+          return <li className="story-stop" key={stop.chapterId} data-status={stop.status} aria-current={stop.current ? 'step' : undefined}>
+            <div className="story-stop-landmark" aria-hidden="true"><Landmark landmark={stop.landmark} /></div>
+            <div className="story-stop-copy">
+              <p className="eyebrow">STOP {stop.order}</p>
+              <h3>{stop.name}</h3>
+              <p className="muted">{stop.place} · {stop.blurb}</p>
+              <p className="story-state" data-status={stop.status}>{stop.stateLabel}</p>
+              {stop.unlockCondition && <p className="story-unlock">{stop.unlockCondition}</p>}
+              {stop.playable && <>
+                <p className="eyebrow">{entry.duration}</p>
+                <p>{entry.summary}</p>
+                <section className="story-dialogue" aria-label={'Passenger ' + entry.passenger.name}>
+                  <div className="story-dialogue-head">
+                    <span className="story-avatar" aria-hidden="true">N</span>
+                    <div><strong>{entry.passenger.name}</strong><span>{entry.passenger.role}</span></div>
+                  </div>
+                  <p>{entry.passenger.reason}</p>
+                </section>
+                <ul className="story-locations" aria-label="Trip stops">
+                  {entry.scenes.map(scene => <li key={scene.id}>{scene.location.name}</li>)}
+                </ul>
+                {entry.reward && stop.status !== 'completed' && <p className="source">Reward preview: <strong>{entry.reward.title}</strong>. {entry.reward.description}</p>}
+              </>}
             </div>
-            <p>{entry.passenger.reason}</p>
-          </section>
-          <ul className="story-locations" aria-label="Route stops">
-            {entry.scenes.map(scene => <li key={scene.id}>{scene.location.name}</li>)}
-          </ul>
-          {entry.reward && !complete && <p className="source">Reward preview: <strong>{entry.reward.title}</strong>. {entry.reward.description}</p>}
-        </>}
-        {available && entry.scenes.length > 0
-          ? <button className="action" disabled={saving} onClick={() => void save(current => beginChapter(current, entry.id, crypto.randomUUID()), 'ignition')}>{complete ? 'Replay trip' : 'Start trip'}</button>
-          : <p>{available ? 'Route unlocked. The trip is coming in a later chapter.' : 'Complete the library trip to unlock this route.'}</p>}
-      </section>
-    })}
+            {stop.action && <div className="story-stop-action"><button className="action secondary" disabled={saving}
+              onClick={() => void choose(stop.action, stop.chapterId)}>{actionLabel(stop.action)}</button></div>}
+          </li>
+        })}
+      </ol>
+    </section>
+    {route.stops.some(stop => stop.status === 'available' && !stop.playable) && <p className="muted">Route unlocked. The prairie trip is coming in a later chapter.</p>}
     {rewards.length > 0 && <section className="panel"><h2>Earned rewards</h2><ul>{rewards.map(reward => <li key={reward.id}>{reward.title}</li>)}</ul></section>}
   </section>
 }

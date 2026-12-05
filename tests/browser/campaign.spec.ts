@@ -10,7 +10,7 @@ test('plays the library trip with a wrong hotspot, a saved checkpoint, a debrief
   await page.goto('/#practice')
   await page.getByRole('link', { name: /Story Mode/ }).click()
   await expect(page.getByText('About 4 minutes')).toBeVisible()
-  await expect(page.getByText('Complete the library trip to unlock this route.')).toBeVisible()
+  await expect(page.getByText('Finish the trip to the library to unlock this stop.')).toBeVisible()
   await page.getByRole('button', { name: 'Start trip', exact: true }).click()
   await expect(page.getByRole('heading', { name: crosswalkPrompt })).toBeVisible()
 
@@ -45,7 +45,7 @@ test('plays the library trip with a wrong hotspot, a saved checkpoint, a debrief
   await input.setInputFiles({ name: 'trip.json', mimeType: 'application/json', buffer })
   await page.getByRole('button', { name: 'Replace progress with backup' }).click()
   await expect(page.getByText('Progress restored from the saved backup.')).toBeVisible()
-  await page.goto('/#practice/story')
+  await page.goto('/#practice/story/trip')
   await page.reload()
   await expect(page.getByRole('heading', { name: crosswalkPrompt })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Correct!' })).toBeVisible()

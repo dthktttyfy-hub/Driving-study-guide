@@ -65,8 +65,8 @@ test('a completed library trip shows Completed, Replay trip and the unlocked pra
 })
 
 test('a checkpoint survives a lesson detour and resumes at the saved decision', async ({ page }) => {
-  const prompt = 'What should you do for a pedestrian in your crosswalk?'
-  const answer = 'Yield and stop if needed'
+  const prompt = 'Nora spots movement between the parked cars. What should you look at first?'
+  const answer = 'Tap Person stepping out between the parked cars'
   await page.goto('/#practice/story')
   await page.getByRole('button', { name: 'Start trip', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1, name: prompt })).toBeVisible()
