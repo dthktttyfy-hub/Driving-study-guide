@@ -29,8 +29,11 @@ async function seed(page: Page, progress: Progress) {
 
 async function seedAndReload(page: Page, progress: Progress) {
   await page.goto('/')
-  // The offline relaunch later in these tests needs a controlling worker before the reload.
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
+  // The offline relaunch later in these tests needs an active worker that controls this page.
+  await page.waitForFunction(async () => {
+    await navigator.serviceWorker.ready
+    return Boolean(navigator.serviceWorker.controller)
+  })
   await seed(page, progress)
   await page.reload()
 }
@@ -90,6 +93,7 @@ test('the field kit equips a patch on the route map and keeps it through an offl
   await expect(kitItem(page, 'Library route patch')).toHaveAttribute('data-equipped', 'true')
   await expect(kitItem(page, 'Library route patch')).toContainText('Equipped')
 
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
   await context.setOffline(true)
   await page.reload()
   await expect(kitItem(page, 'Library route patch')).toHaveAttribute('data-equipped', 'true')

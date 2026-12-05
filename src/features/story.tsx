@@ -190,6 +190,9 @@ function Story({ progress, update, leave }: Tools) {
 
   if (tripActive && checkpoint.stage === 'debrief' && chapter?.reward) {
     const destination = nextChapter(chapter.id)
+    const rewardItem = collectionItems().find(entry => entry.chapterId === chapter.id)
+    const rewardArt = rewardItem ? itemArtKey(rewardItem) : 'patch-library'
+    const isTool = chapter.reward.kind === 'tool'
     return <section className="panel stack story-debrief">
       <LearnerBadge profile={progress.profile} />
       <div>
@@ -198,10 +201,10 @@ function Story({ progress, update, leave }: Tools) {
         <p>{chapter.debrief.summary}</p>
         <blockquote className="story-passenger-line">{chapter.debrief.passengerLine}</blockquote>
       </div>
-      <section className="story-patch" aria-label="Route patch">
-        <PatchArt />
+      <section className="story-patch" aria-label="Route reward">
+        {rewardArt === 'notebook' ? <NotebookArt /> : <PatchArt variant={rewardArt === 'patch-badlands' ? 'badlands' : 'library'} />}
         <div>
-          <p className="eyebrow">ROUTE PATCH</p>
+          <p className="eyebrow">{isTool ? 'FIELD TOOL' : 'ROUTE PATCH'}</p>
           <h2>{chapter.reward.title}</h2>
           <p className="muted">{chapter.reward.description}</p>
         </div>
@@ -227,7 +230,7 @@ function Story({ progress, update, leave }: Tools) {
         <h3>{destination.title}</h3>
         <p>{destination.summary} Add the route patch to open it.</p>
       </section>}
-      <button className="action" disabled={saving} onClick={() => void completeTrip()}>Add route patch</button>
+      <button className="action" disabled={saving} onClick={() => void completeTrip()}>{isTool ? 'Add to field kit' : 'Add route patch'}</button>
       <div className="story-trip-actions">
         <button className="action secondary" onClick={openMap}>View route map</button>
         <button className="action secondary" onClick={leave}>Back to Practice</button>
