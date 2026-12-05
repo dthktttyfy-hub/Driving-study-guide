@@ -63,7 +63,7 @@ async function verifySafari() {
   async function button(name) {
     const label = JSON.stringify(name)
     // Answer buttons include a separate, aria-hidden letter before the label.
-    const locator = `//button[normalize-space(.)=${label} or span[not(@aria-hidden="true") and normalize-space(.)=${label}]]`
+    const locator = `//button[normalize-space(.)=${label} or @aria-label=${label} or span[not(@aria-hidden="true") and normalize-space(.)=${label}]]`
     // React can commit a re-render between resolving the node and clicking it, so a
     // replaced node fails the click. Retry only that race; every other error propagates.
     for (let attempt = 1; ; attempt++) {
@@ -148,12 +148,12 @@ async function verifySafari() {
     }
 
     await navigate('practice/story')
-    await text('h1', 'Story Mode')
+    await text('h1', 'The South Dakota route')
     await button('Start trip')
-    await button('Continue because vehicles have priority')
+    await button('Tap Empty parked car')
     await text('.feedback h2', metadata ? 'Incorrect' : 'Look at the driving clue again')
     await button('Try again')
-    await button('Yield and stop if needed')
+    await button('Tap Person stepping out between the parked cars')
     await text('.feedback h2', 'Correct!')
     await command('POST', path + '/refresh', {})
     await text('.feedback h2', 'Correct!')
@@ -176,8 +176,12 @@ async function verifySafari() {
     )
 
     await button('Next decision')
-    await button('The driver with a vehicle to their right')
+    await button('The car on the right')
+    await text('.feedback h2', 'Correct!')
+    await button('Next decision')
+    await button('Tap Child walking behind the car')
     await button('Finish trip')
+    await button('Add route patch')
     await text('li', 'Library route patch')
     await text('p', 'Route unlocked')
 

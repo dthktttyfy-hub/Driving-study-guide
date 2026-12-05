@@ -1,0 +1,59 @@
+/* Story Mode: the illustrated route map, stop list and Today entry. */
+.story-entry{display:grid;gap:1rem;align-items:center;min-width:0}
+.story-entry-art{overflow:hidden;border:1px solid var(--border);border-radius:.85rem;background:var(--panel);min-width:0}
+.story-entry-art svg{display:block;width:100%;height:auto}
+.story-entry-copy{min-width:0}
+.story-entry-copy h2{overflow-wrap:anywhere}
+.story-entry-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.85rem}
+@media(min-width:640px){.story-entry{grid-template-columns:minmax(0,15rem) minmax(0,1fr)}}
+
+.story-map-art{overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel)}
+.story-map-art svg{display:block;width:100%;height:auto}
+
+.story-destination{display:grid;gap:.8rem}
+.story-destination-head{display:flex;align-items:center;gap:.75rem;min-width:0}
+.story-destination-marker{display:grid;place-items:center;width:2.65rem;height:2.65rem;border-radius:.8rem;background:#3d2a67;color:var(--accent);flex:none}
+.story-destination-head>div{min-width:0}
+.story-destination .eyebrow{margin-bottom:.2rem}
+.story-destination h2{margin:0;overflow-wrap:anywhere}
+.story-destination .action{justify-self:start}
+
+.story-route{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.story-stop{display:grid;grid-template-columns:3.75rem minmax(0,1fr);gap:.75rem;align-items:start;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(.85rem,3vw,1.2rem);min-width:0}
+.story-stop[aria-current]{border-color:var(--aqua)}
+.story-stop-landmark{width:3.75rem;aspect-ratio:1;border-radius:.8rem;overflow:hidden;background:#3d2a67;border:1px solid var(--border)}
+.story-stop-landmark svg{display:block;width:100%;height:100%}
+.story-stop-copy{min-width:0}
+.story-stop-copy h3{margin:0 0 .2rem;font-size:1.15rem;overflow-wrap:anywhere}
+.story-stop-copy p{margin:0 0 .35rem}
+.story-stop-copy .eyebrow{margin-bottom:.25rem;font-size:.72rem}
+.story-state{display:inline-block;font-weight:800;font-size:.85rem;padding:.18rem .55rem;border-radius:999px;border:1px solid var(--border);background:#30234b}
+.story-state[data-status=completed]{color:var(--aqua);border-color:var(--aqua)}
+.story-state[data-status=in-progress]{color:var(--accent);border-color:var(--accent)}
+.story-state[data-status=available]{color:var(--purple);border-color:var(--purple)}
+.story-state[data-status=locked]{color:var(--muted);border-style:dashed}
+.story-unlock{font-weight:650;overflow-wrap:anywhere}
+.story-stop-action{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6rem}
+.story-stop-action .action{width:100%}
+@media(min-width:600px){
+  .story-stop{grid-template-columns:3.75rem minmax(0,1fr) auto;align-items:center}
+  .story-stop-action{grid-column:auto}
+  .story-stop-action .action{width:auto}
+}
+@media(max-width:355px){
+  .story-stop{grid-template-columns:3.15rem minmax(0,1fr)}
+  .story-stop-landmark{width:3.15rem}
+}
+
+.story-trip .action{margin-top:.25rem}
+.story-trip-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+
+/* The route marker travels only when the learner has not asked for less motion. */
+.story-travel{animation:none}
+@media(prefers-reduced-motion:no-preference){
+  .story-travel{animation:story-travel 7s ease-in-out infinite}
+  @keyframes story-travel{
+    0%,100%{transform:translate(0,0)}
+    50%{transform:translate(132px,-13px)}
+  }
+}
