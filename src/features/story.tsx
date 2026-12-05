@@ -12,7 +12,7 @@ import { chapters, nextChapter } from '../story/chapters'
 import type { ChapterId } from '../story/campaign'
 import { routeMap } from '../story/map'
 import type { LandmarkKey, RouteAction } from '../story/map'
-import { LibraryLandmark, PrairieLandmark, RouteMarkerIcon, StoryMapArt } from '../story/StoryArt'
+import { BadlandsLandmark, LibraryLandmark, PrairieLandmark, RouteMarkerIcon, StoryMapArt } from '../story/StoryArt'
 import type { Progress } from '../state/model'
 import type { StudyFeature, Tools } from '../study/types'
 import { PatchArt, StoryArt } from './StoryArt'
@@ -32,7 +32,7 @@ function destinationLabel(action: Exclude<RouteAction, null>, place: string) {
 }
 
 function Landmark({ landmark }: { landmark: LandmarkKey }) {
-  return landmark === 'library' ? <LibraryLandmark /> : <PrairieLandmark />
+  return landmark === 'library' ? <LibraryLandmark /> : landmark === 'highway' ? <PrairieLandmark /> : <BadlandsLandmark />
 }
 
 function Story({ progress, update, leave }: Tools) {
@@ -120,7 +120,7 @@ function Story({ progress, update, leave }: Tools) {
       {destination && <section className="panel story-next" aria-label="Next destination">
         <h2>Next destination</h2>
         <h3>{destination.title}</h3>
-        <p>{destination.id === 'prairie-highway' ? 'Prairie highway opens when you add the route patch.' : destination.summary}</p>
+        <p>{destination.summary} Add the route patch to open it.</p>
       </section>}
       <button className="action" disabled={saving} onClick={() => void save(current => continueStory(current, checkpoint.token, crypto.randomUUID()), 'reward')}>Add route patch</button>
       <div className="story-trip-actions">
@@ -182,7 +182,7 @@ function Story({ progress, update, leave }: Tools) {
       <p className="muted">Make driving decisions on short trips across South Dakota. Your trip checkpoint is saved as you go.</p>
     </header>
     <LearnerBadge profile={progress.profile} />
-    <div className="story-map-art" aria-hidden="true"><StoryMapArt /></div>
+    <div className="story-map-art" aria-hidden="true"><StoryMapArt stage={route.stage} /></div>
     {destination && <section className="panel story-destination" aria-labelledby="story-destination-heading">
       <div className="story-destination-head">
         <span className="story-destination-marker" aria-hidden="true"><RouteMarkerIcon /></span>
@@ -227,7 +227,6 @@ function Story({ progress, update, leave }: Tools) {
         })}
       </ol>
     </section>
-    {route.stops.some(stop => stop.status === 'available' && !stop.playable) && <p className="muted">Route unlocked. The prairie trip is coming in a later chapter.</p>}
     {rewards.length > 0 && <section className="panel"><h2>Earned rewards</h2><ul>{rewards.map(reward => <li key={reward.id}>{reward.title}</li>)}</ul></section>}
   </section>
 }

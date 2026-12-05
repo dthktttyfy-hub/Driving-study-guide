@@ -63,7 +63,9 @@ test('plays the library trip with a wrong hotspot, a saved checkpoint, a debrief
   await expect(page.getByText('Prairie highway', { exact: true })).toBeVisible()
   await expect(page.getByText('Library route patch', { exact: true })).toHaveCount(1)
   await page.getByRole('button', { name: 'Add route patch', exact: true }).click()
-  await expect(page.getByText(/Route unlocked/)).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'The South Dakota route' })).toBeVisible()
+  await expect(page.locator('.story-map-art svg')).toHaveAttribute('data-stage', 'prairie')
+  await expect(page.getByText('Available now', { exact: true })).toBeVisible()
   await expect(page.getByText('Library route patch', { exact: true })).toHaveCount(1)
 })
 

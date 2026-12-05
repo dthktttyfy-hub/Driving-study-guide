@@ -1,3 +1,5 @@
+import type { StoryMapStage } from './map.ts'
+
 /**
  * Story Mode artwork. Every drawing is inline SVG so the route map renders
  * offline and never needs a binary asset. The art is decorative: each stop
@@ -74,6 +76,25 @@ export function PrairieLandmark() {
   </svg>
 }
 
+/** A striped Badlands butte wall under a storm cloud. */
+export function BadlandsLandmark() {
+  return <svg {...landmarkProps} data-art="badlands">
+    <rect width="80" height="80" fill="#3d2a67" />
+    <path d="M0 30 14 22 28 30 42 20 56 30 70 22 80 28v14H0Z" fill="#6b4a3a" opacity=".9" />
+    <path d="M0 40 12 34 26 42 40 32 54 42 68 34 80 40v10H0Z" fill="#8a5f47" opacity=".9" />
+    <path d="M0 46 16 40 32 48 48 38 64 48 80 42v22H0Z" fill="#a5715a" opacity=".85" />
+    <path d="M10 24h8m12 4h9m12-2h9" stroke="#e2b08f" strokeWidth="1.2" strokeLinecap="round" opacity=".7" />
+    <g transform="translate(52 6)" stroke="#7fb4d6" strokeWidth="1.6" strokeLinecap="round" fill="none">
+      <path d="M0 8q0-7 7-7 2-5 8-3 5-3 9 2 7-1 7 8Z" fill="#2b2c40" />
+      <path d="M5 12 3 18m9-6-2 6m9-6-2 6" />
+    </g>
+    <path d="M0 62h80v18H0Z" fill="var(--panel)" />
+    <path d="M24 80 33 58h14l9 22Z" fill="var(--border)" opacity=".9" />
+    <path d="M35 80 37 58h6l2 22Z" fill="var(--muted)" opacity=".5" />
+    <path d="M39 76v-3m0-5v-3" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>
+}
+
 /** A route pin for the destination panel and Today entry. */
 export function RouteMarkerIcon() {
   return <svg {...iconProps}>
@@ -83,9 +104,14 @@ export function RouteMarkerIcon() {
   </svg>
 }
 
-/** A wide map banner: the library on the left, the prairie highway ahead. */
-export function StoryMapArt() {
-  return <svg {...mapProps} data-art="story-map">
+/**
+ * A wide map banner: the library on the left, the prairie highway ahead.
+ * `stage` adds a distinctive layer per completed chapter — a windmill and
+ * fence line for the prairie, a striped butte wall and storm for the
+ * Badlands — so the map visibly changes as the learner travels.
+ */
+export function StoryMapArt({ stage = 'library' }: { stage?: StoryMapStage }) {
+  return <svg {...mapProps} data-art="story-map" data-stage={stage}>
     <rect width="320" height="120" fill="#3d2a67" />
     <g fill="var(--ink)">
       <circle cx="44" cy="20" r="1.2" opacity=".5" />
@@ -132,5 +158,22 @@ export function StoryMapArt() {
     <path d="M224 88 236 76 248 88Z" fill="var(--accent)" opacity=".9" />
     <rect x="222" y="88" width="28" height="15" rx="1.5" fill="var(--muted)" />
     <path d="M224 103h24M229 88v-5m14 5v-5" stroke="var(--border)" strokeWidth="1.4" strokeLinecap="round" />
+    {stage !== 'library' && <g data-stage-art="prairie">
+      <path d="M180 66h140M196 70h124M212 74h108" stroke="var(--border)" strokeWidth="1" opacity=".7" strokeLinecap="round" />
+      <path d="M186 66v6m16-8v6m16-8v6m16-8v6m16-8v6m16-8v6m16-8v6m16-8v6" stroke="var(--border)" strokeWidth="1.1" opacity=".7" />
+      <g transform="translate(288 20)" stroke="var(--accent)" strokeWidth="1.4" strokeLinecap="round" fill="none" opacity=".95">
+        <path d="M0 6v22" />
+        <circle cy="5" r="1.6" fill="var(--accent)" stroke="none" />
+        <path d="M0 5 0-3M0 5 8 1M0 5 0 13M0 5-8 1" />
+      </g>
+    </g>}
+    {stage === 'badlands' && <g data-stage-art="badlands">
+      <path d="M190 50 206 38 222 46 238 34 254 46 270 36 286 46 302 38 320 48v6H190Z" fill="#8a5f47" opacity=".85" />
+      <path d="M190 50h130" stroke="#e2b08f" strokeWidth="1" opacity=".6" />
+      <g transform="translate(18 6)" stroke="#7fb4d6" strokeWidth="1.4" strokeLinecap="round" fill="none">
+        <path d="M0 8q0-7 7-7 2-5 8-3 5-3 9 2 7-1 7 8Z" fill="#2b2c40" stroke="none" />
+        <path d="M5 12 3 19m9-7-2 7m9-7-2 7" />
+      </g>
+    </g>}
   </svg>
 }

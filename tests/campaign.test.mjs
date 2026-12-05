@@ -84,6 +84,7 @@ test('campaign backups keep the last choice and reject impossible checkpoints or
   for (const campaign of [
     { ...progress.campaign, completed: ['library-trip', 'library-trip'] },
     { ...progress.campaign, completed: ['prairie-highway'] },
+    { ...progress.campaign, completed: ['library-trip', 'badlands-weather'] },
     { ...progress.campaign, checkpoint: { ...progress.campaign.checkpoint, chapterId: 'prairie-highway' } },
     { ...progress.campaign, checkpoint: { ...progress.campaign.checkpoint, decisionId: 'unknown-decision' } },
     { ...progress.campaign, checkpoint: { ...progress.campaign.checkpoint, stage: 'debrief', lastChoice: 2 } },
@@ -110,6 +111,41 @@ test('debrief checkpoints only complete from the chapter’s last scene', () => 
   const finished = continueStory(current, 'debrief', 'finish')
   assert.equal(finished.campaign.checkpoint, null)
   assert.deepEqual(finished.campaign.completed, ['library-trip'])
+})
+
+test('later chapter checkpoints and completions survive a backup round trip', () => {
+  let progress = emptyProgress()
+  for (const chapter of chapters.slice(0, 2)) {
+    progress = beginChapter(progress, chapter.id, chapter.id + ':start')
+    for (const scene of chapter.scenes) {
+      const checkpoint = progress.campaign.checkpoint
+      progress = answer(progress, checkpoint.token, 0, scene.id + ':right')
+      progress = continueStory(progress, scene.id + ':right', scene.id + ':next')
+    }
+    progress = continueStory(progress, progress.campaign.checkpoint.token, chapter.id + ':done')
+  }
+
+  progress = beginChapter(progress, 'badlands-weather', 'badlands-start')
+  for (const scene of chapters[2].scenes.slice(0, 3)) {
+    const checkpoint = progress.campaign.checkpoint
+    assert.equal(checkpoint.decisionId, scene.id)
+    progress = answer(progress, checkpoint.token, 0, scene.id + ':right')
+    progress = continueStory(progress, scene.id + ':right', scene.id + ':next')
+  }
+  const answered = answer(progress, progress.campaign.checkpoint.token, 1, 'finale-wrong')
+  const restored = decodeBackup(encodeBackup(answered, 1), 1).progress
+  assert.deepEqual(restored, answered)
+  assert.equal(restored.campaign.checkpoint.decisionId, 'badlands-finale')
+  assert.equal(restored.campaign.checkpoint.lastChoice, 1)
+
+  let resumed = continueStory(restored, restored.campaign.checkpoint.token, 'finale-retry')
+  assert.equal(resumed.campaign.checkpoint.decisionId, 'badlands-finale')
+  assert.equal(resumed.campaign.checkpoint.lastChoice, null)
+  resumed = answer(resumed, 'finale-retry', 0, 'finale-right')
+  resumed = continueStory(resumed, 'finale-right', 'finale-debrief')
+  assert.equal(resumed.campaign.checkpoint.stage, 'debrief')
+  resumed = continueStory(resumed, resumed.campaign.checkpoint.token, 'finale-done')
+  assert.deepEqual(resumed.campaign.completed, ['library-trip', 'prairie-highway', 'badlands-weather'])
 })
 
 test('legacy checkpoints without a stage validate and resume as scene checkpoints', () => {
