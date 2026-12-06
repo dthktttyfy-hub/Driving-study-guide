@@ -19,7 +19,7 @@ test('visual challenges resume feedback, stable choices and subsequent questions
   await page.goto('/#practice/intersections')
   await expect(page.locator('.answers button')).toHaveCount(3)
   const answers = await page.locator('.answers button').allTextContents()
-  await page.getByRole('button', { name: 'The car on your right', exact: true }).click()
+  await page.getByRole('button', { name: 'At an all-way stop, yield to the driver on your right when you arrive at the same time', exact: true }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
   const saved = await snapshot(page)
   await page.getByRole('button', { name: 'Back to Practice', exact: true }).click()
@@ -97,7 +97,7 @@ test('flashcards and memory checkpoints survive reload and backup into a fresh i
 
 test('another tab restarting a game gives the old view an explicit recovery path', async ({ page, context }) => {
   await page.goto('/#practice/intersections')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('both stop')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('four-way stop')
   const other = await context.newPage()
   await other.goto('/#practice/intersections')
   other.once('dialog', dialog => dialog.accept())
@@ -105,6 +105,6 @@ test('another tab restarting a game gives the old view an explicit recovery path
   await expect(page.getByRole('alert').filter({ hasText: 'changed in another tab' })).toBeVisible()
   await page.getByRole('button', { name: 'Back', exact: true }).click()
   await page.getByRole('link', { name: /Intersection decisions/ }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('both stop')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('four-way stop')
   expect((await snapshot(page)).attempts).toHaveLength(0)
 })

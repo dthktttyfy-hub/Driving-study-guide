@@ -5,14 +5,14 @@ import type { StudyFeature, Tools } from '../study/types'
 const scenes: Scene[] = [
   {
     conceptId: 'equal-arrival',
-    scene: 'junction',
-    prompt: 'You and the car on your right reach the stop together. Who goes first?',
-    choices: ['The car on your right', 'Your car', 'Whoever rolls forward first'],
+    figure: 'equal-arrival',
+    prompt: 'Your car and the car on your right stop together, as in the manual’s example. What must you do?',
+    choices: ['Wait while the car on your right goes first', 'Go first because you are on the left', 'Both cars move at the same time'],
   },
   {
     conceptId: 'crosswalk',
-    scene: 'hazard',
-    prompt: 'A pedestrian steps off the curb into your crosswalk. What do you do?',
+    figure: 'crosswalk',
+    prompt: 'A pedestrian enters the marked crossing in the manual’s figure. What must you do?',
     choices: ['Stop and let the pedestrian cross', 'Keep the same speed', 'Pass behind the pedestrian'],
   },
 ]
@@ -25,7 +25,7 @@ export default {
   id: 'road-scenes',
   section: 'practice',
   title: 'Road scene replay',
-  description: 'Predict what happens at a junction and a hazard, then replay the sequence.',
+  description: 'Decide at the manual’s junction and crosswalk scenes, with the printed figures.',
   symbol: '▶',
   View: RoadScenes,
 } satisfies StudyFeature

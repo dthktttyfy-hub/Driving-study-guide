@@ -116,6 +116,8 @@ progress{width:100%;height:.75rem;accent-color:var(--accent)}
 .manual-source blockquote{margin:.5rem 0 .8rem;padding-inline-start:.85rem;border-inline-start:2px solid currentColor}
 .manual-source blockquote p{margin-block:.4rem}
 .manual-figure{display:block;max-inline-size:min(100%,16rem);max-block-size:11rem;object-fit:contain;margin-block:.6rem}
+.scene-figure{display:flex;justify-content:center}
+.scene-figure .manual-figure{max-inline-size:min(100%,30rem);max-block-size:22rem}
 .manual-figure-review{margin:.8rem 0}
 .manual-figure-review .manual-figure{max-inline-size:100%;max-block-size:20rem}
 

@@ -1,7 +1,5 @@
 import { ManualFigure } from './ManualFigure'
 import { ManualSource } from './ManualSource'
-import { RoadScene } from './RoadScene'
-import { sceneForConcept } from './road-scene'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { citation, displayOptions, itemContent } from '../curriculum'
 import { advance, advanceTeaching, recordAnswer } from '../state/model'
@@ -30,7 +28,6 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
   }, [run.id, run.cursor, showPrompt, answer, teaching])
   if (!concept || !item) return <section className="panel"><h1>Activity updated</h1><p>Return to Today to start with the revised curriculum.</p><button className="action" onClick={close}>Back to Today</button></section>
 
-  const roadScene = sceneForConcept(concept.id)
   const prompt = itemContent(concept, item.kind)
   const retryWillBeAdded = (run.mode === 'quiz' || run.mode === 'daily' || run.mode === 'review') && !item.retry && answer !== null && answer !== 0
   const last = run.cursor === run.items.length - 1 && !retryWillBeAdded
@@ -64,7 +61,7 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
       <div><p className="eyebrow">{item.retry ? 'TRY A NEW ANGLE' : info ? 'GROUP CHECK ' + (info.group + 1) + ' OF ' + info.groups : where}</p>
         {info && <p className="source">{where}</p>}
         <h1 ref={heading} tabIndex={-1}>{prompt.prompt}</h1></div>
-      {roadScene ? <RoadScene id={roadScene} answered={answer !== null} /> : <ManualFigure id={concept.id} />}
+      <ManualFigure id={concept.id} />
       <div className="answers">{options.map(({ index, text }, position) =>
         <button key={index} className={'answer ' + answerHighlight(answer, index)} disabled={answer !== null || saving}
           onClick={() => void save(async () => {
