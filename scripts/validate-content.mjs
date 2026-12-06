@@ -55,10 +55,13 @@ for (const concept of concepts) {
     assert(typeof section === 'string' && section.trim(), concept.id + ' passage section')
     assert(Array.isArray(excerpts) && excerpts.length && excerpts.every(excerpt => typeof excerpt === 'string' && excerpt.trim()), concept.id + ' passage text')
   }
-  for (const item of [concept.practice, { prompt: recall[concept.id], options: concept.practice.options }, ...(concept.variant ? [concept.variant] : [])]) {
+  const entry = recall[concept.id]
+  assert(typeof entry === 'string' || (entry !== null && typeof entry === 'object' && typeof entry.prompt === 'string'), concept.id + ' recall prompt')
+  const recallItem = typeof entry === 'string' ? { prompt: entry, options: concept.practice.options } : { prompt: entry.prompt, options: entry.options }
+  for (const item of [concept.practice, recallItem, ...(concept.variant ? [concept.variant] : [])]) {
     const { prompt, options } = item
     assert(prompt.trim() && !prompts.has(prompt), concept.id + ' prompt')
-    assert(options.length === 3 && options.every(option => option.trim()) && new Set(options).size === 3)
+    assert(Array.isArray(options) && options.length === 3 && options.every(option => option.trim()) && new Set(options).size === 3)
     prompts.add(prompt)
   }
 }

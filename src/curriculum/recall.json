@@ -116,58 +116,219 @@
   "sharp-curve-sign": "What road condition should you expect when you see this black chevron?",
   "regulatory-signs": "A white sign gives a turn restriction. What is its purpose?",
   "midblock-pedestrian": "Someone steps into your lane midblock where there is no marked crossing. How should you respond?",
-  "yield-first-arrival": "One car is already waiting when you reach the intersection. What does its arrival time give it?",
-  "pedestrian-hybrid-beacon": "A hybrid beacon sits dark over a midblock crossing. What makes it light up?",
+  "yield-first-arrival": "One car is already waiting when you reach the intersection. Who must yield?",
+  "pedestrian-hybrid-beacon": {
+    "prompt": "A hybrid beacon sits dark over a midblock crossing. What makes it light up?",
+    "options": [
+      "A pedestrian pushes the call button",
+      "A vehicle passes over a sensor in the pavement",
+      "It runs on a fixed timer"
+    ]
+  },
   "device-types": "Besides signals and signs, what else does the manual call a traffic control device?",
   "work-zone-orange": "An orange sign with black symbols appears before a construction area. What is it telling you?",
   "guide-signs": "A green or brown rectangular sign lists a city and a distance. What is its purpose?",
   "marking-purpose": "Name two jobs pavement markings do besides separating traffic.",
-  "marking-turn-lanes": "You have entered a marked turn lane. When may you leave it?",
+  "marking-turn-lanes": "How should you use a marked turn lane as you approach and make a turn?",
   "center-lane-paint": "What pair of yellow line styles borders a shared center turn lane?",
   "center-lane-arrows": "Whose turn arrows share a center lane with yours?",
   "u-turn-limits": "What sight distance makes a U-turn illegal near a curve or hill crest on an undivided highway?",
   "roundabout-emergency": "You are mid-circle when a siren comes up behind you. Where do you clear the way?",
-  "ddi-crossing": "In a DDI, how does a driver reach the freeway with a left turn?",
-  "school-bus-barrier": "What roadway feature excuses oncoming traffic from stopping for a school bus?",
-  "rural-parking": "How far away must a vehicle parked on a rural highway be visible?",
+  "ddi-crossing": "In a DDI, must you stop to reach the freeway ramp on a left turn?",
+  "school-bus-barrier": {
+    "prompt": "What roadway feature excuses oncoming traffic from stopping for a school bus?",
+    "options": [
+      "A physical barrier separating the roadways",
+      "A painted double-yellow center line",
+      "A marked crosswalk where the bus stops"
+    ]
+  },
+  "rural-parking": {
+    "prompt": "How far away must a vehicle parked on a rural highway be visible?",
+    "options": [
+      "At least 500 feet in either direction",
+      "At least 15 feet in either direction",
+      "At least 50 feet in either direction"
+    ]
+  },
   "keep-pace": "A line of cars has formed behind you on a two-lane road. What does the manual advise?",
   "exit-ramp-slowdown": "You are still on the mainline approaching your exit. When do you brake?",
-  "enforcement-pull-off": "Why turn on your right signal when an officer activates their lights behind you?",
-  "new-resident-90-days": "After establishing residency, how long does a new resident with a valid out-of-state non-commercial license have to apply for a South Dakota license?",
-  "child-support-license-bar": "Why can $1,000 in unpaid child support stop a South Dakota driver license from being issued, and what is the one exception?",
-  "cheating-retest-wait": "What are the waiting rules after cheating and after an ordinary failed test, and how many attempts does one fee buy?",
-  "skill-test-vehicle": "Whose vehicle is used for the on-the-road skill test, and who is allowed to ride along?",
-  "donor-sixty-lives": "How many people can one organ and tissue donor help, and does donation rule out an open casket funeral?",
-  "renewal-five-year-term": "What test does every renewal applicant take, and what additional test applies when the surrendered license has expired?",
-  "renewal-180-day-window": "How far ahead of expiration may a license be renewed, and which transactions can be handled online instead of at an exam station?",
-  "revocation-reinstatement-tests": "What must a driver complete after a revocation before driving again, and how does that differ after a suspension?",
-  "minor-suspension-30-days": "How long is the first suspension for a driver under 16 convicted of a traffic violation, and what is the second-offense period?",
+  "enforcement-pull-off": {
+    "prompt": "An officer activates their lights behind you. What does the manual say to do first?",
+    "options": [
+      "Turn on your right turn signal",
+      "Move into the center median",
+      "Stop on the left shoulder"
+    ]
+  },
+  "new-resident-90-days": {
+    "prompt": "After establishing residency, how long does a new resident with a valid out-of-state non-commercial license have to apply for a South Dakota license?",
+    "options": [
+      "90 days",
+      "30 days",
+      "180 days"
+    ]
+  },
+  "child-support-license-bar": {
+    "prompt": "Why can $1,000 in unpaid child support stop a South Dakota driver license from being issued, and what is the one exception?",
+    "options": [
+      "The license cannot be issued, though one 6-month temporary license may be allowed",
+      "The license cannot be issued, and no temporary license is allowed",
+      "The license is delayed only until the debt is under $500"
+    ]
+  },
+  "cheating-retest-wait": {
+    "prompt": "An applicant fails the knowledge test. When may the applicant retest?",
+    "options": [
+      "Not before the next working day",
+      "After a minimum of two weeks",
+      "After 30 days"
+    ]
+  },
+  "skill-test-vehicle": "You are ready for the on-the-road skill test. Who may ride along?",
+  "donor-sixty-lives": "One organ and tissue donor can help how many people?",
+  "renewal-five-year-term": "A driver renews a license that has not expired. Which test does the manual require?",
+  "renewal-180-day-window": "A driver wants to renew early. How far ahead of expiration may the renewal be completed?",
+  "revocation-reinstatement-tests": "What must a driver complete after a revocation before driving again?",
+  "minor-suspension-30-days": "A minor under 16 is convicted of violating permit restrictions. What suspension applies?",
   "registration-90-days": "Within how many days must a vehicle brought in from another state be registered in South Dakota?",
-  "sr22-penalty": "What criminal, licensing and insurance consequences follow a conviction for failing to maintain proof of financial responsibility?",
+  "sr22-penalty": "What criminal and licensing penalties follow a conviction for failing to maintain proof of financial responsibility?",
   "hearing-loss-records": "What does the manual say about the crash records of hearing-impaired drivers compared with drivers who hear well?",
-  "insulin-blackout-risk": "When must a driver who takes insulin stay out of the driver's seat, and what does the manual say about controlled epilepsy?",
-  "exhaust-gas-danger": "Why is a leaky exhaust dangerous, and where should you never run an engine?",
+  "insulin-blackout-risk": {
+    "prompt": "When must a driver who takes insulin stay out of the driver's seat, and what does the manual say about controlled epilepsy?",
+    "options": [
+      "Whenever there is any chance of an insulin reaction, blackout, convulsion or shock; controlled epilepsy generally is not dangerous",
+      "Only when driving after dark; controlled epilepsy is dangerous",
+      "Only on long trips; epilepsy always prohibits driving"
+    ]
+  },
+  "exhaust-gas-danger": {
+    "prompt": "Why is a leaky exhaust dangerous, and where should you never run an engine?",
+    "options": [
+      "It can cause death inside a vehicle; never run the motor in a closed garage",
+      "It wastes fuel; never run the motor with the windows down",
+      "It damages the catalytic converter; never run the motor on a hill"
+    ]
+  },
   "mirror-12-degrees": "By how many degrees does the recommended outside-mirror adjustment widen the view on each side of the vehicle?",
   "under-five-restraint": "At what weight may a child under five satisfy the child passenger restraint law with a seatbelt alone?",
-  "load-secure-standard": "When does the manual consider a load properly secured, and what can an unsecured load that causes a crash cost the driver?",
-  "combine-trips": "What two planning habits does the manual recommend to reduce the number of trips you take?",
-  "parking-brake-start": "What must be true of the parking brake and gear selector before you turn the ignition to start the engine?",
+  "load-secure-standard": {
+    "prompt": "When does the manual consider a load properly secured, and what can an unsecured load that causes a crash cost the driver?",
+    "options": [
+      "When nothing can slide, shift, fall, sift or become airborne; a crash can mean a costly fine and jail time",
+      "When the load is covered by a tarp; a crash can mean a written warning",
+      "When the tailgate is closed; a crash can mean a $25 equipment ticket"
+    ]
+  },
+  "combine-trips": {
+    "prompt": "What two planning habits does the manual recommend to reduce the number of trips you take?",
+    "options": [
+      "Plan your trips and combine errands into fewer trips",
+      "Make a separate trip for each errand",
+      "Drive during heavy traffic so the stops are close together"
+    ]
+  },
+  "parking-brake-start": {
+    "prompt": "What must be true of the parking brake and gear selector before you turn the ignition to start the engine?",
+    "options": [
+      "The parking brake is on and the gear selector is in park",
+      "The parking brake is released and the gear selector is in park",
+      "The parking brake is on and the gear selector is in drive"
+    ]
+  },
   "spin-on-slippery": "What can happen if you accelerate too hard from a stop on a slippery road?",
-  "steady-brake-check": "What should you check before braking, and what does a sudden stop usually say about the driver?",
-  "pre-entry-back-check": "What does the manual say about steering a vehicle in reverse, and which area can the mirrors not show?",
-  "ahead-window": "What does looking well down the road let you do before a hazard arrives?",
+  "steady-brake-check": "You plan to stop. Which check comes just before you move your foot to the brake?",
+  "pre-entry-back-check": {
+    "prompt": "What does the manual say about steering a vehicle in reverse, and which area can the mirrors not show?",
+    "options": [
+      "The vehicle is much harder to steer; the mirrors miss the area immediately behind it",
+      "Steering gets easier; the mirrors miss the area far behind the vehicle",
+      "The wheel turns opposite the direction of travel; the mirrors miss the area beside the front doors"
+    ]
+  },
+  "ahead-window": {
+    "prompt": "What does looking well down the road let you do before a hazard arrives?",
+    "options": [
+      "See developing situations early and adjust speed or position smoothly",
+      "Stare at one point ahead without scanning",
+      "Follow the vehicle ahead closely so its path stays clear"
+    ]
+  },
   "blocked-view-creep": "Why does edging forward help when a parked vehicle hides the cross street?",
-  "curve-entry": "Why is hard braking after entering a curve a problem?",
-  "brake-feet": "What three parts add up to total stopping distance?",
+  "curve-entry": {
+    "prompt": "Why is hard braking after entering a curve a problem?",
+    "options": [
+      "The tires can lose traction while braking through the curve",
+      "It makes the steering wheel harder to turn back straight",
+      "It locks the brakes and stops the vehicle mid-curve"
+    ]
+  },
+  "brake-feet": {
+    "prompt": "What three parts add up to total stopping distance?",
+    "options": [
+      "Perception time, reaction time, and braking distance",
+      "Perception time, steering time, and braking distance",
+      "Reaction time, following time, and braking distance"
+    ]
+  },
   "incline-gap": "Where do you need extra space because the vehicle ahead may roll backward?",
-  "pass-gap": "What should you assume about a hill or curve that hides the road ahead?",
-  "stop-hand-signal": "When might a driver use hand and arm signals instead of turn signals?",
-  "pass-signal": "What should you do with the turn signal after finishing a turn or lane change?",
-  "brake-failure": "If the parking brake does not stop the car, what is the next step?",
-  "stuck-accelerator": "What should be done to the pedal before driving the car again?",
-  "crash-duty": "When does a crash require you to contact the police?",
-  "rear-impact": "Which restraint does the manual call the most important protection in a collision?",
-  "green-pedestrian": "Whom must you be ready to yield to when turning on red?",
+  "pass-gap": {
+    "prompt": "What should you assume about a hill or curve that hides the road ahead?",
+    "options": [
+      "An oncoming vehicle may be just out of sight",
+      "The road is clear if you cannot see any traffic",
+      "Oncoming drivers will slow down for you"
+    ]
+  },
+  "stop-hand-signal": {
+    "prompt": "When might a driver use hand and arm signals instead of turn signals?",
+    "options": [
+      "When bright sunlight hides the turn signals or the vehicle has none",
+      "Only for left turns at intersections",
+      "Whenever a passenger is helping to navigate"
+    ]
+  },
+  "pass-signal": {
+    "prompt": "What should you do with the turn signal after finishing a turn or lane change?",
+    "options": [
+      "Make sure the turn signal has shut off",
+      "Leave it flashing so others know you just turned",
+      "Flash it 3 or 4 times before returning the wheel"
+    ]
+  },
+  "brake-failure": {
+    "prompt": "If the parking brake does not stop the car, what is the next step?",
+    "options": [
+      "Shut off the engine and coast to a safe stop off the roadway",
+      "Pump the accelerator to build brake pressure",
+      "Shift into park while the car is moving"
+    ]
+  },
+  "stuck-accelerator": {
+    "prompt": "What should be done to the pedal before driving the car again?",
+    "options": [
+      "Have the pedal repaired at a service center",
+      "Press it hard several times to test it",
+      "Leave it alone if the car reached the speed limit"
+    ]
+  },
+  "crash-duty": "What must a driver do when a crash involves an injury or death?",
+  "rear-impact": {
+    "prompt": "Which restraint does the manual call the most important protection in a collision?",
+    "options": [
+      "The lap and shoulder belts",
+      "The head restraint",
+      "The front air bag"
+    ]
+  },
+  "green-pedestrian": {
+    "prompt": "You are ready to turn on red while a pedestrian is crossing. What must you do?",
+    "options": [
+      "Wait until the pedestrian clears the intersection",
+      "Proceed because turning on red is always allowed",
+      "Drive around the pedestrian in the next lane"
+    ]
+  },
   "truck-front-gap": "Why should you not change lanes in front of a large vehicle?",
   "no-chase": "What does the manual say can result from a police chase?",
   "farm-hearing": "Why can a farm equipment operator not react to your approach?",
@@ -180,7 +341,7 @@
   "roundabout-lane-choice": "What shows which lane to choose before entering a multi-lane roundabout?",
   "roundabout-truck-apron": "Which part of the roundabout should a pickup driver use instead of the truck apron?",
   "cloverleaf-weaving": "What traffic movements can happen together in a cloverleaf weaving area?",
-  "back-out-of-parking": "What must clear the adjacent vehicle before you steer while backing out of a parking space?",
+  "back-out-of-parking": "Your vehicle is backing out of a space beside a parked car. When do you begin to steer?",
   "parallel-park-position": "What is the manual’s maximum distance from the curb after parallel parking?",
   "lane-change-gap-signal": "What should you do after signaling and before steering into the new lane?",
   "headlights-for-visibility": "Which lights help other drivers see your moving vehicle when visibility is poor?",
