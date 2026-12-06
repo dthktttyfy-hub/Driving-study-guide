@@ -2,8 +2,8 @@ import { startGroupCheck } from './lesson-flow'
 import { expect, test } from '@playwright/test'
 
 test('a missed alcohol lesson leads to unambiguous due recall and cited feedback', async ({ page }) => {
-  await page.goto('/#learn')
-  await page.locator('section.route-stop').filter({ has: page.getByRole('heading', { name: 'Be in Shape to Drive', exact: true }) })
+  await page.goto('/#learn/chapter/fitness')
+  await page.locator('details.route-stop.chapter').filter({ hasText: 'Be in Shape to Drive' })
     .getByRole('button', { name: 'Study chapter', exact: true }).click()
 
   // The chapter lesson teaches fatigue, distraction, aggression and alcohol before checking them.

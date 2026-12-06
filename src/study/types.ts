@@ -6,6 +6,8 @@ export type Tools = {
   update: Update
   start: (run: StudyRun) => void
   leave: () => void
+  /** Resume the paused run in place, where the screen offers the learner that action. */
+  resume?: () => void
 }
 
 export type StudyFeature = {
