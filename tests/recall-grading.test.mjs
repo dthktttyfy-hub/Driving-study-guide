@@ -66,12 +66,16 @@ test('the audited mismatched recalls key the manual fact their stem asks for', (
 })
 
 test('recalls whose keyed fact changed carry a content revision bump', () => {
+  // New concepts added after the audit start at revision 1; every existing
+  // concept whose keyed recall fact changed is bumped to 2.
+  const addedLater = ['restricted-hours', 'restricted-direct-route']
   const bumped = Object.keys(recall).filter(id => {
     const entry = recall[id]
     return entry !== null && typeof entry === 'object' && entry.options !== undefined
-  }).filter(id => id !== 'green-pedestrian' && id !== 'school-bus-barrier')
+  }).filter(id => id !== 'green-pedestrian' && id !== 'school-bus-barrier' && !addedLater.includes(id))
   assert(bumped.length >= 21, 'the audited changes stay covered')
   for (const id of bumped) assert.equal(byId.get(id).revision, 2, id + ' revision')
+  for (const id of addedLater) assert.equal(byId.get(id).revision, 1, id + ' revision')
 })
 
 test('every recall item resolves to one prompt and three distinct options', () => {

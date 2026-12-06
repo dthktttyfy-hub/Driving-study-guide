@@ -214,10 +214,10 @@
       "id": "permit-wait",
       "section": "license",
       "subsection": "types-of-drivers-licenses-and-drivers-permits",
-      "revision": 1,
+      "revision": 2,
       "pages": "8",
       "title": "Holding period",
-      "lesson": "Minors generally hold an instruction permit continuously for 275 days. Successful completion of qualifying approved driver education reduces that holding period to 180 days.",
+      "lesson": "Minors generally hold an instruction permit continuously for 275 days. Qualifying approved driver education reduces that holding period to 180 days, and the course must be completed with a score of 80% or better on both the written and driving portions.",
       "practice": {
         "prompt": "How long is the usual holding period without qualifying driver education?",
         "options": [
@@ -257,6 +257,56 @@
           "A sibling",
           "A classmate who lives elsewhere",
           "A friend from another household"
+        ]
+      }
+    },
+    {
+      "id": "restricted-hours",
+      "section": "license",
+      "subsection": "types-of-drivers-licenses-and-drivers-permits",
+      "revision": 1,
+      "pages": "8",
+      "title": "Restricted permit hours",
+      "lesson": "A restricted minor’s permit lets you drive from 6 a.m. to 10 p.m. with your parent’s or legal guardian’s permission, driving alone. From 10 p.m. to 6 a.m., a parent or legal guardian must occupy the seat beside you, except on the direct-route trips the manual lists.",
+      "practice": {
+        "prompt": "It is 8 p.m., your parent gave permission for the trip, and you hold a restricted minor’s permit. May you drive alone?",
+        "options": [
+          "Yes, the 6 a.m. to 10 p.m. permission covers the trip",
+          "No, a parent must sit beside you at all hours",
+          "Yes, but only on weekends"
+        ]
+      },
+      "variant": {
+        "prompt": "It is 11 p.m. and you hold a restricted minor’s permit with no direct-route exception. Who must be with you?",
+        "options": [
+          "A parent or legal guardian in the seat beside you",
+          "No one, because you have your parent’s permission",
+          "Any licensed adult in the back seat"
+        ]
+      }
+    },
+    {
+      "id": "restricted-direct-route",
+      "section": "license",
+      "subsection": "types-of-drivers-licenses-and-drivers-permits",
+      "revision": 1,
+      "pages": "8",
+      "title": "Restricted permit direct routes",
+      "lesson": "Between 10 p.m. and 6 a.m., a restricted minor’s permit holder may drive alone only on the most direct route to or from school or a school event, church or a church event, work, or driving agricultural machinery or farm-related work. A detour or social trip is not covered.",
+      "practice": {
+        "prompt": "It is 10:30 p.m., your shift at work has just ended, and you hold a restricted minor’s permit. May you drive yourself home alone?",
+        "options": [
+          "Yes, on the most direct route home from work",
+          "No, the permit never allows driving after 10 p.m.",
+          "Yes, if a licensed adult follows in another car"
+        ]
+      },
+      "variant": {
+        "prompt": "It is 11 p.m., you hold a restricted minor’s permit, and your friends want to stop for food on the way home. What does the direct-route rule require?",
+        "options": [
+          "Drive the most direct route home; the detour is not allowed",
+          "Take any route because you are heading home",
+          "Text a parent for approval of the detour"
         ]
       }
     },
@@ -1164,24 +1214,24 @@
       "id": "school-bus",
       "section": "general",
       "subsection": "rules-for-school-buses",
-      "revision": 1,
+      "revision": 2,
       "pages": "43",
       "title": "Stopped school bus",
-      "lesson": "Stop when a school bus flashes red or extends its stop arm unless the roadways are separated by a physical barrier. Proceed slowly once both warning conditions have ended and watch for children.",
+      "lesson": "You must stop for a school bus that is flashing its red lights or has its stop arm extended. Wait until both warning conditions have ended, then proceed slowly and watch for children. A bus ahead of you in your own direction is a stop even on a divided highway; a physical barrier only releases oncoming traffic.",
       "practice": {
-        "prompt": "What do you do when a school bus displays its stop arm on an undivided road?",
+        "prompt": "A school bus ahead in your lane switches on its red lights but has not extended its stop arm. What must you do?",
         "options": [
-          "Stop",
-          "Continue at low speed",
-          "Pass only on the right"
+          "Stop and wait",
+          "Continue if the stop arm is not out",
+          "Pass only on the left"
         ]
       },
       "variant": {
-        "prompt": "You are coming from the opposite direction on a road with no physical barrier. A school bus flashes red. What do you do?",
+        "prompt": "A school bus on the opposite side of a road divided only by a painted centerline has its stop arm out. What do you do?",
         "options": [
-          "Stop and remain stopped while the warning is active",
-          "Continue because you are in the opposite lane",
-          "Continue if you do not see any children"
+          "Stop, because a painted line is not a physical barrier",
+          "Continue because the roadways are separated",
+          "Slow down and pass with caution"
         ]
       }
     },
@@ -3043,10 +3093,10 @@
       "id": "school-bus-barrier",
       "section": "general",
       "subsection": "rules-for-school-buses",
-      "revision": 1,
+      "revision": 2,
       "pages": "43",
       "title": "The physical barrier exception",
-      "lesson": "You must stop for a school bus with its red lights flashing or its stop arm extended unless the roadway is separated by a physical barrier. A physical barrier releases oncoming traffic from the stop, but a bus ahead of you in your own direction still requires you to stop and wait.",
+      "lesson": "You must stop for a school bus with its red lights flashing or its stop arm extended unless the roadway is separated by a physical barrier. A physical barrier releases oncoming traffic from the stop, but a bus ahead of you in your own direction still requires you to stop and wait. Wait for the red lights to stop flashing and the stop arm to be no longer visible before you proceed.",
       "practice": {
         "prompt": "A school bus on the far side of a divided highway behind a physical barrier flashes its red lights. Must you stop?",
         "options": [

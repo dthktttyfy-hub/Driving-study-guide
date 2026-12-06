@@ -73,6 +73,24 @@
       ]
     }
   ],
+  "restricted-hours": [
+    {
+      "page": 8,
+      "section": "Types of Driver's Licenses and Driver's Permits",
+      "excerpts": [
+        "Entitles the holder, while having the permit in their immediate physical possession, to operate a motor vehicle during the hours of 6 a.m. to 10 p.m. if the motor vehicle is being operated with the permission of the minor's parent/legal guardian. During the hours of 10 p.m. to 6 a.m. the minor must be accompanied by a parent or legal guardian who is occupying the seat beside the driver."
+      ]
+    }
+  ],
+  "restricted-direct-route": [
+    {
+      "page": 8,
+      "section": "Types of Driver's Licenses and Driver's Permits",
+      "excerpts": [
+        "You may drive alone after 10 p.m. if you are taking the most direct route and traveling to or from: · School or school event · Church or church event · Work · Driving ag machinery (not subject to registration) or doing farm related work"
+      ]
+    }
+  ],
   "restricted-passengers": [
     {
       "page": 8,

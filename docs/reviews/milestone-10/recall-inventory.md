@@ -10,6 +10,8 @@ Every one of the 187 assembled recall items, audited against the pinned South Da
 | permit-phone | p. 8 | Your phone lights up with a message while you drive on an instruction permit. What is your next step? | Leave it unused while driving | Reviewed; stem and keyed answer match. |
 | permit-wait | p. 8 | Without an approved driver education course, what continuous wait applies before an under-18 driver can upgrade? | 275 days | Reviewed; stem and keyed answer match. |
 | restricted-passengers | p. 8 | One month into a restricted permit, which people can ride with you? | Immediate family or household members | Reviewed; stem and keyed answer match. |
+| restricted-hours | p. 8 | You hold a restricted minor’s permit. What does the manual require between 10 p.m. and 6 a.m.? | A parent or legal guardian must occupy the seat beside you, except on the listed direct routes | Added by #105: explicit choices for the overnight supervision rule on a restricted minor’s permit. |
+| restricted-direct-route | p. 8 | It is after 10 p.m. Under the direct-route rule, where may a restricted minor’s permit holder drive alone? | Only on the most direct route to or from school, church, work or farm-related driving | Added by #105: explicit choices for the most-direct-route exceptions after 10 p.m. |
 | license-in-car | p. 5 | You are leaving for a short drive. Where does the manual require your license to be? | In your immediate possession | Reviewed; stem and keyed answer match. |
 | fatigue | p. 18-19 | Your eyelids are heavy and focus keeps slipping. What do you do? | Stop in a safe place and rest | Reviewed; stem and keyed answer match. |
 | distraction | p. 19 | You expect to need directions on the trip. When should you program the route? | Before driving | Reviewed; stem and keyed answer match. |
@@ -46,7 +48,7 @@ Every one of the 187 assembled recall items, audited against the pinned South Da
 | right-turn | p. 38 | There is just one ordinary lane for a right turn. Where should you start? | The lane nearest the right edge | Reviewed; stem and keyed answer match. |
 | turn-left | p. 32,38 | The signal is green and you need to turn left. Who could cross your intended path? | Oncoming traffic and crossing pedestrians | Reviewed; stem and keyed answer match. |
 | roundabout | p. 39-40 | Who has priority at the roundabout entrance when traffic is moving inside? | Vehicles already circulating | Reviewed; stem and keyed answer match. |
-| school-bus | p. 43 | On a road without a barrier, a school bus extends its stop arm ahead. What action is required? | Stop | Reviewed; stem and keyed answer match. |
+| school-bus | p. 43 | The school bus ahead of you in your lane has stopped flashing its red lights and its stop arm is no longer visible. What should you do? | Proceed slowly, watching for children | Rewritten for #105: the recall keys the proceed condition after both warnings end; practice covers the red-light-only trigger. |
 | parking-hill | p. 43 | When you face uphill with a curb to your right, where do the front wheels point? | Left, away from the curb | Reviewed; stem and keyed answer match. |
 | lane-change | p. 45,49 | Before moving left, which check can spot a vehicle lost in your mirror’s blind area? | A shoulder check toward that lane | Reviewed; stem and keyed answer match. |
 | ramp | p. 45 | How do you use the lane before joining high-speed traffic? | Approach traffic speed and enter a safe gap | Reviewed; stem and keyed answer match. |

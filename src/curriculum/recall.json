@@ -5,6 +5,22 @@
   "permit-phone": "Your phone lights up with a message while you drive on an instruction permit. What is your next step?",
   "permit-wait": "Without an approved driver education course, what continuous wait applies before an under-18 driver can upgrade?",
   "restricted-passengers": "One month into a restricted permit, which people can ride with you?",
+  "restricted-hours": {
+    "prompt": "You hold a restricted minor’s permit. What does the manual require between 10 p.m. and 6 a.m.?",
+    "options": [
+      "A parent or legal guardian must occupy the seat beside you, except on the listed direct routes",
+      "You may drive alone if a parent gave permission",
+      "You may drive with any licensed adult anywhere in the vehicle"
+    ]
+  },
+  "restricted-direct-route": {
+    "prompt": "It is after 10 p.m. Under the direct-route rule, where may a restricted minor’s permit holder drive alone?",
+    "options": [
+      "Only on the most direct route to or from school, church, work or farm-related driving",
+      "Anywhere, as long as a parent approved the trip",
+      "Anywhere within 25 miles of home"
+    ]
+  },
   "license-in-car": "You are leaving for a short drive. Where does the manual require your license to be?",
   "fatigue": "Your eyelids are heavy and focus keeps slipping. What do you do?",
   "distraction": "You expect to need directions on the trip. When should you program the route?",
@@ -41,7 +57,14 @@
   "right-turn": "There is just one ordinary lane for a right turn. Where should you start?",
   "turn-left": "The signal is green and you need to turn left. Who could cross your intended path?",
   "roundabout": "Who has priority at the roundabout entrance when traffic is moving inside?",
-  "school-bus": "On a road without a barrier, a school bus extends its stop arm ahead. What action is required?",
+  "school-bus": {
+    "prompt": "The school bus ahead of you in your lane has stopped flashing its red lights and its stop arm is no longer visible. What should you do?",
+    "options": [
+      "Proceed slowly, watching for children",
+      "Accelerate past before it changes again",
+      "Wait until the bus moves first"
+    ]
+  },
   "parking-hill": "When you face uphill with a curb to your right, where do the front wheels point?",
   "lane-change": "Before moving left, which check can spot a vehicle lost in your mirror’s blind area?",
   "ramp": "How do you use the lane before joining high-speed traffic?",
