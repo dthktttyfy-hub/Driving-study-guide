@@ -1102,11 +1102,11 @@
         ]
       },
       "variant": {
-        "prompt": "Your side has a dashed yellow line, but a car is approaching in the opposite lane. Can you pass now?",
+        "prompt": "A dashed yellow line runs on your side of the center and a solid yellow line on the other side. May you pass a slower driver?",
         "options": [
-          "Wait until the opposing lane is clear and passing is safe",
-          "Pass now because the dashed line grants priority",
-          "Drive along the marking until the car passes"
+          "Yes, when it is safe and the way is clear",
+          "No, your side prohibits passing",
+          "Only if the driver ahead signals you to pass"
         ]
       }
     },
@@ -2736,6 +2736,14 @@
           "A divided highway ends",
           "A railway crosses the road"
         ]
+      },
+      "variant": {
+        "prompt": "You pass a yellow diamond with two arrows curving away from a divider near the top. What should you expect ahead?",
+        "options": [
+          "A divided highway begins",
+          "A divided highway ends",
+          "The lanes merge into one"
+        ]
       }
     },
     {
@@ -2752,6 +2760,14 @@
           "A sharp curve",
           "A series of curves",
           "An added travel lane"
+        ]
+      },
+      "variant": {
+        "prompt": "A yellow rectangle with a single black chevron pointing right stands beside a curve. What does it warn you about?",
+        "options": [
+          "A sharp curve",
+          "A gentle right curve",
+          "A curvy road ahead"
         ]
       }
     },
@@ -2770,6 +2786,14 @@
           "Services such as fuel or lodging",
           "Roadside scenery and recreation areas"
         ]
+      },
+      "variant": {
+        "prompt": "A white sign with a black symbol and a red circle-and-slash appears at an intersection. What type of sign is it?",
+        "options": [
+          "A regulatory sign",
+          "A warning sign",
+          "A guide sign"
+        ]
       }
     },
     {
@@ -2786,6 +2810,14 @@
           "Stop and let them cross safely",
           "Keep going because there is no crosswalk",
           "Honk and drive around them without slowing"
+        ]
+      },
+      "variant": {
+        "prompt": "A person carrying groceries steps off the curb midblock, outside any crosswalk, and starts across your lane. What must you do?",
+        "options": [
+          "Stop and let the person cross safely",
+          "Continue because the crossing is not marked",
+          "Honk so the person returns to the curb"
         ]
       }
     },
@@ -4425,7 +4457,7 @@
       "permit-age",
       "medications",
       "stopping",
-      "flash-yellow",
+      "divided-highway-begins",
       "school-bus",
       "hydroplaning",
       "breakdown",
@@ -4441,7 +4473,7 @@
       "night-beams",
       "aggression",
       "seat-belt",
-      "warn-sign",
+      "regulatory-signs",
       "right-turn",
       "following",
       "skid",
@@ -4456,7 +4488,7 @@
       "turn-left",
       "slick-space",
       "shoulder-drop",
-      "truck-turn",
+      "midblock-pedestrian",
       "snowplow",
       "permit-wait",
       "vision",
@@ -4469,7 +4501,7 @@
       "fatigue",
       "seat-position",
       "steering",
-      "red-turn",
+      "center-lines",
       "missed-exit",
       "blind-space",
       "bicycle",
@@ -4496,7 +4528,7 @@
       "distraction",
       "mirrors",
       "speed-control",
-      "yellow-turn",
+      "sharp-curve-sign",
       "pass-return",
       "abs",
       "motorcycle",

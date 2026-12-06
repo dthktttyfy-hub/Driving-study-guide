@@ -2,7 +2,9 @@
 
 The sole instructional source is the supplied South Dakota Driver’s License Manual, revised November 2024 (the document labeled driver-license-manual-2025-english.pdf in the workspace). The dataset records the official attachment URL and file hash. The current DPS download matches the PDF in the project workspace byte for byte. Page references are printed manual page numbers, which match the PDF page numbers.
 
-The coverage table lives in the dataset. Each concept belongs to one chapter, contains one teaching explanation, and has both a practice question and a separately worded recall prompt. The 75 exam concepts have an additional reserved scenario. A concept cited to page 2 covers the stopped emergency vehicle notice. In each question, the first stored option is the correct answer. The application shuffles its display order. Each practice form uses the variant for its 25 reserved concepts. The current question bank contains 187 concepts and 508 prompts. These are app-authored practice questions.
+The coverage table lives in the dataset. Each concept belongs to one chapter, contains one teaching explanation, and has both a practice question and a separately worded recall prompt. The 75 exam concepts have an additional reserved scenario. A concept cited to page 2 covers the stopped emergency vehicle notice. In each question, the first stored option is the correct answer. The application shuffles its display order. Each practice form uses the variant for its 25 reserved concepts. The current question bank contains 189 concepts and 519 prompts. These are app-authored practice questions.
+
+The three practice forms are balanced so that every objective the manual tests in its printed review (p. 68) is exercised in exam conditions; the mapping and the reasoning live in [the exam coverage map](reviews/milestone-10/exam-coverage-map.md).
 
 Licensing fees, document lists, renewal logistics, transplant donation, commercial and motorcycle licensing details, Office locations, charts intended for administrators, and general research statistics remain reference material. The graduated driver licensing pamphlet is outside the scored source.
 
