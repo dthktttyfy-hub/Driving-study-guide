@@ -26,9 +26,9 @@ Verified on `main` at the v0.8.0 merge (`3cb6963`). Every acceptance criterion i
 | Acceptance | Implementation | Test evidence |
 | --- | --- | --- |
 | Linked issues and focused PRs | #51–#57 each delivered by its own PR and recorded in the NOTES.md audit trails | Git history and the NOTES.md audit trails |
-| Complete chapter offline | precached story art and map layers | `tests/browser/story-map.spec.ts` ("the route map and landmark art render offline") |
+| Complete chapter offline | precached story art and map layers | `tests/browser/campaign.spec.ts` finishes the library trip offline, and `tests/browser/story-map.spec.ts` checks the offline map and landmark art |
 | Complete chapter after reload | checkpoint stage and decision resume | `tests/browser/campaign.spec.ts`, `tests/browser/story-map.spec.ts` (checkpoint through reload and lesson detour) |
-| Complete chapter after restoring a Files backup | `campaign` backup round trip | `tests/campaign.test.mjs`, `tests/story-collection.test.mjs` (backup round trip), `tests/browser/story-collection.spec.ts` ("keeps it through an offline relaunch and a restore") |
+| Complete chapter after restoring a Files backup | `campaign` backup round trip | `tests/browser/campaign.spec.ts` restores a paused trip from a backup and finishes it. See #14 for physical iPhone Files picker verification. |
 | Manual citations intact | every scene and debrief clue cites its printed page | `tests/story-chapter.test.mjs` ("every story explanation has non-empty copy and is grounded on its cited manual page"), `tests/coverage.test.mjs` |
 | Independent readiness evidence intact | assists never inflate study or exam evidence | `tests/story-skills.test.mjs`, `tests/readiness.test.mjs` |
 
@@ -44,8 +44,8 @@ Both pass on desktop Chromium and iPhone WebKit.
 ## Supersessions the reviewer should note
 
 - #54 delivered the standalone predict/play/replay exercise with app-drawn animated junction and hazard scenes. Issue #102 (milestone 10, reviewed against the manual) replaced those scenes — in the guided lesson checks and in the standalone activity — with the manual's own printed figures, and retired the animation module, because the manual depicts the same maneuvers. Story Mode's own scene art, post-answer motion and reduced-motion handling are unchanged.
-- The epic body still shows stale checkboxes for #52–#57 even though all seven sub-issues are closed; no code work is implied.
+- The epic body showed unchecked entries for #52–#57 during this audit. GitHub listed all seven feature issues as closed.
 
 ## Remaining gate
 
-The only #50 acceptance not verifiable in this environment is the short physical-iPhone playtest (describe the driving clue, discover the next mission, return to standalone study without coaching). It belongs with the device checks in #14. Recommendation: close #50 and milestone v0.6.0 once that device session is recorded; no implementation gaps were found on v0.8.0.
+The short physical iPhone playtest remains part of production acceptance in [#14](https://github.com/dthktttyfy-hub/Driving-study-guide/issues/14). Observe whether the learner can describe the driving clue, discover the next mission, and return to standalone study without coaching.

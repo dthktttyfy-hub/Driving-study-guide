@@ -159,7 +159,11 @@ test('a checkpoint survives an exam detour and both activities resume', async ({
   // Leave mid-trip for an exam and save it with one answer.
   await page.goto('/#test')
   await page.getByRole('button', { name: 'Start form A' }).click()
-  await page.locator('.answer').first().click()
+  const firstAnswer = page.locator('.answer').first()
+  await expect(firstAnswer).toBeVisible()
+  const savedAnswer = await firstAnswer.innerText()
+  await firstAnswer.click()
+  await expect(firstAnswer).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Save and exit' }).click()
 
   // Today offers both the paused exam and the trip; the trip resumes first.
@@ -175,7 +179,7 @@ test('a checkpoint survives an exam detour and both activities resume', async ({
   await page.getByRole('link', { name: 'Today', exact: true }).click()
   await page.getByRole('button', { name: 'Resume activity', exact: true }).click()
   await expect(page.getByText('PRACTICE FORM A · QUESTION 1', { exact: false })).toBeVisible()
-  await expect(page.locator('.answer[aria-pressed="true"]')).toHaveCount(1)
+  await expect(page.locator('.answer[aria-pressed="true"]')).toHaveText(savedAnswer)
 })
 
 test('the route map exposes semantics, status text and a current stop at portrait widths', async ({ page }) => {
