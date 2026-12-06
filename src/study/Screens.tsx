@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { LearnerBadge } from '../profile/LearnerProfile'
 import hero from '../assets/badlands.webp'
 import { curriculum } from '../curriculum'
@@ -17,7 +18,12 @@ export function Today({ progress, start, resume }: { progress: Progress; start: 
   const rewards = learningRewards(progress, now)
   const next = nextLesson(progress)
   const review = reviewRun(progress, now)
-  const resumable = !!progress.run && canResume(progress.run)
+  const resumable = progress.run && canResume(progress.run) ? progress.run : undefined
+  const activity = resumable
+    ? { eyebrow: 'PAUSED ACTIVITY', title: resumable.title, action: 'Resume activity', begin: resume }
+    : review
+      ? { eyebrow: 'REVIEW DUE', title: review.title, action: 'Review due', begin: () => start(review) }
+      : { eyebrow: 'NEXT LESSON', title: next.title, action: 'Start studying', begin: () => start(next) }
   const dailyDone = progress.completed.some(entry => entry.mode === 'daily' && localStudyDay(entry.at) === localStudyDay(now))
   const completed = curriculum.concepts.filter(c => studied(progress, c)).length
   const story = routeMap(progress.campaign)
@@ -26,7 +32,11 @@ export function Today({ progress, start, resume }: { progress: Progress; start: 
       <div className="hero-copy"><p className="eyebrow">SOUTH DAKOTA DRIVER PREP</p>
         <h1>Road Ready <em>SD</em></h1>
         <p>Build the skills for your test and the road ahead.</p>
-        <button className="action" onClick={() => resumable ? resume() : start(review ?? next)}>{resumable ? 'Resume activity' : review ? 'Review due' : 'Start studying'}</button>
+        <div className="hero-activity">
+          <p className="eyebrow">{activity.eyebrow}</p>
+          <h2>{activity.title}</h2>
+          <button className="action" onClick={activity.begin}>{activity.action}</button>
+        </div>
       </div>
       <img className="hero-art" src={hero} alt="" />
     </section>
@@ -96,33 +106,51 @@ function SubsectionRow({ chapter, subsection, progress, start }: {
   </li>
 }
 
-export function Learn({ progress, start }: { progress: Progress; start: (run: StudyRun) => void }) {
+/**
+ * Learn is a browsable outline: ten native disclosures in printed order. The
+ * URL `#learn/chapter/<section id>` is the stable direct link; opening a chapter
+ * pushes it, and returning from a subsection reopens the chapter from the URL.
+ */
+export function Learn({ progress, start, chapterId = '' }: { progress: Progress; start: (run: StudyRun) => void; chapterId?: string }) {
   const completed = curriculum.concepts.filter(c => studied(progress, c)).length
-  return <div className="stack"><header><p className="eyebrow">YOUR STUDY ROUTE</p><h1>Learn</h1>
-    <p className="muted">Every chapter and named subsection of the printed manual, in the manual’s own order. {completed} of {curriculum.concepts.length} concepts answered correctly.</p></header>
-    <a className="panel manual-entry" href="#learn/manual">
-      <span className="manual-entry-art" aria-hidden="true">PDF</span>
-      <span><strong>Read the full manual</strong><span className="source">{curriculum.source.title} · {curriculum.source.edition} · printed pages 2–68</span></span>
-      <span className="activity-open">Open</span>
-    </a>
+  const headings = useRef(new Map<string, HTMLHeadingElement>())
+
+  useEffect(() => {
+    if (!chapterId) return
+    const frame = requestAnimationFrame(() => headings.current.get(chapterId)?.focus())
+    return () => cancelAnimationFrame(frame)
+  }, [chapterId])
+
+  return <div className="stack"><header className="stack"><p className="eyebrow">YOUR STUDY ROUTE</p><h1>Learn</h1>
+    <p className="muted">Every chapter and named subsection of the printed manual, in the manual’s own order. {completed} of {curriculum.concepts.length} concepts answered correctly.</p>
+    <div className="learn-links">
+      <a className="action secondary" href="#learn/manual">Read the full manual</a>
+      <a className="action secondary" href="#learn/knowledge-check">Test Your Knowledge review</a>
+    </div></header>
     <div className="route">{outline.chapters.map((chapter, index) => {
       const concepts = conceptsIn(chapter.id)
       const correct = concepts.filter(concept => studied(progress, concept)).length
-      return <section key={chapter.id} className="panel route-stop chapter">
-        <div className="chapter-head">
+      const open = chapterId === chapter.id
+      return <details key={chapter.id} id={'chapter-' + chapter.id} className="panel route-stop chapter" open={open}
+        onToggle={event => {
+          if (event.currentTarget.open !== open) location.hash = event.currentTarget.open ? 'learn/chapter/' + chapter.id : 'learn'
+        }}>
+        <summary className="chapter-summary">
           <span className="route-number" aria-hidden="true">{index + 1}</span>
-          <div><h2>{chapter.title}</h2><p className="muted">{chapterPages(chapter)} · {correct} / {concepts.length} answered correctly</p></div>
+          <span className="chapter-summary-copy">
+            <h2 tabIndex={-1} ref={node => { if (node) headings.current.set(chapter.id, node); else headings.current.delete(chapter.id) }}>{chapter.title}</h2>
+            <span className="source">{chapterPages(chapter)} · {correct} / {concepts.length} answered correctly</span>
+          </span>
+          <span className="chapter-chevron" aria-hidden="true">▸</span>
+        </summary>
+        <div className="chapter-body">
           <button className="action secondary" onClick={() => start(lessonRun(chapter.id, progress))}>Study chapter</button>
+          <ul className="subsections">
+            {chapter.subsections.map(subsection => <SubsectionRow key={subsection.id} chapter={chapter} subsection={subsection} progress={progress} start={start} />)}
+          </ul>
         </div>
-        <ul className="subsections">
-          {chapter.subsections.map(subsection => <SubsectionRow key={subsection.id} chapter={chapter} subsection={subsection} progress={progress} start={start} />)}
-        </ul>
-      </section>
+      </details>
     })}</div>
-    <a className="panel review-entry" href="#learn/knowledge-check">
-      <span className="review-number" aria-hidden="true">★</span>
-      <span><strong>{outline.review.title}</strong><span className="source">The manual’s own review questions · printed p. {outline.review.page}</span></span>
-      <span className="activity-open">Open</span>
-    </a>
+    <p className="source">The manual’s own review questions are on printed p. {outline.review.page}.</p>
   </div>
 }

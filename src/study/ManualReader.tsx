@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { curriculum } from '../curriculum'
 import type { Progress } from '../state/model'
 import { canResume } from './session'
@@ -13,13 +13,27 @@ const firstPage = manualWindow.first
 export function ManualReader({ progress, resume }: { progress: Progress; resume: () => void }) {
   const [text, setText] = useState<ManualText | null>(null)
   const [failed, setFailed] = useState(false)
-  const [page, setPage] = useState<number>(() => pageFromHash(location.hash) ?? manualWindow.first)
+  const [page, setPage] = useState<number>(() => clampPage(pageFromHash(location.hash) ?? manualWindow.first, manualWindow.pageCount))
   const resumable = !!progress.run && canResume(progress.run)
+
+  const pageRef = useRef(page)
+  useEffect(() => { pageRef.current = page }, [page])
+
+  // The canonical link is always a printed page. Replacing the entry rather than
+  // pushing means Back after paging returns to the screen that opened the reader.
+  useEffect(() => {
+    const canonical = '#learn/manual/' + page
+    if (location.hash !== canonical) history.replaceState(null, '', canonical)
+  }, [page])
 
   useEffect(() => {
     const openRequestedPage = () => {
       const target = pageFromHash(location.hash)
-      if (target !== undefined) setPage(clampPage(target, manualWindow.pageCount))
+      if (location.hash.split('/')[1] !== 'manual') return
+      const requested = target === undefined ? pageRef.current : clampPage(target, manualWindow.pageCount)
+      const canonical = '#learn/manual/' + requested
+      if (location.hash !== canonical) history.replaceState(null, '', canonical)
+      setPage(requested)
     }
     openRequestedPage()
     window.addEventListener('hashchange', openRequestedPage)

@@ -29,29 +29,95 @@ test('Learn opens the complete manual and keeps saved progress', async ({ page }
   await navigation
 })
 
-test('the in-app manual pages match the printed page numbers', async ({ page }) => {
+test('the in-app manual pages match the printed page numbers and the page link', async ({ page }) => {
   await page.goto('/#learn/manual')
   await expect(page.getByText('Front matter · manual page 1 of 73')).toBeVisible()
+  await expect(page).toHaveURL(/#learn\/manual\/1$/)
   await expect(page.getByRole('button', { name: 'Previous page' })).toBeDisabled()
 
   await page.getByRole('button', { name: 'Next page' }).click()
   await expect(page.getByText('Front matter · manual page 2 of 73')).toBeVisible()
+  await expect(page).toHaveURL(/#learn\/manual\/2$/)
   await expect(page.locator('.manual-page')).toContainText('South Dakota Codified Law 32-31-6.1')
 
   await page.getByRole('combobox', { name: 'Manual page' }).selectOption('31')
   await expect(page.getByText('Rules of the Road · manual page 31 of 73')).toBeVisible()
+  await expect(page).toHaveURL(/#learn\/manual\/31$/)
   await expect(page.locator('.manual-page')).toContainText('Yielding Right-of-Way')
 
   await page.getByRole('combobox', { name: 'Manual page' }).selectOption('2')
   await page.getByRole('button', { name: 'Previous page' }).click()
   await expect(page.getByText('Front matter · manual page 1 of 73')).toBeVisible()
+  await expect(page).toHaveURL(/#learn\/manual\/1$/)
 
   await page.goto('/#learn/manual/73')
   await expect(page.getByText('Back matter · manual page 73 of 73')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Next page' })).toBeDisabled()
+  await expect(page).toHaveURL(/#learn\/manual\/73$/)
 
   await page.getByRole('link', { name: 'Back to Learn' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Learn' })).toBeVisible()
+})
+
+test('turning from page 12 to 13 keeps the selector, label and link together through a reload', async ({ page }) => {
+  await page.goto('/#learn/manual/12')
+  await expect(page.getByText(/manual page 12 of 73/)).toBeVisible()
+  await page.getByRole('button', { name: 'Next page' }).click()
+
+  await expect(page.getByText(/manual page 13 of 73/)).toBeVisible()
+  await expect(page.getByRole('combobox', { name: 'Manual page' })).toHaveValue('13')
+  await expect(page).toHaveURL(/#learn\/manual\/13$/)
+  await page.reload()
+  await expect(page.getByText(/manual page 13 of 73/)).toBeVisible()
+  await expect(page.getByRole('combobox', { name: 'Manual page' })).toHaveValue('13')
+
+  // A copied link opens that exact page.
+  await page.goto('/#learn/manual/48')
+  await expect(page.getByText(/manual page 48 of 73/)).toBeVisible()
+  await expect(page).toHaveURL(/#learn\/manual\/48$/)
+})
+
+test('Back after several page turns returns to the screen that opened the reader', async ({ page }) => {
+  await page.goto('/#learn')
+  await page.getByRole('link', { name: 'Read the full manual' }).click()
+  await expect(page.getByText(/manual page 1 of 73/)).toBeVisible()
+
+  await page.getByRole('button', { name: 'Next page' }).click()
+  await page.getByRole('button', { name: 'Next page' }).click()
+  await page.getByRole('button', { name: 'Next page' }).click()
+  await expect(page).toHaveURL(/#learn\/manual\/4$/)
+
+  await page.goBack()
+  await expect(page.getByRole('heading', { level: 1, name: 'Learn' })).toBeVisible()
+  await expect(page).toHaveURL(/#learn$/)
+})
+
+test('invalid page links clamp to the printed bounds and keep the URL canonical', async ({ page }) => {
+  await page.goto('/#learn/manual/999')
+  await expect(page.getByText(/manual page 73 of 73/)).toBeVisible()
+  await expect(page).toHaveURL(/#learn\/manual\/73$/)
+
+  await page.goto('/#learn/manual/not-a-page')
+  await expect(page.getByText(/manual page 73 of 73/)).toBeVisible()
+  await expect(page).toHaveURL(/#learn\/manual\/73$/)
+
+  await page.goto('/#learn/manual/074')
+  await expect(page).toHaveURL(/#learn\/manual\/73$/)
+  await expect(page.getByRole('combobox', { name: 'Manual page' })).toHaveValue('73')
+})
+
+test('keyboard paging keeps focus on the page control', async ({ page }) => {
+  await page.goto('/#learn/manual/1')
+  const next = page.getByRole('button', { name: 'Next page' })
+  await next.focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/#learn\/manual\/2$/)
+  await expect(next).toBeFocused()
+
+  await page.getByRole('button', { name: 'Previous page' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/#learn\/manual\/1$/)
+  await expect(page.getByRole('button', { name: 'Previous page' })).toBeDisabled()
 })
 
 test('reading the manual preserves the paused study activity', async ({ page, context }) => {
@@ -74,7 +140,8 @@ test('reading the manual preserves the paused study activity', async ({ page, co
   await expect(page.locator('.manual-page')).toContainText('Yield Sign')
   await context.setOffline(true)
   await page.reload()
-  await expect(page.getByText('Front matter · manual page 1 of 73')).toBeVisible()
+  await expect(page.getByText(/manual page 35 of 73/)).toBeVisible()
+  await expect(page.locator('.manual-page')).toContainText('Yield Sign')
   await page.getByRole('combobox', { name: 'Manual page' }).selectOption('68')
   await expect(page.locator('.manual-page')).toContainText('Test Your Knowledge')
 })

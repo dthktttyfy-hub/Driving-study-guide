@@ -1,3 +1,65 @@
+# Study navigation and continuity milestone — audit trail
+
+Repository: `dthktttyfy-hub/Driving-study-guide` (local `C:/Users/pullm/code/personal/Driving-study-guide`).
+Milestone: **Study navigation and continuity** (GitHub milestone 9), issues #93–#98, all reviewed against `main` at `368a78b`. Work branch: `milestone/study-navigation-continuity`, from `origin/main`.
+
+## Issue #93 — Make Learn a browsable chapter outline on phones
+
+- Changes: `src/study/Screens.tsx` renders the ten printed chapters as native `<details>` disclosures in printed order. The closed `<summary>` carries the chapter number, title, printed page range and `progress / total answered correctly`; opening it reveals `Study chapter` and the subsection rows with their Study and reference-page actions. `#learn/chapter/<section id>` is the stable direct link: opening a chapter pushes it, a direct link expands and focuses the chapter heading, and returning from a subsection reopens the chapter from the URL. The manual and the manual’s review links moved into the outline header; the old manual/review panels were removed.
+- Tests: `tests/browser/outline.spec.ts` rewritten (ten summaries in printed order, closed by default, touch and keyboard opening, focus, direct link, reference row plus Back, return from a subsection, partially studied counts, review from the header). `alcohol-recall.spec.ts`, `illustrations.spec.ts` and `story-map.spec.ts` open chapters through the new outline.
+- Result: PASS in Chromium and iPhone-profile WebKit.
+
+## Issue #94 — Show which activity Today will start or resume
+
+- Changes: the Today hero in `src/study/Screens.tsx` shows a small eyebrow (`PAUSED ACTIVITY`, `REVIEW DUE` or `NEXT LESSON`), the selected activity title and the existing action button together, using the existing resume → due review → next lesson order and the existing labels (`Resume activity`, `Review due`, `Start studying`).
+- Tests: `tests/browser/navigation.spec.ts` covers a fresh profile (title and action visible together at 390 × 844, action opens the named lesson), a due review, a valid paused run (same run ID and cursor after Resume) and an outdated run (next lesson plus the curriculum-changed notice).
+- Result: PASS in Chromium and iPhone-profile WebKit.
+
+## Issue #95 — Group Practice activities by what the learner wants to do
+
+- Changes: `src/App.tsx` exports `practiceGroups` (Recall and review, Read the road, Take a trip) and the Practice branch renders compact single-link rows with each activity’s existing title and description. All seven practice features appear exactly once; other sections keep their grids.
+- Tests: `tests/browser/navigation.spec.ts` checks group membership and order, the full activity set, every destination plus Back, a direct activity URL, 320px and desktop widths (no overflow, descriptions wrap, focus outline, last row above the bottom navigation).
+- Result: PASS in Chromium and iPhone-profile WebKit.
+
+## Issue #96 — Resume a paused exam directly from its form card
+
+- Changes: `Tools` gains an optional `resume` callback, passed from `App.tsx`; `src/features/exams.tsx` marks the matching form card `In progress`, prints `Form <x> · Question <n> of 25 · <k> answered` from the exam model, and makes `Resume form <x>` its primary action. The old “Resume from Today” notice is gone. Other forms keep `Start form <x>`, and the existing replacement confirmation still guards starting another form.
+- Tests: `tests/browser/exam.spec.ts` covers a fresh profile, pausing form B (saved position, one-tap resume, same run ID/cursor/answers, no explanations before submission), completion, a stale revision (never resumable) and starting a different form with the confirmation.
+- Result: PASS in Chromium and iPhone-profile WebKit.
+
+## Issue #97 — Link each recommended practice area to its chapter
+
+- Changes: `src/study/ReadinessPanel.tsx` renders each of the three existing priorities as a link to `#learn/chapter/<section id>` with a short status line. Readiness calculations are untouched; the list is absent when every section passes.
+- Tests: `tests/browser/readiness-links.spec.ts` seeds mixed chapter scores, follows every recommendation (expanded chapter, focused heading, study actions available), checks Back to Progress and a direct chapter URL, verifies a paused run survives following a recommendation, and checks the absent list when every section passes.
+- Result: PASS in Chromium and iPhone-profile WebKit.
+
+## Issue #98 — Keep the manual’s page link in sync as the learner reads
+
+- Changes: `src/study/ManualReader.tsx` canonicalizes the URL to `#learn/manual/<printed page>` with `history.replaceState`, so previous/next/selector changes keep the selector, article label, page indicator and URL together while Back returns to the screen that opened the reader. Initial and deep-linked pages are clamped to the printed bounds, and an invalid page link snaps back to the page on screen.
+- Tests: `tests/browser/manual-reader.spec.ts` covers the 12 → 13 reproduction with reload and a copied link, previous and selector jumps, first/last disabled controls, invalid and out-of-range links, Back after several page turns, keyboard paging focus, and the offline reload (page 35 after reload, not page 1).
+- Result: PASS in Chromium and iPhone-profile WebKit.
+
+## Verification
+
+| Command | Result |
+| --- | --- |
+| `npm run check` | PASS |
+| `npm test` | PASS — 111 tests |
+| `npm run validate` | PASS — 187 cited concepts, 508 distinct prompts, 3 forms, 187 objectives |
+| `npm run build` | PASS — offline release, 63 precached files |
+| `npm run test:browser` | 237 passed, 1 failed — the known iPhone-profile audio cue failure that reproduces on untouched `main` on this machine. One earlier run lost a paused-run assertion to the app’s one-time service-worker reload during an IndexedDB read; the test helpers now retry across that reload. |
+| iOS Simulator | Runs in the GitHub macOS workflow on the pull request |
+
+## Review evidence
+
+- `docs/reviews/study-navigation/before-learn.jpg` / `after-learn.jpg`, `before-practice.jpg` / `after-practice.jpg`, `before-today-hero.jpg` / `after-today-hero.jpg`, `before-test-paused.jpg` / `after-test-paused.jpg` (captured at 390 × 844; the “before” set was captured from `main` in a clean worktree, the “after” set from this branch).
+- `before-manual-reader.jpg` / `after-manual-reader.jpg` show the reader screen; the visible change for #98 is the URL, which the manual-reader tests assert.
+
+## PR and CI
+
+- Pull request: #99, "Study navigation and continuity (#93-#98)", base `main`, head `milestone/study-navigation-continuity`, draft while CI ran.
+- GitHub Actions on head `2b4be2a`: **CI / verify — success** ([47602189837](https://github.com/dthktttyfy-hub/Driving-study-guide/actions/runs/47602189837)) and **iOS Simulator / Safari on iPhone 16 — success** ([47602189859](https://github.com/dthktttyfy-hub/Driving-study-guide/actions/runs/47602189859)).
+
 # v0.6.0 milestone — audit trail
 
 Repository: `dthktttyfy-hub/Driving-study-guide` (local `C:/Users/pullm/code/personal/Driving-study-guide`).

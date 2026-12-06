@@ -9,11 +9,22 @@ import type { StudyFeature, Tools } from '../study/types'
 function Exams(tools: Tools) {
   const attempts = tools.progress.attempts
   const results = tools.progress.completed.filter(result => result.mode === 'exam').slice().reverse()
+  const paused = tools.progress.run && tools.progress.run.mode === 'exam' && canResume(tools.progress.run) ? tools.progress.run : undefined
   return <section className="stack"><header><p className="eyebrow">PRACTICE EXAMS</p><h1>Test</h1><p className="muted">Each form has 25 different questions covering all ten study sections. Check your answers and explanations after submitting.</p></header>
-    {tools.progress.run?.mode === 'exam' && canResume(tools.progress.run) && <p className="notice">An exam is paused. &nbsp;<a href="#today">Resume from Today</a></p>}
     <div className="activity-grid">
-      {(Object.keys(curriculum.forms) as Form[]).map(form => <article className="panel" key={form}><h2>Practice form {form}</h2><p className="muted">25 questions. Work at your own pace.</p>
-        <button className="action" onClick={() => tools.start(createRun('exam', 'Practice form ' + form, curriculum.forms[form].map(id => conceptsById.get(id)!), 'variant', form))}>Start form {form}</button></article>)}
+      {(Object.keys(curriculum.forms) as Form[]).map(form => {
+        const resuming = paused?.form === form
+        return <article className="panel" key={form} data-status={resuming ? 'in-progress' : 'available'}>
+          <h2>Practice form {form}</h2>
+          {resuming ? <>
+            <p className="muted">In progress · Form {form} · Question {paused.cursor + 1} of {paused.items.length} · {paused.answers.filter(answer => answer !== null).length} answered</p>
+            <button className="action" onClick={() => tools.resume?.()}>Resume form {form}</button>
+          </> : <>
+            <p className="muted">25 questions. Work at your own pace.</p>
+            <button className="action" onClick={() => tools.start(createRun('exam', 'Practice form ' + form, curriculum.forms[form].map(id => conceptsById.get(id)!), 'variant', form))}>Start form {form}</button>
+          </>}
+        </article>
+      })}
     </div>
     {results.length > 0 && <section className="panel exam-review" aria-label="Practice exam history"><h2>Exam history</h2>
       {results.map(result => <details key={result.id}><summary>Form {result.form} · {result.score}/{result.total} · {new Date(result.at).toLocaleDateString()}</summary>

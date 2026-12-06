@@ -95,7 +95,9 @@ test('a checkpoint survives a lesson detour and resumes at the saved decision', 
   await expect(page.getByRole('heading', { name: 'Correct!' })).toBeVisible()
 
   await page.getByRole('link', { name: 'Learn', exact: true }).click()
-  const row = page.locator('li.subsection-row').filter({ has: page.getByRole('heading', { level: 3, name: 'Using Seatbelts', exact: true }) })
+  await page.locator('details.route-stop.chapter').filter({ hasText: 'Before You Drive' }).locator('summary').click()
+  const row = page.locator('details.route-stop.chapter').filter({ hasText: 'Before You Drive' })
+    .locator('li.subsection-row').filter({ has: page.getByRole('heading', { level: 3, name: 'Using Seatbelts', exact: true }) })
   await row.getByRole('button', { name: 'Study', exact: true }).click()
   await expect(page.locator('.lesson-card')).toBeVisible()
   await page.goto('/#today')

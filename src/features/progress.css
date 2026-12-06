@@ -15,4 +15,9 @@
 .readiness-list li{background:#30234b;border:1px solid var(--border);border-radius:.8rem;padding:.7rem;display:grid;gap:.25rem}
 .readiness-list strong,.inline-study-link{color:var(--accent)}
 .readiness-list span{color:var(--muted)}
+.readiness-priorities{display:grid;gap:.5rem}
+.readiness-priorities p{margin:0}
+.readiness-priorities-list{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.readiness-priorities-list li{display:grid;gap:.1rem}
+.readiness-priorities-list span{color:var(--muted);font-size:.88rem}
 .inline-study-link{text-decoration:underline;text-underline-offset:.15em}
