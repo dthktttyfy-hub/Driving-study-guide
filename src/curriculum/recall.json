@@ -100,7 +100,14 @@
   "deer": "At dusk you see a deer cross ahead. What can you expect and prepare for?",
   "hand-right": "A driver needs to signal right with the standard arm signal. What does the hand do?",
   "brake-warning": "You see the brake warning light before leaving. What is the manual’s advice?",
-  "parked-crash": "You tapped a parked car and cannot find the driver. What information should you leave?",
+  "parked-crash": {
+    "prompt": "You must leave a note after damaging an unattended vehicle. Which information does the manual require?",
+    "options": [
+      "Your name, address, phone number, driver license number, license plate number, and the date, time and damage",
+      "Your name and phone number only",
+      "The vehicle's make, model and color and where it was parked"
+    ]
+  },
   "white-cane": "A pedestrian crossing the street is guided by a dog. What does the manual require?",
   "bike-door": "You parked beside a bike lane and are about to exit. What should you do before opening the door?",
   "horses": "An animal-drawn vehicle is ahead. What should you avoid when preparing to pass it?",

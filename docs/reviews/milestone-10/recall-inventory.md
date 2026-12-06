@@ -105,7 +105,7 @@ Every one of the 187 assembled recall items, audited against the pinned South Da
 | deer | p. 50 | At dusk you see a deer cross ahead. What can you expect and prepare for? | Slow and watch for other deer | Reviewed; stem and keyed answer match. |
 | hand-right | p. 56 | A driver needs to signal right with the standard arm signal. What does the hand do? | Points up | Reviewed; stem and keyed answer match. |
 | brake-warning | p. 58 | You see the brake warning light before leaving. What is the manual’s advice? | Do not drive the vehicle | Reviewed; stem and keyed answer match. |
-| parked-crash | p. 60 | You tapped a parked car and cannot find the driver. What information should you leave? | Your contact information and the date and time in a visible note | Reviewed; stem and keyed answer match. |
+| parked-crash | p. 60 | You must leave a note after damaging an unattended vehicle. Which information does the manual require? | Your name, address, phone number, driver license number, license plate number, and the date, time and damage | Rewritten for #101: the scenario keys reporting to law enforcement, and the recall checks the required note contents. |
 | white-cane | p. 61 | A pedestrian crossing the street is guided by a dog. What does the manual require? | Come to a complete stop | Reviewed; stem and keyed answer match. |
 | bike-door | p. 62 | You parked beside a bike lane and are about to exit. What should you do before opening the door? | Check beside and behind for approaching cyclists | Reviewed; stem and keyed answer match. |
 | horses | p. 65 | An animal-drawn vehicle is ahead. What should you avoid when preparing to pass it? | Using your horn or revving your engine | Reviewed; stem and keyed answer match. |

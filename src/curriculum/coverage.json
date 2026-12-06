@@ -2359,14 +2359,14 @@
       },
       {
        "id": "parked-crash",
-       "title": "Contact the owner after a parking crash",
+       "title": "Damaging an unattended vehicle",
        "page": "60",
        "status": "covered",
        "concept": "parked-crash",
        "instruction": "lesson",
-       "practice": "practice and recall",
+       "practice": "practice, recall and exam variant",
        "figure": null,
-       "evidence": 1,
+       "evidence": 2,
        "recall": true
       },
       {

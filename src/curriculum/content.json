@@ -2463,16 +2463,24 @@
       "id": "parked-crash",
       "section": "emergencies",
       "subsection": "crashes",
-      "revision": 1,
+      "revision": 2,
       "pages": "60",
-      "title": "Contact the owner after a parking crash",
-      "lesson": "If you damage a parked vehicle, try to locate the owner. If you cannot find them, leave a visible note with your contact information and the date and time.",
+      "title": "Damaging an unattended vehicle",
+      "lesson": "If you damage an unattended vehicle, you must try to find the owner. If the owner cannot be located, you must contact the nearest law enforcement agency and leave a note where it can be found with your name, address, phone number, driver license number, license plate number, and the date, time and damage. You should wait for law enforcement to arrive; leaving the scene is against the law.",
       "practice": {
-        "prompt": "What should you do after damaging a parked car if the owner cannot be found?",
+        "prompt": "You damage an unattended vehicle and cannot find the owner. What does the manual require?",
         "options": [
-          "Your contact information and the date and time in a visible note",
-          "Only the color of your own vehicle",
-          "A note with the make of the parked car but no contact information"
+          "Contact the nearest law enforcement agency and leave a note with your information",
+          "Leave a note with your contact information and drive on",
+          "Wait for the owner and exchange contact information instead of reporting"
+        ]
+      },
+      "variant": {
+        "prompt": "You contacted law enforcement and left a note after damaging an unattended vehicle. What should you do next?",
+        "options": [
+          "Wait for law enforcement to arrive",
+          "Drive on because you have reported the damage",
+          "Ask a witness to pass your details to the owner"
         ]
       }
     },
