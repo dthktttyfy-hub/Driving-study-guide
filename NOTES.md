@@ -57,8 +57,8 @@ Milestone: **Study navigation and continuity** (GitHub milestone 9), issues #93�
 
 ## PR and CI
 
-- Pull request: pending.
-- GitHub Actions: pending.
+- Pull request: #99, "Study navigation and continuity (#93-#98)", base `main`, head `milestone/study-navigation-continuity`, draft while CI ran.
+- GitHub Actions on head `2b4be2a`: **CI / verify — success** ([47602189837](https://github.com/dthktttyfy-hub/Driving-study-guide/actions/runs/47602189837)) and **iOS Simulator / Safari on iPhone 16 — success** ([47602189859](https://github.com/dthktttyfy-hub/Driving-study-guide/actions/runs/47602189859)).
 
 # v0.6.0 milestone — audit trail
 
