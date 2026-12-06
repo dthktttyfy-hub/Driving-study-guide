@@ -29,9 +29,11 @@ export function ManualReader({ progress, resume }: { progress: Progress; resume:
   useEffect(() => {
     const openRequestedPage = () => {
       const target = pageFromHash(location.hash)
-      if (target !== undefined) setPage(clampPage(target, manualWindow.pageCount))
-      // An invalid or incomplete page link snaps back to the page on screen.
-      else if (location.hash.startsWith('#learn/manual')) history.replaceState(null, '', '#learn/manual/' + pageRef.current)
+      if (location.hash.split('/')[1] !== 'manual') return
+      const requested = target === undefined ? pageRef.current : clampPage(target, manualWindow.pageCount)
+      const canonical = '#learn/manual/' + requested
+      if (location.hash !== canonical) history.replaceState(null, '', canonical)
+      setPage(requested)
     }
     openRequestedPage()
     window.addEventListener('hashchange', openRequestedPage)

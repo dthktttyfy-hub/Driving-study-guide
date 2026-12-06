@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { LearnerBadge } from '../profile/LearnerProfile'
 import hero from '../assets/badlands.webp'
 import { curriculum } from '../curriculum'
@@ -113,21 +113,13 @@ function SubsectionRow({ chapter, subsection, progress, start }: {
  */
 export function Learn({ progress, start, chapterId = '' }: { progress: Progress; start: (run: StudyRun) => void; chapterId?: string }) {
   const completed = curriculum.concepts.filter(c => studied(progress, c)).length
-  const [openId, setOpenId] = useState(chapterId)
   const headings = useRef(new Map<string, HTMLHeadingElement>())
 
   useEffect(() => {
-    setOpenId(chapterId)
     if (!chapterId) return
-    // The chapter body renders with the open state; focus its heading next frame.
-    requestAnimationFrame(() => headings.current.get(chapterId)?.focus())
+    const frame = requestAnimationFrame(() => headings.current.get(chapterId)?.focus())
+    return () => cancelAnimationFrame(frame)
   }, [chapterId])
-
-  function toggle(chapter: Chapter, open: boolean) {
-    setOpenId(open ? chapter.id : '')
-    history.pushState(null, '', open ? '#learn/chapter/' + chapter.id : '#learn')
-    if (open) requestAnimationFrame(() => headings.current.get(chapter.id)?.focus())
-  }
 
   return <div className="stack"><header className="stack"><p className="eyebrow">YOUR STUDY ROUTE</p><h1>Learn</h1>
     <p className="muted">Every chapter and named subsection of the printed manual, in the manual’s own order. {completed} of {curriculum.concepts.length} concepts answered correctly.</p>
@@ -138,9 +130,11 @@ export function Learn({ progress, start, chapterId = '' }: { progress: Progress;
     <div className="route">{outline.chapters.map((chapter, index) => {
       const concepts = conceptsIn(chapter.id)
       const correct = concepts.filter(concept => studied(progress, concept)).length
-      const open = openId === chapter.id
+      const open = chapterId === chapter.id
       return <details key={chapter.id} id={'chapter-' + chapter.id} className="panel route-stop chapter" open={open}
-        onToggle={event => { if (event.currentTarget.open !== open) toggle(chapter, event.currentTarget.open) }}>
+        onToggle={event => {
+          if (event.currentTarget.open !== open) location.hash = event.currentTarget.open ? 'learn/chapter/' + chapter.id : 'learn'
+        }}>
         <summary className="chapter-summary">
           <span className="route-number" aria-hidden="true">{index + 1}</span>
           <span className="chapter-summary-copy">

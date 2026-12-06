@@ -82,7 +82,7 @@ export function App() {
   const { progress, problem, refresh, update } = useProgress()
   const [playing, setPlaying] = useState<string | null>(null)
   const [startChanged, setStartChanged] = useState(false)
-  const [active, setActive] = useState('')
+  const [route, setRoute] = useState(() => location.hash)
   const [finished, setFinished] = useState('')
 
   useEffect(watchSound, [])
@@ -92,7 +92,7 @@ export function App() {
     function resetView() {
       if (location.hash === '#main-content') return
       setPlaying(null)
-      setActive(location.hash.split('/')[1] ?? '')
+      setRoute(location.hash)
       setFinished('')
       setStartChanged(false)
     }
@@ -129,6 +129,9 @@ export function App() {
     }).catch(() => undefined)
   }
 
+  const [, routeSection = '', chapterId = ''] = route.split('/')
+  const isChapter = screen === 'learn' && routeSection === 'chapter'
+  const active = isChapter ? '' : routeSection
   const name = screens.find(([id]) => id === screen)?.[1]
   const available = features.filter(feature => feature.section === screen)
   const selected = available.find(feature => feature.id === active)
@@ -148,7 +151,7 @@ export function App() {
     if (!changed) throw new Error('This activity changed in another tab.')
   }
   const ActiveSession = displayedRun?.mode === 'exam' ? ExamRunView : SessionView
-  const leave = () => { location.hash = screen; setActive(''); focusMain() }
+  const leave = () => { location.hash = screen; setRoute(location.hash); focusMain() }
   const resumeRun = () => { if (progress?.run) { setPlaying(progress.run.id) } focusMain() }
   const tools: Tools | undefined = progress ? { progress, update, start, leave, resume: resumeRun } : undefined
   return <Shell screen={screen}><div className="stack">
@@ -176,7 +179,7 @@ export function App() {
       screen === 'today' ? <Today progress={progress} start={start} resume={resumeRun} /> :
       screen === 'learn' ? (active === 'manual' ? <ManualReader progress={progress} resume={resumeRun} />
         : active === 'knowledge-check' ? <KnowledgeCheck />
-        : <Learn progress={progress} start={start} chapterId={location.hash.startsWith('#learn/chapter/') ? location.hash.split('/')[2] ?? '' : ''} />) :
+        : <Learn progress={progress} start={start} chapterId={isChapter ? chapterId : ''} />) :
       destination && tools ? <destination.View {...tools} /> :
       screen === 'practice' ? <section className="stack">
         <header><h1>{name}</h1><p className="muted">Pick an activity to work on your road skills.</p></header>

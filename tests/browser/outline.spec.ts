@@ -58,6 +58,12 @@ test('the last chapter opens by keyboard and a direct chapter link expands and f
   await expect(general).toHaveAttribute('open', '')
   await expect(general.getByRole('heading', { level: 2 })).toBeFocused()
   await expect(general.getByRole('heading', { level: 3, name: 'Changing Lanes', exact: true })).toBeVisible()
+  await expect(last).not.toHaveAttribute('open', '')
+
+  await page.goBack()
+  await expect(last).toHaveAttribute('open', '')
+  await expect(last.getByRole('heading', { level: 2 })).toBeFocused()
+  await expect(general).not.toHaveAttribute('open', '')
 })
 
 test('a reference-only row opens the manual and Back restores the open chapter', async ({ page }) => {

@@ -100,6 +100,10 @@ test('invalid page links clamp to the printed bounds and keep the URL canonical'
   await page.goto('/#learn/manual/not-a-page')
   await expect(page.getByText(/manual page 73 of 73/)).toBeVisible()
   await expect(page).toHaveURL(/#learn\/manual\/73$/)
+
+  await page.goto('/#learn/manual/074')
+  await expect(page).toHaveURL(/#learn\/manual\/73$/)
+  await expect(page.getByRole('combobox', { name: 'Manual page' })).toHaveValue('73')
 })
 
 test('keyboard paging keeps focus on the page control', async ({ page }) => {
