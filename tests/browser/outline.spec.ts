@@ -72,7 +72,7 @@ test('a reference-only row opens the manual and Back restores the open chapter',
   await about.getByRole('link', { name: 'Read p. 5' }).click()
 
   await expect(page.getByRole('heading', { level: 1, name: 'Read the full manual' })).toBeVisible()
-  await expect(page.getByText(/manual page 5 of 73/)).toBeVisible()
+  await expect(page.getByText(/manual page 5 of 72/)).toBeVisible()
 
   await page.goBack()
   await expect(page.getByRole('heading', { level: 1, name: 'Learn' })).toBeVisible()

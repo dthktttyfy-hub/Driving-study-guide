@@ -71,7 +71,8 @@
   "crosswalk": {
     "page": 37,
     "alt": "Overhead views of three marked crossings with stopped cars and a stop sign beside each crossing",
-    "review": true
+    "review": true,
+    "question": true
   },
   "stop-line": {
     "page": 37,
@@ -82,12 +83,16 @@
   "equal-arrival": {
     "page": 31,
     "alt": "Overhead four-way stop, with cars on the approaches and arrows marking the example movement",
-    "review": true
+    "review": true,
+    "question": true
   },
   "roundabout": {
     "page": 39,
-    "alt": "A single-lane roundabout with counterclockwise travel, entry yield markings, pedestrian crossings and a truck apron",
-    "review": true
+    "alt": "Overhead view of a roundabout with yield markings at the entries, counterclockwise circulating arrows, circulating and entering cars, and the truck apron labeled",
+    "file": "roundabout-entry",
+    "format": "jpeg",
+    "review": true,
+    "question": true
   },
   "roundabout-exit": {
     "page": 39,

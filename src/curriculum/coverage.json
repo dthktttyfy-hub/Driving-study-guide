@@ -15,7 +15,7 @@
   "notes": "Baseline taken from the v0.2.0 dataset before the v0.3.0 expansion. The 117 concepts covered 54 of the 63 printed subsections; nine had no lesson."
  },
  "totals": {
-  "concepts": 187,
+  "concepts": 189,
   "subsectionsTotal": 63,
   "subsectionsWithLesson": 62,
   "subsectionsReference": 1,
@@ -162,6 +162,30 @@
        "page": "8",
        "status": "covered",
        "concept": "restricted-passengers",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "restricted-hours",
+       "title": "Restricted permit hours",
+       "page": "8",
+       "status": "covered",
+       "concept": "restricted-hours",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "restricted-direct-route",
+       "title": "Restricted permit direct routes",
+       "page": "8",
+       "status": "covered",
+       "concept": "restricted-direct-route",
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
        "figure": null,
@@ -2359,14 +2383,14 @@
       },
       {
        "id": "parked-crash",
-       "title": "Contact the owner after a parking crash",
+       "title": "Damaging an unattended vehicle",
        "page": "60",
        "status": "covered",
        "concept": "parked-crash",
        "instruction": "lesson",
-       "practice": "practice and recall",
+       "practice": "practice, recall and exam variant",
        "figure": null,
-       "evidence": 1,
+       "evidence": 2,
        "recall": true
       },
       {

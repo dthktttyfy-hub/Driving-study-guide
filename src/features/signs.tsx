@@ -13,6 +13,8 @@ const signs = [
   { id: 'warn-sign', meaning: 'Crossroad ahead' },
   { id: 'rr-sign', meaning: 'Railroad crossing ahead' },
   { id: 'slow-triangle', meaning: 'Vehicle traveling below 25 mph' },
+  { id: 'divided-highway-begins', meaning: 'A divided highway begins' },
+  { id: 'sharp-curve-sign', meaning: 'A sharp curve' },
 ] as const
 
 type Sign = typeof signs[number]

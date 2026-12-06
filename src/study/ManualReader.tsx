@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { curriculum } from '../curriculum'
 import type { Progress } from '../state/model'
 import { canResume } from './session'
-import { chapterForPage, clampPage, manualWindow, pageFromHash, type ManualText } from './manual'
+import { chapterForPage, clampPage, manualPageImages, manualWindow, pageFromHash, type ManualText } from './manual'
 
 const chapters = curriculum.sections
 
@@ -51,6 +51,7 @@ export function ManualReader({ progress, resume }: { progress: Progress; resume:
   const total = text?.pages.length ?? manualWindow.pageCount
   const lines = useMemo(() => text?.pages.find(entry => entry.page === page)?.lines ?? [], [text, page])
   const heading = chapterForPage(page, chapters)
+  const pageImage = manualPageImages[page]
   const go = (target: number) => setPage(clampPage(target, total))
 
   return <div className="stack manual-reader">
@@ -65,7 +66,7 @@ export function ManualReader({ progress, resume }: { progress: Progress; resume:
       <h2>Open the official manual</h2>
       <p className="muted">The edition pinned in this curriculum, {curriculum.source.edition}. The file matches the state download byte for byte.</p>
       <div className="manual-actions">
-        <a className="action" href={pdfPath} target="_blank" rel="noreferrer">Open the PDF</a>
+        <a className="action" href={pdfPath + '#page=' + page} target="_blank" rel="noreferrer">Open the PDF</a>
         <a className="action secondary" href={pdfPath} download={pdfName}>Download the PDF</a>
         <a className="action secondary" href={curriculum.source.url} target="_blank" rel="noreferrer">Official state download</a>
       </div>
@@ -92,7 +93,9 @@ export function ManualReader({ progress, resume }: { progress: Progress; resume:
             <button className="action secondary" onClick={() => go(page + 1)} disabled={page >= total}>Next page</button>
           </div>
           <article className="manual-page" aria-label={`Manual page ${page}`}>
-            {lines.length ? lines.map((line, index) => <p key={index}>{line}</p>) : <p className="muted">This page is a full-page image in the PDF. Open the PDF above to read it.</p>}
+            {pageImage && <img className="manual-page-scan" src={import.meta.env.BASE_URL + 'manual/pages/page-' + page + '.jpg'} alt={pageImage} />}
+            {lines.length ? lines.map((line, index) => <p key={index}>{line}</p>)
+              : !pageImage && <p className="muted">This page is a full-page image in the PDF. Open the PDF above to read it.</p>}
           </article>
           <p className="source">Excerpted from the {curriculum.source.title}, {curriculum.source.edition}. Text is reproduced for study and review.</p>
         </>

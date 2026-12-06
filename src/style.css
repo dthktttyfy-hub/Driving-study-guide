@@ -129,6 +129,8 @@ progress{width:100%;height:.75rem;accent-color:var(--accent)}
 .manual-source blockquote{margin:.5rem 0 .8rem;padding-inline-start:.85rem;border-inline-start:2px solid currentColor}
 .manual-source blockquote p{margin-block:.4rem}
 .manual-figure{display:block;max-inline-size:min(100%,16rem);max-block-size:11rem;object-fit:contain;margin-block:.6rem}
+.scene-figure{display:flex;justify-content:center}
+.scene-figure .manual-figure{max-inline-size:min(100%,30rem);max-block-size:22rem}
 .manual-figure-review{margin:.8rem 0}
 .manual-figure-review .manual-figure{max-inline-size:100%;max-block-size:20rem}
 
@@ -140,6 +142,7 @@ progress{width:100%;height:.75rem;accent-color:var(--accent)}
 .manual-jump select{font:inherit;padding:.4rem .5rem;border-radius:.55rem;border:1px solid var(--border);background:var(--panel);color:inherit;max-inline-size:14rem}
 .manual-page{display:grid;gap:.55rem;max-block-size:60vh;overflow:auto;padding:.85rem;border:1px solid var(--border);border-radius:var(--radius);background:color-mix(in srgb,var(--panel) 88%,#000)}
 .manual-page p{margin:0;font-size:.95rem;line-height:1.5;text-wrap:pretty}
+.manual-page-scan{display:block;inline-size:100%;block-size:auto;border:1px solid var(--border);border-radius:.5rem;background:#fff}
 @media(max-width:355px){.manual-pager .action{flex:1 1 auto}}
 
 .manual-entry{display:grid;grid-template-columns:auto 1fr auto;gap:.85rem;align-items:center;text-decoration:none;color:inherit}
