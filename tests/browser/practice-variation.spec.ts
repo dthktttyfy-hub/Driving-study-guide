@@ -7,9 +7,9 @@ async function seededAttempts(page: Page) {
   })
 }
 
-const signs = ['stop-sign', 'yield-sign', 'warn-sign', 'rr-sign', 'slow-triangle']
-const meanings = ['Make a complete stop', 'Let conflicting traffic go first', 'Crossroad ahead', 'Railroad crossing ahead', 'Vehicle traveling below 25 mph']
-const shapes = ['Red octagon with white STOP lettering', 'Downward-pointing red-and-white triangle', 'Yellow diamond with a black cross', 'Round yellow sign marked with an X and two Rs', 'An orange triangle bordered in red on the back of a vehicle']
+const signs = ['stop-sign', 'yield-sign', 'warn-sign', 'rr-sign', 'slow-triangle', 'divided-highway-begins', 'sharp-curve-sign']
+const meanings = ['Make a complete stop', 'Let conflicting traffic go first', 'Crossroad ahead', 'Railroad crossing ahead', 'Vehicle traveling below 25 mph', 'A divided highway begins', 'A sharp curve']
+const shapes = ['Red octagon with white STOP lettering', 'Downward-pointing red-and-white triangle', 'Yellow diamond with a black cross', 'Round yellow sign marked with an X and two Rs', 'An orange triangle bordered in red on the back of a vehicle', 'Yellow diamond with two black arrows curving away from a black divider near the top of the sign', 'Yellow rectangle with a single black chevron pointing right']
 
 test('matching layouts vary across attempts and stay stable while a pair is matched', async ({ page }) => {
   await seededAttempts(page)

@@ -93,6 +93,7 @@ for (const concept of concepts) {
 const reviews = knowledgeCheck.questions
 assert.equal(knowledgeCheck.page, 68)
 assert.equal(reviews.length, 10)
+const formConcepts = new Set(Object.values(forms).flat())
 reviews.forEach((question, index) => {
   assert.equal(question.n, index + 1)
   assert(question.prompt.trim())
@@ -108,6 +109,8 @@ reviews.forEach((question, index) => {
     figureFiles.add(filename)
   }
   assert(question.concepts.length && question.concepts.every(id => byId.has(id)), 'review concept ' + question.n)
+  assert(typeof question.explanation === 'string' && question.explanation.trim(), 'review explanation ' + question.n)
+  assert(question.concepts.some(id => formConcepts.has(id)), 'review question ' + question.n + ' is exercised by an exam form')
 })
 assert.deepEqual(readdirSync(figureDirectory).filter(name => /\.(png|jpg)$/.test(name)).sort(), [...figureFiles].sort(), 'Every bundled figure must have a source mapping')
 assert.deepEqual(Object.keys(forms), ['A', 'B', 'C'])
