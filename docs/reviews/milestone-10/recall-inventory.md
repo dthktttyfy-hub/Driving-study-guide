@@ -175,7 +175,7 @@ Every one of the 187 assembled recall items, audited against the pinned South Da
 | crash-duty | p. 59-60 | What must a driver do when a crash involves an injury or death? | Stop, see that police are notified, and stay until they have the information | Multipart stem narrowed to the injury or death reporting duty its options answer. |
 | rear-impact | p. 59 | Which restraint does the manual call the most important protection in a collision? | The lap and shoulder belts | Explicit recall choices: the lap and shoulder belts are keyed. |
 | green-pedestrian | p. 61 | You are ready to turn on red while a pedestrian is crossing. What must you do? | Wait until the pedestrian clears the intersection | Explicit recall choices: yielding to a pedestrian crossing on red is keyed. |
-| truck-front-gap | p. 63 | Why should you not change lanes in front of a large vehicle? | Wait and merge behind it | Reviewed; stem and keyed answer match. |
+| truck-front-gap | p. 63 | Why should you not change lanes in front of a large vehicle? | It needs extra distance to stop if you slow down ahead of it | Explicit recall choices distinguish the stopping-distance reason from the merge-behind action. |
 | no-chase | p. 65 | What does the manual say can result from a police chase? | It is very dangerous and many fatal crashes occur in police chases | Reviewed; stem and keyed answer match. |
 | farm-hearing | p. 65 | Why can a farm equipment operator not react to your approach? | The operator cannot hear approaching vehicles | Reviewed; stem and keyed answer match. |
 | steady-green | p. 32 | What should you do on a new green light if crossing traffic has not cleared? | Wait until crossing traffic clears | Reviewed; stem and keyed answer match. |

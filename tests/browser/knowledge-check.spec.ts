@@ -18,7 +18,8 @@ test('the visual answers explain the divider and chevron distinctions', async ({
   const fourth = page.locator('li.review-question').nth(3)
   await fourth.getByRole('button').first().click()
   await expect(fourth.locator('.review-explanation')).toContainText('divider that starts near the top')
-  await expect(fourth.locator('.review-explanation')).toContainText('ends sign is its mirror')
+  await expect(fourth.locator('.review-explanation')).toContainText('Divided Highway Ends sign shows the divider near the bottom')
+  await expect(fourth.locator('.review-explanation')).toContainText('The third sign is Lane Ends.')
 
   const fifth = page.locator('li.review-question').nth(4)
   await expect(fifth.locator('.review-explanation')).toHaveCount(0)

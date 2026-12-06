@@ -359,7 +359,14 @@
       "Drive around the pedestrian in the next lane"
     ]
   },
-  "truck-front-gap": "Why should you not change lanes in front of a large vehicle?",
+  "truck-front-gap": {
+    "prompt": "Why should you not change lanes in front of a large vehicle?",
+    "options": [
+      "It needs extra distance to stop if you slow down ahead of it",
+      "It can stop in less distance than a passenger car",
+      "It can always change lanes quickly to avoid a car ahead"
+    ]
+  },
   "no-chase": "What does the manual say can result from a police chase?",
   "farm-hearing": "Why can a farm equipment operator not react to your approach?",
   "steady-green": "What should you do on a new green light if crossing traffic has not cleared?",

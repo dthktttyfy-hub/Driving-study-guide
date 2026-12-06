@@ -27,8 +27,8 @@ test('every review question explains its answer from the manual', () => {
 test('the visual question explanations give the distinguishing detail', () => {
   const q4 = check.questions[3]
   assert.match(q4.explanation, /divider that starts near the top/)
-  assert.match(q4.explanation, /ends sign is its mirror/)
-  assert.match(q4.explanation, /road-narrows/)
+  assert.match(q4.explanation, /Divided Highway Ends.*divider near the bottom/)
+  assert.match(q4.explanation, /Lane Ends.*right lane ends ahead/)
   assert.match(check.questions[4].explanation, /chevron/)
   const q10 = check.questions[9]
   assert.match(q10.explanation, /following another vehicle/)

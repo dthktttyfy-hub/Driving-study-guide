@@ -38,7 +38,7 @@
       ],
       "optionFigures": ["review-divided-begins.png", "review-divided-ends.png", "review-road-narrows.png"],
       "answer": 0,
-      "explanation": "The begins sign shows two arrows bending around a divider that starts near the top of the sign, where the divider begins ahead of you. The ends sign is its mirror with the divider ending near the bottom. The third sign is the road-narrows warning: a straight left line with the right line bending inward, not a divider at all.",
+      "explanation": "The Divided Highway Begins sign shows two arrows bending around a divider that starts near the top. The Divided Highway Ends sign shows the divider near the bottom, where the two directions come back together. The third sign is Lane Ends. Its right line bends toward the straight left line because the right lane ends ahead.",
       "concepts": ["divided-highway-begins"]
     },
     {
@@ -55,7 +55,7 @@
       "prompt": "Regulatory signs are:",
       "options": ["Green.", "Yellow.", "White."],
       "answer": 2,
-      "explanation": "Regulatory signs are white with black or red markings and tell you the rules you must obey. Green or brown signs are guide signs and yellow signs are warnings.",
+      "explanation": "White is the answer because many regulatory signs, such as speed limit signs, have white backgrounds. Their markings can be black, red or green. Regulatory signs tell you the rules you must obey, and some have distinctive colors, such as the red stop sign.",
       "concepts": ["regulatory-signs"]
     },
     {
