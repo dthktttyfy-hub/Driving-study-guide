@@ -2,7 +2,16 @@ export type ManualText = { edition: string; pages: { page: number; lines: string
 export type Chapter = { id: string; title: string; pages: readonly number[] }
 
 /** The printed pages of the pinned manual that carry instructional text. */
-export const manualWindow = { first: 1, last: 68, pageCount: 73 } as const
+export const manualWindow = { first: 1, last: 68, pageCount: 72 } as const
+
+/** Printed pages whose original layout must be visible: image-only pages and
+ * pages whose questions or sign lists depend on the printed figures. */
+export const manualPageImages: Readonly<Record<number, string>> = {
+  1: 'Cover of the South Dakota Driver License Manual: the Department of Public Safety logo, a Mount Rushmore photograph inside the state outline, the title and the Pierre office address.',
+  17: 'Printed page 17 is blank in the manual; only the page number appears.',
+  33: 'Traffic signs page: warning signs in printed order, including cross road, side road, T-intersection, Y-intersection, curvy road, right curve, divided highway begins and ends, lane ends, merging traffic, added lane, traffic signal, stop sign ahead, sharp curve, advisory speed, school and pedestrian crossings, share the road with bicycles, bicycle crossing, slippery when wet, deer, steep hill, roundabout, low clearance and advisory speed plate, with the railroad crossing signs below.',
+  68: 'Test Your Knowledge questions 1 to 10 in printed order. Question 4 shows the three divided-highway sign choices a, b and c, and question 5 shows the sharp-curve chevron beside its choices.',
+}
 
 /**
  * The chapter label for a printed manual page. Pages outside the ten
