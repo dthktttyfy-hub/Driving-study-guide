@@ -120,6 +120,64 @@ test('a checkpoint survives a lesson detour and resumes at the saved decision', 
   await expect(page.getByRole('button', { name: answer, exact: true })).toHaveAttribute('aria-pressed', 'true')
 })
 
+test('a checkpoint survives a game detour and both activities resume', async ({ page }) => {
+  const prompt = 'Nora spots movement between the parked cars. What should you look at first?'
+  const answer = 'Tap Person stepping out between the parked cars'
+  await page.goto('/#practice/story')
+  await page.getByRole('button', { name: 'Start trip', exact: true }).click()
+  await page.getByRole('button', { name: answer, exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Correct!' })).toBeVisible()
+
+  // Leave mid-trip for a game in Practice and answer one round.
+  await page.goto('/#practice/hazards')
+  await page.getByRole('button', { name: 'Stop and let the pedestrian cross', exact: true }).click()
+  await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What could make your tires lose traction?')
+
+  // Today still offers the trip, and the trip resumes at the saved decision.
+  await page.goto('/#today')
+  const entry = page.locator('section.story-entry')
+  await expect(entry.getByRole('heading', { level: 2, name: 'Next stop: the library' })).toBeVisible()
+  await entry.getByRole('link', { name: 'Resume trip', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1, name: prompt })).toBeVisible()
+  await expect(page.getByRole('button', { name: answer, exact: true })).toHaveAttribute('aria-pressed', 'true')
+
+  // The game kept its own checkpoint too.
+  await page.goto('/#practice/hazards')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What could make your tires lose traction?')
+})
+
+test('a checkpoint survives an exam detour and both activities resume', async ({ page }) => {
+  const prompt = 'Nora spots movement between the parked cars. What should you look at first?'
+  const answer = 'Tap Person stepping out between the parked cars'
+  await page.goto('/#practice/story')
+  await page.getByRole('button', { name: 'Start trip', exact: true }).click()
+  await page.getByRole('button', { name: answer, exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Correct!' })).toBeVisible()
+
+  // Leave mid-trip for an exam and save it with one answer.
+  await page.goto('/#test')
+  await page.getByRole('button', { name: 'Start form A' }).click()
+  await page.locator('.answer').first().click()
+  await page.getByRole('button', { name: 'Save and exit' }).click()
+
+  // Today offers both the paused exam and the trip; the trip resumes first.
+  await page.goto('/#today')
+  await expect(page.getByRole('button', { name: 'Resume activity', exact: true })).toBeVisible()
+  const entry = page.locator('section.story-entry')
+  await expect(entry.getByRole('heading', { level: 2, name: 'Next stop: the library' })).toBeVisible()
+  await entry.getByRole('link', { name: 'Resume trip', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1, name: prompt })).toBeVisible()
+  await expect(page.getByRole('button', { name: answer, exact: true })).toHaveAttribute('aria-pressed', 'true')
+
+  // The paused exam is still resumable with its selected answer.
+  await page.getByRole('link', { name: 'Today', exact: true }).click()
+  await page.getByRole('button', { name: 'Resume activity', exact: true }).click()
+  await expect(page.getByText('PRACTICE FORM A · QUESTION 1', { exact: false })).toBeVisible()
+  await expect(page.locator('.answer[aria-pressed="true"]')).toHaveCount(1)
+})
+
 test('the route map exposes semantics, status text and a current stop at portrait widths', async ({ page }) => {
   await page.goto('/#practice/story')
   const route = page.locator('ol.story-route')
