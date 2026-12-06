@@ -25,6 +25,16 @@ export const screens = [
 ] as const
 export type Screen = typeof screens[number][0]
 
+/**
+ * The Practice directory, grouped by what the learner wants to do. Every
+ * practice feature appears in exactly one group; ids match the feature registry.
+ */
+export const practiceGroups = [
+  { id: 'recall', title: 'Recall and review', members: ['cards', 'quiz'] },
+  { id: 'road', title: 'Read the road', members: ['hazards', 'intersections', 'road-scenes', 'signs'] },
+  { id: 'trip', title: 'Take a trip', members: ['story'] },
+] as const
+
 export function Icon({ path }: { path: string }) {
   return <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>
 }
@@ -72,7 +82,7 @@ export function App() {
   const { progress, problem, refresh, update } = useProgress()
   const [playing, setPlaying] = useState<string | null>(null)
   const [startChanged, setStartChanged] = useState(false)
-  const [active, setActive] = useState('')
+  const [route, setRoute] = useState(() => location.hash)
   const [finished, setFinished] = useState('')
 
   useEffect(watchSound, [])
@@ -82,7 +92,7 @@ export function App() {
     function resetView() {
       if (location.hash === '#main-content') return
       setPlaying(null)
-      setActive(location.hash.split('/')[1] ?? '')
+      setRoute(location.hash)
       setFinished('')
       setStartChanged(false)
     }
@@ -119,6 +129,9 @@ export function App() {
     }).catch(() => undefined)
   }
 
+  const [, routeSection = '', chapterId = ''] = route.split('/')
+  const isChapter = screen === 'learn' && routeSection === 'chapter'
+  const active = isChapter ? '' : routeSection
   const name = screens.find(([id]) => id === screen)?.[1]
   const available = features.filter(feature => feature.section === screen)
   const selected = available.find(feature => feature.id === active)
@@ -138,9 +151,9 @@ export function App() {
     if (!changed) throw new Error('This activity changed in another tab.')
   }
   const ActiveSession = displayedRun?.mode === 'exam' ? ExamRunView : SessionView
-  const leave = () => { location.hash = screen; setActive(''); focusMain() }
+  const leave = () => { location.hash = screen; setRoute(location.hash); focusMain() }
   const resumeRun = () => { if (progress?.run) { setPlaying(progress.run.id) } focusMain() }
-  const tools: Tools | undefined = progress ? { progress, update, start, leave } : undefined
+  const tools: Tools | undefined = progress ? { progress, update, start, leave, resume: resumeRun } : undefined
   return <Shell screen={screen}><div className="stack">
     {screen === 'settings' && <h1 className="settings-heading">Settings</h1>}
     <OfflineStatus busy={playing !== null || !!active} settings={screen === 'settings'} />
@@ -166,8 +179,25 @@ export function App() {
       screen === 'today' ? <Today progress={progress} start={start} resume={resumeRun} /> :
       screen === 'learn' ? (active === 'manual' ? <ManualReader progress={progress} resume={resumeRun} />
         : active === 'knowledge-check' ? <KnowledgeCheck />
-        : <Learn progress={progress} start={start} />) :
+        : <Learn progress={progress} start={start} chapterId={isChapter ? chapterId : ''} />) :
       destination && tools ? <destination.View {...tools} /> :
+      screen === 'practice' ? <section className="stack">
+        <header><h1>{name}</h1><p className="muted">Pick an activity to work on your road skills.</p></header>
+        {practiceGroups.map(group => {
+          const members = group.members.flatMap(id => available.filter(feature => feature.id === id))
+          if (!members.length) return null
+          return <section className="practice-group" key={group.id} aria-labelledby={'practice-group-' + group.id}>
+            <h2 id={'practice-group-' + group.id}>{group.title}</h2>
+            <ul className="practice-rows">{members.map(feature => <li key={feature.id}>
+              <a className="panel practice-row" href={'#' + screen + '/' + feature.id}>
+                {feature.symbol && <span className="activity-icon" aria-hidden="true">{feature.symbol}</span>}
+                <span className="practice-row-copy"><strong>{feature.title}</strong><span className="muted">{feature.description}</span></span>
+                <span className="activity-open" aria-hidden="true">Open</span>
+              </a>
+            </li>)}</ul>
+          </section>
+        })}
+      </section> :
       <section className="stack"><header><h1>{name}</h1>{available.length > 0 && <p className="muted">Pick an activity to work on your road skills.</p>}</header>
         <div className="activity-grid">{available.map(feature => <a className="panel activity-link" key={feature.id} href={'#' + screen + '/' + feature.id}>
           {feature.symbol && <span className="activity-icon" aria-hidden="true">{feature.symbol}</span>}<h2>{feature.title}</h2><p>{feature.description}</p><span className="activity-open">Open activity</span>

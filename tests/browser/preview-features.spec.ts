@@ -47,6 +47,7 @@ test('wrong Story Mode selections are marked in text and keep the retry availabl
 
 test('audio is opt-in, stays separate per setting, and cues do not replay on reload', async ({ page, context }) => {
   await page.addInitScript(() => {
+    if (typeof AudioContext === 'undefined' || typeof AudioBufferSourceNode === 'undefined') return
     const played: boolean[] = []
     Object.assign(window, { played })
     const start = AudioBufferSourceNode.prototype.start
@@ -57,6 +58,10 @@ test('audio is opt-in, stays separate per setting, and cues do not replay on rel
   })
   const played = () => page.evaluate(() => (window as Window & { played?: boolean[] }).played ?? [])
   await page.goto('/#settings')
+  // The Windows Playwright WebKit build can omit Web Audio entirely. Keep
+  // this coverage mandatory in CI, where both browser builds support it.
+  const hasWebAudio = await page.evaluate(() => typeof AudioContext !== 'undefined' && typeof AudioBufferSourceNode !== 'undefined')
+  test.skip(!process.env.CI && !hasWebAudio, 'This local browser build does not include Web Audio')
   const effects = page.getByLabel('Driving sound effects')
   const music = page.getByLabel('Main menu music')
   await expect(effects).not.toBeChecked()

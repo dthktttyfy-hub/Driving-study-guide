@@ -18,8 +18,9 @@ test('the yield teaching card shows the sign before any question is asked', asyn
 test('an illustrated lesson keeps its figures in the group check and its feedback', async ({ page, context }) => {
   await page.goto('/')
   await page.waitForFunction(() => !!navigator.serviceWorker.controller)
-  await page.goto('/#learn')
-  const row = page.locator('li.subsection-row').filter({ has: page.getByRole('heading', { level: 3, name: 'Using Seatbelts', exact: true }) })
+  await page.goto('/#learn/chapter/before')
+  const row = page.locator('details.route-stop.chapter').filter({ hasText: 'Before You Drive' })
+    .locator('li.subsection-row').filter({ has: page.getByRole('heading', { level: 3, name: 'Using Seatbelts', exact: true }) })
   await row.getByRole('button', { name: 'Study', exact: true }).click()
 
   const belt = page.locator('.lesson-card').getByRole('img', { name: /shoulder harness crossing the chest/ })

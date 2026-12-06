@@ -1,3 +1,111 @@
+# Manual accuracy and exam preparation milestone — audit trail
+
+Repository: `dthktttyfy-hub/Driving-study-guide`. Milestone: **Manual accuracy and exam preparation**, issues #100, #101, #102, #103, #104, #105, #106.
+
+Branch `milestone/manual-accuracy-exam-prep` from `origin/main` (`368a78b`), one commit per issue, an independent checkout from the concurrent PR #99 worktree.
+
+## Issue #100 — Fix due-review questions that graded answers to a different question
+
+- Changes: `src/curriculum/recall.json` now supports explicit recall choices (a prompt and its own options) beside the existing shared-practice option form; `src/curriculum/resolve.ts` holds the resolver and shuffle conventions so unit tests can exercise them without JSON imports, and `src/curriculum/index.ts` delegates to it. The full 187-item audit gave explicit choices to 23 recalls (three named in the issue plus brake-feet, combine-trips, enforcement-pull-off, ahead-window, curve-entry, pass-gap, stop-hand-signal, pass-signal, brake-failure, stuck-accelerator, rear-impact and the multipart pairs) and reworded 13 stems to test precisely what their options state. Child-support, insulin, exhaust, load-secure, pre-entry-back and parking-brake-start now present both parts of their multipart rule; every multipart disposition is recorded in `docs/reviews/milestone-10/recall-inventory.md`. 21 concepts changed a keyed fact and carry revision 2 so a learner relearns an incorrectly credited rule.
+- Tests added/updated: `tests/recall-grading.test.mjs` (page 5/31/43/50 fixtures resolved through the real resolver and 24 shuffle seeds, the remaining audited keys, revision policy, all-187 shape) and `tests/browser/recall-grading.spec.ts` (a seeded due item answers, reloads and keeps credit; the 15-foot road width cannot be answered as visibility; a paused run at the old revision is replaced with the revised curriculum).
+- Test result: PASS — 8 unit tests, 6 browser tests on desktop Chromium and iPhone WebKit; validator and typecheck clean.
+
+## Issue #101 — Teach the full response after damaging an unattended vehicle
+
+- Changes: the `parked-crash` lesson now teaches the whole p. 60 sequence under the manual's own heading (try the owner, contact the nearest law enforcement agency, leave a note with name, address, phone, driver licence number, plate number, date, time and damage, then wait for law enforcement) and keeps the manual's must/should distinction. Practice keys reporting plus the note while a note-only answer is a distractor; a new variant keys the wait step; the recall checks the required note contents. `manual-evidence.json` cites both p. 60 passages; the coverage objective records two passages; the concept revision is 2.
+- Tests added: `tests/parked-crash.test.mjs` (note-only never scores, every note detail, wait instruction, both passages) and `tests/browser/parked-crash.spec.ts` (due review correct and note-only paths, feedback cites p. 60).
+- Test result: PASS — 4 unit tests, 4 browser tests.
+
+## Issue #102 — Use the manual's figures throughout intersection, bus and hazard practice
+
+- Changes: the four-way stop, roundabout entry, crosswalk and school-bus scenes now present the manual's own crop on first presentation and in review. A new unlabeled `roundabout-entry.jpg` crop (p. 39) excludes the printed rule boxes; the annotated figures carry a `question` flag so they show beside their application question. The app-drawn animated junction and hazard scenes were retired with `src/study/RoadScene.tsx`, `road-scene.ts` and their tests. The turn-left and hydroplaning scenes stay app-drawn because pp. 32/38 and 50/51 carry no depiction of those maneuvers; `docs/reviews/milestone-10/scene-inventory.md` records every scene, the pages checked and the remaining documented absences, and `figure-comparison.png` puts each printed crop beside its bundled asset.
+- Tests updated: `tests/browser/intersections.spec.ts`, `hazards.spec.ts` and `road-scenes.spec.ts` now assert the figure asset before answering, offline availability at phone width, keyboard and touch decisions, reduced motion and post-review citations; SVG-path tests were replaced with decision tests. `activity-resume`, `focus` and `practice-variation` follow the new choice text.
+- Test result: PASS — 22 browser tests on both projects; validator and typecheck clean.
+
+## Issue #103 — Correct the in-app manual page count and restore missing visual context
+
+- Changes: `manual-text.json` no longer carries the spurious empty 73rd page; `manualWindow.pageCount` is 72 and the reader derives its pager from the inventory. Out-of-range links (`#learn/manual/73`, `999`) canonicalize to the last real page in the address bar; Open the PDF now carries the current page destination. Pages 1, 17, 33 and 68 embed the original printed page above the selectable text because the first two have no text layer and the last two depend on printed figures; each has descriptive alt text naming the three question-4 sign choices and the question-5 chevron in printed order.
+- Tests updated/added: `tests/manual.test.mjs` counts the PDF's `/Type /Page` objects independently and checks the four page crops; `tests/browser/manual-reader.spec.ts` covers 1–72, the canonicalization, and offline phone-width p. 33/68.
+- Test result: PASS — 6 unit tests, 10 browser tests.
+
+## Issue #104 — Explain the printed review answers and practice the signs it tests
+
+- Changes: every question in `knowledge-check.json` gained a short explanation grounded in its teaching passage (question 4 contrasts where the divider begins and ends and distinguishes the lane-ends sign; question 5 explains the chevron; question 10 combines the printed answer with following and poor-visibility conditions). The explanation renders after a response and never before. The sign arcade now includes the divided-highway-begins and sharp-curve signs with their same-category distractors, using the manual's own crops, and its matching board drills the same pairs.
+- Tests added: `tests/knowledge-check.test.mjs` (all ten answers against the printed key, explanations, visual crops in order) and `tests/browser/knowledge-check.spec.ts` (disclosure timing, correct/incorrect paths, high-beam rule, sign recognition and matching with keyboard, touch and phone width).
+- Test result: PASS — 4 unit tests, 10 browser tests.
+
+## Issue #105 — Fill restricted-permit and school-bus gaps with paired driving scenarios
+
+- Changes: two new concepts, `restricted-hours` (6 a.m.–10 p.m. permission; parent or legal guardian beside the driver overnight) and `restricted-direct-route` (the most-direct-route school, church, work and farm exceptions), with practice, variant, recall, p. 8 evidence and coverage objectives. `permit-wait` now explains the 80% requirement on both driver-education portions. `school-bus` teaches both stop triggers and the proceed condition, with practice keying the red-light-only trigger and a variant keying the painted-centerline case; `school-bus-barrier` keeps the physical-barrier exception and the same-direction stop, and both lessons cross-reference each other. Revisions bumped to 2 for `permit-wait`, `school-bus` and `school-bus-barrier`; `docs/reviews/milestone-10/permit-bus-comparison.md` compares pp. 8 and 43 with the lesson text.
+- Tests added: `tests/restricted-permit.test.mjs` (four permit scenarios, both bus stop triggers, same-direction/barrier/painted-line cases, revisions, pages) and `tests/browser/restricted-permit.spec.ts` (due review and a stale paused run).
+- Test result: PASS — 9 unit tests, 4 browser tests.
+
+## Issue #106 — Exercise the manual's final-review objectives across practice exam forms
+
+- Changes: the five p. 68 objectives that no form assessed (center-lines, divided-highway-begins, sharp-curve-sign, regulatory-signs, midblock-pedestrian) now have scenario variants and form places; the five concepts they replaced remain taught and practised. All ten printed-review objectives map to exam items across forms A–C, recorded in `docs/reviews/milestone-10/exam-coverag
+
+# Study navigation and continuity milestone — audit trail
+
+Repository: `dthktttyfy-hub/Driving-study-guide` (local `C:/Users/pullm/code/personal/Driving-study-guide`).
+Milestone: **Study navigation and continuity** (GitHub milestone 9), issues #93–#98, all reviewed against `main` at `368a78b`. Work branch: `milestone/study-navigation-continuity`, from `origin/main`.
+
+## Issue #93 — Make Learn a browsable chapter outline on phones
+
+- Changes: `src/study/Screens.tsx` renders the ten printed chapters as native `<details>` disclosures in printed order. The closed `<summary>` carries the chapter number, title, printed page range and `progress / total answered correctly`; opening it reveals `Study chapter` and the subsection rows with their Study and reference-page actions. `#learn/chapter/<section id>` is the stable direct link: opening a chapter pushes it, a direct link expands and focuses the chapter heading, and returning from a subsection reopens the chapter from the URL. The manual and the manual’s review links moved into the outline header; the old manual/review panels were removed.
+- Tests: `tests/browser/outline.spec.ts` rewritten (ten summaries in printed order, closed by default, touch and keyboard opening, focus, direct link, reference row plus Back, return from a subsection, partially studied counts, review from the header). `alcohol-recall.spec.ts`, `illustrations.spec.ts` and `story-map.spec.ts` open chapters through the new outline.
+- Result: PASS in Chromium and iPhone-profile WebKit.
+
+## Issue #94 — Show which activity Today will start or resume
+
+- Changes: the Today hero in `src/study/Screens.tsx` shows a small eyebrow (`PAUSED ACTIVITY`, `REVIEW DUE` or `NEXT LESSON`), the selected activity title and the existing action button together, using the existing resume → due review → next lesson order and the existing labels (`Resume activity`, `Review due`, `Start studying`).
+- Tests: `tests/browser/navigation.spec.ts` covers a fresh profile (title and action visible together at 390 × 844, action opens the named lesson), a due review, a valid paused run (same run ID and cursor after Resume) and an outdated run (next lesson plus the curriculum-changed notice).
+- Result: PASS in Chromium and iPhone-profile WebKit.
+
+## Issue #95 — Group Practice activities by what the learner wants to do
+
+- Changes: `src/App.tsx` exports `practiceGroups` (Recall and review, Read the road, Take a trip) and the Practice branch renders compact single-link rows with each activity’s existing title and description. All seven practice features appear exactly once; other sections keep their grids.
+- Tests: `tests/browser/navigation.spec.ts` checks group membership and order, the full activity set, every destination plus Back, a direct activity URL, 320px and desktop widths (no overflow, descriptions wrap, focus outline, last row above the bottom navigation).
+- Result: PASS in Chromium and iPhone-profile WebKit.
+
+## Issue #96 — Resume a paused exam directly from its form card
+
+- Changes: `Tools` gains an optional `resume` callback, passed from `App.tsx`; `src/features/exams.tsx` marks the matching form card `In progress`, prints `Form <x> · Question <n> of 25 · <k> answered` from the exam model, and makes `Resume form <x>` its primary action. The old “Resume from Today” notice is gone. Other forms keep `Start form <x>`, and the existing replacement confirmation still guards starting another form.
+- Tests: `tests/browser/exam.spec.ts` covers a fresh profile, pausing form B (saved position, one-tap resume, same run ID/cursor/answers, no explanations before submission), completion, a stale revision (never resumable) and starting a different form with the confirmation.
+- Result: PASS in Chromium and iPhone-profile WebKit.
+
+## Issue #97 — Link each recommended practice area to its chapter
+
+- Changes: `src/study/ReadinessPanel.tsx` renders each of the three existing priorities as a link to `#learn/chapter/<section id>` with a short status line. Readiness calculations are untouched; the list is absent when every section passes.
+- Tests: `tests/browser/readiness-links.spec.ts` seeds mixed chapter scores, follows every recommendation (expanded chapter, focused heading, study actions available), checks Back to Progress and a direct chapter URL, verifies a paused run survives following a recommendation, and checks the absent list when every section passes.
+- Result: PASS in Chromium and iPhone-profile WebKit.
+
+## Issue #98 — Keep the manual’s page link in sync as the learner reads
+
+- Changes: `src/study/ManualReader.tsx` canonicalizes the URL to `#learn/manual/<printed page>` with `history.replaceState`, so previous/next/selector changes keep the selector, article label, page indicator and URL together while Back returns to the screen that opened the reader. Initial and deep-linked pages are clamped to the printed bounds, and an invalid page link snaps back to the page on screen.
+- Tests: `tests/browser/manual-reader.spec.ts` covers the 12 → 13 reproduction with reload and a copied link, previous and selector jumps, first/last disabled controls, invalid and out-of-range links, Back after several page turns, keyboard paging focus, and the offline reload (page 35 after reload, not page 1).
+- Result: PASS in Chromium and iPhone-profile WebKit.
+
+## Verification
+
+| Command | Result |
+| --- | --- |
+| `npm run check` | PASS |
+| `npm test` | PASS — 111 tests |
+| `npm run validate` | PASS — 187 cited concepts, 508 distinct prompts, 3 forms, 187 objectives |
+| `npm run build` | PASS — offline release, 63 precached files |
+| `npm run test:browser` | 237 passed, 1 failed — the known iPhone-profile audio cue failure that reproduces on untouched `main` on this machine. One earlier run lost a paused-run assertion to the app’s one-time service-worker reload during an IndexedDB read; the test helpers now retry across that reload. |
+| iOS Simulator | Runs in the GitHub macOS workflow on the pull request |
+
+## Review evidence
+
+- `docs/reviews/study-navigation/before-learn.jpg` / `after-learn.jpg`, `before-practice.jpg` / `after-practice.jpg`, `before-today-hero.jpg` / `after-today-hero.jpg`, `before-test-paused.jpg` / `after-test-paused.jpg` (captured at 390 × 844; the “before” set was captured from `main` in a clean worktree, the “after” set from this branch).
+- `before-manual-reader.jpg` / `after-manual-reader.jpg` show the reader screen; the visible change for #98 is the URL, which the manual-reader tests assert.
+
+## PR and CI
+
+- Pull request: #99, "Study navigation and continuity (#93-#98)", base `main`, head `milestone/study-navigation-continuity`, draft while CI ran.
+- GitHub Actions on head `2b4be2a`: **CI / verify — success** ([47602189837](https://github.com/dthktttyfy-hub/Driving-study-guide/actions/runs/47602189837)) and **iOS Simulator / Safari on iPhone 16 — success** ([47602189859](https://github.com/dthktttyfy-hub/Driving-study-guide/actions/runs/47602189859)).
+
 # v0.6.0 milestone — audit trail
 
 Repository: `dthktttyfy-hub/Driving-study-guide` (local `C:/Users/pullm/code/personal/Driving-study-guide`).
@@ -186,49 +294,3 @@ The workflow failed twice on 2026-12-04, on two unrelated branches in one batch,
 - **#88** — the screenshot shows the app correct. The disclosure wait opened `<details>` once and returned true; `ManualSource` renders the excerpts *inside* that `<details>`, and content in a closed `<details>` is not rendered, so `innerText` stayed empty for the full 30 s poll after a re-render closed it again.
 
 Both are now verified instead of assumed: `tapUntil()` re-taps until a monotonic post-condition appears, and `inDisclosure()` re-opens the `<details>` on every poll. #89 merged with CI and iOS Simulator green, then #87 and #88 were rebased onto it and both went green and merged. Do not treat an iOS Simulator failure as flake without reading `safari.png` and `appium.log` from the `ios-safari-simulator` artifact first — both failures here were diagnosable in under a minute from those two files.
-
-# Manual accuracy and exam preparation milestone — audit trail
-
-Repository: `dthktttyfy-hub/Driving-study-guide`. Milestone: **Manual accuracy and exam preparation**, issues #100, #101, #102, #103, #104, #105, #106.
-
-Branch `milestone/manual-accuracy-exam-prep` from `origin/main` (`368a78b`), one commit per issue, an independent checkout from the concurrent PR #99 worktree.
-
-## Issue #100 — Fix due-review questions that graded answers to a different question
-
-- Changes: `src/curriculum/recall.json` now supports explicit recall choices (a prompt and its own options) beside the existing shared-practice option form; `src/curriculum/resolve.ts` holds the resolver and shuffle conventions so unit tests can exercise them without JSON imports, and `src/curriculum/index.ts` delegates to it. The full 187-item audit gave explicit choices to 23 recalls (three named in the issue plus brake-feet, combine-trips, enforcement-pull-off, ahead-window, curve-entry, pass-gap, stop-hand-signal, pass-signal, brake-failure, stuck-accelerator, rear-impact and the multipart pairs) and reworded 13 stems to test precisely what their options state. Child-support, insulin, exhaust, load-secure, pre-entry-back and parking-brake-start now present both parts of their multipart rule; every multipart disposition is recorded in `docs/reviews/milestone-10/recall-inventory.md`. 21 concepts changed a keyed fact and carry revision 2 so a learner relearns an incorrectly credited rule.
-- Tests added/updated: `tests/recall-grading.test.mjs` (page 5/31/43/50 fixtures resolved through the real resolver and 24 shuffle seeds, the remaining audited keys, revision policy, all-187 shape) and `tests/browser/recall-grading.spec.ts` (a seeded due item answers, reloads and keeps credit; the 15-foot road width cannot be answered as visibility; a paused run at the old revision is replaced with the revised curriculum).
-- Test result: PASS — 8 unit tests, 6 browser tests on desktop Chromium and iPhone WebKit; validator and typecheck clean.
-
-## Issue #101 — Teach the full response after damaging an unattended vehicle
-
-- Changes: the `parked-crash` lesson now teaches the whole p. 60 sequence under the manual's own heading (try the owner, contact the nearest law enforcement agency, leave a note with name, address, phone, driver licence number, plate number, date, time and damage, then wait for law enforcement) and keeps the manual's must/should distinction. Practice keys reporting plus the note while a note-only answer is a distractor; a new variant keys the wait step; the recall checks the required note contents. `manual-evidence.json` cites both p. 60 passages; the coverage objective records two passages; the concept revision is 2.
-- Tests added: `tests/parked-crash.test.mjs` (note-only never scores, every note detail, wait instruction, both passages) and `tests/browser/parked-crash.spec.ts` (due review correct and note-only paths, feedback cites p. 60).
-- Test result: PASS — 4 unit tests, 4 browser tests.
-
-## Issue #102 — Use the manual's figures throughout intersection, bus and hazard practice
-
-- Changes: the four-way stop, roundabout entry, crosswalk and school-bus scenes now present the manual's own crop on first presentation and in review. A new unlabeled `roundabout-entry.jpg` crop (p. 39) excludes the printed rule boxes; the annotated figures carry a `question` flag so they show beside their application question. The app-drawn animated junction and hazard scenes were retired with `src/study/RoadScene.tsx`, `road-scene.ts` and their tests. The turn-left and hydroplaning scenes stay app-drawn because pp. 32/38 and 50/51 carry no depiction of those maneuvers; `docs/reviews/milestone-10/scene-inventory.md` records every scene, the pages checked and the remaining documented absences, and `figure-comparison.png` puts each printed crop beside its bundled asset.
-- Tests updated: `tests/browser/intersections.spec.ts`, `hazards.spec.ts` and `road-scenes.spec.ts` now assert the figure asset before answering, offline availability at phone width, keyboard and touch decisions, reduced motion and post-review citations; SVG-path tests were replaced with decision tests. `activity-resume`, `focus` and `practice-variation` follow the new choice text.
-- Test result: PASS — 22 browser tests on both projects; validator and typecheck clean.
-
-## Issue #103 — Correct the in-app manual page count and restore missing visual context
-
-- Changes: `manual-text.json` no longer carries the spurious empty 73rd page; `manualWindow.pageCount` is 72 and the reader derives its pager from the inventory. Out-of-range links (`#learn/manual/73`, `999`) canonicalize to the last real page in the address bar; Open the PDF now carries the current page destination. Pages 1, 17, 33 and 68 embed the original printed page above the selectable text because the first two have no text layer and the last two depend on printed figures; each has descriptive alt text naming the three question-4 sign choices and the question-5 chevron in printed order.
-- Tests updated/added: `tests/manual.test.mjs` counts the PDF's `/Type /Page` objects independently and checks the four page crops; `tests/browser/manual-reader.spec.ts` covers 1–72, the canonicalization, and offline phone-width p. 33/68.
-- Test result: PASS — 6 unit tests, 10 browser tests.
-
-## Issue #104 — Explain the printed review answers and practice the signs it tests
-
-- Changes: every question in `knowledge-check.json` gained a short explanation grounded in its teaching passage (question 4 contrasts where the divider begins and ends and distinguishes the lane-ends sign; question 5 explains the chevron; question 10 combines the printed answer with following and poor-visibility conditions). The explanation renders after a response and never before. The sign arcade now includes the divided-highway-begins and sharp-curve signs with their same-category distractors, using the manual's own crops, and its matching board drills the same pairs.
-- Tests added: `tests/knowledge-check.test.mjs` (all ten answers against the printed key, explanations, visual crops in order) and `tests/browser/knowledge-check.spec.ts` (disclosure timing, correct/incorrect paths, high-beam rule, sign recognition and matching with keyboard, touch and phone width).
-- Test result: PASS — 4 unit tests, 10 browser tests.
-
-## Issue #105 — Fill restricted-permit and school-bus gaps with paired driving scenarios
-
-- Changes: two new concepts, `restricted-hours` (6 a.m.–10 p.m. permission; parent or legal guardian beside the driver overnight) and `restricted-direct-route` (the most-direct-route school, church, work and farm exceptions), with practice, variant, recall, p. 8 evidence and coverage objectives. `permit-wait` now explains the 80% requirement on both driver-education portions. `school-bus` teaches both stop triggers and the proceed condition, with practice keying the red-light-only trigger and a variant keying the painted-centerline case; `school-bus-barrier` keeps the physical-barrier exception and the same-direction stop, and both lessons cross-reference each other. Revisions bumped to 2 for `permit-wait`, `school-bus` and `school-bus-barrier`; `docs/reviews/milestone-10/permit-bus-comparison.md` compares pp. 8 and 43 with the lesson text.
-- Tests added: `tests/restricted-permit.test.mjs` (four permit scenarios, both bus stop triggers, same-direction/barrier/painted-line cases, revisions, pages) and `tests/browser/restricted-permit.spec.ts` (due review and a stale paused run).
-- Test result: PASS — 9 unit tests, 4 browser tests.
-
-## Issue #106 — Exercise the manual's final-review objectives across practice exam forms
-
-- Changes: the five p. 68 objectives that no form assessed (center-lines, divided-highway-begins, sharp-curve-sign, regulatory-signs, midblock-pedestrian) now have scenario variants and form places; the five concepts they replaced remain taught and practised. All ten printed-review objectives map to exam items across forms A–C, recorded in `docs/reviews/milestone-10/exam-coverag

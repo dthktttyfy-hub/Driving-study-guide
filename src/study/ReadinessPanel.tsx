@@ -30,7 +30,15 @@ export function ReadinessPanel(tools: Tools) {
     {!result.baseline && <button className="action" onClick={() => tools.start(createRun('diagnostic', 'Baseline check', diagnosticConcepts))}>Take a baseline check</button>}
     {result.baseline && !result.recall && !available && <p role="status">Come back at least 24 hours after your baseline to check recall.</p>}
     {available && <button className="action" onClick={startRecall}>Take the delayed recall check</button>}
-    {priorities.length > 0 && <p>Next areas to practice: {priorities.map(section => section.title).join(', ')}. <a className="inline-study-link" href="#learn">Open the study route</a></p>}
+    {priorities.length > 0 && <section className="readiness-priorities" aria-label="Next areas to practice">
+      <p>Next areas to practice:</p>
+      <ul className="readiness-priorities-list">
+        {priorities.map(section => <li key={section.id}>
+          <a className="inline-study-link" href={'#learn/chapter/' + section.id}>{section.title}</a>
+          <span>{section.attempted === 0 ? 'No recent answers in this section yet' : section.correct + ' of ' + section.attempted + ' recent answers correct'}</span>
+        </li>)}
+      </ul>
+    </section>}
     {result.exams < 2 && <a className="action secondary" href="#test">Open practice exams</a>}
   </section>
 }
