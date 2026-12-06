@@ -44,6 +44,27 @@ Branch `milestone/manual-accuracy-exam-prep` from `origin/main` (`368a78b`), one
 
 - Changes: the five p. 68 objectives that no form assessed (center-lines, divided-highway-begins, sharp-curve-sign, regulatory-signs, midblock-pedestrian) now have scenario variants and form places; the five concepts they replaced remain taught and practised. All ten printed-review objectives map to exam items across forms A–C, recorded in `docs/reviews/milestone-10/exam-coverag
 
+- Tests added: `tests/exam-coverage.test.mjs` (mapping, independent keys and pages, 25-item disjoint forms, chapter balance, no answer-revealing prompt or label) and `tests/browser/exam-coverage.spec.ts` (a visual item through shuffle, pause/resume and the post-submit review; a form-B visual item; a paused pre-rebalance exam resume).
+- Test result: PASS — 4 unit tests, 6 browser tests.
+
+## Local verification
+
+| Command | Result |
+| --- | --- |
+| `npm audit --omit=dev --audit-level=high` | PASS — no production advisories |
+| `npm run check` | PASS |
+| `npm test` | PASS — 136 unit tests |
+| `npm run validate` | PASS — 189 cited concepts, 519 distinct prompts, 3 disjoint 25-item forms, 189 inventory objectives |
+| `npm run build` | PASS — offline release, 68 precached files |
+| `PLAYWRIGHT_PREBUILT=1 npx playwright test` | 221 passed; the one iPhone-profile audio cue failure comes from this Windows WebKit build having no Web Audio API, and the CI run exercises the audio suite on Linux WebKit |
+
+## CI and pull request
+
+- Pull request: #107, "Manual accuracy and exam preparation (#100-#106)", base `main`, head `milestone/manual-accuracy-exam-prep`.
+- PR #99 merged while this milestone was in progress; the branch merged `main` (`0c3675c`) to stay mergeable, resolving the manual-reader page-link logic and updating the merged page-count tests to the 72-page PDF.
+- GitHub Actions on head `0c3675c`: **CI / verify — success** (47612269862) and **iOS Simulator / Safari on iPhone 16 — success** (47612269935).
+- Version 0.7.0 (from the merged main) is unchanged in this handoff; merge and release remain with the reviewer.
+
 # Study navigation and continuity milestone — audit trail
 
 Repository: `dthktttyfy-hub/Driving-study-guide` (local `C:/Users/pullm/code/personal/Driving-study-guide`).
