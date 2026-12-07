@@ -1,6 +1,6 @@
 # Practice-exam pool coverage map (v0.10.0)
 
-The full practice exam and the ten section tests draw from one reviewed pool that covers every curriculum objective: all 267 concepts, each scored by its reserved `variant` scenario when it has one, and otherwise by its source-backed `practice` question. No objective is excluded, so there is no equivalent or reference-only exclusion to document. The mapping below is machine-checked by `tests/exam-generator.test.mjs`, which loads the shipped `content.json`, the placement inventory and the figure catalog, rebuilds the pool with the same `buildPool` helper the app uses, and re-runs the real generator against the real pool.
+The full practice exam and the ten section tests draw from one reviewed pool covering all 267 curriculum objectives. It uses a reserved scenario when available, with six source-backed practice questions preferred for assessing their figures. The other 126 practice questions cover objectives without a reserved scenario. The generator tests check the mapping against the shipped curriculum, placement inventory and figure catalog.
 
 ## Pool by printed section
 
@@ -10,28 +10,28 @@ The full practice exam and the ten section tests draw from one reviewed pool tha
 | Be in Shape to Drive | 13 | 9 | 4 | 10 |
 | Before You Drive | 21 | 13 | 8 | 10 |
 | Basic Driving | 11 | 10 | 1 | 10 |
-| Rules of the Road | 89 | 23 | 66 | 10 |
+| Rules of the Road | 89 | 18 | 71 | 10 |
 | General Driving | 36 | 17 | 19 | 10 |
 | Safe Driving Tips | 22 | 16 | 6 | 10 |
 | Emergency Situations and Avoiding Crashes | 15 | 12 | 3 | 10 |
 | Sharing the Road | 28 | 14 | 14 | 10 |
-| Special Driving Situations | 11 | 7 | 4 | 10 |
-| **Total** | **267** | **141** | **126** | — |
+| Special Driving Situations | 11 | 6 | 5 | 10 |
+| **Total** | **267** | **135** | **132** | — |
 
-The 141 reserved variants are the original bank behind fixed forms A–C; the other 126 objectives were previously taught and practised but never examined. Every section now fills a ten-question section test, so no section falls back to a shorter test.
+The fixed forms A–C continue to use their original 75 reserved scenarios. The rotating pool uses the visual practice items for the crossroad, railroad advance warning, divided-highway begins, chevron, guide signs and headlight distance. Each section has enough objectives to fill a ten-question section test.
 
 ## Composition rules (issue #115 / #116)
 
 - A full simulation is exactly 25 unique objectives: two from each of the ten printed sections, plus five rotating slots in five distinct sections (the third-least-exposed candidate in the section with the least recent exposure).
 - A section test samples `min(10, section pool)` distinct objectives from one section; the question count is shown before starting and on the section card.
-- Both tests prefer the least-exposed objectives in a section next, tie-broken by curriculum order, so retakes cycle the pool before repeating a question. A fresh full exam after a submitted attempt is disjoint from the previous one until the pool cycles.
-- The whole 267-objective pool appears in a full exam within 31 attempts. Dense sections set the pace (Rules of the Road offers 89 objectives at up to three slots per exam); section tests cycle a section in 9 attempts or fewer.
+- Both tests prefer the least-exposed objectives within each section, with ties broken by curriculum order. Smaller sections can repeat questions while larger sections still have unseen objectives.
+- Starting with no exam history, all 267 objectives appear across 31 full attempts. Rules of the Road has the largest pool, with 89 objectives and at most three slots per full exam. A section test cycles its own pool in nine attempts or fewer.
 - The generator asserts the pool covers every section and 25 questions; a thin curriculum fails loudly (`The exam pool needs at least …`) instead of composing a short or unbalanced exam.
 - `20/25` is the practice pass mark, described in the app as an app design choice; South Dakota confirms 80% for the operator knowledge test ([State FAQ](https://www.sd.gov/kb_view.do?sysparm_article=KB0043747)). The even two-per-section weighting is identified as an app design in the Test copy.
 
 ## Figure routing
 
-Every one of the 141 instructional placements in `manual-placements.json` is routed through the item that scores it. 140 placements are shown by the exact exam item the placement names (practice or variant). The single audited equivalent is placement 31.2, the `equal-arrival` practice panel: the exam scores that objective with its reserved variant (figure `four-way-vertical`, placement 31.3), and the practice panel stays beside the lesson's practice item. The unit test asserts that exception list is exactly `['31.2']`, that the practice figure still resolves for the practice item, and that the variant figure resolves for the exam item. A dedicated test also proves a scored practice objective (`downhill-parking`) routes an unannotated figure with `question: true` beside the question, and the browser suite verifies the same figure appears in the live question and in the post-submit review.
+Of the 141 instructional placements in `manual-placements.json`, 138 have a renderable figure in the rotating exam. Placement 31.2 remains beside its practice item. The rotating exam assesses the same four-way-stop objective with the vertical diagram from 31.3. The exact page 68 layouts for 68.1 and 68.2 remain in the scored **Test Your Knowledge** review. The rotating exam assesses divided-highway and chevron recognition using the corresponding page 33 sign figures. Tests check these three exceptions and confirm that the downhill-parking figure appears beside the scored question and in the answer review.
 
 ## Scoring, levels and recommendations (issue #117)
 
@@ -57,7 +57,7 @@ Every one of the 141 instructional placements in `manual-placements.json` is rou
 
 ## Evidence
 
-- `tests/exam-generator.test.mjs` — the 267-objective map by section and kind, manual evidence and page citations, all 141 placements routed with the single audited equivalent, a scored figure-interpretation item, uniqueness, ten-section coverage, five rotating slots, rotation, the 31-attempt full-pool cycle, small-pool behaviour, explicit failure, level boundaries, rounding, recommendation ties and same-scope history comparison.
+- `tests/exam-generator.test.mjs` — the 267-objective map by section and kind, manual evidence and page citations, figure routing and equivalents, a scored figure-interpretation item, uniqueness, ten-section coverage, five rotating slots, rotation, the 31-attempt full-pool cycle, small-pool behaviour, explicit failure, level boundaries, rounding, recommendation ties and same-scope history comparison.
 - `tests/exam-history.test.mjs` — summary shape, repeated submit, section counts reconcile, mixed practice/variant runs through submit and backup, v0.9.0 legacy partial history, damaged-summary and wrong-kind rejection, derived legacy breakdown.
 - `tests/browser/exam-suite.spec.ts` — Test-tab start, exit/resume offline, 19/25 vs 20/25, immediate retake, section picker and deep links, keyboard start, replacement safeguard, same-section recommendation from the same hash, a scored practice figure in the question and review, history filters/trend/drill-down (lesson and game completions excluded), a failed save that keeps the finished attempt and succeeds on retry, offline legacy history, revised-question notice, a 30-attempt chart whose last bar stays inside the viewBox, and backup/restore.
 - `tests/browser/exam.spec.ts`, `tests/browser/exam-coverage.spec.ts` — the fixed forms A–C keep their save/resume, figure routing and post-submit review.

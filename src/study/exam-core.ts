@@ -14,6 +14,12 @@ export type ExamItemKind = 'practice' | 'variant'
 export type PoolEntry = { concept: { id: string; revision: number; section: string }; kind: ExamItemKind; source: string; order: number }
 export type ExamComposition = { items: Item[]; sectionOf: string[] }
 
+// The practice items test what the pictured sign or diagram communicates.
+// Their reserved variants describe the figure or ask about a different scene.
+const visualPracticeItems = new Set([
+  'warn-sign', 'rr-sign', 'divided-highway-begins', 'sharp-curve-sign', 'guide-signs', 'night-beams',
+])
+
 export function poolBySection (pool: readonly PoolEntry[], sections: readonly ExamSection[]): Map<string, PoolEntry[]> {
   const bySection = new Map<string, PoolEntry[]>()
   for (const section of sections) bySection.set(section.id, [])
@@ -23,9 +29,8 @@ export function poolBySection (pool: readonly PoolEntry[], sections: readonly Ex
 
 /**
  * The pool covers every curriculum objective: a concept with a reserved exam
- * scenario is scored by its variant, and every other objective by its
- * source-backed practice question. A concept outside the printed sections is a
- * content defect, not a silent omission.
+ * scenario uses its variant unless the practice item better assesses the
+ * manual figure. Other objectives use their source-backed practice questions.
  */
 export function buildPool<T extends { id: string; revision: number; section: string; pages: string; variant?: unknown }> (
   concepts: readonly T[],
@@ -34,7 +39,8 @@ export function buildPool<T extends { id: string; revision: number; section: str
   const known = new Set(sections.map(section => section.id))
   return concepts.map((concept, index) => {
     if (!known.has(concept.section)) throw new Error(`The exam pool maps ${concept.id} to the unknown section ${concept.section}.`)
-    return { concept, kind: concept.variant ? 'variant' : 'practice', source: concept.pages, order: index }
+    const kind = concept.variant && !visualPracticeItems.has(concept.id) ? 'variant' : 'practice'
+    return { concept, kind, source: concept.pages, order: index }
   })
 }
 
@@ -172,7 +178,7 @@ export function breakdownFor (
   const counts: SectionCounts = {}
   for (const row of rows) {
     const section = sectionOf(row.conceptId)
-    if (!section) continue
+    if (!section) return undefined
     const count = counts[section] ?? { correct: 0, total: 0 }
     count.total += 1
     if (row.correct) count.correct += 1

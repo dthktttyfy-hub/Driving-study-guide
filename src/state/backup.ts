@@ -2,12 +2,15 @@ import { minimumGroup, runBlocks } from '../study/grouping.ts'
 import { validProfile } from '../profile/profile.ts'
 import { validCampaign } from '../story/campaign.ts'
 import { validActivities } from './activity-validation.ts'
+import outline from '../curriculum/outline.json' with { type: 'json' }
+import { fullExamLength, sectionsPerFullExam } from '../study/exam-core.ts'
 import { levelPolicy, sectionExamLimit } from './model.ts'
 import type { Attempt, Item, Mode, Progress, StudyRun } from './model.ts'
 
 const format = 'road-ready-sd-progress'
 const containerVersion = 1
 const modes = ['lesson', 'quiz', 'daily', 'review', 'exam', 'diagnostic', 'recall', 'game'] as const
+const examSections = new Set(outline.chapters.map(chapter => chapter.id))
 export const backupLimit = 20 * 1024 * 1024
 
 function object(value: unknown): value is Record<string, unknown> {
@@ -39,21 +42,36 @@ function item(value: unknown) {
 
 function form(value: unknown) { return value === 'A' || value === 'B' || value === 'C' }
 
-function sectionCountMap(value: unknown) {
-  return object(value) && Object.keys(value).length > 0 && Object.values(value).every(row =>
-    object(row) && integer(row.correct, 0, 100) && integer(row.total, 1, 100) && row.correct <= row.total)
+function sectionId(value: unknown): value is string {
+  return typeof value === 'string' && examSections.has(value)
+}
+
+function validSectionTotals(totals: ReadonlyMap<string, number>, section?: string) {
+  if (section !== undefined) return totals.size === 1 && sectionId(section) && totals.has(section)
+  return totals.size === examSections.size && Array.from(examSections).every(id =>
+    integer(totals.get(id), sectionsPerFullExam, sectionsPerFullExam + 1))
 }
 
 /** The stored section counts must add up to the summary's own score. */
-function sectionCountsReconcile(value: unknown, total: number, score: number) {
-  if (!sectionCountMap(value)) return false
-  const rows = Object.values(value as Record<string, { correct: number; total: number }>)
-  return rows.reduce((sum, row) => sum + row.total, 0) === total &&
-    rows.reduce((sum, row) => sum + row.correct, 0) === score
+function sectionCountsReconcile(value: unknown, total: number, score: number, section?: string) {
+  if (!object(value)) return false
+  const totals = new Map<string, number>()
+  let correct = 0
+  let asked = 0
+  for (const [id, row] of Object.entries(value)) {
+    if (!object(row) || !integer(row.total, 1, total) || !integer(row.correct, 0, row.total)) return false
+    totals.set(id, row.total)
+    asked += row.total
+    correct += row.correct
+  }
+  return asked === total && correct === score && validSectionTotals(totals, section)
 }
 
-function validSectionOf(run: Record<string, unknown>, items: Item[]) {
-  return Array.isArray(run.sectionOf) && run.sectionOf.length === items.length && run.sectionOf.every(name)
+function validSectionOf(value: unknown, length: number, section?: string) {
+  if (!Array.isArray(value) || value.length !== length || !value.every(sectionId)) return false
+  const totals = new Map<string, number>()
+  for (const id of value) totals.set(id, (totals.get(id) ?? 0) + 1)
+  return validSectionTotals(totals, section)
 }
 
 function validAttempt(value: unknown) {
@@ -77,12 +95,12 @@ function validCompletion(value: unknown) {
       value.sections === undefined && value.levelPolicy === undefined
   }
   if (value.scope === 'full') {
-    return value.section === undefined && value.total === 25 && value.levelPolicy === levelPolicy &&
+    return value.section === undefined && value.total === fullExamLength && value.levelPolicy === levelPolicy &&
       sectionCountsReconcile(value.sections, value.total, value.score)
   }
   if (value.scope === 'section') {
-    return name(value.section) && value.total <= sectionExamLimit && value.levelPolicy === levelPolicy &&
-      sectionCountsReconcile(value.sections, value.total, value.score)
+    return sectionId(value.section) && value.total <= sectionExamLimit && value.levelPolicy === levelPolicy &&
+      sectionCountsReconcile(value.sections, value.total, value.score, value.section)
   }
   return false
 }
@@ -109,8 +127,8 @@ function validRun(run: unknown): run is StudyRun {
       return form(run.form) && run.items.length === 25 && run.items.every(item => item.kind === 'variant') &&
         run.scope === undefined && run.section === undefined && run.sectionOf === undefined
     }
-    if (run.scope === 'full') return run.items.length === 25 && run.section === undefined && validSectionOf(run, run.items)
-    if (run.scope === 'section') return name(run.section) && run.items.length <= sectionExamLimit && validSectionOf(run, run.items)
+    if (run.scope === 'full') return items.length === fullExamLength && run.section === undefined && validSectionOf(run.sectionOf, items.length)
+    if (run.scope === 'section') return sectionId(run.section) && items.length <= sectionExamLimit && validSectionOf(run.sectionOf, items.length, run.section)
     return false
   }
   // A teaching card carries no answer, so only the checks before the cursor must be answered.
@@ -152,7 +170,8 @@ function consistentHistory(progress: Progress) {
     // games save only a completion. Their totals do not describe answer rows.
     if (completion.mode === 'game') continue
     if (rows.length !== completion.total || rows.filter(row => row.correct).length !== completion.score) return false
-    if (completion.mode === 'exam' && new Set(rows.map(row => row.conceptId)).size !== rows.length) return false
+    if (completion.mode === 'exam' && (new Set(rows.map(row => row.conceptId)).size !== rows.length ||
+      (completion.form && rows.some(row => row.kind !== 'variant')))) return false
   }
   // Exam answers are written atomically with submission, never while paused.
   for (const [id, rows] of bySession) {

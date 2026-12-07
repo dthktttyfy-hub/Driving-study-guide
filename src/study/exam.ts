@@ -9,10 +9,9 @@ export { levelPolicy, sectionExamLimit } from '../state/model'
 
 /**
  * The assessable pool: every curriculum objective mapped to its section, its
- * printed manual pages and the reviewed item that scores it. A concept with a
- * reserved exam scenario uses its variant; every other objective uses its
- * source-backed practice question, so no objective is left out of the rotating
- * exams. This is the reviewed bank behind the fixed forms too.
+ * printed manual pages and the reviewed item that scores it. Rotating exams use
+ * a source-backed practice question when it better assesses the figure or
+ * when the objective has no reserved scenario.
  */
 export function examPool (): PoolEntry[] {
   return buildPool(curriculum.concepts, curriculum.sections)

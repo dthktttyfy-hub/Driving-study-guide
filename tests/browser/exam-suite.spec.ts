@@ -3,18 +3,23 @@ import type { Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { emptyProgress, levelPolicy } from '../../src/state/model'
 import type { Progress } from '../../src/state/model'
+import { buildPool } from '../../src/study/exam-core'
 import { readStoredRun, seedProgress } from './progress-store'
 
 const content = JSON.parse(readFileSync(new URL('../../src/curriculum/content.json', import.meta.url), 'utf8')) as {
-  concepts: { id: string; section: string; revision: number; practice: { prompt: string; options: string[] }; variant?: { prompt: string; options: string[] } }[]
+  concepts: { id: string; section: string; revision: number; pages: string; practice: { prompt: string; options: string[] }; variant?: { prompt: string; options: string[] } }[]
   forms: Record<'A' | 'B' | 'C', string[]>
+  sections: { id: string; title: string }[]
 }
 
 type ExamItem = { conceptId: string; kind: 'practice' | 'variant' }
 const pool = content.concepts.filter(concept => concept.variant)
+const fullExamFixture = (offset = 0) => content.sections.flatMap(({ id }, index) =>
+  pool.filter(concept => concept.section === id).slice(offset, offset + (index < 5 ? 3 : 2)))
 const conceptsById = new Map(content.concepts.map(concept => [concept.id, concept]))
 /** The scored item kind the app maps each objective to. */
-const poolKind = new Map(content.concepts.map(concept => [concept.id, concept.variant ? 'variant' : 'practice'] as const))
+const poolKind = new Map(buildPool(content.concepts, content.sections)
+  .map(entry => [entry.concept.id, entry.kind]))
 const questionFor = (item: ExamItem) => {
   const concept = conceptsById.get(item.conceptId)!
   return item.kind === 'variant' ? concept.variant! : concept.practice
@@ -52,7 +57,7 @@ async function finishRunCorrectly (page: Page, title: string) {
 
 /** A finished full exam summary with its answer rows. */
 function finishedFullExam (score: number) {
-  const picked = pool.slice(0, 25)
+  const picked = fullExamFixture()
   const id = 'seeded-full-' + score
   const at = Date.now() - 60_000
   const attempts = picked.map((concept, index) => ({
@@ -423,8 +428,8 @@ test('history filters, drill-down and legacy breakdown stay usable', async ({ pa
 test('two full exams and two section tests chart distinct, comparable histories', async ({ page }) => {
   await page.goto('/')
   const base = Date.now() - 500_000
-  const first = finishedAttempt('hist-full-1', 18, pool.slice(0, 25), { scope: 'full', at: base })
-  const second = finishedAttempt('hist-full-2', 21, pool.slice(25, 50), { scope: 'full', at: base + 1000 })
+  const first = finishedAttempt('hist-full-1', 18, fullExamFixture(), { scope: 'full', at: base })
+  const second = finishedAttempt('hist-full-2', 21, fullExamFixture(3), { scope: 'full', at: base + 1000 })
   const rules = finishedAttempt('hist-rules', 7, pool.filter(concept => concept.section === 'rules').slice(0, 10), { scope: 'section', section: 'rules', at: base + 2000 })
   const safe = finishedAttempt('hist-safe', 8, pool.filter(concept => concept.section === 'safe').slice(0, 10), { scope: 'section', section: 'safe', at: base + 3000 })
   await seedProgress(page, {

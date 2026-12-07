@@ -12,6 +12,7 @@ const content = JSON.parse(readFileSync(new URL('../src/curriculum/content.json'
 const evidence = JSON.parse(readFileSync(new URL('../src/curriculum/manual-evidence.json', import.meta.url), 'utf8'))
 const placements = JSON.parse(readFileSync(new URL('../src/curriculum/manual-placements.json', import.meta.url), 'utf8')).placements
 const figures = JSON.parse(readFileSync(new URL('../src/curriculum/manual-figures.json', import.meta.url), 'utf8'))
+const printedReview = JSON.parse(readFileSync(new URL('../src/curriculum/knowledge-check.json', import.meta.url), 'utf8'))
 const sections = content.sections
 // The same mapping the app uses: every objective is scored by its reserved
 // variant or its source-backed practice question.
@@ -26,23 +27,23 @@ const completion = (overrides) => ({ id: 'c' + Math.random(), mode: 'exam', at: 
 test('the pool maps every curriculum objective, not only the reserved variants', () => {
   const expected = {
     license: { total: 21, variant: 20 }, fitness: { total: 13, variant: 9 }, before: { total: 21, variant: 13 },
-    basic: { total: 11, variant: 10 }, rules: { total: 89, variant: 23 }, general: { total: 36, variant: 17 },
+    basic: { total: 11, variant: 10 }, rules: { total: 89, variant: 18 }, general: { total: 36, variant: 17 },
     safe: { total: 22, variant: 16 }, emergencies: { total: 15, variant: 12 }, sharing: { total: 28, variant: 14 },
-    special: { total: 11, variant: 7 },
+    special: { total: 11, variant: 6 },
   }
   assert.equal(pool.length, content.concepts.length, 'every concept is a pool objective')
   assert.equal(pool.length, 267)
-  assert.equal(pool.filter(entry => entry.kind === 'variant').length, 141, 'the reserved variants')
-  assert.equal(pool.filter(entry => entry.kind === 'practice').length, 126, 'the source-backed practice items')
+  assert.equal(pool.filter(entry => entry.kind === 'variant').length, 135, 'the reserved variants')
+  assert.equal(pool.filter(entry => entry.kind === 'practice').length, 132, 'the source-backed practice items')
+  assert.deepEqual(pool.filter(entry => entry.concept.variant && entry.kind === 'practice').map(entry => entry.concept.id).sort(),
+    ['divided-highway-begins', 'guide-signs', 'night-beams', 'rr-sign', 'sharp-curve-sign', 'warn-sign'])
   const bySection = poolBySection(pool, sections)
   for (const section of sections) {
     const entries = bySection.get(section.id)
     assert.equal(entries.length, expected[section.id].total, section.id + ' objective count')
     assert.equal(entries.filter(entry => entry.kind === 'variant').length, expected[section.id].variant, section.id + ' variant count')
     for (const entry of entries) {
-      const variant = Boolean(entry.concept.variant)
-      assert.equal(entry.kind, variant ? 'variant' : 'practice', entry.concept.id + ' uses its reserved item')
-      const question = variant ? entry.concept.variant : entry.concept.practice
+      const question = entry.kind === 'variant' ? entry.concept.variant : entry.concept.practice
       assert(question.prompt.trim(), entry.concept.id + ' has a prompt')
       assert.equal(question.options.length, 3, entry.concept.id + ' options')
       assert.match(entry.source, /^\d+(-\d+)?(,\d+(-\d+)?)*$/, entry.concept.id + ' cites printed pages')
@@ -53,7 +54,7 @@ test('the pool maps every curriculum objective, not only the reserved variants',
   assert.throws(() => buildPool([{ id: 'x', revision: 1, section: 'unknown', pages: '1' }], sections), /unknown section unknown/)
 })
 
-test('every instructional placement is routed through the exam item, with one audited equivalent', () => {
+test('instructional figures reach a scored exam, a verified equivalent or the original printed review', () => {
   const index = indexPlacements(placements)
   const notRouted = []
   let checked = 0
@@ -63,14 +64,26 @@ test('every instructional placement is routed through the exam item, with one au
     const entry = byId.get(placement.concept)
     assert(entry, placement.id + ' maps to a pool objective')
     const selected = selectFigures(index, figures, placement.concept, entry.kind)
-    if (!selected.includes(placement.asset)) notRouted.push(placement.id)
+    const figure = figures[placement.asset]
+    if (!selected.includes(placement.asset) || !figure || (figure.review && !figure.question)) {
+      notRouted.push(placement.id)
+    }
+    if (placement.item === 'review') {
+      const question = printedReview.questions.find(row => row.n === placement.question)
+      assert(question?.concepts.includes(placement.concept), placement.id)
+      assert([...(question.optionFigures ?? []), question.figure?.file].includes(placement.asset + '.png'), placement.id)
+    }
   }
   assert.equal(checked, 141, 'instructional placements')
-  assert.deepEqual(notRouted, ['31.2'], 'the equal-arrival practice panel is covered by the variant figure for the same objective')
+  assert.deepEqual(notRouted, ['31.2', '68.1', '68.2'])
   // The audited equivalent keeps both figures: practice beside its practice
   // item, and the four-way-vertical beside the scored variant.
   assert(selectFigures(index, figures, 'equal-arrival', 'practice').includes('equal-arrival'))
   assert(selectFigures(index, figures, 'equal-arrival', 'variant').includes('four-way-vertical'))
+  for (const id of ['divided-highway-begins', 'sharp-curve-sign']) {
+    assert.equal(byId.get(id).kind, 'practice', id + ' asks the learner to interpret its sign')
+    assert(selectFigures(index, figures, id, 'practice').includes(id))
+  }
 })
 
 test('a figure-dependent scored item routes its crop for interpretation', () => {

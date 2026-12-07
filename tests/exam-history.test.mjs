@@ -139,6 +139,7 @@ test('damaged or half-written exam summaries are rejected before a restore', () 
   const reject = overrides => assert.throws(() => roundTrip({ ...progress, completed: [{ ...completion, ...overrides }] }), /damaged/)
   reject({ scope: 'full', total: 24 })
   reject({ scope: 'full', sections: undefined })
+  reject({ sections: { rules: { correct: 20, total: 25 } } })
   reject({ levelPolicy: 99 })
   reject({ section: 'rules' })
   reject({ scope: 'section' })
@@ -146,6 +147,7 @@ test('damaged or half-written exam summaries are rejected before a restore', () 
   const sectionProgress = submitExam({ ...emptyProgress(), run: sectionRun }, 'section-3', at)
   assert.throws(() => roundTrip({ ...sectionProgress, completed: [{ ...sectionProgress.completed[0], scope: 'section', section: undefined }] }), /damaged/)
   assert.throws(() => roundTrip({ ...sectionProgress, completed: [{ ...sectionProgress.completed[0], scope: 'section', total: 11 }] }), /damaged/)
+  assert.throws(() => roundTrip({ ...sectionProgress, completed: [{ ...sectionProgress.completed[0], section: 'safe' }] }), /damaged/)
 })
 
 test('a recall item or a practice item in a legacy form is rejected on restore', () => {
@@ -167,8 +169,10 @@ test('a paused exam that cannot be reconstructed is rejected on restore', () => 
   assert.deepEqual(roundTripOf(base), base)
   assert.throws(() => roundTripOf({ ...base, run: { ...run, items: run.items.slice(0, 24), sectionOf: run.sectionOf.slice(0, 24), answers: run.answers.slice(0, 24) } }), /damaged/)
   assert.throws(() => roundTripOf({ ...base, run: { ...run, items: run.items.map((item, index) => index === 1 ? { ...item, conceptId: run.items[0].conceptId } : item) } }), /damaged/)
+  assert.throws(() => roundTripOf({ ...base, run: { ...run, sectionOf: Array(25).fill('rules') } }), /damaged/)
   const section = examRun('section-4', { scope: 'section', section: 'rules', size: 10, sectionOf: Array(10).fill('rules') })
   assert.throws(() => roundTripOf({ ...emptyProgress(), run: { ...section, scope: 'full' } }), /damaged/)
+  assert.throws(() => roundTripOf({ ...emptyProgress(), run: { ...section, section: 'safe' } }), /damaged/)
 })
 
 test('a legacy summary without stored counts derives its breakdown from the answers', () => {
@@ -182,5 +186,6 @@ test('a legacy summary without stored counts derives its breakdown from the answ
   assert(counts)
   assert.equal(Object.values(counts).reduce((sum, row) => sum + row.total, 0), 25)
   assert.equal(breakdownFor(legacy, [], sectionOf), undefined, 'missing detail is reported instead of invented')
+  assert.equal(breakdownFor(legacy, attempts, id => id === attempts[0].conceptId ? undefined : sectionOf(id)), undefined)
   assert.deepEqual(breakdownFor({ id: 'x', sections: { rules: { correct: 1, total: 2 } } }, [], () => undefined), { rules: { correct: 1, total: 2 } })
 })
