@@ -2,8 +2,8 @@
 
 Every instructional placement was re-checked against the pinned manual. The app renders each crop from the placement's own source box with PyMuPDF (`scripts/regenerate-manual-placements.py`), and the catalog records the page, the crop box and the format. `scripts/verify-manual-placements.mjs` then recounts the image draws straight from the PDF bytes in CI, so a crop cannot silently point at the wrong picture or drop a printed image.
 
-- 81 figures were newly cropped from the pinned PDF for this milestone (source pages rendered with PyMuPDF, boxes recorded in the catalog).
-- 50 further figures reuse a crop that already matched the printed figure; the table below records each equivalence.
+- 89 figures were newly cropped from the pinned PDF for this milestone (source pages rendered with PyMuPDF, boxes recorded in the catalog).
+- 48 further figures reuse a crop that already matched the printed figure; the table below records each equivalence.
 - The sign charts on pp. 33–35, the device and marking sheets on pp. 36–37, the parking and turnabout diagrams on pp. 38–44 and the driving diagrams on pp. 49–68 were rendered with the surrounding page and each embedded panel was inspected.
 - Composite pages were audited by panel: the five work-zone sign panels (34.2–34.6), the three marking panels (36.3–36.5), the three parked-wheel panels (43.2–43.4) and the three printed review signs (68.1) each record their panel so a repeated crop is not mistaken for a new picture. The deer warning and the windshield scene (50.2) ship as one crop with both panels, and the slow-vehicle emblem crop (65.1) keeps the tractor warning beside it.
 - The six reference-only placements (cover, four donor logos, donor-registry QR code) remain excluded with a page-specific reason in the inventory; no other printed image was excluded.
@@ -13,9 +13,9 @@ Side-by-side checks: the printed page (left) and the bundled crop (right) for ev
 
 | Sheet | Figures |
 | --- | --- |
-| [1](source-comparison-1.jpg) | 2.1 – 33.25 |
-| [2](source-comparison-2.jpg) | 33.27 – 55.1 |
-| [3](source-comparison-3.jpg) | 56.1 – 67.1 |
+| [1](source-comparison-1.jpg) | move-over-lane - roundabout-ahead-sign |
+| [2](source-comparison-2.jpg) | low-clearance-sign - u-turn-path |
+| [3](source-comparison-3.jpg) | ddi-path - marking-broken-yellow |
 
 ## New crops
 
@@ -86,7 +86,7 @@ Side-by-side checks: the printed page (left) and the bundled crop (right) for ev
 | arm-signals | 49 | 49.1 | 179.8, 371.1, 252.3, 90.1 | arm-signals.jpg | Left-arm turn signals |
 | curve-entry | 50 | 50.1 | 470, 330.3, 106.3, 135.5 | curve-entry.jpg | Slow before entering a curve |
 | deer-scene | 50 | 50.2 | 372.5, 74.6, 204.5, 93.5 | deer-scene.png | Watch for more deer |
-| sight-distance | 51 | 51.1 | 420.5, 315.5, 156.4, 87.8 | sight-distance.png | Four-second following distance |
+| sight-distance | 51 | 51.1 | 420.5, 315.5, 156.4, 87.8 | sight-distance.png | Four-second sight distance |
 | space-cushion | 51 | 51.2 | 384.5, 35.5, 192.1, 109.7 | space-cushion.png | A cushion of space all around |
 | following-gap | 51 | 51.3 | 431, 199, 145.3, 108.5 | following-gap.png | Four-second following distance |
 | headlight-500 | 54 | 54.1 | 369.5, 516.7, 206.8, 80 | headlight-500.png | Dim high beams |
@@ -97,11 +97,19 @@ Side-by-side checks: the printed page (left) and the bundled crop (right) for ev
 | passing-bicyclist | 61 | 61.3 | 467, 597.8, 110, 104 | passing-bicyclist.jpg | Give cyclists room |
 | motorcycle-intersection | 62 | 62.1 | 467, 375.4, 109.5, 112.9 | motorcycle-intersection.jpg | Motorcycles at intersections |
 | motorcycle-blindspot | 62 | 62.2 | 442.4, 244.7, 134.6, 95.5 | motorcycle-blindspot.jpg | Motorcycles in the blind spot |
-| truck-bus-band | 62 | 62.3 | 320.8, 555.6, 241.6, 44.3 | truck-bus-band.jpg | Truck blind areas |
-| truck-following | 63 | 63.1 | 462.5, 221.2, 113.8, 106.2 | truck-following.jpg | Truck blind areas |
+| truck-bus-band | 62 | 62.3 | 320.8, 555.6, 241.6, 44.3 | truck-bus-band.jpg | Room for large vehicles |
+| truck-following | 63 | 63.1 | 462.5, 221.2, 113.8, 106.2 | truck-following.jpg | Directly behind a large vehicle |
 | truck-turn | 63 | 63.2 | 464, 358, 112.4, 107.2 | truck-turn.jpg | Give trucks turning space |
-| slow-tractor | 65 | 65.1 | 530.1, 142.3, 44.3, 88.4 | slow-tractor.jpg | Slow-moving vehicle emblem |
-| buggy-horse | 65 | 65.2 | 528.5, 240, 48.2, 100.5 | buggy-horse.jpg | Pass horses with care |
+| slow-tractor | 65 | 65.1 | 530.1, 142.3, 44.3, 88.4 | slow-tractor.jpg | Farm machinery warning |
+| buggy-horse | 65 | 65.2 | 528.5, 240, 48.2, 100.5 | buggy-horse.jpg | Buggy and horseback warnings |
+| flagger-ahead-sign | 34 | 34.2 | 40.4, 421.1, 102.8, 74 | flagger-ahead-sign.png | Flagger ahead |
+| workers-ahead-sign | 34 | 34.3 | 142.3, 421.1, 102.4, 74 | workers-ahead-sign.png | Workers ahead |
+| road-construction-sign | 34 | 34.4 | 243.8, 421.1, 100.5, 74 | road-construction-sign.png | Road construction distance |
+| one-lane-road-sign | 34 | 34.5 | 354.7, 421.1, 103.8, 74 | one-lane-road-sign.png | One lane road distance |
+| detour-sign | 34 | 34.6 | 478.1, 447.8, 103.2, 47.4 | detour-sign.png | Detour |
+| marking-double-solid | 36 | 36.3 | 46.9, 546.2, 119.5, 74 | marking-double-solid.png | Double solid yellow line |
+| marking-solid-broken | 36 | 36.4 | 187.8, 546.2, 119.9, 74 | marking-solid-broken.png | Solid and broken yellow line |
+| marking-broken-yellow | 36 | 36.5 | 328.9, 546.2, 120, 74 | marking-broken-yellow.png | Broken yellow line |
 
 ## Reused equivalents
 
@@ -128,12 +136,10 @@ Side-by-side checks: the printed page (left) and the bundled crop (right) for ev
 | sharp-curve-sign | 33 | 33.14 | Yellow rectangle with a single black chevron pointing right |
 | deer | 50 | 33.21 | Yellow diamond warning sign with the silhouette of a deer |
 | rr-sign | 33 | 33.26 | Round yellow sign marked with an X and two Rs |
-| work-zone-orange | 34 | 34.2, 34.3, 34.4, 34.5, 34.6 | Row of orange work-zone signs: Flagger Ahead, Workers Ahead, Road Construction 500 FT, One Lane Road 1000 FT and a Detour arrow. |
 | regulatory-signs | 35 | 35.1 | White square with a black left arrow crossed out by a red circle and slash |
 | stop-sign | 35 | 35.15 | Red octagon with white STOP lettering |
 | yield-sign | 35 | 35.16 | Downward-pointing red-and-white triangle |
 | guide-signs | 36 | 36.2 | Green destination signs reading Spearfish 10 / Rapid City 59, 41st Street 1 Mile and Custer State Park 3 Miles. |
-| marking-purpose | 36 | 36.3, 36.4, 36.5 | Four road diagrams: a double yellow line with passing prohibited in both directions, a dashed yellow line with passing permitted on your side, a dashed yellow line with passing permitted for the other direction, and a one-way road with a dashed white line. |
 | white-lines | 36 | 36.6 | One white arrow points up in each lane, with a broken white line between the lanes. |
 | slow-triangle | 65 | 36.8 | An orange triangle bordered in red on the back of a vehicle |
 | crosswalk | 37 | 37.1 | Overhead views of three marked crossings with stopped cars and a stop sign beside each crossing |

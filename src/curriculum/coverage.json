@@ -15,12 +15,12 @@
   "notes": "Baseline taken from the v0.2.0 dataset before the v0.3.0 expansion. The 117 concepts covered 54 of the 63 printed subsections; nine had no lesson."
  },
  "totals": {
-  "concepts": 253,
+  "concepts": 267,
   "subsectionsTotal": 63,
   "subsectionsWithLesson": 62,
   "subsectionsReference": 1,
   "subsectionsMissing": 0,
-  "figures": 135
+  "figures": 143
  },
  "chapters": [
   {
@@ -1995,6 +1995,78 @@
        "figure": "rest-area-sign",
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "flagger-ahead-sign",
+       "title": "Flagger ahead",
+       "page": "34",
+       "status": "covered",
+       "concept": "flagger-ahead-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "flagger-ahead-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "workers-ahead-sign",
+       "title": "Workers ahead",
+       "page": "34",
+       "status": "covered",
+       "concept": "workers-ahead-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "workers-ahead-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "road-construction-sign",
+       "title": "Road construction distance",
+       "page": "34",
+       "status": "covered",
+       "concept": "road-construction-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "road-construction-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "one-lane-road-sign",
+       "title": "One lane road distance",
+       "page": "34",
+       "status": "covered",
+       "concept": "one-lane-road-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "one-lane-road-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "detour-sign",
+       "title": "Detour",
+       "page": "34",
+       "status": "covered",
+       "concept": "detour-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "detour-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "no-left-turn-sign",
+       "title": "No left turn",
+       "page": "35",
+       "status": "covered",
+       "concept": "no-left-turn-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "regulatory-signs",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -2050,6 +2122,42 @@
        "practice": "practice, recall and exam variant",
        "figure": null,
        "evidence": 2,
+       "recall": true
+      },
+      {
+       "id": "marking-double-solid",
+       "title": "Double solid yellow line",
+       "page": "36",
+       "status": "covered",
+       "concept": "marking-double-solid",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "marking-double-solid",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "marking-solid-broken",
+       "title": "Solid and broken yellow line",
+       "page": "36",
+       "status": "covered",
+       "concept": "marking-solid-broken",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "marking-solid-broken",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "marking-broken-yellow",
+       "title": "Broken yellow line",
+       "page": "36",
+       "status": "covered",
+       "concept": "marking-broken-yellow",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "marking-broken-yellow",
+       "evidence": 1,
        "recall": true
       }
      ]
@@ -2833,6 +2941,18 @@
        "figure": "space-cushion",
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "sight-distance",
+       "title": "Four-second sight distance",
+       "page": "51",
+       "status": "covered",
+       "concept": "sight-distance",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "sight-distance",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -3355,6 +3475,30 @@
        "figure": null,
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "large-vehicle-band",
+       "title": "Room for large vehicles",
+       "page": "62",
+       "status": "covered",
+       "concept": "large-vehicle-band",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "truck-bus-band",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "truck-following",
+       "title": "Directly behind a large vehicle",
+       "page": "63",
+       "status": "covered",
+       "concept": "truck-following",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "truck-following",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -3465,6 +3609,30 @@
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
        "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "tractor-warning",
+       "title": "Farm machinery warning",
+       "page": "65",
+       "status": "covered",
+       "concept": "tractor-warning",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "slow-tractor",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "animal-vehicle-signs",
+       "title": "Buggy and horseback warnings",
+       "page": "65",
+       "status": "covered",
+       "concept": "animal-vehicle-signs",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "buggy-horse",
        "evidence": 1,
        "recall": true
       }

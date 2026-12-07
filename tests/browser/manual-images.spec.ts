@@ -118,6 +118,14 @@ test('the diverging diamond question links to a full-size manual diagram', async
   await expect(fullSize).toHaveURL(/\/manual\/ddi-path\.png$/)
 })
 
+test('a split panel is answered from its own diagram', async ({ page }) => {
+  await resume(page, seededRun('browser-split-panel', [{ conceptId: 'marking-solid-broken', kind: 'practice' }], 'quiz'))
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The diagram shows one solid and one broken yellow line. Which driver may pass?')
+  await expect(page.locator('.lesson-card').getByRole('img', { name: /one solid and one dashed yellow center line/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Only the driver on the broken-line side' }).click()
+  await expect(page.getByRole('heading', { name: 'Correct!' })).toBeVisible()
+})
+
 test('the shuffled answer mapping keeps the correct choice graded', async ({ page }) => {
   const sideRoad = concept('side-road-sign')
   for (const runId of ['browser-shuffle-a', 'browser-shuffle-b']) {

@@ -6,7 +6,7 @@ The pinned manual prints **147 image placements**: **141 instructional figures**
 - Baseline: v0.8.1 (b6b87d9)
 - Reconciliation: `node scripts/verify-manual-placements.mjs` counts the image draws in the PDF itself, page by page, and matches the 147 rows below. The same count is compared in CI.
 - Coverage: every instructional row names a figure crop, the concept that teaches it, and the scored item that shows the crop before the answer. The six reference rows carry a page-specific educational reason.
-- Catalog: 135 figures (81 new crops from the pinned PDF, 50 reused assets), 253 concepts.
+- Catalog: 143 figures (89 new crops from the pinned PDF, 48 reused assets), 267 concepts.
 
 ## Reference-only placements
 
@@ -43,7 +43,7 @@ The pinned manual prints **147 image placements**: **141 instructional figures**
 | 30.1 | 30 | back-up | A driver turned to look rearward through the back window while the vehicle reverses. | Look and back slowly (Basic Driving · Backing Up) | practice |
 | 31.1 | 31 | pedestrian-beacon | Photograph of a pedestrian hybrid beacon over a crosswalk, with a red signal and a sign reading Crosswalk Stop on Red. | Pedestrian hybrid beacon (Rules of the Road · Traffic Control Devices) | practice |
 | 31.2 | 31 | equal-arrival | Overhead four-way stop, with cars on the approaches and arrows marking the example movement | At the same time (Rules of the Road · Yielding Right-of-Way) | practice |
-| 31.3 | 31 | four-way-vertical | Overhead view of a four-way stop with cars and arrows marking a vertical movement through the intersection. | At the same time (Rules of the Road · Yielding Right-of-Way) | variant |
+| 31.3 | 31 | four-way-vertical | Overhead four-way stop. A red arrow marks the vertical movement of the car approaching from the bottom of the diagram. | At the same time (Rules of the Road · Yielding Right-of-Way) | variant |
 | 32.1 | 32 | signal-heads | Three traffic signal heads side by side, each with one lens lit. | Signal lens order (Rules of the Road · Traffic Signals) | practice |
 | 32.2 | 32 | steady-red | Traffic signal head with a round red lens lit. | Right on red (Rules of the Road · Traffic Signals) | practice |
 | 32.3 | 32 | flash-red | Traffic signal with a flashing round red light | Flashing red (Rules of the Road · Traffic Signals) | practice |
@@ -82,11 +82,11 @@ The pinned manual prints **147 image placements**: **141 instructional figures**
 | 33.26 | 33 | rr-sign | Round yellow sign marked with an X and two Rs | Railroad warning (Rules of the Road · Traffic Signs) | practice |
 | 33.27 | 33 | crossbuck-sign | White X-shaped sign with black lettering mounted on a post. | Crossbuck at the crossing (Rules of the Road · Traffic Signs) | practice |
 | 34.1 | 34 | rail-emergency-sign | Blue rectangular sign with a phone number and a crossing identification code. | Rail emergency sign (Rules of the Road · Traffic Signs) | practice |
-| 34.2 | 34 | work-zone-orange | Row of orange work-zone signs: Flagger Ahead, Workers Ahead, Road Construction 500 FT, One Lane Road 1000 FT and a Detour arrow. Panels: flagger ahead. | Orange means work zone (Rules of the Road · Traffic Signs) | practice |
-| 34.3 | 34 | work-zone-orange | Row of orange work-zone signs: Flagger Ahead, Workers Ahead, Road Construction 500 FT, One Lane Road 1000 FT and a Detour arrow. Panels: workers ahead. | Orange means work zone (Rules of the Road · Traffic Signs) | practice |
-| 34.4 | 34 | work-zone-orange | Row of orange work-zone signs: Flagger Ahead, Workers Ahead, Road Construction 500 FT, One Lane Road 1000 FT and a Detour arrow. Panels: road construction 500 ft. | Orange means work zone (Rules of the Road · Traffic Signs) | practice |
-| 34.5 | 34 | work-zone-orange | Row of orange work-zone signs: Flagger Ahead, Workers Ahead, Road Construction 500 FT, One Lane Road 1000 FT and a Detour arrow. Panels: one lane road 1000 ft. | Orange means work zone (Rules of the Road · Traffic Signs) | practice |
-| 34.6 | 34 | work-zone-orange | Row of orange work-zone signs: Flagger Ahead, Workers Ahead, Road Construction 500 FT, One Lane Road 1000 FT and a Detour arrow. Panels: detour arrow. | Orange means work zone (Rules of the Road · Traffic Signs) | practice |
+| 34.2 | 34 | flagger-ahead-sign | Orange diamond sign showing a worker holding a flag. | Flagger ahead (Rules of the Road · Traffic Signs) | practice |
+| 34.3 | 34 | workers-ahead-sign | Orange diamond sign showing a worker using a shovel. | Workers ahead (Rules of the Road · Traffic Signs) | practice |
+| 34.4 | 34 | road-construction-sign | Orange diamond sign reading Road Construction 500 FT. | Road construction distance (Rules of the Road · Traffic Signs) | practice |
+| 34.5 | 34 | one-lane-road-sign | Orange diamond sign reading One Lane Road 1000 FT. | One lane road distance (Rules of the Road · Traffic Signs) | practice |
+| 34.6 | 34 | detour-sign | Orange and black detour sign with an arrow pointing right. | Detour (Rules of the Road · Traffic Signs) | practice |
 | 34.7 | 34 | drum | Orange and white striped work-zone drum. | Channelizing devices (Rules of the Road · Traffic Signs) | practice |
 | 34.8 | 34 | cone | Orange and white striped traffic cone. | Channelizing devices (Rules of the Road · Traffic Signs) | practice |
 | 34.9 | 34 | tube | Orange and white striped flexible traffic tube on a base. | Channelizing devices (Rules of the Road · Traffic Signs) | practice |
@@ -95,7 +95,7 @@ The pinned manual prints **147 image placements**: **141 instructional figures**
 | 34.12 | 34 | rail-crossing-tracks | White crossbuck sign with a small panel below it showing a number. | How many tracks (Rules of the Road · Traffic Signs) | practice |
 | 34.13 | 34 | active-crossing-lights | Railroad crossing signal with two round red lights below a crossbuck sign. | Active crossing lights (Rules of the Road · Traffic Signs) | practice |
 | 34.14 | 34 | flagger-paddles | Two flaggers beside an intersection, one holding a round Stop paddle and one holding a round Slow paddle. | Flagger STOP and SLOW (Rules of the Road · Traffic Signs) | practice |
-| 35.1 | 35 | regulatory-signs | White square with a black left arrow crossed out by a red circle and slash | Recognize a regulatory sign (Rules of the Road · Traffic Signs) | practice |
+| 35.1 | 35 | regulatory-signs | White square with a black left arrow crossed out by a red circle and slash | No left turn (Rules of the Road · Traffic Signs) | practice |
 | 35.2 | 35 | no-right-turn-sign | White square sign with a black arrow turning right, covered by a red circle and slash. | No right turn (Rules of the Road · Traffic Signs) | practice |
 | 35.3 | 35 | no-u-turn-sign | White square sign with a black U-shaped arrow, covered by a red circle and slash. | No U-turn (Rules of the Road · Traffic Signs) | practice |
 | 35.4 | 35 | straight-only-sign | White square sign with a single black upward arrow. | Straight only (Rules of the Road · Traffic Signs) | practice |
@@ -113,9 +113,9 @@ The pinned manual prints **147 image placements**: **141 instructional figures**
 | 35.16 | 35 | yield-sign | Downward-pointing red-and-white triangle | YIELD (Rules of the Road · Traffic Signs) | practice |
 | 36.1 | 36 | route-markers | Four route marker signs in a row: an interstate shield, a U.S. route shield, a state route marker and a county route marker. | Route markers (Rules of the Road · Traffic Signs) | practice |
 | 36.2 | 36 | guide-signs | Green destination signs reading Spearfish 10 / Rapid City 59, 41st Street 1 Mile and Custer State Park 3 Miles. | Guide signs point the way (Rules of the Road · Traffic Signs) | practice |
-| 36.3 | 36 | marking-purpose | Four road diagrams: a double yellow line with passing prohibited in both directions, a dashed yellow line with passing permitted on your side, a dashed yellow line with passing permitted for the other direction, and a one-way road with a dashed white line. Panels: double solid yellow. | What markings do (Rules of the Road · Pavement Markings) | practice |
-| 36.4 | 36 | marking-purpose | Four road diagrams: a double yellow line with passing prohibited in both directions, a dashed yellow line with passing permitted on your side, a dashed yellow line with passing permitted for the other direction, and a one-way road with a dashed white line. Panels: solid and broken yellow. | What markings do (Rules of the Road · Pavement Markings) | practice |
-| 36.5 | 36 | marking-purpose | Four road diagrams: a double yellow line with passing prohibited in both directions, a dashed yellow line with passing permitted on your side, a dashed yellow line with passing permitted for the other direction, and a one-way road with a dashed white line. Panels: broken yellow. | What markings do (Rules of the Road · Pavement Markings) | practice |
+| 36.3 | 36 | marking-double-solid | Overhead diagram of a two-way road with a double solid yellow center line. | Double solid yellow line (Rules of the Road · Pavement Markings) | practice |
+| 36.4 | 36 | marking-solid-broken | Overhead diagram of a two-way road with one solid and one dashed yellow center line. | Solid and broken yellow line (Rules of the Road · Pavement Markings) | practice |
+| 36.5 | 36 | marking-broken-yellow | Overhead diagram of a two-way road with a dashed yellow center line. | Broken yellow line (Rules of the Road · Pavement Markings) | practice |
 | 36.6 | 36 | white-lines | One white arrow points up in each lane, with a broken white line between the lanes. | White lane markings (Rules of the Road · Pavement Markings) | practice |
 | 36.7 | 36 | rest-area-sign | Blue rectangular service sign with a white rest area symbol and an arrow. | Rest area ahead (Rules of the Road · Traffic Signs) | practice |
 | 36.8 | 36 | slow-triangle | An orange triangle bordered in red on the back of a vehicle | Slow-moving vehicle emblem (Sharing the Road · Slow-Moving Vehicles) | practice |
@@ -142,12 +142,12 @@ The pinned manual prints **147 image placements**: **141 instructional figures**
 | 49.1 | 49 | arm-signals | Three drawings of a driver showing left-arm signals in three positions. | Left-arm turn signals (Safe Driving Tips · Communicating) | practice |
 | 50.1 | 50 | curve-entry | Diagram of a curved road with a car on the curve and arrows marked in the roadway. | Slow before entering a curve (Safe Driving Tips · Speed Management) | practice |
 | 50.2 | 50 | deer-scene | A deer warning sign beside a windshield view of a deer standing on the road shoulder ahead. | Watch for more deer (Safe Driving Tips · Visual Search) | practice |
-| 51.1 | 51 | sight-distance | Diagram of a road with a car and four vehicles ahead of it, with a four second sight distance marked below. | Four-second following distance (Safe Driving Tips · Cushion of Space (Space Management)) | practice |
+| 51.1 | 51 | sight-distance | Diagram of a road with a car and four vehicles ahead of it, with a four second sight distance marked below. | Four-second sight distance (Safe Driving Tips · Cushion of Space (Space Management)) | practice |
 | 51.2 | 51 | space-cushion | Overhead diagram of a car with arrows pointing forward and outward on every side. | A cushion of space all around (Safe Driving Tips · Cushion of Space (Space Management)) | practice |
 | 51.3 | 51 | following-gap | Driver view of a car ahead with the gap between the two vehicles marked as four seconds. | Four-second following distance (Safe Driving Tips · Cushion of Space (Space Management)) | practice |
 | 52.1 | 52 | bicycle-gap | A car moving around a bicyclist with clear space left between them on a two-way road. | Know the minimum bicycle gap (Sharing the Road · Bicyclists) | practice |
 | 52.2 | 52 | tailgater | A car holding a steady speed with another vehicle following behind it. | Manage a tailgater (Safe Driving Tips · Cushion of Space (Space Management)) | practice |
-| 54.1 | 54 | headlight-500 | Two panels mark 500 feet for meeting and following other vehicles. | Dim high beams (Special Driving Situations · Night Driving) | practice |
+| 54.1 | 54 | headlight-500 | Two panels mark 500 feet between cars. In the upper panel their front ends face one another. In the lower panel the cars face the same way. | Dim high beams (Special Driving Situations · Night Driving) | practice |
 | 55.1 | 55 | warning-triangle | A stalled car sits on the shoulder. A warning flare is on the shoulder 200 to 300 feet back, and a green car moves over before passing. | Warn traffic behind your stalled vehicle (Emergency Situations and Avoiding Crashes · Vehicle Malfunctions) | practice |
 | 56.1 | 56 | truck-blind | Diagram of the blind areas ahead of, beside and behind a large truck | Truck blind areas (Sharing the Road · Large Trucks and Buses) | practice |
 | 56.2 | 56 | hand-right | Three drawings showing a driver holding their hand straight out, up and down | Hand signal for a right turn (Safe Driving Tips · Communicating) | practice |
@@ -158,15 +158,15 @@ The pinned manual prints **147 image placements**: **141 instructional figures**
 | 61.3 | 61 | passing-bicyclist | A bicyclist riding on the road with a car approaching from the opposite direction. | Give cyclists room (Sharing the Road · Bicyclists) | practice |
 | 62.1 | 62 | motorcycle-intersection | Overhead diagram of an intersection with a car and a motorcycle approaching from different directions. | Motorcycles at intersections (Sharing the Road · Motorcyclists) | practice |
 | 62.2 | 62 | motorcycle-blindspot | Two mirror-view diagrams marking the areas beside a car, with a motorcycle shown in one of them. | Motorcycles in the blind spot (Sharing the Road · Motorcyclists) | practice |
-| 62.3 | 62 | truck-bus-band | Three large vehicles in a row: a semi-truck, a motor coach and a school bus. | Truck blind areas (Sharing the Road · Large Trucks and Buses) | practice |
-| 63.1 | 63 | truck-following | Driver view from close behind a truck, showing the back of the trailer ahead of the car dashboard. | Truck blind areas (Sharing the Road · Large Trucks and Buses) | practice |
+| 62.3 | 62 | truck-bus-band | Three large vehicles in a row: a semi-truck, a motor coach and a school bus. | Room for large vehicles (Sharing the Road · Large Trucks and Buses) | practice |
+| 63.1 | 63 | truck-following | Driver view from close behind a truck, showing the back of the trailer ahead of the car dashboard. | Directly behind a large vehicle (Sharing the Road · Large Trucks and Buses) | practice |
 | 63.2 | 63 | truck-turn | Overhead drawing of a truck swinging wide as it turns right at a corner. | Give trucks turning space (Sharing the Road · Large Trucks and Buses) | practice |
 | 64.1 | 64 | emergency-moving | Illustrations of a fire vehicle, police vehicle and ambulance | Moving emergency vehicle (Sharing the Road · Emergency Vehicles) | practice |
-| 65.1 | 65 | slow-tractor | An orange and red triangle emblem on a post above a yellow diamond sign showing a farm tractor. | Slow-moving vehicle emblem (Sharing the Road · Slow-Moving Vehicles) | practice |
-| 65.2 | 65 | buggy-horse | Two yellow diamond warning signs, one showing a horse-drawn buggy and one showing a horseback rider. | Pass horses with care (Sharing the Road · Slow-Moving Vehicles) | practice |
+| 65.1 | 65 | slow-tractor | An orange and red triangle emblem on a post above a yellow diamond sign showing a farm tractor. | Farm machinery warning (Sharing the Road · Slow-Moving Vehicles) | practice |
+| 65.2 | 65 | buggy-horse | Two yellow diamond warning signs, one showing a horse-drawn buggy and one showing a horseback rider. | Buggy and horseback warnings (Sharing the Road · Slow-Moving Vehicles) | practice |
 | 66.1 | 66 | work-zone | Construction equipment used in work zones: an excavator, a dump truck and a backhoe. | Give work zones room (Special Driving Situations · Work Zones) | practice |
 | 67.1 | 67 | snowplow | Driver’s view of a snowplow ahead on a snowy roadway | Snowplow space (Special Driving Situations · Winter Driving Safety Tips) | practice |
 | 68.1 | 68 | review-divided-begins | Printed review figure: divided begins | Divided highway begins (Rules of the Road · Traffic Signs) | printed review, question 4 |
 | 68.2 | 68 | review-chevron | Printed review figure: chevron | Sharp curve warning (Rules of the Road · Traffic Signs) | printed review, question 5 |
 
-The inventory records figure and question destinations. The placement and rendering checks do not establish whether each question requires interpretation of its figure.
+The [source-to-question audit](assessment-audit.md) records the question and the printed evidence behind every row: 78 rows are assessed by an item that requires interpreting their panel, 10 are documented equivalent repeats, 2 are the printed p. 68 review questions, and 51 keep an existing v0.8.1 item so saved progress stays valid.

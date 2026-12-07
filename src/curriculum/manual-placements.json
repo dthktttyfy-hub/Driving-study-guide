@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "baseline": "v0.8.1 (b6b87d9)",
   "pdf": {
     "file": "driver-license-manual-2025-english.pdf",
@@ -36,7 +36,8 @@
       "status": "instructional",
       "asset": "move-over-lane",
       "concept": "move-over-lane",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Two lanes run in the same direction. An amber-lit vehicle occupies the right lane, and the gray driving path bends to pass it."
     },
     {
       "id": "15.1",
@@ -131,7 +132,8 @@
       "status": "instructional",
       "asset": "driver-phone",
       "concept": "driver-phone",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Photograph of a driver holding a phone to the ear with one hand while the other hand is on the wheel."
     },
     {
       "id": "21.1",
@@ -146,7 +148,8 @@
       "status": "instructional",
       "asset": "drink-equivalents",
       "concept": "drink-equivalents",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Chart of four drinks in a row: a glass of beer, a glass of malt liquor, a glass of wine and a glass of distilled spirits, each labeled with its alcohol percentage."
     },
     {
       "id": "21.2",
@@ -161,7 +164,8 @@
       "status": "instructional",
       "asset": "think-sign",
       "concept": "think-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Photograph of a white diamond-shaped sign on a post beside a rural highway with a red X symbol and the word THINK."
     },
     {
       "id": "23.1",
@@ -176,7 +180,8 @@
       "status": "instructional",
       "asset": "vehicle-check",
       "concept": "vehicle-check",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Illustration of a family standing beside a car, with one person looking down at a wheel."
     },
     {
       "id": "23.2",
@@ -191,7 +196,9 @@
       "status": "instructional",
       "asset": "pressure-gauge",
       "concept": "tire-checks",
-      "item": "practice"
+      "item": "practice",
+      "equivalent": "The item compares the two tire-check panels (a gauge and a penny) as one decision.",
+      "panel": "Illustration of a tire pressure gauge attached to a tire valve, with a dial showing the reading."
     },
     {
       "id": "23.3",
@@ -206,7 +213,9 @@
       "status": "instructional",
       "asset": "tire-tread",
       "concept": "tire-checks",
-      "item": "practice"
+      "item": "practice",
+      "equivalent": "The item compares the two tire-check panels (a gauge and a penny) as one decision.",
+      "panel": "Penny held at the tire tread for a depth check"
     },
     {
       "id": "25.1",
@@ -221,7 +230,8 @@
       "status": "instructional",
       "asset": "seat-position",
       "concept": "seat-position",
-      "item": "practice"
+      "item": "practice",
+      "panel": "A driver’s right foot on the brake pedal with the heel resting on the floor."
     },
     {
       "id": "25.2",
@@ -236,7 +246,8 @@
       "status": "instructional",
       "asset": "mirrors",
       "concept": "mirrors",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Diagram titled Enhanced Mirror Settings showing the rear view area and the wider left and right mirror views, with blind spots marked."
     },
     {
       "id": "25.3",
@@ -251,7 +262,8 @@
       "status": "instructional",
       "asset": "seat-belt",
       "concept": "seat-belt",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Two photos of a driver wearing a seat belt: the shoulder harness crossing the chest and the lap belt."
     },
     {
       "id": "26.1",
@@ -266,7 +278,8 @@
       "status": "instructional",
       "asset": "occupant-motion",
       "concept": "occupant-motion",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Drawing of a car in a collision, with the impact marked and an occupant shown moving forward inside the car."
     },
     {
       "id": "27.1",
@@ -281,7 +294,8 @@
       "status": "instructional",
       "asset": "child-rear",
       "concept": "child-rear",
-      "item": "practice"
+      "item": "practice",
+      "panel": "An infant buckled into a rear-facing child passenger seat."
     },
     {
       "id": "29.1",
@@ -296,7 +310,8 @@
       "status": "instructional",
       "asset": "steering",
       "concept": "steering",
-      "item": "practice"
+      "item": "practice",
+      "panel": "A driver holding the steering wheel with hands at the nine and three o’clock positions."
     },
     {
       "id": "30.1",
@@ -311,7 +326,8 @@
       "status": "instructional",
       "asset": "back-up",
       "concept": "back-up",
-      "item": "practice"
+      "item": "practice",
+      "panel": "A driver turned to look rearward through the back window while the vehicle reverses."
     },
     {
       "id": "31.1",
@@ -326,7 +342,8 @@
       "status": "instructional",
       "asset": "pedestrian-beacon",
       "concept": "pedestrian-hybrid-beacon",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Photograph of a pedestrian hybrid beacon over a crosswalk, with a red signal and a sign reading Crosswalk Stop on Red."
     },
     {
       "id": "31.2",
@@ -341,7 +358,8 @@
       "status": "instructional",
       "asset": "equal-arrival",
       "concept": "equal-arrival",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead four-way stop, with cars on the approaches and arrows marking the example movement"
     },
     {
       "id": "31.3",
@@ -356,7 +374,8 @@
       "status": "instructional",
       "asset": "four-way-vertical",
       "concept": "equal-arrival",
-      "item": "variant"
+      "item": "variant",
+      "panel": "Overhead four-way stop. A red arrow marks the vertical movement of the car approaching from the bottom of the diagram."
     },
     {
       "id": "32.1",
@@ -371,7 +390,8 @@
       "status": "instructional",
       "asset": "signal-heads",
       "concept": "signal-order",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Three traffic signal heads side by side, each with one lens lit."
     },
     {
       "id": "32.2",
@@ -386,7 +406,8 @@
       "status": "instructional",
       "asset": "steady-red",
       "concept": "red-turn",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Traffic signal head with a round red lens lit."
     },
     {
       "id": "32.3",
@@ -401,7 +422,8 @@
       "status": "instructional",
       "asset": "flash-red",
       "concept": "flash-red",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Traffic signal with a flashing round red light"
     },
     {
       "id": "32.4",
@@ -416,7 +438,8 @@
       "status": "instructional",
       "asset": "red-arrow",
       "concept": "red-arrow",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Traffic signal displaying a steady red arrow pointing right"
     },
     {
       "id": "32.5",
@@ -431,7 +454,8 @@
       "status": "instructional",
       "asset": "steady-yellow",
       "concept": "steady-yellow",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Three-light traffic signal with the middle yellow lens lit"
     },
     {
       "id": "32.6",
@@ -446,7 +470,8 @@
       "status": "instructional",
       "asset": "flash-yellow",
       "concept": "flash-yellow",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Traffic signal with a flashing round yellow light"
     },
     {
       "id": "32.7",
@@ -461,7 +486,8 @@
       "status": "instructional",
       "asset": "steady-yellow-arrow",
       "concept": "steady-yellow-arrow",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Traffic signal head showing a steady yellow arrow pointing left."
     },
     {
       "id": "32.8",
@@ -476,7 +502,8 @@
       "status": "instructional",
       "asset": "yellow-turn",
       "concept": "yellow-turn",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Traffic signal with a flashing yellow left arrow"
     },
     {
       "id": "32.9",
@@ -491,7 +518,8 @@
       "status": "instructional",
       "asset": "steady-green",
       "concept": "steady-green",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Traffic signal head with a round green lens lit."
     },
     {
       "id": "32.10",
@@ -506,7 +534,8 @@
       "status": "instructional",
       "asset": "green-arrow",
       "concept": "green-arrow",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Traffic signal displaying a steady green arrow pointing left"
     },
     {
       "id": "33.1",
@@ -521,7 +550,8 @@
       "status": "instructional",
       "asset": "warn-sign",
       "concept": "warn-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond with a black cross"
     },
     {
       "id": "33.2",
@@ -536,7 +566,8 @@
       "status": "instructional",
       "asset": "side-road-sign",
       "concept": "side-road-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign with a black vertical line and a branch line to the right."
     },
     {
       "id": "33.3",
@@ -551,7 +582,8 @@
       "status": "instructional",
       "asset": "t-intersection-sign",
       "concept": "t-intersection-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign with a black letter T."
     },
     {
       "id": "33.4",
@@ -566,7 +598,8 @@
       "status": "instructional",
       "asset": "y-intersection-sign",
       "concept": "y-intersection-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign with a black letter Y."
     },
     {
       "id": "33.5",
@@ -581,7 +614,8 @@
       "status": "instructional",
       "asset": "curvy-road-sign",
       "concept": "curvy-road-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign with a black S-shaped arrow."
     },
     {
       "id": "33.6",
@@ -596,7 +630,8 @@
       "status": "instructional",
       "asset": "right-curve-sign",
       "concept": "right-curve-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign with a black arrow bending to the right."
     },
     {
       "id": "33.7",
@@ -611,7 +646,8 @@
       "status": "instructional",
       "asset": "divided-highway-begins",
       "concept": "divided-highway-begins",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond with two black arrows curving away from a black divider near the top of the sign"
     },
     {
       "id": "33.8",
@@ -626,7 +662,8 @@
       "status": "instructional",
       "asset": "divided-highway-ends",
       "concept": "divided-highway-ends",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign with two black arrows bending around a divider near the bottom."
     },
     {
       "id": "33.9",
@@ -641,7 +678,8 @@
       "status": "instructional",
       "asset": "lane-ends-sign",
       "concept": "lane-ends-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign with a straight left line and a right line bending toward it."
     },
     {
       "id": "33.10",
@@ -656,7 +694,8 @@
       "status": "instructional",
       "asset": "merging-traffic-sign",
       "concept": "merging-traffic-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign with a black vertical arrow and a curved arrow joining it from the left."
     },
     {
       "id": "33.11",
@@ -671,7 +710,8 @@
       "status": "instructional",
       "asset": "added-lane-sign",
       "concept": "added-lane-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign with a black arrow curving in from the left to join a straight vertical arrow."
     },
     {
       "id": "33.12",
@@ -686,7 +726,8 @@
       "status": "instructional",
       "asset": "signal-ahead-sign",
       "concept": "signal-ahead-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign with a black signal face showing three lenses."
     },
     {
       "id": "33.13",
@@ -701,7 +742,8 @@
       "status": "instructional",
       "asset": "stop-ahead-sign",
       "concept": "stop-ahead-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign with a black upward arrow above a red octagon."
     },
     {
       "id": "33.14",
@@ -716,7 +758,8 @@
       "status": "instructional",
       "asset": "sharp-curve-sign",
       "concept": "sharp-curve-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow rectangle with a single black chevron pointing right"
     },
     {
       "id": "33.15",
@@ -731,7 +774,8 @@
       "status": "instructional",
       "asset": "curve-advisory-sign",
       "concept": "curve-advisory-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign for a curve with a smaller rectangular plate reading 35 MPH below it."
     },
     {
       "id": "33.16",
@@ -746,7 +790,8 @@
       "status": "instructional",
       "asset": "school-crossing-sign",
       "concept": "school-crossing-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Fluorescent yellow-green diamond sign showing two walking children."
     },
     {
       "id": "33.17",
@@ -761,7 +806,8 @@
       "status": "instructional",
       "asset": "pedestrian-crossing-sign",
       "concept": "pedestrian-crossing-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Fluorescent yellow-green diamond sign showing a person walking."
     },
     {
       "id": "33.18",
@@ -776,7 +822,8 @@
       "status": "instructional",
       "asset": "share-road-bicycles-sign",
       "concept": "share-road-bicycles-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign showing a bicycle beside the words Share the Road."
     },
     {
       "id": "33.19",
@@ -791,7 +838,8 @@
       "status": "instructional",
       "asset": "bicycle-crossing-sign",
       "concept": "bicycle-crossing-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign showing a bicycle."
     },
     {
       "id": "33.20",
@@ -806,7 +854,8 @@
       "status": "instructional",
       "asset": "slippery-when-wet-sign",
       "concept": "slippery-when-wet-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign showing a car above wavy skid marks."
     },
     {
       "id": "33.21",
@@ -821,7 +870,9 @@
       "status": "instructional",
       "asset": "deer",
       "concept": "deer",
-      "item": "practice"
+      "item": "practice",
+      "equivalent": "The deer sign and the deer scene teach the same watch-for-more-deer decision.",
+      "panel": "Yellow diamond warning sign with the silhouette of a deer"
     },
     {
       "id": "33.22",
@@ -836,7 +887,8 @@
       "status": "instructional",
       "asset": "steep-hill-sign",
       "concept": "steep-hill-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign showing a truck on a steep slope."
     },
     {
       "id": "33.23",
@@ -851,7 +903,8 @@
       "status": "instructional",
       "asset": "roundabout-ahead-sign",
       "concept": "roundabout-ahead-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond warning sign showing three arrows in a circle."
     },
     {
       "id": "33.24",
@@ -866,7 +919,8 @@
       "status": "instructional",
       "asset": "low-clearance-sign",
       "concept": "low-clearance-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow diamond sign reading 12 feet 6 inches above a downward arrow."
     },
     {
       "id": "33.25",
@@ -881,7 +935,8 @@
       "status": "instructional",
       "asset": "advisory-speed-plate",
       "concept": "advisory-speed-plate",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Small yellow rectangular plate reading 35 M.P.H."
     },
     {
       "id": "33.26",
@@ -896,7 +951,8 @@
       "status": "instructional",
       "asset": "rr-sign",
       "concept": "rr-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Round yellow sign marked with an X and two Rs"
     },
     {
       "id": "33.27",
@@ -911,7 +967,8 @@
       "status": "instructional",
       "asset": "crossbuck-sign",
       "concept": "crossbuck-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "White X-shaped sign with black lettering mounted on a post."
     },
     {
       "id": "34.1",
@@ -926,7 +983,8 @@
       "status": "instructional",
       "asset": "rail-emergency-sign",
       "concept": "rail-emergency-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Blue rectangular sign with a phone number and a crossing identification code."
     },
     {
       "id": "34.2",
@@ -939,12 +997,10 @@
         494.13
       ],
       "status": "instructional",
-      "asset": "work-zone-orange",
-      "concept": "work-zone-orange",
+      "asset": "flagger-ahead-sign",
+      "concept": "flagger-ahead-sign",
       "item": "practice",
-      "panels": [
-        "flagger ahead"
-      ]
+      "panel": "Flagger Ahead sign"
     },
     {
       "id": "34.3",
@@ -957,12 +1013,10 @@
         494.11
       ],
       "status": "instructional",
-      "asset": "work-zone-orange",
-      "concept": "work-zone-orange",
+      "asset": "workers-ahead-sign",
+      "concept": "workers-ahead-sign",
       "item": "practice",
-      "panels": [
-        "workers ahead"
-      ]
+      "panel": "Workers Ahead sign"
     },
     {
       "id": "34.4",
@@ -975,12 +1029,10 @@
         494.11
       ],
       "status": "instructional",
-      "asset": "work-zone-orange",
-      "concept": "work-zone-orange",
+      "asset": "road-construction-sign",
+      "concept": "road-construction-sign",
       "item": "practice",
-      "panels": [
-        "road construction 500 ft"
-      ]
+      "panel": "Road Construction 500 FT sign"
     },
     {
       "id": "34.5",
@@ -993,12 +1045,10 @@
         494.12
       ],
       "status": "instructional",
-      "asset": "work-zone-orange",
-      "concept": "work-zone-orange",
+      "asset": "one-lane-road-sign",
+      "concept": "one-lane-road-sign",
       "item": "practice",
-      "panels": [
-        "one lane road 1000 ft"
-      ]
+      "panel": "One Lane Road 1000 FT sign"
     },
     {
       "id": "34.6",
@@ -1011,12 +1061,10 @@
         494.13
       ],
       "status": "instructional",
-      "asset": "work-zone-orange",
-      "concept": "work-zone-orange",
+      "asset": "detour-sign",
+      "concept": "detour-sign",
       "item": "practice",
-      "panels": [
-        "detour arrow"
-      ]
+      "panel": "Detour arrow sign"
     },
     {
       "id": "34.7",
@@ -1031,7 +1079,9 @@
       "status": "instructional",
       "asset": "drum",
       "concept": "channelizing-devices",
-      "item": "practice"
+      "item": "practice",
+      "equivalent": "The four channelizing devices share one job: they guide traffic through or around the work zone.",
+      "panel": "Orange and white striped work-zone drum."
     },
     {
       "id": "34.8",
@@ -1046,7 +1096,9 @@
       "status": "instructional",
       "asset": "cone",
       "concept": "channelizing-devices",
-      "item": "practice"
+      "item": "practice",
+      "equivalent": "The four channelizing devices share one job: they guide traffic through or around the work zone.",
+      "panel": "Orange and white striped traffic cone."
     },
     {
       "id": "34.9",
@@ -1061,7 +1113,9 @@
       "status": "instructional",
       "asset": "tube",
       "concept": "channelizing-devices",
-      "item": "practice"
+      "item": "practice",
+      "equivalent": "The four channelizing devices share one job: they guide traffic through or around the work zone.",
+      "panel": "Orange and white striped flexible traffic tube on a base."
     },
     {
       "id": "34.10",
@@ -1076,7 +1130,9 @@
       "status": "instructional",
       "asset": "barricade",
       "concept": "channelizing-devices",
-      "item": "practice"
+      "item": "practice",
+      "equivalent": "The four channelizing devices share one job: they guide traffic through or around the work zone.",
+      "panel": "Orange and white striped barricade with a light on top."
     },
     {
       "id": "34.11",
@@ -1091,7 +1147,8 @@
       "status": "instructional",
       "asset": "road-closed-sign",
       "concept": "road-closed-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "White rectangular sign reading Road Closed above an orange and white striped barricade."
     },
     {
       "id": "34.12",
@@ -1106,7 +1163,8 @@
       "status": "instructional",
       "asset": "rail-crossing-tracks",
       "concept": "rail-crossing-tracks",
-      "item": "practice"
+      "item": "practice",
+      "panel": "White crossbuck sign with a small panel below it showing a number."
     },
     {
       "id": "34.13",
@@ -1121,7 +1179,8 @@
       "status": "instructional",
       "asset": "active-crossing-lights",
       "concept": "active-crossing-lights",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Railroad crossing signal with two round red lights below a crossbuck sign."
     },
     {
       "id": "34.14",
@@ -1136,7 +1195,8 @@
       "status": "instructional",
       "asset": "flagger-paddles",
       "concept": "flagger-paddles",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Two flaggers beside an intersection, one holding a round Stop paddle and one holding a round Slow paddle."
     },
     {
       "id": "35.1",
@@ -1150,8 +1210,9 @@
       ],
       "status": "instructional",
       "asset": "regulatory-signs",
-      "concept": "regulatory-signs",
-      "item": "practice"
+      "concept": "no-left-turn-sign",
+      "item": "practice",
+      "panel": "no left turn sign"
     },
     {
       "id": "35.2",
@@ -1166,7 +1227,8 @@
       "status": "instructional",
       "asset": "no-right-turn-sign",
       "concept": "no-right-turn-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "White square sign with a black arrow turning right, covered by a red circle and slash."
     },
     {
       "id": "35.3",
@@ -1181,7 +1243,8 @@
       "status": "instructional",
       "asset": "no-u-turn-sign",
       "concept": "no-u-turn-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "White square sign with a black U-shaped arrow, covered by a red circle and slash."
     },
     {
       "id": "35.4",
@@ -1196,7 +1259,8 @@
       "status": "instructional",
       "asset": "straight-only-sign",
       "concept": "straight-only-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "White square sign with a single black upward arrow."
     },
     {
       "id": "35.5",
@@ -1211,7 +1275,8 @@
       "status": "instructional",
       "asset": "left-turn-only-sign",
       "concept": "left-turn-only-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "White square sign with a single black arrow pointing left."
     },
     {
       "id": "35.6",
@@ -1226,7 +1291,8 @@
       "status": "instructional",
       "asset": "straight-or-right-sign",
       "concept": "straight-or-right-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "White square sign with a black arrow that branches straight and to the right."
     },
     {
       "id": "35.7",
@@ -1241,7 +1307,9 @@
       "status": "instructional",
       "asset": "no-parking-sign",
       "concept": "no-parking-sign",
-      "item": "practice"
+      "item": "practice",
+      "equivalent": "The same No Parking sign is printed on p. 35 and p. 43.",
+      "panel": "White rectangular sign with a black letter P under a red circle and slash."
     },
     {
       "id": "35.8",
@@ -1256,7 +1324,8 @@
       "status": "instructional",
       "asset": "do-not-enter-sign",
       "concept": "do-not-enter-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Red square sign with a white bar and the words Do Not Enter."
     },
     {
       "id": "35.9",
@@ -1271,7 +1340,8 @@
       "status": "instructional",
       "asset": "fines-double-sign",
       "concept": "fines-double-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "White rectangular sign with the words Fines Double in black letters."
     },
     {
       "id": "35.10",
@@ -1286,7 +1356,8 @@
       "status": "instructional",
       "asset": "left-turn-yield-sign",
       "concept": "left-turn-yield-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "White rectangular sign reading Left Turn Yield on Green with a green circle below."
     },
     {
       "id": "35.11",
@@ -1301,7 +1372,8 @@
       "status": "instructional",
       "asset": "speed-limit-signs",
       "concept": "speed-limit-signs",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Two black-and-white speed limit signs side by side, one with a minimum speed below the maximum and one showing a lower limit."
     },
     {
       "id": "35.12",
@@ -1316,7 +1388,8 @@
       "status": "instructional",
       "asset": "one-way",
       "concept": "one-way",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Horizontal black sign with a white arrow pointing left and the words One Way."
     },
     {
       "id": "35.13",
@@ -1331,7 +1404,8 @@
       "status": "instructional",
       "asset": "do-not-pass-sign",
       "concept": "do-not-pass-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Vertical white sign with the black words Do Not Pass and a black border."
     },
     {
       "id": "35.14",
@@ -1346,7 +1420,8 @@
       "status": "instructional",
       "asset": "no-passing-pennant",
       "concept": "no-passing-pennant",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow pennant-shaped sign with black lettering, mounted on a post."
     },
     {
       "id": "35.15",
@@ -1361,7 +1436,8 @@
       "status": "instructional",
       "asset": "stop-sign",
       "concept": "stop-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Red octagon with white STOP lettering"
     },
     {
       "id": "35.16",
@@ -1376,7 +1452,8 @@
       "status": "instructional",
       "asset": "yield-sign",
       "concept": "yield-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Downward-pointing red-and-white triangle"
     },
     {
       "id": "36.1",
@@ -1391,7 +1468,8 @@
       "status": "instructional",
       "asset": "route-markers",
       "concept": "route-markers",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Four route marker signs in a row: an interstate shield, a U.S. route shield, a state route marker and a county route marker."
     },
     {
       "id": "36.2",
@@ -1406,7 +1484,8 @@
       "status": "instructional",
       "asset": "guide-signs",
       "concept": "guide-signs",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Green destination signs reading Spearfish 10 / Rapid City 59, 41st Street 1 Mile and Custer State Park 3 Miles."
     },
     {
       "id": "36.3",
@@ -1419,12 +1498,10 @@
         619.14
       ],
       "status": "instructional",
-      "asset": "marking-purpose",
-      "concept": "marking-purpose",
+      "asset": "marking-double-solid",
+      "concept": "marking-double-solid",
       "item": "practice",
-      "panels": [
-        "double solid yellow"
-      ]
+      "panel": "double solid yellow diagram"
     },
     {
       "id": "36.4",
@@ -1437,12 +1514,10 @@
         619.14
       ],
       "status": "instructional",
-      "asset": "marking-purpose",
-      "concept": "marking-purpose",
+      "asset": "marking-solid-broken",
+      "concept": "marking-solid-broken",
       "item": "practice",
-      "panels": [
-        "solid and broken yellow"
-      ]
+      "panel": "solid and broken yellow diagram"
     },
     {
       "id": "36.5",
@@ -1455,12 +1530,10 @@
         619.16
       ],
       "status": "instructional",
-      "asset": "marking-purpose",
-      "concept": "marking-purpose",
+      "asset": "marking-broken-yellow",
+      "concept": "marking-broken-yellow",
       "item": "practice",
-      "panels": [
-        "broken yellow"
-      ]
+      "panel": "broken yellow diagram"
     },
     {
       "id": "36.6",
@@ -1475,7 +1548,8 @@
       "status": "instructional",
       "asset": "white-lines",
       "concept": "white-lines",
-      "item": "practice"
+      "item": "practice",
+      "panel": "One white arrow points up in each lane, with a broken white line between the lanes."
     },
     {
       "id": "36.7",
@@ -1490,7 +1564,8 @@
       "status": "instructional",
       "asset": "rest-area-sign",
       "concept": "rest-area-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Blue rectangular service sign with a white rest area symbol and an arrow."
     },
     {
       "id": "36.8",
@@ -1505,7 +1580,8 @@
       "status": "instructional",
       "asset": "slow-triangle",
       "concept": "slow-triangle",
-      "item": "practice"
+      "item": "practice",
+      "panel": "An orange triangle bordered in red on the back of a vehicle"
     },
     {
       "id": "37.1",
@@ -1520,7 +1596,8 @@
       "status": "instructional",
       "asset": "crosswalk",
       "concept": "crosswalk",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead views of three marked crossings with stopped cars and a stop sign beside each crossing"
     },
     {
       "id": "37.2",
@@ -1535,7 +1612,8 @@
       "status": "instructional",
       "asset": "center-lane-only-sign",
       "concept": "center-lane-only-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Vertical white sign reading Center Lane and Only above and below two black arrows curving in opposite directions."
     },
     {
       "id": "37.3",
@@ -1550,7 +1628,8 @@
       "status": "instructional",
       "asset": "center-turn",
       "concept": "center-turn",
-      "item": "practice"
+      "item": "practice",
+      "panel": "A shared center lane with opposing left-turn arrows and solid and broken yellow borders"
     },
     {
       "id": "38.1",
@@ -1565,7 +1644,8 @@
       "status": "instructional",
       "asset": "two-point-turnabout",
       "concept": "two-point-turnabout",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead sequence of a car backing right from a road into a driveway"
     },
     {
       "id": "38.2",
@@ -1580,7 +1660,8 @@
       "status": "instructional",
       "asset": "forward-two-point-turnabout",
       "concept": "forward-two-point-turnabout",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead diagram of a car driving forward into a driveway and backing out to the opposite direction."
     },
     {
       "id": "38.3",
@@ -1595,7 +1676,8 @@
       "status": "instructional",
       "asset": "multi-lane-turn",
       "concept": "multi-lane-turn",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead intersection with parallel dotted turn paths for cars in adjacent lanes"
     },
     {
       "id": "38.4",
@@ -1610,7 +1692,8 @@
       "status": "instructional",
       "asset": "three-point-turnabout",
       "concept": "three-point-turnabout",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead sequence of four vehicle positions and curved paths across a two-lane road"
     },
     {
       "id": "39.1",
@@ -1625,7 +1708,8 @@
       "status": "instructional",
       "asset": "roundabout",
       "concept": "roundabout",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead view of a roundabout with yield markings at the entries, counterclockwise circulating arrows, circulating and entering cars, and the truck apron labeled"
     },
     {
       "id": "39.2",
@@ -1640,7 +1724,8 @@
       "status": "instructional",
       "asset": "u-turn-path",
       "concept": "u-turn-path",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead diagram of a two-lane road with a car following a U-shaped path across the center line to face the other way."
     },
     {
       "id": "40.1",
@@ -1655,7 +1740,8 @@
       "status": "instructional",
       "asset": "roundabout-lane-choice",
       "concept": "roundabout-lane-choice",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Two-lane roundabout with blue and red vehicle paths and a black-and-white lane diagram"
     },
     {
       "id": "41.1",
@@ -1670,7 +1756,8 @@
       "status": "instructional",
       "asset": "cloverleaf-weaving",
       "concept": "cloverleaf-weaving",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Aerial view of Interstate 90 and Interstate 29 crossing with four looping ramps"
     },
     {
       "id": "42.1",
@@ -1685,7 +1772,8 @@
       "status": "instructional",
       "asset": "ddi-path",
       "concept": "ddi-path",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead diagram of a diverging diamond interchange with colored paths crossing between two signalized intersections."
     },
     {
       "id": "43.1",
@@ -1700,7 +1788,8 @@
       "status": "instructional",
       "asset": "school-bus",
       "concept": "school-bus",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Two views of a school bus on an undivided road, from behind and from the opposing approach"
     },
     {
       "id": "43.2",
@@ -1718,7 +1807,8 @@
       "item": "practice",
       "panels": [
         "downhill, wheels turned"
-      ]
+      ],
+      "panel": "Three cars showing how their front wheels face for uphill and downhill curb parking"
     },
     {
       "id": "43.3",
@@ -1736,7 +1826,8 @@
       "item": "practice",
       "panels": [
         "uphill with curb"
-      ]
+      ],
+      "panel": "Three cars showing how their front wheels face for uphill and downhill curb parking"
     },
     {
       "id": "43.4",
@@ -1754,7 +1845,8 @@
       "item": "practice",
       "panels": [
         "uphill without curb"
-      ]
+      ],
+      "panel": "Three cars showing how their front wheels face for uphill and downhill curb parking"
     },
     {
       "id": "43.5",
@@ -1769,7 +1861,9 @@
       "status": "instructional",
       "asset": "no-parking-sign",
       "concept": "no-parking-sign",
-      "item": "practice"
+      "item": "practice",
+      "equivalent": "The same No Parking sign is printed on p. 35 and p. 43.",
+      "panel": "White rectangular sign with a black letter P under a red circle and slash."
     },
     {
       "id": "44.1",
@@ -1784,7 +1878,8 @@
       "status": "instructional",
       "asset": "parallel-park-position",
       "concept": "parallel-park-position",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Four overhead stages showing a green car backing between two parked cars"
     },
     {
       "id": "44.2",
@@ -1799,7 +1894,8 @@
       "status": "instructional",
       "asset": "back-out-of-parking",
       "concept": "back-out-of-parking",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead view of cars in parking stalls and a car backing out at an angle"
     },
     {
       "id": "44.3",
@@ -1814,7 +1910,8 @@
       "status": "instructional",
       "asset": "back-out-angled",
       "concept": "back-out-angled",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead view of cars in angled parking stalls and one car backing out."
     },
     {
       "id": "49.1",
@@ -1829,7 +1926,8 @@
       "status": "instructional",
       "asset": "arm-signals",
       "concept": "arm-signals",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Three drawings of a driver showing left-arm signals in three positions."
     },
     {
       "id": "50.1",
@@ -1844,7 +1942,8 @@
       "status": "instructional",
       "asset": "curve-entry",
       "concept": "curve-entry",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Diagram of a curved road with a car on the curve and arrows marked in the roadway."
     },
     {
       "id": "50.2",
@@ -1859,7 +1958,9 @@
       "status": "instructional",
       "asset": "deer-scene",
       "concept": "deer",
-      "item": "practice"
+      "item": "practice",
+      "equivalent": "The deer sign and the deer scene teach the same watch-for-more-deer decision.",
+      "panel": "A deer warning sign beside a windshield view of a deer standing on the road shoulder ahead."
     },
     {
       "id": "51.1",
@@ -1873,8 +1974,9 @@
       ],
       "status": "instructional",
       "asset": "sight-distance",
-      "concept": "following",
-      "item": "practice"
+      "concept": "sight-distance",
+      "item": "practice",
+      "panel": "four-second sight distance diagram"
     },
     {
       "id": "51.2",
@@ -1889,7 +1991,8 @@
       "status": "instructional",
       "asset": "space-cushion",
       "concept": "space-cushion",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead diagram of a car with arrows pointing forward and outward on every side."
     },
     {
       "id": "51.3",
@@ -1904,7 +2007,8 @@
       "status": "instructional",
       "asset": "following-gap",
       "concept": "following",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Driver view of a car ahead with the gap between the two vehicles marked as four seconds."
     },
     {
       "id": "52.1",
@@ -1919,7 +2023,8 @@
       "status": "instructional",
       "asset": "bicycle-gap",
       "concept": "bicycle-gap",
-      "item": "practice"
+      "item": "practice",
+      "panel": "A car moving around a bicyclist with clear space left between them on a two-way road."
     },
     {
       "id": "52.2",
@@ -1934,7 +2039,8 @@
       "status": "instructional",
       "asset": "tailgater",
       "concept": "tailgater",
-      "item": "practice"
+      "item": "practice",
+      "panel": "A car holding a steady speed with another vehicle following behind it."
     },
     {
       "id": "54.1",
@@ -1949,7 +2055,8 @@
       "status": "instructional",
       "asset": "headlight-500",
       "concept": "night-beams",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Two panels mark 500 feet between cars. In the upper panel their front ends face one another. In the lower panel the cars face the same way."
     },
     {
       "id": "55.1",
@@ -1964,7 +2071,8 @@
       "status": "instructional",
       "asset": "warning-triangle",
       "concept": "warning-triangle",
-      "item": "practice"
+      "item": "practice",
+      "panel": "A stalled car sits on the shoulder. A warning flare is on the shoulder 200 to 300 feet back, and a green car moves over before passing."
     },
     {
       "id": "56.1",
@@ -1979,7 +2087,8 @@
       "status": "instructional",
       "asset": "truck-blind",
       "concept": "truck-blind",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Diagram of the blind areas ahead of, beside and behind a large truck"
     },
     {
       "id": "56.2",
@@ -1994,7 +2103,8 @@
       "status": "instructional",
       "asset": "hand-right",
       "concept": "hand-right",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Three drawings showing a driver holding their hand straight out, up and down"
     },
     {
       "id": "57.1",
@@ -2009,7 +2119,8 @@
       "status": "instructional",
       "asset": "skid",
       "concept": "skid",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Two illustrations of a car skidding and its steering-wheel direction"
     },
     {
       "id": "59.1",
@@ -2024,7 +2135,8 @@
       "status": "instructional",
       "asset": "side-collision",
       "concept": "side-collision",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead drawing of a car being struck from the side with the impact marked."
     },
     {
       "id": "61.1",
@@ -2039,7 +2151,8 @@
       "status": "instructional",
       "asset": "school-speed-flashing",
       "concept": "school-speed-flashing",
-      "item": "practice"
+      "item": "practice",
+      "panel": "School zone sign reading School Speed 20 with the words when flashing at the bottom."
     },
     {
       "id": "61.2",
@@ -2054,7 +2167,8 @@
       "status": "instructional",
       "asset": "yield-pedestrian-sign",
       "concept": "yield-pedestrian-sign",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Yellow and white sign with a yield symbol and a pedestrian figure, reading within crosswalk."
     },
     {
       "id": "61.3",
@@ -2069,7 +2183,8 @@
       "status": "instructional",
       "asset": "passing-bicyclist",
       "concept": "bicycle",
-      "item": "practice"
+      "item": "practice",
+      "panel": "A bicyclist riding on the road with a car approaching from the opposite direction."
     },
     {
       "id": "62.1",
@@ -2084,7 +2199,8 @@
       "status": "instructional",
       "asset": "motorcycle-intersection",
       "concept": "motorcycle-intersection",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead diagram of an intersection with a car and a motorcycle approaching from different directions."
     },
     {
       "id": "62.2",
@@ -2099,7 +2215,8 @@
       "status": "instructional",
       "asset": "motorcycle-blindspot",
       "concept": "motorcycle-blindspot",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Two mirror-view diagrams marking the areas beside a car, with a motorcycle shown in one of them."
     },
     {
       "id": "62.3",
@@ -2113,8 +2230,9 @@
       ],
       "status": "instructional",
       "asset": "truck-bus-band",
-      "concept": "truck-blind",
-      "item": "practice"
+      "concept": "large-vehicle-band",
+      "item": "practice",
+      "panel": "truck, coach and school bus band"
     },
     {
       "id": "63.1",
@@ -2128,8 +2246,9 @@
       ],
       "status": "instructional",
       "asset": "truck-following",
-      "concept": "truck-blind",
-      "item": "practice"
+      "concept": "truck-following",
+      "item": "practice",
+      "panel": "driver view close behind a truck"
     },
     {
       "id": "63.2",
@@ -2144,7 +2263,8 @@
       "status": "instructional",
       "asset": "truck-turn",
       "concept": "truck-turn",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Overhead drawing of a truck swinging wide as it turns right at a corner."
     },
     {
       "id": "64.1",
@@ -2159,7 +2279,8 @@
       "status": "instructional",
       "asset": "emergency-moving",
       "concept": "emergency-moving",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Illustrations of a fire vehicle, police vehicle and ambulance"
     },
     {
       "id": "65.1",
@@ -2173,8 +2294,9 @@
       ],
       "status": "instructional",
       "asset": "slow-tractor",
-      "concept": "slow-triangle",
-      "item": "practice"
+      "concept": "tractor-warning",
+      "item": "practice",
+      "panel": "slow-vehicle emblem and tractor sign"
     },
     {
       "id": "65.2",
@@ -2188,8 +2310,9 @@
       ],
       "status": "instructional",
       "asset": "buggy-horse",
-      "concept": "horses",
-      "item": "practice"
+      "concept": "animal-vehicle-signs",
+      "item": "practice",
+      "panel": "buggy and horseback warning signs"
     },
     {
       "id": "66.1",
@@ -2204,7 +2327,8 @@
       "status": "instructional",
       "asset": "work-zone",
       "concept": "work-zone",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Construction equipment used in work zones: an excavator, a dump truck and a backhoe."
     },
     {
       "id": "67.1",
@@ -2219,7 +2343,8 @@
       "status": "instructional",
       "asset": "snowplow",
       "concept": "snowplow",
-      "item": "practice"
+      "item": "practice",
+      "panel": "Driver’s view of a snowplow ahead on a snowy roadway"
     },
     {
       "id": "68.1",
@@ -2240,7 +2365,8 @@
         "divided highway ends",
         "lane ends"
       ],
-      "question": 4
+      "question": 4,
+      "panel": "printed review figure 68.1"
     },
     {
       "id": "68.2",
@@ -2256,7 +2382,8 @@
       "asset": "review-chevron",
       "concept": "sharp-curve-sign",
       "item": "review",
-      "question": 5
+      "question": 5,
+      "panel": "printed review figure 68.2"
     }
   ]
 }

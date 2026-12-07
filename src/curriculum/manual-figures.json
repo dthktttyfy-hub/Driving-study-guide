@@ -82,8 +82,8 @@
     "page": 37,
     "alt": "A shared center lane with opposing left-turn arrows and solid and broken yellow borders",
     "review": true,
-    "placement": "37.3",
-    "question": true
+    "question": true,
+    "placement": "37.3"
   },
   "crosswalk": {
     "page": 37,
@@ -129,19 +129,19 @@
     "page": 43,
     "alt": "Three cars showing how their front wheels face for uphill and downhill curb parking",
     "review": true,
+    "question": true,
     "placements": [
       "43.3",
       "43.4"
-    ],
-    "question": true
+    ]
   },
   "downhill-parking": {
     "page": 43,
     "alt": "Three cars showing how their front wheels face for uphill and downhill curb parking",
     "review": true,
     "file": "parking-hill",
-    "placement": "43.2",
-    "question": true
+    "question": true,
+    "placement": "43.2"
   },
   "tire-tread": {
     "page": 23,
@@ -157,8 +157,8 @@
     "page": 56,
     "alt": "Diagram of the blind areas ahead of, beside and behind a large truck",
     "review": true,
-    "placement": "56.1",
-    "question": true
+    "question": true,
+    "placement": "56.1"
   },
   "deer": {
     "page": 50,
@@ -169,8 +169,8 @@
     "page": 57,
     "alt": "Two illustrations of a car skidding and its steering-wheel direction",
     "review": true,
-    "placement": "57.1",
-    "question": true
+    "question": true,
+    "placement": "57.1"
   },
   "emergency-moving": {
     "page": 64,
@@ -309,13 +309,6 @@
       420,
       539,
       100
-    ],
-    "placements": [
-      "34.2",
-      "34.3",
-      "34.4",
-      "34.5",
-      "34.6"
     ]
   },
   "guide-signs": {
@@ -341,11 +334,6 @@
       545,
       517,
       100
-    ],
-    "placements": [
-      "36.3",
-      "36.4",
-      "36.5"
     ]
   },
   "multi-lane-turn": {
@@ -358,8 +346,8 @@
       107
     ],
     "review": true,
-    "placement": "38.3",
-    "question": true
+    "question": true,
+    "placement": "38.3"
   },
   "two-point-turnabout": {
     "page": 38,
@@ -370,8 +358,8 @@
       61,
       115
     ],
-    "placement": "38.1",
-    "question": true
+    "question": true,
+    "placement": "38.1"
   },
   "three-point-turnabout": {
     "page": 38,
@@ -382,8 +370,8 @@
       200,
       105
     ],
-    "placement": "38.4",
-    "question": true
+    "question": true,
+    "placement": "38.4"
   },
   "roundabout-lane-choice": {
     "page": 40,
@@ -395,8 +383,8 @@
       450
     ],
     "review": true,
-    "placement": "40.1",
-    "question": true
+    "question": true,
+    "placement": "40.1"
   },
   "roundabout-truck-apron": {
     "page": 39,
@@ -1374,5 +1362,93 @@
     ],
     "format": "jpeg",
     "placement": "65.2"
+  },
+  "flagger-ahead-sign": {
+    "page": 34,
+    "alt": "Orange diamond sign showing a worker holding a flag.",
+    "crop": [
+      40.4,
+      421.13,
+      102.8,
+      74
+    ],
+    "placement": "34.2"
+  },
+  "workers-ahead-sign": {
+    "page": 34,
+    "alt": "Orange diamond sign showing a worker using a shovel.",
+    "crop": [
+      142.25,
+      421.12,
+      102.4,
+      73.99
+    ],
+    "placement": "34.3"
+  },
+  "road-construction-sign": {
+    "page": 34,
+    "alt": "Orange diamond sign reading Road Construction 500 FT.",
+    "crop": [
+      243.85,
+      421.13,
+      100.5,
+      73.98
+    ],
+    "placement": "34.4"
+  },
+  "one-lane-road-sign": {
+    "page": 34,
+    "alt": "Orange diamond sign reading One Lane Road 1000 FT.",
+    "crop": [
+      354.7,
+      421.13,
+      103.75,
+      73.99
+    ],
+    "placement": "34.5"
+  },
+  "detour-sign": {
+    "page": 34,
+    "alt": "Orange and black detour sign with an arrow pointing right.",
+    "crop": [
+      478.15,
+      447.78,
+      103.17,
+      47.35
+    ],
+    "placement": "34.6"
+  },
+  "marking-double-solid": {
+    "page": 36,
+    "alt": "Overhead diagram of a two-way road with a double solid yellow center line.",
+    "crop": [
+      46.85,
+      546.17,
+      119.45,
+      73.97
+    ],
+    "placement": "36.3"
+  },
+  "marking-solid-broken": {
+    "page": 36,
+    "alt": "Overhead diagram of a two-way road with one solid and one dashed yellow center line.",
+    "crop": [
+      187.77,
+      546.16,
+      119.9,
+      73.98
+    ],
+    "placement": "36.4"
+  },
+  "marking-broken-yellow": {
+    "page": 36,
+    "alt": "Overhead diagram of a two-way road with a dashed yellow center line.",
+    "crop": [
+      328.95,
+      546.17,
+      120.05,
+      73.99
+    ],
+    "placement": "36.5"
   }
 }

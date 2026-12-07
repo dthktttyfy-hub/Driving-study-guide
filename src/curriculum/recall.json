@@ -895,5 +895,117 @@
       "A blind spot",
       "A stopping zone"
     ]
+  },
+  "flagger-ahead-sign": {
+    "prompt": "A person with a flag controls traffic in the work zone. What must you do?",
+    "options": [
+      "Follow the flagger instructions",
+      "Continue at the posted speed",
+      "Pass the flagger when the lane is clear"
+    ]
+  },
+  "workers-ahead-sign": {
+    "prompt": "The workers ahead sign warns that people are working near the road. What should you do?",
+    "options": [
+      "Slow down and be ready to stop",
+      "Move closer to the workers",
+      "Sound the horn continuously"
+    ]
+  },
+  "road-construction-sign": {
+    "prompt": "The Road Construction sign gives a distance. What does that distance tell you?",
+    "options": [
+      "How far ahead the work begins",
+      "How long the work lasts",
+      "How wide the work zone is"
+    ]
+  },
+  "one-lane-road-sign": {
+    "prompt": "The One Lane Road sign warns about a single lane ahead. What should you expect?",
+    "options": [
+      "Oncoming traffic may share the open lane",
+      "The road is closed",
+      "A passing lane is added"
+    ]
+  },
+  "detour-sign": {
+    "prompt": "A Detour sign with an arrow directs traffic. What should you do?",
+    "options": [
+      "Follow the arrow along the temporary route",
+      "Continue straight through the work",
+      "Park and wait for the route to reopen"
+    ]
+  },
+  "marking-double-solid": {
+    "prompt": "A double solid yellow line marks the center of a two-way road. May you pass?",
+    "options": [
+      "No, passing is prohibited in both directions",
+      "Yes, passing is permitted",
+      "Yes, when the road is clear"
+    ]
+  },
+  "marking-solid-broken": {
+    "prompt": "A solid yellow line is on your side and a broken line on the other. May you pass?",
+    "options": [
+      "No, the solid line is on your side",
+      "Yes, passing is permitted",
+      "Yes, if the other driver waves"
+    ]
+  },
+  "marking-broken-yellow": {
+    "prompt": "A dashed yellow line is on your side of the center. May you pass?",
+    "options": [
+      "Yes, when it is safe",
+      "No, passing is prohibited",
+      "Only when the road is one-way"
+    ]
+  },
+  "sight-distance": {
+    "prompt": "The diagram marks a four-second sight distance. What does it measure?",
+    "options": [
+      "The space the driver can see ahead",
+      "The car speed",
+      "The braking distance"
+    ]
+  },
+  "large-vehicle-band": {
+    "prompt": "Large trucks and buses need more room. What should other drivers give them?",
+    "options": [
+      "Extra room to stop, turn and change lanes",
+      "The right lane only",
+      "A warning honk"
+    ]
+  },
+  "truck-following": {
+    "prompt": "You are directly behind a large truck. What does the manual say about this position?",
+    "options": [
+      "The truck cannot see you and you cannot see ahead",
+      "The truck can see you in the mirrors",
+      "You are safe from a rear-end crash"
+    ]
+  },
+  "tractor-warning": {
+    "prompt": "A tractor warning sign means farm machinery may be on the road. What should you do?",
+    "options": [
+      "Slow down and pass with caution",
+      "Pass quickly with the horn",
+      "Follow closely until the field entrance"
+    ]
+  },
+  "animal-vehicle-signs": {
+    "prompt": "The buggy and horseback signs warn about animal-drawn vehicles. What should you do?",
+    "options": [
+      "Pass with caution and without the horn",
+      "Sound the horn to warn the rider",
+      "Follow closely until the road widens"
+    ]
+  },
+  "no-left-turn-sign": {
+    "prompt": "A red circle and slash over a left-turn arrow means what?",
+    "options": [
+      "No left turn",
+      "No right turn",
+      "No U-turn"
+    ]
   }
 }

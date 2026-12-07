@@ -2552,5 +2552,141 @@
         "Always try to maintain a safe space cushion around the vehicle."
       ]
     }
+  ],
+  "flagger-ahead-sign": [
+    {
+      "page": 34,
+      "section": "Work Zone Signs",
+      "excerpts": [
+        "In work zones, traffic may be controlled by a person with a sign or flag to tell you which direction to travel, to slow down, or to stop.",
+        "You must follow their instructions."
+      ]
+    }
+  ],
+  "workers-ahead-sign": [
+    {
+      "page": 34,
+      "section": "Work Zone Signs",
+      "excerpts": [
+        "These construction, maintenance, or emergency operation signs alert of work zones ahead and warn that people are working on or near the roadway.",
+        "Give construction workers a brake. Reduce your speed in work zones and be prepared to stop suddenly."
+      ]
+    }
+  ],
+  "road-construction-sign": [
+    {
+      "page": 34,
+      "section": "Work Zone Signs",
+      "excerpts": [
+        "These warnings include workers ahead, reduced speed, detours, slow-moving construction equipment, and poor or suddenly changing road surfaces.",
+        "Reduce your speed in work zones and be prepared to stop suddenly."
+      ]
+    }
+  ],
+  "one-lane-road-sign": [
+    {
+      "page": 34,
+      "section": "Work Zone Signs",
+      "excerpts": [
+        "These warnings include workers ahead, reduced speed, detours, slow-moving construction equipment, and poor or suddenly changing road surfaces."
+      ]
+    }
+  ],
+  "detour-sign": [
+    {
+      "page": 34,
+      "section": "Work Zone Signs",
+      "excerpts": [
+        "These warnings include workers ahead, reduced speed, detours, slow-moving construction equipment, and poor or suddenly changing road surfaces."
+      ]
+    }
+  ],
+  "marking-double-solid": [
+    {
+      "page": 36,
+      "section": "Pavement Markings",
+      "excerpts": [
+        "Two-direction roadway - indicated by a double yellow line - passing prohibited in both directions"
+      ]
+    }
+  ],
+  "marking-solid-broken": [
+    {
+      "page": 36,
+      "section": "Pavement Markings",
+      "excerpts": [
+        "Two-direction roadway - passing permitted when dashed yellow line is on your side"
+      ]
+    }
+  ],
+  "marking-broken-yellow": [
+    {
+      "page": 36,
+      "section": "Pavement Markings",
+      "excerpts": [
+        "Two-direction roadway with dashed yellow line- passing permitted"
+      ]
+    }
+  ],
+  "sight-distance": [
+    {
+      "page": 51,
+      "section": "Cushion of Space (Space Management)",
+      "excerpts": [
+        "Following the vehicle in front of you closely limits your vision of the road and does not allow enough time to react to avoid a crash.",
+        "Always try to keep a minimum following distance of 4 seconds between your car and the vehicle in front."
+      ]
+    }
+  ],
+  "large-vehicle-band": [
+    {
+      "page": 62,
+      "section": "Large Trucks and Buses",
+      "excerpts": [
+        "Commercial vehicles are generally larger vehicles and less maneuverable than cars.",
+        "They have longer stopping and accelerating distances and need more room to turn.",
+        "Trucks and buses require more room than automobiles to execute turns, make lane changes, and for other driving maneuvers."
+      ]
+    }
+  ],
+  "truck-following": [
+    {
+      "page": 63,
+      "section": "The No-Zone",
+      "excerpts": [
+        "Rear No-Zones--Unlike cars, large vehicles have huge blind spots directly behind them that extend up to 200 feet.",
+        "If you are too close, the large vehicle cannot see the car, and you cannot see what is ahead of you."
+      ]
+    }
+  ],
+  "tractor-warning": [
+    {
+      "page": 65,
+      "section": "Slow-Moving Vehicles",
+      "excerpts": [
+        "Farm machinery--Watch for tractors, combines, and other farm equipment moving across the road and traveling on state highways in rural areas.",
+        "Pass with caution and remember that the operator of the farm machinery cannot hear approaching vehicles."
+      ]
+    }
+  ],
+  "animal-vehicle-signs": [
+    {
+      "page": 65,
+      "section": "Slow-Moving Vehicles",
+      "excerpts": [
+        "Animal-drawn vehicles and horseback riders--In some rural areas, you may be sharing the road with animal-drawn vehicles and horseback riders.",
+        "They have the same rights to use the road as a motor vehicle and must follow the same rules of the road."
+      ]
+    }
+  ],
+  "no-left-turn-sign": [
+    {
+      "page": 35,
+      "section": "Regulatory Signs",
+      "excerpts": [
+        "Some regulatory signs have a red circle with a red slash over a symbol, which prohibits certain actions.",
+        "No Left Turn"
+      ]
+    }
   ]
 }

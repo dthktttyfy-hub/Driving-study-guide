@@ -153,6 +153,43 @@ test('every crop is a positive box inside its printed page', () => {
   }
 })
 
+test('every placement records its panel and shares an item only with a written equivalent', () => {
+  const byItem = new Map()
+  for (const entry of instructional) {
+    assert(typeof entry.panel === 'string' && entry.panel.trim().length > 3, entry.id + ' records its panel')
+    const key = entry.concept + ':' + entry.item
+    if (!byItem.has(key)) byItem.set(key, [])
+    byItem.get(key).push(entry)
+  }
+  for (const [key, rows] of byItem) {
+    if (rows.length === 1) continue
+    for (const row of rows) {
+      assert(row.equivalent && row.equivalent.trim().length > 20, `${key} is shared by ${rows.map(entry => entry.id).join(', ')} without an equivalent rationale`)
+    }
+  }
+})
+
+test('no stem or caption prints the answer of its scored item', () => {
+  for (const entry of instructional) {
+    if (entry.item === 'review') continue
+    const concept = byId.get(entry.concept)
+    const item = itemFor(entry)
+    const prompt = entry.item === 'recall'
+      ? (typeof recall[entry.concept] === 'string' ? recall[entry.concept] : recall[entry.concept].prompt)
+      : entry.item === 'variant' ? concept.variant.prompt : concept.practice.prompt
+    assert(!prompt.toLowerCase().includes(item.options[0].toLowerCase()), entry.id + ' stem prints the answer')
+    assert(!manualFigures[entry.asset].alt.toLowerCase().includes(item.options[0].toLowerCase()), entry.id + ' caption prints the answer')
+  }
+})
+
+test('the source-to-question audit lists every instructional placement', () => {
+  const audit = readFileSync(new URL('../docs/reviews/milestone-11/assessment-audit.md', import.meta.url), 'utf8')
+  for (const entry of instructional) {
+    assert(audit.includes('| ' + entry.id + ' |'), entry.id + ' appears in the assessment audit')
+    assert(audit.includes(entry.concept), entry.id + ' names its item in the audit')
+  }
+})
+
 test('the printed review key is unchanged and its figures still open', () => {
   assert.equal(check.answerKey, '1. a; 2. c; 3. b; 4. a; 5. c; 6. c; 7. a; 8. a; 9. a; 10. c')
   const covered = new Set(check.questions.flatMap(question => question.concepts))

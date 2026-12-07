@@ -84,6 +84,11 @@ test('recalls whose keyed fact changed carry a content revision bump', () => {
     'route-markers', 'center-lane-only-sign', 'rest-area-sign', 'forward-two-point-turnabout', 'u-turn-path', 'ddi-path', 'uphill-no-curb',
     'back-out-angled', 'arm-signals', 'warning-triangle', 'side-collision', 'school-speed-flashing', 'yield-pedestrian-sign',
     'motorcycle-intersection', 'motorcycle-blindspot', 'space-cushion',
+    // Added by the assessment audit: the split work-zone and marking panels,
+    // the sight-distance item, the large-vehicle items and the sign items.
+    'flagger-ahead-sign', 'workers-ahead-sign', 'road-construction-sign', 'one-lane-road-sign', 'detour-sign',
+    'marking-double-solid', 'marking-solid-broken', 'marking-broken-yellow', 'sight-distance', 'large-vehicle-band',
+    'truck-following', 'tractor-warning', 'animal-vehicle-signs', 'no-left-turn-sign',
   ]
   const bumped = Object.keys(recall).filter(id => {
     const entry = recall[id]
