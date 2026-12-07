@@ -569,7 +569,7 @@
       "title": "Sit for control",
       "lesson": "Sit upright with your back supported and adjust the seat so you can operate the pedals and controls comfortably.",
       "practice": {
-        "prompt": "Which posture gives you good control?",
+        "prompt": "Which seating posture lets the driver use the pedal as shown and keep good control?",
         "options": [
           "Sit upright with your back against the seat",
           "Recline and stretch forward",
@@ -594,7 +594,7 @@
       "title": "Adjust mirrors first",
       "lesson": "Set mirrors after adjusting your seat and before moving. Direct checks are still needed for blind areas.",
       "practice": {
-        "prompt": "When should you adjust your mirrors?",
+        "prompt": "At what point before a trip should you set up the mirror views shown in the diagram?",
         "options": [
           "After setting your seat and before driving",
           "After merging into traffic",
@@ -619,7 +619,7 @@
       "title": "Wear the belt correctly",
       "lesson": "The lap belt sits low across the hips. The shoulder belt crosses the chest instead of going behind your back or under your arm.",
       "practice": {
-        "prompt": "Where should the lap portion of a seat belt sit?",
+        "prompt": "Where on your body should the lap portion shown in the photos rest?",
         "options": [
           "Low across the hips",
           "Across the stomach",
@@ -794,7 +794,7 @@
       "title": "Steady hand position",
       "lesson": "Use both hands and keep a steady grip. The manual illustrates balanced hand positions for steering control.",
       "practice": {
-        "prompt": "What gives you better steering control in ordinary driving?",
+        "prompt": "Which grip does the photo illustrate for ordinary steering control?",
         "options": [
           "Both hands in a balanced position",
           "One finger at the bottom of the wheel",
@@ -844,7 +844,7 @@
       "title": "Look and back slowly",
       "lesson": "Check behind your vehicle before backing. Look directly through the rear window where possible and use mirrors as additional information. Back slowly.",
       "practice": {
-        "prompt": "How should you check the area during backing?",
+        "prompt": "What does the driver in the photo demonstrate about checking behind while backing?",
         "options": [
           "Look directly behind as well as using mirrors",
           "Rely on the interior mirror alone",
@@ -919,7 +919,7 @@
       "title": "Cross road ahead",
       "lesson": "Most yellow diamond signs warn of a hazard or change. A black cross symbol warns of a crossroad ahead.",
       "practice": {
-        "prompt": "What does the black cross on a yellow diamond warn you about?",
+        "prompt": "What does the junction symbol on the pictured warning sign tell you?",
         "options": [
           "A crossroad ahead",
           "A road closed to all traffic",
@@ -944,7 +944,7 @@
       "title": "Railroad warning",
       "lesson": "The round yellow railroad advance warning sign tells you tracks are ahead. Be alert to trains and look and listen.",
       "practice": {
-        "prompt": "What does the round yellow X and RR sign warn you about?",
+        "prompt": "What kind of crossing does the pictured warning sign indicate?",
         "options": [
           "Railroad crossing ahead",
           "No vehicles allowed",
@@ -1119,7 +1119,7 @@
       "title": "Shared center lane",
       "lesson": "The shared center lane is for left turns or U-turns where permitted, from either direction. Enter it only when it is safe, and watch for other vehicles using it.",
       "practice": {
-        "prompt": "What is a shared center lane for?",
+        "prompt": "Which movements do the opposing arrows in the center lane show?",
         "options": [
           "Left turns and permitted U-turns from either direction",
           "Continuous travel around congestion",
@@ -1194,7 +1194,7 @@
       "title": "Roundabout entries",
       "lesson": "Slow before entering and yield to traffic already in the roundabout. Enter when a gap is safe and keep your speed low.",
       "practice": {
-        "prompt": "Who has priority as you enter a roundabout?",
+        "prompt": "When a car is already following a circular arrow in this diagram, who has priority at the nearby entry?",
         "options": [
           "Vehicles already circulating",
           "Vehicles approaching the entrance",
@@ -1244,7 +1244,7 @@
       "title": "Uphill with a curb",
       "lesson": "When parked facing uphill next to a curb, turn the front wheels away from the curb. The curb can catch a wheel if the vehicle rolls backward.",
       "practice": {
-        "prompt": "Which way should the front wheels point when parked uphill with a curb on your right?",
+        "prompt": "Which way are the front wheels turned in the uphill panel with a curb on your right?",
         "options": [
           "Left, away from the curb",
           "Right, toward the curb",
@@ -1369,7 +1369,7 @@
       "title": "Four-second following distance",
       "lesson": "Under normal conditions, leave at least four seconds. Pick a fixed point and count how long it takes your vehicle to reach it after the vehicle ahead passes it.",
       "practice": {
-        "prompt": "What following gap does the manual advise in normal conditions?",
+        "prompt": "What minimum following time does the diagram illustrate for normal conditions?",
         "options": [
           "At least four seconds",
           "At least two seconds",
@@ -1844,7 +1844,7 @@
       "title": "Give trucks turning space",
       "lesson": "A large truck may swing wide to turn. Do not squeeze between a turning truck and the curb.",
       "practice": {
-        "prompt": "Where should you avoid driving when a truck signals a right turn?",
+        "prompt": "The diagram shows the path of a turning truck. Where should you avoid driving as it turns?",
         "options": [
           "Between the truck and the right curb",
           "Well behind the truck",
@@ -1944,7 +1944,7 @@
       "title": "Slow-moving vehicle emblem",
       "lesson": "An orange and red triangle on the back of a vehicle warns that it is traveling below 25 mph. Slow and pass cautiously only when safe.",
       "practice": {
-        "prompt": "What does a rear-mounted red and orange triangle identify?",
+        "prompt": "What kind of vehicle would display the pictured emblem?",
         "options": [
           "A vehicle traveling below 25 mph",
           "A vehicle with priority over emergency vehicles",
@@ -2212,7 +2212,7 @@
       "title": "Restrain children in the rear seat",
       "lesson": "The manual recommends that children 12 and younger ride properly restrained in the rear seat. Install and use a child seat that is suitable for the child.",
       "practice": {
-        "prompt": "Where does the manual recommend a properly restrained 10-year-old ride?",
+        "prompt": "Which seating area should you use for the rear-facing restraint shown?",
         "options": [
           "The rear seat",
           "The front seat in front of an active air bag",
@@ -2365,7 +2365,7 @@
       "title": "One-way signs",
       "lesson": "A one-way sign allows travel in the direction shown by its arrow. Never go against the arrow.",
       "practice": {
-        "prompt": "What does the arrow on a one-way sign tell you?",
+        "prompt": "Which direction of travel does this sign permit?",
         "options": [
           "Only in the direction shown",
           "In either direction with caution",
@@ -2382,7 +2382,7 @@
       "title": "White lane markings",
       "lesson": "White lane markings separate lanes moving in the same direction. A broken white line allows a lane change when safe.",
       "practice": {
-        "prompt": "What does a broken white line between lanes indicate?",
+        "prompt": "What do the arrows and the broken line in this diagram tell you about the lanes?",
         "options": [
           "The lanes carry traffic in the same direction",
           "The two lanes carry opposing traffic",
@@ -2416,7 +2416,7 @@
       "title": "Downhill parking",
       "lesson": "Turn the front wheels to the right when parked facing downhill on the right, with or without a curb. Secure the vehicle before leaving.",
       "practice": {
-        "prompt": "Which way do your front wheels point when parked facing downhill on the right?",
+        "prompt": "In the downhill parking panel, which way are the front wheels turned?",
         "options": [
           "To the right",
           "To the left",
@@ -2484,7 +2484,7 @@
       "title": "Hand signal for a right turn",
       "lesson": "The standard turn hand signal has the arm extended with the hand pointing up for a right turn. A straight arm signals left and a downward hand signals slowing or stopping.",
       "practice": {
-        "prompt": "Which hand position signals a right turn?",
+        "prompt": "Which of the pictured hand positions signals a right turn?",
         "options": [
           "Points up",
           "Points straight out",
@@ -2755,7 +2755,7 @@
       "title": "Sharp curve warning",
       "lesson": "A single black chevron on a yellow sign points in the direction of a sharp curve. Reduce speed before entering the curve.",
       "practice": {
-        "prompt": "What does this single black chevron on a yellow sign warn about?",
+        "prompt": "What road feature does the pictured warning sign mark?",
         "options": [
           "A sharp curve",
           "A series of curves",
@@ -2930,7 +2930,7 @@
       "title": "Guide signs point the way",
       "lesson": "Guide signs are square or rectangular and green, brown, or blue. They name intersecting roads, direct you to cities and towns, and show points of interest, while the blue service versions mark rest areas, gas stations, campgrounds, and hospitals.",
       "practice": {
-        "prompt": "What do green, brown, or blue rectangular signs give you?",
+        "prompt": "What kind of information do the pictured green signs provide?",
         "options": [
           "Directions, destinations, and services",
           "Legal speed limits",
@@ -3855,7 +3855,7 @@
       "title": "Slow before entering a curve",
       "lesson": "Choose a speed before the curve that lets you hold slight, constant acceleration through it. Braking hard after you are already in the curve can make the tires lose traction.",
       "practice": {
-        "prompt": "When should you slow down for a curve?",
+        "prompt": "Where along the path in the curve diagram should you reduce your speed?",
         "options": [
           "Before you enter it",
           "After the front wheels are in it",
@@ -4239,7 +4239,7 @@
       "title": "Stay in your lane through the turn",
       "lesson": "When more than one lane can turn, choose your lane before entering the intersection and stay within it until the turn is complete. Check for traffic before changing lanes after the turn.",
       "practice": {
-        "prompt": "Two lanes turn left at the same intersection. What should you do while turning?",
+        "prompt": "Follow one car?s dotted path in the diagram. What should you do with your lane position through the turn?",
         "options": [
           "Stay in the lane you selected until the turn is complete",
           "Move into the next lane halfway through the turn",
@@ -4341,7 +4341,7 @@
       "title": "Watch for weaving at cloverleaf interchanges",
       "lesson": "At a cloverleaf, drivers may be entering and exiting in the same short stretch between loop ramps. Watch for vehicles moving across your path, leave room for them, and slow appropriately for the tight loop curve.",
       "practice": {
-        "prompt": "Why should you scan carefully between the two loop ramps at a cloverleaf?",
+        "prompt": "Why should you scan carefully where the two loop ramps in the aerial photo connect to the highway?",
         "options": [
           "Vehicles can be entering and leaving in the same short stretch",
           "Entering vehicles are separated from exiting traffic by a barrier",
@@ -5055,11 +5055,11 @@
       "title": "Flagger STOP and SLOW",
       "lesson": "A flagger controls traffic with two paddles: a STOP paddle that means stop, and a SLOW paddle that means slow down. Follow the paddle the flagger is showing you.",
       "practice": {
-        "prompt": "What are the two flaggers in the picture doing?",
+        "prompt": "If you approach the flagger on the left in this figure, how should you respond to the paddle?",
         "options": [
-          "Directing traffic through the work zone",
-          "Surveying the road",
-          "Guiding pedestrians"
+          "Slow down and follow the flagger?s directions",
+          "Stop and wait for the other flagger",
+          "Continue at the same speed"
         ]
       }
     },
@@ -5650,7 +5650,7 @@
       "title": "Solid and broken yellow line",
       "lesson": "A solid yellow line beside a broken yellow line: passing is permitted only for the driver whose side has the broken line.",
       "practice": {
-        "prompt": "The diagram shows one solid and one broken yellow line. Which driver may pass?",
+        "prompt": "Look at the lines on each side of the road?s center. Which driver may pass?",
         "options": [
           "Only the driver on the broken-line side",
           "Both drivers",
@@ -5665,11 +5665,11 @@
       "revision": 1,
       "pages": "36",
       "title": "Broken yellow line",
-      "lesson": "A broken (dashed) yellow line on a two-way road permits passing on your side when it is safe.",
+      "lesson": "A single broken yellow center line separates two directions of traffic. Drivers in either direction may pass when it is safe.",
       "practice": {
-        "prompt": "The diagram shows a broken yellow center line. What does the marking allow?",
+        "prompt": "Look at the center line and both directions of traffic. In which directions is passing permitted?",
         "options": [
-          "Passing on that side when it is safe",
+          "Passing in either direction when it is safe",
           "Passing prohibited for both directions",
           "Passing only for the opposite direction"
         ]
