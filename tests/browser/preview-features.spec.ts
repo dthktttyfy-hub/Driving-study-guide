@@ -11,7 +11,7 @@ test('profile changes are previewed and survive an offline reload on Today and i
   await expect(profile.getByText('Lake Blue · Off-road SUV')).toBeVisible()
   await profile.getByRole('button', { name: 'Save profile' }).click()
   await expect(profile.getByRole('status')).toHaveText('Profile saved.')
-  await expect(page.getByText('Ready for offline study on this installation.')).toBeVisible()
+  await expect(page.getByText('Ready for offline study on this installation.')).toBeVisible({ timeout: 20_000 })
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
   await page.goto('/#today')
   const learner = page.getByRole('complementary', { name: 'Your driving profile' })

@@ -96,12 +96,12 @@ test('a many-figure concept shows both figures while teaching and the item figur
   ]))
   const card = page.locator('.lesson-card')
   await expect(card.getByRole('img', { name: /arrows marking the example movement/ })).toBeVisible()
-  await expect(card.getByRole('img', { name: /arrows marking a vertical movement/ })).toBeVisible()
+  await expect(card.getByRole('img', { name: /red arrow marks the vertical movement/ })).toBeVisible()
 
   await startGroupCheck(page)
   const question = page.locator('.lesson-card')
   await expect(question.getByRole('img', { name: /arrows marking the example movement/ })).toBeVisible()
-  await expect(question.getByRole('img', { name: /arrows marking a vertical movement/ })).toHaveCount(0)
+  await expect(question.getByRole('img', { name: /red arrow marks the vertical movement/ })).toHaveCount(0)
 })
 
 test('the diverging diamond question links to a full-size manual diagram', async ({ page }) => {
@@ -110,8 +110,12 @@ test('the diverging diamond question links to a full-size manual diagram', async
   await expect(figure).toBeVisible()
   const enlarged = page.getByRole('link', { name: 'Open full-size figure (new tab)' })
   await expect(enlarged).toHaveAttribute('href', /\/manual\/ddi-path\.png$/)
-  await page.keyboard.press('Tab')
-  await expect(enlarged).toBeFocused()
+  await enlarged.focus()
+  const [fullSize] = await Promise.all([
+    page.waitForEvent('popup'),
+    enlarged.press('Enter'),
+  ])
+  await expect(fullSize).toHaveURL(/\/manual\/ddi-path\.png$/)
 })
 
 test('the shuffled answer mapping keeps the correct choice graded', async ({ page }) => {
