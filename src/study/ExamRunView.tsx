@@ -1,4 +1,4 @@
-import { ManualFigure } from './ManualFigure'
+import { ConceptFigures } from './ManualFigure'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { displayOptions, itemContent } from '../curriculum'
 import { moveExam, setExamAnswer, submitExam } from '../state/model'
@@ -31,7 +31,7 @@ export function ExamRunView({ run, update, close, finished }: { run: StudyRun; u
     <progress aria-label="Exam questions answered" value={answered} max={run.items.length} />
     <article className="panel lesson-card stack">
       <div><p className="eyebrow">{run.title} · QUESTION {index + 1}</p><h1 ref={heading} tabIndex={-1}>{itemContent(concept, 'variant').prompt}</h1></div>
-      <ManualFigure id={concept.id} />
+      <ConceptFigures concept={concept} item="variant" />
       <div className="answers">{displayOptions(concept, 'variant', run.id).map(({ index: option, text }) =>
         <button key={option} className={'answer ' + (selected === option ? 'selected' : '')} aria-pressed={selected === option} disabled={saving}
           onClick={() => void save(() => update(progress => setExamAnswer(progress, run.id, index, option)))}>{text}</button>)}</div>

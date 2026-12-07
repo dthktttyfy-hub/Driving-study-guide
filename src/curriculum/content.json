@@ -4450,6 +4450,1094 @@
           "Assume the other road has a stop sign and continue"
         ]
       }
+    },
+    {
+      "id": "move-over-lane",
+      "section": "sharing",
+      "subsection": "emergency-vehicles",
+      "revision": 1,
+      "pages": "2",
+      "title": "Move over for amber lights",
+      "lesson": "On a two-lane highway, slow to at least 20 mph below the posted limit at least 300 feet before a stopped vehicle that displays amber, yellow or blue warning lights, and pass with caution. On an interstate or highway with two or more lanes in your direction, merge into the lane farthest from the vehicle at least 300 feet before it.",
+      "practice": {
+        "prompt": "The manual's diagram shows a vehicle with amber lights stopped on the shoulder. What must the driver in the near lane do?",
+        "options": [
+          "Move into the far lane and pass with caution",
+          "Stay in the lane and keep the same speed",
+          "Stop behind the vehicle until it moves"
+        ]
+      }
+    },
+    {
+      "id": "driver-phone",
+      "section": "fitness",
+      "subsection": "driver-distractions",
+      "revision": 1,
+      "pages": "19",
+      "title": "Phones take your attention",
+      "lesson": "A phone takes your eyes, your hands and your mind away from driving. The manual says texting, reading texts and social networking are prohibited by state law, and instruction and restricted permit holders may not use any wireless communication device while operating a vehicle.",
+      "practice": {
+        "prompt": "The manual's photograph shows a driver using a phone at the wheel. What does the manual say about this?",
+        "options": [
+          "It is prohibited and takes attention away from driving",
+          "It is allowed below 25 mph",
+          "It is allowed if the driver keeps one hand on the wheel"
+        ]
+      }
+    },
+    {
+      "id": "drink-equivalents",
+      "section": "fitness",
+      "subsection": "alcohol-other-drugs-and-driving",
+      "revision": 1,
+      "pages": "21",
+      "title": "Four drinks, one standard",
+      "lesson": "The manual's chart shows that a 12-ounce regular beer, 8 to 9 ounces of malt liquor, 5 ounces of wine and 1.5 ounces of distilled spirits each contain about the same amount of alcohol. No amount of alcohol is safe before driving, because judgment is impaired below the legal limit.",
+      "practice": {
+        "prompt": "The chart compares four drinks. What do they have in common?",
+        "options": [
+          "Each contains about the same amount of alcohol",
+          "Each is a safe amount before driving",
+          "Each contains no alcohol"
+        ]
+      }
+    },
+    {
+      "id": "think-sign",
+      "section": "fitness",
+      "subsection": "alcohol-other-drugs-and-driving",
+      "revision": 1,
+      "pages": "21",
+      "title": "THINK memorial signs",
+      "lesson": "A THINK sign stands beside the highway as a memorial to a person killed in a crash and reminds drivers about dangerous behaviors such as driving under the influence, not wearing a seat belt, speeding and distracted driving. One sign is erected for each person killed in the crash.",
+      "practice": {
+        "prompt": "What does a THINK sign beside the highway mean?",
+        "options": [
+          "A crash victim is remembered and dangerous driving is discouraged",
+          "Drivers must think before passing",
+          "A roadside rest area is ahead"
+        ]
+      }
+    },
+    {
+      "id": "vehicle-check",
+      "section": "before",
+      "subsection": "inspecting-your-vehicle",
+      "revision": 1,
+      "pages": "23",
+      "title": "Check the vehicle before you drive",
+      "lesson": "You cannot control other drivers or the road, but you can control the maintenance of your vehicle and tires. Simple checks before driving, and routine maintenance from the owner's manual, prevent breakdowns and crashes.",
+      "practice": {
+        "prompt": "The manual's picture shows a family checking their vehicle. According to the manual, what can a driver control?",
+        "options": [
+          "The maintenance of the vehicle and tires",
+          "The behavior of other drivers",
+          "The condition of the road"
+        ]
+      }
+    },
+    {
+      "id": "tire-checks",
+      "section": "before",
+      "subsection": "inspecting-your-vehicle",
+      "revision": 1,
+      "pages": "23-24",
+      "title": "Two tire checks",
+      "lesson": "Check tire pressure with a gauge at least monthly when the tires are cold, and compare the reading with the PSI on the door jamb. Check tread depth with a penny: if the tread does not reach the top of Lincoln's head, the tire is worn and must be replaced.",
+      "practice": {
+        "prompt": "The manual's two pictures show tire checks. Which check tells you the tire is too worn?",
+        "options": [
+          "The penny check",
+          "The pressure gauge check",
+          "The wheel-balance check"
+        ]
+      }
+    },
+    {
+      "id": "occupant-motion",
+      "section": "before",
+      "subsection": "air-bags",
+      "revision": 1,
+      "pages": "26",
+      "title": "Restraints hold you in place",
+      "lesson": "A safety belt holds an occupant in the seat so an air bag can protect the head and chest. An unrestrained occupant keeps moving forward when the vehicle stops suddenly, and the air bag alone cannot hold anyone in place.",
+      "practice": {
+        "prompt": "The manual's drawing shows what happens inside a car during a crash. What keeps an occupant from being thrown forward?",
+        "options": [
+          "A correctly worn safety belt",
+          "An air bag by itself",
+          "Gripping the steering wheel"
+        ]
+      }
+    },
+    {
+      "id": "signal-order",
+      "section": "rules",
+      "subsection": "traffic-signals",
+      "revision": 1,
+      "pages": "32",
+      "title": "Signal lens order",
+      "lesson": "In a vertical traffic signal, red is on top, yellow is in the middle and green is at the bottom. In a horizontal signal, red is on the left, yellow is in the middle and green is on the right.",
+      "practice": {
+        "prompt": "The manual's signal heads each show one lens. In a vertical signal, which color is on top?",
+        "options": [
+          "Red",
+          "Yellow",
+          "Green"
+        ]
+      }
+    },
+    {
+      "id": "side-road-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Side road ahead",
+      "lesson": "A yellow diamond warning sign with a small branch line on the right tells you a side road enters from the right ahead. Slow down and watch for vehicles turning or entering.",
+      "practice": {
+        "prompt": "The yellow diamond sign shows a branch on the right. What does it warn you about?",
+        "options": [
+          "A side road enters from the right",
+          "A side road enters from the left",
+          "A crossroad ahead"
+        ]
+      }
+    },
+    {
+      "id": "t-intersection-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "T-intersection ahead",
+      "lesson": "The T-intersection warning sign shows that the road you are on ends where it meets another road, so you cannot continue straight.",
+      "practice": {
+        "prompt": "The manual's sign shows a T shape. What does it mean?",
+        "options": [
+          "The road ends at another road ahead",
+          "Two roads cross ahead",
+          "The road splits in two"
+        ]
+      }
+    },
+    {
+      "id": "y-intersection-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Y-intersection ahead",
+      "lesson": "The Y-intersection warning sign shows that the road ahead splits into a Y, with traffic bearing to the left and to the right.",
+      "practice": {
+        "prompt": "The manual's sign shows a Y shape. What does it mean?",
+        "options": [
+          "The road splits ahead",
+          "The road ends ahead",
+          "A one-way street begins"
+        ]
+      }
+    },
+    {
+      "id": "curvy-road-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Curvy road ahead",
+      "lesson": "The curvy road warning sign shows an S-curve. It warns of a series of bends, not just one turn.",
+      "practice": {
+        "prompt": "The manual's sign shows a road bending both ways. What does it warn about?",
+        "options": [
+          "A series of curves",
+          "A single sharp right turn",
+          "A crossroad"
+        ]
+      }
+    },
+    {
+      "id": "right-curve-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Right curve ahead",
+      "lesson": "The right-curve warning sign shows an arrow bending to the right. Slow before the curve starts, not after.",
+      "practice": {
+        "prompt": "The manual's sign shows an arrow bending to the right. What does it warn about?",
+        "options": [
+          "A curve to the right",
+          "A right turn lane",
+          "A side road on the right"
+        ]
+      }
+    },
+    {
+      "id": "divided-highway-ends",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Divided highway ends",
+      "lesson": "The Divided Highway Ends sign shows the two directions of travel coming back together: the divider ends near the bottom of the sign and two-way traffic resumes.",
+      "practice": {
+        "prompt": "The manual's sign shows a divider near the bottom. What does it warn about?",
+        "options": [
+          "The divided highway ends",
+          "A divided highway begins",
+          "The right lane ends"
+        ]
+      }
+    },
+    {
+      "id": "lane-ends-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Lane ends ahead",
+      "lesson": "The Lane Ends sign shows a straight left line and a right line that bends inward: the right lane ends ahead and its traffic must merge left.",
+      "practice": {
+        "prompt": "The manual's sign shows the right line bending inward. What does it warn about?",
+        "options": [
+          "The right lane ends ahead",
+          "The left lane ends ahead",
+          "The road is divided ahead"
+        ]
+      }
+    },
+    {
+      "id": "merging-traffic-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Merging traffic ahead",
+      "lesson": "The merging traffic sign shows an arrow joining your lane from the right. Traffic already on the road should be ready for vehicles entering and, where required, make room.",
+      "practice": {
+        "prompt": "The manual's sign shows an arrow joining the road. What does it warn about?",
+        "options": [
+          "Traffic merges into your lane",
+          "Traffic leaves your lane",
+          "The road divides ahead"
+        ]
+      }
+    },
+    {
+      "id": "added-lane-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Added lane ahead",
+      "lesson": "The added lane sign shows a new lane joining from the right without a merge: you keep your lane and the new lane traffic adjusts.",
+      "practice": {
+        "prompt": "The manual's sign shows a new lane joining from the right. What does it mean?",
+        "options": [
+          "A lane is added and traffic joins without merging",
+          "Your lane ends ahead",
+          "Two roads cross ahead"
+        ]
+      }
+    },
+    {
+      "id": "signal-ahead-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Traffic signal ahead",
+      "lesson": "The traffic signal ahead sign warns that a signal controls the intersection ahead. Be ready to stop if the signal changes.",
+      "practice": {
+        "prompt": "The manual's diamond sign shows a signal face. What does it warn about?",
+        "options": [
+          "A traffic signal controls the intersection ahead",
+          "A stop sign is ahead",
+          "A railroad crossing is ahead"
+        ]
+      }
+    },
+    {
+      "id": "stop-ahead-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Stop sign ahead",
+      "lesson": "The stop ahead sign warns that a stop sign controls the intersection ahead, so begin slowing down and be ready to come to a complete stop.",
+      "practice": {
+        "prompt": "The manual's diamond sign shows a red stop symbol. What does it warn about?",
+        "options": [
+          "A stop sign is ahead",
+          "A traffic signal is ahead",
+          "A yield sign is ahead"
+        ]
+      }
+    },
+    {
+      "id": "curve-advisory-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Advisory speed for a curve",
+      "lesson": "A smaller plate under a warning sign shows a recommended speed, not the legal limit. For a curve, the speed on the plate is the safe speed for the bend in good conditions.",
+      "practice": {
+        "prompt": "The smaller plate below the curve sign shows a speed. What does it mean?",
+        "options": [
+          "A recommended speed for the curve",
+          "The legal speed limit",
+          "The minimum speed to drive"
+        ]
+      }
+    },
+    {
+      "id": "advisory-speed-plate",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Advisory speed plate",
+      "lesson": "The advisory speed plate is a small yellow rectangle with a speed. It shows the recommended speed for the hazard above it, such as a curve or a ramp, and is not a posted legal limit.",
+      "practice": {
+        "prompt": "The manual's small plate reads 35 M.P.H. under a warning sign. What is it?",
+        "options": [
+          "A recommended speed for the hazard",
+          "The legal speed limit",
+          "The minimum speed"
+        ]
+      }
+    },
+    {
+      "id": "school-crossing-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "School crossing ahead",
+      "lesson": "The fluorescent school crossing sign shows children walking. Slow down and be ready to stop for children in the crossing area.",
+      "practice": {
+        "prompt": "The manual's fluorescent sign shows children walking. What does it warn about?",
+        "options": [
+          "Children may be crossing the street",
+          "A school bus is parked",
+          "A playground is closed"
+        ]
+      }
+    },
+    {
+      "id": "pedestrian-crossing-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Pedestrian crossing ahead",
+      "lesson": "The fluorescent pedestrian crossing sign shows a walking person. A pedestrian may cross here, so slow down and be ready to stop.",
+      "practice": {
+        "prompt": "The manual's fluorescent sign shows a walking person. What does it warn about?",
+        "options": [
+          "Pedestrians may cross here",
+          "Pedestrians are not allowed",
+          "A hiking trail begins"
+        ]
+      }
+    },
+    {
+      "id": "share-road-bicycles-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Share the road with bicycles",
+      "lesson": "The share the road sign shows a bicycle and warns that bicycles use this road. Give them room and pass only with enough space.",
+      "practice": {
+        "prompt": "The manual's sign shows a bicycle with the words Share the Road. What does it warn about?",
+        "options": [
+          "Bicycles use this road",
+          "Bicycles are prohibited",
+          "A bicycle race is ahead"
+        ]
+      }
+    },
+    {
+      "id": "bicycle-crossing-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Bicycle crossing ahead",
+      "lesson": "The bicycle crossing sign shows a bicycle. Bicycles cross the road at this point, so scan for riders and be ready to yield.",
+      "practice": {
+        "prompt": "The manual's sign shows a bicycle on a diamond. What does it warn about?",
+        "options": [
+          "Bicycles cross the road here",
+          "Bicycles must use the sidewalk",
+          "A bicycle lane begins"
+        ]
+      }
+    },
+    {
+      "id": "slippery-when-wet-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Slippery when wet",
+      "lesson": "The slippery when wet sign shows a car with skid marks. The road surface loses grip when it is wet, so slow down in rain or snow.",
+      "practice": {
+        "prompt": "The manual's sign shows a car above skid marks. What does it warn about?",
+        "options": [
+          "The road is slippery when wet",
+          "The road is flooded",
+          "The road is under construction"
+        ]
+      }
+    },
+    {
+      "id": "steep-hill-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Steep hill ahead",
+      "lesson": "The steep hill sign warns of a steep descent. Slow down and use a lower gear instead of riding the brakes.",
+      "practice": {
+        "prompt": "The manual's sign shows a truck on a slope. What does it warn about?",
+        "options": [
+          "A steep hill ahead",
+          "A narrow bridge",
+          "A tunnel"
+        ]
+      }
+    },
+    {
+      "id": "roundabout-ahead-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Roundabout ahead",
+      "lesson": "The roundabout ahead sign shows circular arrows. Slow down, choose the lane marked for your exit and prepare to yield to traffic already in the roundabout.",
+      "practice": {
+        "prompt": "The manual's sign shows circular arrows. What does it warn about?",
+        "options": [
+          "A roundabout is ahead",
+          "A detour begins",
+          "The road is closed"
+        ]
+      }
+    },
+    {
+      "id": "low-clearance-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Low clearance ahead",
+      "lesson": "The low clearance sign shows the height of the lowest point ahead, such as a bridge or an overpass. A tall vehicle that cannot clear the height must use another route.",
+      "practice": {
+        "prompt": "The manual's sign reads 12 feet 6 inches with a down arrow. What does it show?",
+        "options": [
+          "The clearance height of the structure ahead",
+          "The width of the bridge",
+          "The weight limit of the road"
+        ]
+      }
+    },
+    {
+      "id": "crossbuck-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "33",
+      "title": "Crossbuck at the crossing",
+      "lesson": "The white X-shaped sign is called a crossbuck. It marks the exact place where the road crosses the tracks, so expect a train at any time.",
+      "practice": {
+        "prompt": "The manual's white X-shaped sign stands beside the tracks. What does it mark?",
+        "options": [
+          "The exact place where the tracks cross",
+          "A crossing gate",
+          "A train station"
+        ]
+      }
+    },
+    {
+      "id": "rail-emergency-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "34",
+      "title": "Rail emergency sign",
+      "lesson": "A blue sign at the crossing gives a phone number and a crossing identification number. The sign is used to report an emergency or a problem at the crossing. Notice the crossing number, but do not memorize the sample number.",
+      "practice": {
+        "prompt": "The blue sign at the crossing shows a phone number and a crossing number. What is it for?",
+        "options": [
+          "Reporting an emergency or a problem at the crossing",
+          "Calling for travel directions",
+          "Ordering a replacement sign"
+        ]
+      }
+    },
+    {
+      "id": "channelizing-devices",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "34",
+      "title": "Channelizing devices",
+      "lesson": "Orange drums, cones, tubes and barricades direct traffic through or around a work zone. Drive past them only as directed and never move them.",
+      "practice": {
+        "prompt": "The manual's pictures show drums, cones, tubes and barricades. What are they for?",
+        "options": [
+          "Directing traffic through or around a work zone",
+          "Marking legal parking spaces",
+          "Showing the work-zone speed limit"
+        ]
+      }
+    },
+    {
+      "id": "road-closed-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "34",
+      "title": "Road closed",
+      "lesson": "A Road Closed sign on a barricade means the road is closed to through traffic. Do not drive around the barricade; follow the detour or choose another route.",
+      "practice": {
+        "prompt": "The manual's barricade carries a Road Closed sign. What should a driver do?",
+        "options": [
+          "Use another route",
+          "Drive around the barricade",
+          "Wait until the flagger waves them through"
+        ]
+      }
+    },
+    {
+      "id": "rail-crossing-tracks",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "34",
+      "title": "How many tracks",
+      "lesson": "A small panel under the crossbuck tells you how many tracks are at the crossing. Watch for a second train when there is more than one track.",
+      "practice": {
+        "prompt": "The panel below the crossbuck shows a number. What does it tell you?",
+        "options": [
+          "How many tracks there are",
+          "How many trains pass each day",
+          "The distance to the next crossing"
+        ]
+      }
+    },
+    {
+      "id": "active-crossing-lights",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "34",
+      "title": "Active crossing lights",
+      "lesson": "Flashing red lights and a bell at a rail crossing mean a train is coming. Stop and wait until the lights stop flashing and the tracks are clear.",
+      "practice": {
+        "prompt": "The crossing's red lights begin to flash and the bell rings. What must the driver do?",
+        "options": [
+          "Stop and wait for the train to pass",
+          "Speed up to cross first",
+          "Drive around the lights if the tracks look clear"
+        ]
+      }
+    },
+    {
+      "id": "flagger-paddles",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "34",
+      "title": "Flagger STOP and SLOW",
+      "lesson": "A flagger controls traffic with two paddles: a STOP paddle that means stop, and a SLOW paddle that means slow down. Follow the paddle the flagger is showing you.",
+      "practice": {
+        "prompt": "The manual's picture shows two flagger paddles. What do they mean?",
+        "options": [
+          "STOP means stop and SLOW means slow down",
+          "Both paddles mean stop",
+          "SLOW means the road is closed"
+        ]
+      }
+    },
+    {
+      "id": "no-right-turn-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "35",
+      "title": "No right turn",
+      "lesson": "A white square with a black arrow, a red circle and a slash prohibits that movement. An arrow turning right, covered by the red circle and slash, means no right turn.",
+      "practice": {
+        "prompt": "The manual's sign covers an arrow that turns right with a red circle and slash. What does it mean?",
+        "options": [
+          "No right turn",
+          "No left turn",
+          "No U-turn"
+        ]
+      }
+    },
+    {
+      "id": "no-u-turn-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "35",
+      "title": "No U-turn",
+      "lesson": "The white square with a curved arrow, a red circle and a slash prohibits a U-turn: you may not reverse direction at this location.",
+      "practice": {
+        "prompt": "The manual's sign covers a curved arrow with a red circle and slash. What does it mean?",
+        "options": [
+          "No U-turn",
+          "No right turn",
+          "No lane change"
+        ]
+      }
+    },
+    {
+      "id": "straight-only-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "35",
+      "title": "Straight only",
+      "lesson": "The straight-only sign shows a single upward arrow. In that lane you must continue straight through the intersection.",
+      "practice": {
+        "prompt": "The manual's sign shows one upward arrow. What must the driver in that lane do?",
+        "options": [
+          "Continue straight",
+          "Turn right",
+          "Turn left"
+        ]
+      }
+    },
+    {
+      "id": "left-turn-only-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "35",
+      "title": "Left turn only",
+      "lesson": "The left-turn-only sign shows one arrow pointing left. From that lane you must turn left.",
+      "practice": {
+        "prompt": "The manual's sign shows one arrow pointing left. What must the driver in that lane do?",
+        "options": [
+          "Turn left",
+          "Go straight",
+          "Turn right"
+        ]
+      }
+    },
+    {
+      "id": "straight-or-right-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "35",
+      "title": "Straight or turn",
+      "lesson": "The straight-or-turn sign shows a straight arrow with a branch. In that lane you may go straight or turn in the direction of the branch.",
+      "practice": {
+        "prompt": "The manual's sign shows an arrow that splits. Which movements does it allow?",
+        "options": [
+          "Straight or a right turn",
+          "Left or right turn only",
+          "Straight or a left turn only"
+        ]
+      }
+    },
+    {
+      "id": "no-parking-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "35,43",
+      "title": "No parking",
+      "lesson": "The white sign with a red circle and slash over a P means no parking. Do not leave the vehicle there, even briefly, where the sign applies.",
+      "practice": {
+        "prompt": "The manual's sign shows a red circle and slash over a P. What does it mean?",
+        "options": [
+          "No parking",
+          "Parking permitted",
+          "No passing"
+        ]
+      }
+    },
+    {
+      "id": "do-not-enter-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "35",
+      "title": "Do not enter",
+      "lesson": "The red-and-white Do Not Enter sign marks a road that must not be entered, often because it is one-way in the other direction. Stop and back out safely if you have entered by mistake.",
+      "practice": {
+        "prompt": "The manual's red and white sign reads Do Not Enter. What does it mean?",
+        "options": [
+          "You must not enter this road",
+          "Stop and then enter carefully",
+          "The road is closed to trucks"
+        ]
+      }
+    },
+    {
+      "id": "fines-double-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "35",
+      "title": "Fines double in work zones",
+      "lesson": "The Fines Double sign in a work zone means the penalty for a traffic violation is doubled there. Slow down and obey the signs.",
+      "practice": {
+        "prompt": "The manual's sign reads Fines Double in a work zone. What does it mean?",
+        "options": [
+          "The penalty for a violation is doubled",
+          "The speed limit is doubled",
+          "Parking fines are doubled"
+        ]
+      }
+    },
+    {
+      "id": "left-turn-yield-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "35",
+      "title": "Left turn yield on green",
+      "lesson": "The Left Turn Yield on Green sign with a green circle means a left turn on the steady green light is allowed only after yielding to oncoming traffic and pedestrians.",
+      "practice": {
+        "prompt": "The manual's sign reads Left Turn Yield on Green. What must the driver do?",
+        "options": [
+          "Yield to oncoming traffic before turning left on green",
+          "Turn left with the right-of-way",
+          "Wait for a left arrow before moving"
+        ]
+      }
+    },
+    {
+      "id": "speed-limit-signs",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "35",
+      "title": "Maximum and minimum speeds",
+      "lesson": "Black-and-white speed signs show the maximum safe speed in ideal conditions or the minimum speed required. Drive the maximum only when conditions allow, and reduce speed when the road is wet, icy or foggy.",
+      "practice": {
+        "prompt": "The manual's two speed signs show 65 with a minimum of 55 and a limit of 50. What do the signs show?",
+        "options": [
+          "The maximum and minimum speeds allowed",
+          "The maximum speed in both directions",
+          "The work-zone speed limit"
+        ]
+      }
+    },
+    {
+      "id": "do-not-pass-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "35",
+      "title": "Do not pass",
+      "lesson": "The Do Not Pass sign marks a stretch of road where you may not pass another vehicle, usually because sight distance is short.",
+      "practice": {
+        "prompt": "The manual's sign with vertical lettering reads Do Not Pass. What does it mean?",
+        "options": [
+          "Passing is prohibited",
+          "Passing is allowed with care",
+          "Do not enter the road"
+        ]
+      }
+    },
+    {
+      "id": "no-passing-pennant",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "35",
+      "title": "No passing zone pennant",
+      "lesson": "The yellow pennant-shaped sign marks the start of a no-passing zone. From there to the next sign, passing is prohibited.",
+      "practice": {
+        "prompt": "The manual's yellow pennant sign reads No Passing Zone. What does it mark?",
+        "options": [
+          "The start of a no-passing zone",
+          "The end of a divided highway",
+          "A passing lane begins"
+        ]
+      }
+    },
+    {
+      "id": "route-markers",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "36",
+      "title": "Route markers",
+      "lesson": "Route markers identify the road and its number. The shape and color tell you the kind of route, such as an interstate, a U.S. route, a state route or a county route.",
+      "practice": {
+        "prompt": "The manual shows four different route markers. What does the shape of each marker tell you?",
+        "options": [
+          "The kind of road the route number belongs to",
+          "The speed limit on the route",
+          "The exit number for the route"
+        ]
+      }
+    },
+    {
+      "id": "center-lane-only-sign",
+      "section": "rules",
+      "subsection": "other-lane-controls",
+      "revision": 1,
+      "pages": "37",
+      "title": "Center lane only",
+      "lesson": "The Center Lane Only sign marks the shared center lane, which is reserved for left turns, or U-turns where they are permitted, by traffic from either direction. Do not use the lane for through travel or passing.",
+      "practice": {
+        "prompt": "The manual's sign reads Center Lane Only with two curved arrows. What is the lane reserved for?",
+        "options": [
+          "Left turns from either direction",
+          "Passing slower traffic",
+          "Fast through traffic"
+        ]
+      }
+    },
+    {
+      "id": "rest-area-sign",
+      "section": "rules",
+      "subsection": "traffic-signs",
+      "revision": 1,
+      "pages": "36",
+      "title": "Rest area ahead",
+      "lesson": "The blue service sign with a rest area symbol tells you that a rest area is ahead where you can stop, park and rest.",
+      "practice": {
+        "prompt": "The manual's blue sign shows a rest area symbol. What does it mean?",
+        "options": [
+          "A rest area is ahead",
+          "A hospital is ahead",
+          "A campground is ahead"
+        ]
+      }
+    },
+    {
+      "id": "forward-two-point-turnabout",
+      "section": "general",
+      "subsection": "turning-and-turnabouts",
+      "revision": 1,
+      "pages": "38",
+      "title": "Forward two-point turnabout",
+      "lesson": "In a forward two-point turnabout you drive forward into a driveway or alley, stop with the rear of the vehicle clear of the curb, then back out into the opposite direction. Check in all directions before backing.",
+      "practice": {
+        "prompt": "The manual's forward two-point turnabout begins by turning into a driveway. What happens next?",
+        "options": [
+          "Back slowly out into the new direction",
+          "Continue forward through the alley",
+          "Turn around without backing"
+        ]
+      }
+    },
+    {
+      "id": "u-turn-path",
+      "section": "general",
+      "subsection": "turning-and-turnabouts",
+      "revision": 1,
+      "pages": "39",
+      "title": "The U-turn path",
+      "lesson": "A U-turn is a smooth U-shaped turn that ends with the vehicle traveling the opposite way. Do not make one where signs prohibit it, where you cannot be seen for 500 feet, or any place it cannot be done safely.",
+      "practice": {
+        "prompt": "The manual's path shows a car turning around in one motion. When is a U-turn allowed?",
+        "options": [
+          "When it can be seen for 500 feet and it is safe",
+          "At any intersection with a green light",
+          "Wherever the road is wide enough for two cars"
+        ]
+      }
+    },
+    {
+      "id": "ddi-path",
+      "section": "general",
+      "subsection": "intersections",
+      "revision": 1,
+      "pages": "42",
+      "title": "A path through the diverging diamond",
+      "lesson": "In a diverging diamond interchange the lanes cross to the opposite side between two signalized crossings, which lets every left turn onto the freeway flow freely. Follow the signs, signals and pavement markings the whole way.",
+      "practice": {
+        "prompt": "The manual's diagram marks the blue and red paths through the interchange. What do the lanes do between the two signals?",
+        "options": [
+          "Cross to the opposite side of the road",
+          "Stay on the same side the whole way",
+          "Merge into a single center lane"
+        ]
+      }
+    },
+    {
+      "id": "uphill-no-curb",
+      "section": "general",
+      "subsection": "parking",
+      "revision": 1,
+      "pages": "43",
+      "title": "Uphill without a curb",
+      "lesson": "When there is no curb, or the vehicle faces downhill, turn the wheels sharply to the right. If the vehicle rolls, it rolls away from traffic toward the edge of the road.",
+      "practice": {
+        "prompt": "The manual's picture shows a car parked facing uphill where there is no curb. Which way should the wheels point?",
+        "options": [
+          "To the right, toward the road edge",
+          "To the left, away from the road edge",
+          "Straight ahead"
+        ]
+      }
+    },
+    {
+      "id": "back-out-angled",
+      "section": "general",
+      "subsection": "parking",
+      "revision": 1,
+      "pages": "44",
+      "title": "Backing out of an angled space",
+      "lesson": "When backing out of an angled or perpendicular space, back straight until the front bumper clears the vehicles beside you, then turn. Check for traffic in every direction while backing.",
+      "practice": {
+        "prompt": "The manual's picture shows a car backing out of an angled space. What should the driver do first?",
+        "options": [
+          "Back straight until the front bumper clears the next vehicle",
+          "Turn the wheel immediately",
+          "Accelerate quickly to leave the space"
+        ]
+      }
+    },
+    {
+      "id": "arm-signals",
+      "section": "safe",
+      "subsection": "communicating",
+      "revision": 1,
+      "pages": "49,56",
+      "title": "Left-arm turn signals",
+      "lesson": "If a turn signal does not work, the left arm signals for you: bent upward for a right turn, straight out for a left turn, and pointing down for slowing or stopping.",
+      "practice": {
+        "prompt": "The manual's three arm signals use the left arm. Which position signals a left turn?",
+        "options": [
+          "The arm straight out",
+          "The arm bent upward",
+          "The arm pointing down"
+        ]
+      }
+    },
+    {
+      "id": "warning-triangle",
+      "section": "emergencies",
+      "subsection": "vehicle-malfunctions",
+      "revision": 1,
+      "pages": "55,58",
+      "title": "Warn traffic behind your stalled vehicle",
+      "lesson": "If the vehicle stalls where other drivers may not see it in time, warn them. Get the vehicle off the road when you can, turn on the hazard flashers, and place emergency flares or triangles about 200 to 300 feet behind it so drivers can change lanes.",
+      "practice": {
+        "prompt": "The manual's picture shows a stalled car with a warning triangle behind it. How far behind should the warning be placed?",
+        "options": [
+          "About 200 to 300 feet",
+          "About 20 to 30 feet",
+          "Just behind the rear bumper"
+        ]
+      }
+    },
+    {
+      "id": "side-collision",
+      "section": "emergencies",
+      "subsection": "crashes",
+      "revision": 1,
+      "pages": "59",
+      "title": "If you are hit from the side",
+      "lesson": "In a side impact the body is thrown toward the side that is hit, and front air bags do not help. The lap and shoulder belts hold the driver behind the wheel, ready to steer or brake after the hit.",
+      "practice": {
+        "prompt": "The manual's diagram shows a side impact. What holds a driver in place during a side hit?",
+        "options": [
+          "The lap and shoulder belts",
+          "The front air bags",
+          "The head restraint"
+        ]
+      }
+    },
+    {
+      "id": "school-speed-flashing",
+      "section": "sharing",
+      "subsection": "pedestrians",
+      "revision": 1,
+      "pages": "61",
+      "title": "School speed when flashing",
+      "lesson": "In a school zone, the slower school speed limit applies when the lights are flashing or children are present. Slow down and be ready to stop quickly.",
+      "practice": {
+        "prompt": "The manual's school sign reads Speed 20 when flashing. What should a driver do when the lights flash?",
+        "options": [
+          "Slow to the school speed shown",
+          "Keep the normal posted speed",
+          "Stop until the lights go out"
+        ]
+      }
+    },
+    {
+      "id": "yield-pedestrian-sign",
+      "section": "sharing",
+      "subsection": "pedestrians",
+      "revision": 1,
+      "pages": "61",
+      "title": "Yield within the crosswalk",
+      "lesson": "The state law sign at a crossing reminds drivers that a pedestrian in the crosswalk has the right-of-way. Stop for anyone crossing at the intersection, marked or not.",
+      "practice": {
+        "prompt": "The manual's state law sign shows a yield symbol and a pedestrian. What does it require?",
+        "options": [
+          "Yield to pedestrians within the crosswalk",
+          "Stop only when a pedestrian waves",
+          "Yield to pedestrians only outside crosswalks"
+        ]
+      }
+    },
+    {
+      "id": "motorcycle-intersection",
+      "section": "sharing",
+      "subsection": "motorcyclists",
+      "revision": 1,
+      "pages": "62",
+      "title": "Motorcycles at intersections",
+      "lesson": "Motorcycles are small and their speed and distance are hard to judge, especially at intersections. Look twice for a motorcycle before you turn or pull out, and give the rider the whole lane.",
+      "practice": {
+        "prompt": "The manual's picture shows a motorcycle near an intersection. Why should drivers look twice for motorcycles there?",
+        "options": [
+          "Their size makes speed and distance hard to judge",
+          "They must always yield to cars",
+          "They stop more slowly in the intersection"
+        ]
+      }
+    },
+    {
+      "id": "motorcycle-blindspot",
+      "section": "sharing",
+      "subsection": "motorcyclists",
+      "revision": 1,
+      "pages": "56,62",
+      "title": "Motorcycles in the blind spot",
+      "lesson": "A motorcycle can disappear into a blind spot beside your vehicle. Check the blind spot with a head check, not the mirrors alone, before you change lanes.",
+      "practice": {
+        "prompt": "The manual's mirror diagrams show a motorcycle in the blind spot. What should a driver do before changing lanes?",
+        "options": [
+          "Turn the head to check the blind spot",
+          "Rely on the mirrors alone",
+          "Signal and move over at once"
+        ]
+      }
+    },
+    {
+      "id": "space-cushion",
+      "section": "safe",
+      "subsection": "cushion-of-space-space-management",
+      "revision": 1,
+      "pages": "51",
+      "title": "A cushion of space all around",
+      "lesson": "A space cushion is the space around the vehicle on all sides. The more space you keep, the more time you have to react to other road users.",
+      "practice": {
+        "prompt": "The manual's diagram shows arrows pointing outward around a car. What does the manual say to keep around the vehicle?",
+        "options": [
+          "A cushion of space on all sides",
+          "A two-second gap behind",
+          "One clear lane on the left"
+        ]
+      }
     }
   ],
   "forms": {

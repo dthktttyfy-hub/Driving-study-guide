@@ -1860,5 +1860,689 @@
         "Areas of reduced vision--Blind corners created by wooded areas, crops growing in fields, and steep hills can limit how far you can see. In areas with reduced vision always reduce speed and be prepared to stop. Uncontrolled intersections--Some intersections on rural roads are not controlled by yield or stop signs. These intersections can be very dangerous if you do not approach them with caution. When approaching an uncontrolled rural intersection, slow down and be prepared to stop for crossing or oncoming traffic."
       ]
     }
+  ],
+  "move-over-lane": [
+    {
+      "page": 2,
+      "section": "Attention",
+      "excerpts": [
+        "South Dakota law also requires all motorists from any direction approaching any stopped vehicle making use of amber, yellow or blue warning lights to do the following:",
+        "When motorists are travelling on South Dakota interstates or highways with two or more lanes travelling in the same direction as the authorized emergency vehicle, merge into the lane farthest from the vehicle at least three hundred feet before the vehicle and proceed with caution, unless otherwise directed.",
+        "On two lane highways, at least three hundred feet before the vehicle, motorists must slow to a speed that is at least twenty miles per hour less than the posted speed limit or five miles per hour when the speed limit is posted at twenty miles per hour or less and proceed with caution, unless otherwise directed."
+      ]
+    }
+  ],
+  "driver-phone": [
+    {
+      "page": 19,
+      "section": "Driver Distractions",
+      "excerpts": [
+        "A distraction is anything that takes your attention away from driving.",
+        "When driving:",
+        "Texting, reading texts, and social networking is prohibited by state law.",
+        "Instruction and Restricted permit holders may not use any type of wireless communication device while operating a motor vehicle."
+      ]
+    }
+  ],
+  "drink-equivalents": [
+    {
+      "page": 21,
+      "section": "Alcohol, Other Drugs, and Driving",
+      "excerpts": [
+        "Even though they compensate and cover up their drunkenness, they increase their chances of being in a crash if they drive with a BAC of 0.05% or higher.",
+        "AS A PERSON'S BAC RISES, THEIR ABILITY TO JUDGE AND MAKE ACCURATE DECISIONS IN TRAFFIC BECOMES MORE AND MORE IMPAIRED."
+      ]
+    }
+  ],
+  "think-sign": [
+    {
+      "page": 21,
+      "section": "Along South Dakota's Roadsides",
+      "excerpts": [
+        "The South Dakota Department of Public Safety recognizes this, and in partnership with the Department of Transportation, established the \"THINK\" sign program in 1979.",
+        "This program is to provide a memorial to the victim and to also remind motorists of dangerous behaviors such as driving under the influence, not wearing seat belts, speeding, and distracted driving.",
+        "One sign is erected on the state highway for each person killed in the crash, with each sign mounted on a separate post near the edge of the right-of-way."
+      ]
+    }
+  ],
+  "vehicle-check": [
+    {
+      "page": 23,
+      "section": "Inspecting Your Vehicle",
+      "excerpts": [
+        "When it comes to road safety, you cannot control other drivers or road conditions, but one thing you can control is proper maintenance of your vehicle and tires.",
+        "Crashes due to tire maintenance are preventable, and simple steps can save lives."
+      ]
+    }
+  ],
+  "tire-checks": [
+    {
+      "page": 23,
+      "section": "Inspecting Your Vehicle",
+      "excerpts": [
+        "Check Tire Pressure with a Pressure Gauge Monthly",
+        "Remove the cap from the valve stem and use the pressure gauge to check the tire pressure (make sure you check when they are cold).",
+        "Check Tread Depth with a Penny",
+        "Place Lincolns headfirst into the deepest-looking groove.",
+        "Can you see all his head? If yes, your tires are too worn--do not drive on them, and make sure to get them replaced."
+      ]
+    }
+  ],
+  "occupant-motion": [
+    {
+      "page": 26,
+      "section": "Air Bags",
+      "excerpts": [
+        "Air bags are supplemental restraints that must be used with safety belts.",
+        "The safety belt helps keep you in the proper position for the air bag to work."
+      ]
+    }
+  ],
+  "signal-order": [
+    {
+      "page": 32,
+      "section": "Traffic Signals",
+      "excerpts": [
+        "Traffic lights are usually at intersections and are red, yellow, and green from top to bottom.",
+        "In some metropolitan areas, traffic lights are horizontal, instead of vertical, and the red light is on the left, the yellow light is in the middle, and the green light is on the right."
+      ]
+    }
+  ],
+  "side-road-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Side Road Ahead"
+      ]
+    }
+  ],
+  "t-intersection-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "T-Intersection"
+      ]
+    }
+  ],
+  "y-intersection-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Y-Intersection"
+      ]
+    }
+  ],
+  "curvy-road-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Curvy Road"
+      ]
+    }
+  ],
+  "right-curve-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Right Curve"
+      ]
+    }
+  ],
+  "divided-highway-ends": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Divided Highway"
+      ]
+    }
+  ],
+  "lane-ends-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Lane Ends"
+      ]
+    }
+  ],
+  "merging-traffic-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Merging Traffic"
+      ]
+    }
+  ],
+  "added-lane-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Added Lane"
+      ]
+    }
+  ],
+  "signal-ahead-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Traffic Signal"
+      ]
+    }
+  ],
+  "stop-ahead-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Stop Sign Ahead"
+      ]
+    }
+  ],
+  "curve-advisory-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Advisory Speed Around Curve"
+      ]
+    }
+  ],
+  "advisory-speed-plate": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Advisory Speed Plate"
+      ]
+    }
+  ],
+  "school-crossing-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "Some warning signs may be fluorescent yellow, such as school zones, school crossing, and pedestrian crossing.",
+        "School Crossing"
+      ]
+    }
+  ],
+  "pedestrian-crossing-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "Some warning signs may be fluorescent yellow, such as school zones, school crossing, and pedestrian crossing.",
+        "Pedestrian Crossing"
+      ]
+    }
+  ],
+  "share-road-bicycles-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Share the Road with Bicycles"
+      ]
+    }
+  ],
+  "bicycle-crossing-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Bicycle Crossing"
+      ]
+    }
+  ],
+  "slippery-when-wet-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Slippery When Wet"
+      ]
+    }
+  ],
+  "steep-hill-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Steep Hill"
+      ]
+    }
+  ],
+  "roundabout-ahead-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Roundabout"
+      ]
+    }
+  ],
+  "low-clearance-sign": [
+    {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead, such as warning to slow down and be prepared to stop if necessary or that a hazard or special situation is on the roadway ahead.",
+        "Low Clearance Ahead"
+      ]
+    }
+  ],
+  "crossbuck-sign": [
+    {
+      "page": 33,
+      "section": "Railroad Crossing Warning Signs",
+      "excerpts": [
+        "A white, X-shaped sign with \"Railroad Crossing\" printed on it is located at the highway-railroad grade crossing.",
+        "When a train or railroad vehicle is approaching the intersection, you must stop behind the stop line or before the intersection is clear.",
+        "These signs are also called a \"cross-buck\" sign."
+      ]
+    }
+  ],
+  "rail-emergency-sign": [
+    {
+      "page": 34,
+      "section": "Railroad Crossing Warning Signs",
+      "excerpts": [
+        "A blue sign with a 1-800 number and a crossing number is located at the crossing. It is used to report an emergency or a problem."
+      ]
+    }
+  ],
+  "channelizing-devices": [
+    {
+      "page": 34,
+      "section": "Work Zone",
+      "excerpts": [
+        "Channelizing devices such as drums, cones, tubes and barricades guide traffic through or around the work area."
+      ]
+    }
+  ],
+  "road-closed-sign": [
+    {
+      "page": 34,
+      "section": "Work Zone",
+      "excerpts": [
+        "A road closed sign means the road is closed to traffic.",
+        "Follow the detour or choose another route."
+      ]
+    }
+  ],
+  "rail-crossing-tracks": [
+    {
+      "page": 34,
+      "section": "Railroad Crossing Warning Signs",
+      "excerpts": [
+        "The number of tracks is shown below the crossbuck sign.",
+        "Wait for the train to clear and check for a second train."
+      ]
+    }
+  ],
+  "active-crossing-lights": [
+    {
+      "page": 34,
+      "section": "Railroad Crossing Warning Signs",
+      "excerpts": [
+        "Flashing red lights and a bell at a crossing warn of an approaching train.",
+        "Stop behind the stop line or before the tracks."
+      ]
+    }
+  ],
+  "flagger-paddles": [
+    {
+      "page": 34,
+      "section": "Flagger",
+      "excerpts": [
+        "A flagger uses a STOP and a SLOW paddle to control traffic through the work zone."
+      ]
+    }
+  ],
+  "no-right-turn-sign": [
+    {
+      "page": 35,
+      "section": "Regulatory Signs",
+      "excerpts": [
+        "Some regulatory signs have a red circle with a red slash over a symbol, which prohibits certain actions.",
+        "Some common types of regulatory signs are shown below:",
+        "No Right Turn"
+      ]
+    }
+  ],
+  "no-u-turn-sign": [
+    {
+      "page": 35,
+      "section": "Regulatory Signs",
+      "excerpts": [
+        "Some regulatory signs have a red circle with a red slash over a symbol, which prohibits certain actions.",
+        "Some common types of regulatory signs are shown below:",
+        "No U-Turn"
+      ]
+    }
+  ],
+  "straight-only-sign": [
+    {
+      "page": 35,
+      "section": "Regulatory Signs",
+      "excerpts": [
+        "Regulatory signs direct traffic to keep the flow of traffic moving in the proper direction.",
+        "Straight"
+      ]
+    }
+  ],
+  "left-turn-only-sign": [
+    {
+      "page": 35,
+      "section": "Regulatory Signs",
+      "excerpts": [
+        "Regulatory signs direct traffic to keep the flow of traffic moving in the proper direction.",
+        "Left Turn Only"
+      ]
+    }
+  ],
+  "straight-or-right-sign": [
+    {
+      "page": 35,
+      "section": "Regulatory Signs",
+      "excerpts": [
+        "Regulatory signs direct traffic to keep the flow of traffic moving in the proper direction.",
+        "Straight or Turn"
+      ]
+    }
+  ],
+  "no-parking-sign": [
+    {
+      "page": 35,
+      "section": "Regulatory Signs",
+      "excerpts": [
+        "Some regulatory signs have a red circle with a red slash over a symbol, which prohibits certain actions.",
+        "No Parking"
+      ]
+    },
+    {
+      "page": 43,
+      "section": "No-Parking Zones",
+      "excerpts": [
+        "Whenever you park, be sure it is in a place far enough from any travel lane to avoid interfering with traffic and that the vehicle is visible to others approaching from either direction."
+      ]
+    }
+  ],
+  "do-not-enter-sign": [
+    {
+      "page": 35,
+      "section": "Regulatory Signs",
+      "excerpts": [
+        "These signs talk about specific laws that you must obey, such as rules for traffic direction, lane use, turning, speed, parking, and other special situations.",
+        "Do Not Enter"
+      ]
+    }
+  ],
+  "fines-double-sign": [
+    {
+      "page": 35,
+      "section": "Regulatory Signs",
+      "excerpts": [
+        "These signs talk about specific laws that you must obey, such as rules for traffic direction, lane use, turning, speed, parking, and other special situations.",
+        "Fines Double"
+      ]
+    }
+  ],
+  "left-turn-yield-sign": [
+    {
+      "page": 35,
+      "section": "Regulatory Signs",
+      "excerpts": [
+        "Some common types of regulatory signs are shown below:",
+        "Left Turn Yield on Green"
+      ]
+    }
+  ],
+  "speed-limit-signs": [
+    {
+      "page": 35,
+      "section": "Speed Limit Signs",
+      "excerpts": [
+        "These signs are black and white, and they indicate the maximum safe speed allowed or the minimum safe speed required.",
+        "The maximum limit should be driven only in ideal driving conditions, and you must reduce your speed when conditions require it.",
+        "Some high-speed roads have minimum speed limits, and you are required to travel at least this fast to not be a hazard to other drivers."
+      ]
+    }
+  ],
+  "do-not-pass-sign": [
+    {
+      "page": 35,
+      "section": "Regulatory Signs",
+      "excerpts": [
+        "These signs talk about specific laws that you must obey, such as rules for traffic direction, lane use, turning, speed, parking, and other special situations.",
+        "Do Not Pass"
+      ]
+    }
+  ],
+  "no-passing-pennant": [
+    {
+      "page": 35,
+      "section": "Regulatory Signs",
+      "excerpts": [
+        "These signs talk about specific laws that you must obey, such as rules for traffic direction, lane use, turning, speed, parking, and other special situations.",
+        "No Passing Zone"
+      ]
+    }
+  ],
+  "route-markers": [
+    {
+      "page": 36,
+      "section": "Route/Guide Signs",
+      "excerpts": [
+        "Route marker signs identify the road you are on."
+      ]
+    }
+  ],
+  "center-lane-only-sign": [
+    {
+      "page": 37,
+      "section": "Shared Center Lane",
+      "excerpts": [
+        "Shared center lanes are reserved for making left turns (or U-turns when they are permitted) by vehicles traveling in either direction.",
+        "Be sure you enter the lane only if it is safe to do so."
+      ]
+    }
+  ],
+  "rest-area-sign": [
+    {
+      "page": 36,
+      "section": "Route/Guide Signs",
+      "excerpts": [
+        "Green, brown or blue rectangular signs give directions, service information, or points of interest, such as rest areas, fuel, food and lodging."
+      ]
+    }
+  ],
+  "forward-two-point-turnabout": [
+    {
+      "page": 38,
+      "section": "Forward Two-Point Turnabout",
+      "excerpts": [
+        "Forward Two-Point Turnabout--Check the mirrors and signal your intention to turn left.",
+        "Move close to the center of the road and turn into the driveway or alley as near as possible to the right side.",
+        "Check in all directions for traffic, signal a right turn, and shift to reverse."
+      ]
+    }
+  ],
+  "u-turn-path": [
+    {
+      "page": 39,
+      "section": "U-Turns",
+      "excerpts": [
+        "A U-turn is a turn within the road, made in one smooth U-shaped motion, to end up traveling in the opposite direction.",
+        "Upon a curve or upon the approach to or near the crest of a grade on any undivided highway where the vehicle cannot be seen by the driver of any other vehicle with 500 feet approaching from any direction.",
+        "At any place where a U-turn cannot be made safely or without interfering with other traffic."
+      ]
+    }
+  ],
+  "ddi-path": [
+    {
+      "page": 42,
+      "section": "Diverging Diamond Interchange (DDI)",
+      "excerpts": [
+        "Drivers follow the signs, signals, and pavement markings to cross through the intersection at the first set of traffic signals. Traffic appears as if on a one-way street.",
+        "All left turns onto the freeway are free flow, meaning vehicles do not stop to access the ramp.",
+        "Vehicles going straight simply proceed through a second set of traffic signals."
+      ]
+    }
+  ],
+  "uphill-no-curb": [
+    {
+      "page": 43,
+      "section": "Parking on a hill",
+      "excerpts": [
+        "Turn the wheels sharply to the left if there is a curb and facing uphill.",
+        "Turn the wheels sharply to the right if there is no curb or if facing downhill.",
+        "This way, if the vehicle starts to roll, it will roll away from traffic."
+      ]
+    }
+  ],
+  "back-out-angled": [
+    {
+      "page": 44,
+      "section": "Parking",
+      "excerpts": [
+        "When backing out of an angled or perpendicular space, check for traffic in all directions.",
+        "Continue scanning and back straight until your front bumper clears the vehicle next to you.",
+        "Then turn the wheel in the direction the rear of your car needs to move."
+      ]
+    }
+  ],
+  "arm-signals": [
+    {
+      "page": 49,
+      "section": "When changing lanes",
+      "excerpts": [
+        "The signal must be given with:",
+        "An electric signal light or",
+        "The left arm and hand"
+      ]
+    },
+    {
+      "page": 56,
+      "section": "Signaling Movements",
+      "excerpts": [
+        "You should use turn signals before you change lanes, turn right or left, merge into traffic, or park.",
+        "Signal 100 feet before the intended turn."
+      ]
+    }
+  ],
+  "warning-triangle": [
+    {
+      "page": 55,
+      "section": "Vehicle Breakdown or Stalled Vehicle",
+      "excerpts": [
+        "Try to warn other road users that your vehicle is there.",
+        "Place emergency flares or triangles behind it.",
+        "This allows other drivers to change lanes if necessary."
+      ]
+    },
+    {
+      "page": 58,
+      "section": "Vehicle Malfunctions",
+      "excerpts": [
+        "Try to warn other roadway users that the vehicle is there.",
+        "Place emergency flares about 200 to 300 feet behind the vehicle, giving other drivers some time to change lanes if necessary."
+      ]
+    }
+  ],
+  "side-collision": [
+    {
+      "page": 59,
+      "section": "Protect Yourself in Collisions",
+      "excerpts": [
+        "Hit from the Side--If the vehicle is hit from the side, your body will be thrown towards the side that is hit.",
+        "Front air bags will not help in this situation.",
+        "The lap and shoulder belts are needed to help keep you behind the wheel."
+      ]
+    }
+  ],
+  "school-speed-flashing": [
+    {
+      "page": 61,
+      "section": "Pedestrians",
+      "excerpts": [
+        "In a school zone when lights are flashing or children are present, obey a slower speed limit.",
+        "At a school crossing where there is traffic patrol, stop and yield if signaled to do so."
+      ]
+    }
+  ],
+  "yield-pedestrian-sign": [
+    {
+      "page": 61,
+      "section": "Pedestrians",
+      "excerpts": [
+        "Yield to pedestrians crossing at intersections, even when a crosswalk is not marked.",
+        "Always be prepared to yield to pedestrians even if they are not in a crosswalk."
+      ]
+    }
+  ],
+  "motorcycle-intersection": [
+    {
+      "page": 62,
+      "section": "Motorcyclists",
+      "excerpts": [
+        "Motorcyclists have the same rights and responsibilities as other drivers.",
+        "However, it may be more difficult to see them."
+      ]
+    }
+  ],
+  "motorcycle-blindspot": [
+    {
+      "page": 62,
+      "section": "Motorcyclists",
+      "excerpts": [
+        "Motorcyclists have the same rights and responsibilities as other drivers.",
+        "However, it may be more difficult to see them."
+      ]
+    },
+    {
+      "page": 56,
+      "section": "Stay out of blind spots",
+      "excerpts": [
+        "Do not drive in another vehicle's blind spot. Try to avoid driving in the area on either side of and slightly to the rear of another vehicle where you will be in their blind spot."
+      ]
+    }
+  ],
+  "space-cushion": [
+    {
+      "page": 51,
+      "section": "Cushion of Space (Space Management)",
+      "excerpts": [
+        "This space is usually referred to as a space cushion.",
+        "Always try to maintain a safe space cushion around the vehicle."
+      ]
+    }
   ]
 }

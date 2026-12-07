@@ -1,5 +1,5 @@
 import { citation, curriculum, type Concept } from '../curriculum'
-import { ManualFigure } from './ManualFigure'
+import { ConceptFigures } from './ManualFigure'
 import evidence from '../curriculum/manual-evidence.json'
 
 type Passage = { page: number; section: string; excerpts: readonly string[] }
@@ -17,7 +17,7 @@ export function ManualSource({ concept }: { concept: Concept }) {
         <p><a href={curriculum.source.url + '#page=' + page} target="_blank" rel="noreferrer">{section} · p. {page}</a></p>
         <blockquote>{excerpts.map(excerpt => <p key={excerpt}>{excerpt}</p>)}</blockquote>
       </div>)}
-      <ManualFigure id={concept.id} review />
+      <ConceptFigures concept={concept} review />
       <p>{curriculum.source.title} · {curriculum.source.edition}</p>
     </details>
   </div>

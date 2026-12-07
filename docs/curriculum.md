@@ -28,6 +28,10 @@ pymupdf page.get_pixmap(clip=Rect(x, y, x + w, y + h), dpi=width / (w / 72)).sav
 
 The nine additions total 225 KB, against 732 KB for the earlier 29 PNG crops. Figures are part of the offline build, and a browser test loads an illustrated lesson with the network disabled on the iPhone profile.
 
+## Manual placement inventory (issues #109–#113)
+
+Every image the pinned manual prints is tracked in src/curriculum/manual-placements.json: 147 placements, of which 141 are instructional and six are reference only. Each instructional row names the crop, the lesson that teaches it and the scored item that shows the crop before the answer; each reference row records why the picture carries no driving decision. src/curriculum/manual-figures.json keys the figure catalog by figure id and points every crop back at its placement, so a concept can show several figures and a question can select the figure its item is scored on. scripts/verify-manual-placements.mjs recounts the image draws from the PDF bytes in CI, and scripts/regenerate-manual-placements.py re-renders the crops from the pinned file. The full reconciliation and the source-vs-app checks live in [the milestone coverage report](reviews/milestone-11/placement-inventory.md) and [the source comparison](reviews/milestone-11/source-comparison.md).
+
 ## Reading the full manual (issue #74)
 
 Learn opens with **Read the full manual**, available before any lesson starts. The entry routes to `#learn/manual`, which offers the complete pinned edition three ways: **Open the PDF**, **Download the PDF** (so an iPhone learner can keep it in Files and open it in Books), and the state's own download. The PDF ships in `public/manual/` and the test suite confirms its SHA-256 equals the hash pinned in the curriculum, so the app never presents a different edition than the lessons cite.
