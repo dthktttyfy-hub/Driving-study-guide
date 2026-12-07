@@ -1,6 +1,6 @@
 import { ManualSource } from '../study/ManualSource'
 import { useLayoutEffect, useRef, useState } from 'react'
-import { conceptsById } from '../curriculum'
+import { conceptsById, itemContent } from '../curriculum'
 import type { StudyFeature, Tools } from '../study/types'
 import { shuffled } from '../study/shuffle'
 import { completeActivity, saveActivity } from '../state/activity'
@@ -8,6 +8,8 @@ import { ActivityStatus, OpeningActivity, useActivity } from '../study/useActivi
 import './flashcards.css'
 
 const deck = ['following', 'fog', 'lane-change', 'abs', 'parking-hill', 'tire-blowout'].map(id => conceptsById.get(id)!)
+// These practice questions refer to figures that the flashcard front does not show.
+const figureDependentCards = new Set(['following', 'parking-hill'])
 const recallPairs = [
   { id: 'following', clue: 'Dry-road following gap', answer: 'At least four seconds' },
   { id: 'fog', clue: 'Headlights in fog', answer: 'Low beams' },
@@ -57,17 +59,18 @@ function Flashcards({ tools, back }: { tools: Tools; back: () => void }) {
   }
 
   if (!concept) return <section className="session hero"><h1 ref={completion} tabIndex={-1}>Deck complete</h1><p>You reviewed {deck.length} driving concepts.</p><button className="action" onClick={tools.leave}>Back to Practice</button></section>
+  const card = itemContent(concept, figureDependentCards.has(concept.id) ? 'recall' : 'practice')
   return <section className="session stack">
     <header className="session-top"><button className="action secondary" onClick={back}>Back</button><ActivityStatus error={error} restart={() => void restart()} saving={saving} /><span>{index + 1} / {deck.length}</span></header>
     <progress value={index + 1} max={deck.length} aria-label="Deck progress" />
     <article className="panel recall-card" data-flipped={flipped} data-motion={motion}>
-      <p className="recall-announcement" aria-live="polite" aria-atomic="true">{flipped ? 'Answer: ' + concept.practice.options[0] : ''}</p>
+      <p className="recall-announcement" aria-live="polite" aria-atomic="true">{flipped ? 'Answer: ' + card.options[0] : ''}</p>
       <div className="recall-flip" key={id + ':' + index}>
         <div ref={question} className="recall-face recall-front" tabIndex={-1} role="group" aria-label="Question" aria-hidden={flipped || undefined} inert={flipped}>
-          <p className="eyebrow">FLASHCARDS</p><h1>{concept.practice.prompt}</h1>
+          <p className="eyebrow">FLASHCARDS</p><h1>{card.prompt}</h1>
         </div>
         <section ref={answer} className="recall-face recall-back" tabIndex={-1} aria-label="Answer" aria-hidden={flipped ? undefined : true} inert={!flipped}>
-          <strong>{concept.practice.options[0]}</strong>
+          <strong>{card.options[0]}</strong>
           <p>{concept.lesson}</p>
           <ManualSource concept={concept} />
         </section>

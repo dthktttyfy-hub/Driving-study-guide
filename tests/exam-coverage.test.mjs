@@ -20,7 +20,7 @@ const objectives = {
   'midblock-pedestrian': { page: '61', key: 'Stop and let the person cross safely' },
   motorcycle: { page: '62', key: 'Give it space and treat the whole lane as occupied' },
   bicycle: { page: '61-62', key: 'Wait until you can pass with adequate space' },
-  'night-beams': { page: '66', key: 'Low beams' },
+  'night-beams': { page: '54-55,66', key: 'Low beams' },
 }
 
 test('every printed review objective is exercised by an exam form', () => {

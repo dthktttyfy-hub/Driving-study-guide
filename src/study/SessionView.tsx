@@ -1,4 +1,4 @@
-import { ManualFigure } from './ManualFigure'
+import { ConceptFigures } from './ManualFigure'
 import { ManualSource } from './ManualSource'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { citation, displayOptions, itemContent } from '../curriculum'
@@ -49,7 +49,7 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
       {info && <p className="source">{info.checkNext ? 'Last concept before the group check' : 'Concept ' + info.position + ' of ' + info.length} · printed p. {concept.pages}</p>}
       <h1 ref={heading} tabIndex={-1}>{concept.title}</h1>
       <p>{concept.lesson}</p>
-      <ManualFigure id={concept.id} teaching />
+      <ConceptFigures concept={concept} teaching />
       <p className="source">{citation(concept)}</p>
       <button className="action" disabled={saving} onClick={() => void save(async () => {
         if (info) {
@@ -61,7 +61,7 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
       <div><p className="eyebrow">{item.retry ? 'TRY A NEW ANGLE' : info ? 'GROUP CHECK ' + (info.group + 1) + ' OF ' + info.groups : where}</p>
         {info && <p className="source">{where}</p>}
         <h1 ref={heading} tabIndex={-1}>{prompt.prompt}</h1></div>
-      <ManualFigure id={concept.id} />
+      <ConceptFigures concept={concept} item={item.kind} />
       <div className="answers">{options.map(({ index, text }, position) =>
         <button key={index} className={'answer ' + answerHighlight(answer, index)} disabled={answer !== null || saving}
           onClick={() => void save(async () => {

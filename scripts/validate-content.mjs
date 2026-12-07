@@ -22,18 +22,86 @@ const byId = new Map(concepts.map(c => [c.id, c]))
 assert.equal(byId.size, concepts.length)
 assert.deepEqual(Object.keys(evidence).sort(), [...byId.keys()].sort(), 'Every concept must have manual evidence')
 const figureFiles = new Set()
-for (const [id, { page, alt, file = id, review, format }] of Object.entries(figures)) {
-  assert(byId.has(id), id + ' figure question')
+for (const [id, figure] of Object.entries(figures)) {
+  const { page, alt, file = id, review, question, format, crop, placement, placements: several } = figure
   assert(Number.isInteger(page) && page >= 2 && page <= 67, id + ' figure page')
   assert(typeof alt === 'string' && alt.trim(), id + ' figure description')
   assert.match(file, /^[a-z]+[a-z0-9-]*$/)
   assert(review === undefined || typeof review === 'boolean', id + ' figure timing')
+  assert(question === undefined || typeof question === 'boolean', id + ' figure question timing')
   assert(format === undefined || format === 'jpeg', id + ' figure format')
+  if (crop !== undefined) {
+    assert(Array.isArray(crop) && crop.length === 4 && crop.every(Number.isFinite), id + ' figure crop')
+    const [x, y, width, height] = crop
+    assert(x >= 0 && y >= 0 && width > 0 && height > 0 && x + width <= 612 && y + height <= 792, id + ' figure crop bounds')
+  }
+  if (placement !== undefined) assert.match(placement, /^\d+\.\d+$/, id + ' figure placement')
+  if (several !== undefined) {
+    assert(Array.isArray(several) && several.length > 1 && several.every(entry => /^\d+\.\d+$/.test(entry)), id + ' figure placements')
+  }
   const filename = file + (format === 'jpeg' ? '.jpg' : '.png')
   const image = readFileSync(new URL(filename, figureDirectory))
   const magic = format === 'jpeg' ? 'ffd8ff' : '89504e470d0a1a0a'
   assert.equal(image.subarray(0, magic.length / 2).toString('hex'), magic, id + ' figure image')
   figureFiles.add(filename)
+}
+
+// The versioned placement inventory maps every image printed in the pinned PDF
+// to a lesson and a scored item, or records why it is reference only.
+const placements = read('manual-placements.json')
+assert.equal(placements.pdf.file, 'driver-license-manual-2025-english.pdf')
+assert.equal(placements.pdf.sha256, source.sha256)
+assert.equal(placements.placements.length, 147, 'the pinned PDF prints 147 image placements')
+const placementIds = new Set()
+const review = knowledgeCheck.questions
+let instructional = 0
+let reference = 0
+for (const entry of placements.placements) {
+  assert.match(entry.id, /^\d+\.\d+$/, entry.id + ' placement id')
+  assert(!placementIds.has(entry.id), entry.id + ' placement id is unique')
+  placementIds.add(entry.id)
+  assert(Number.isInteger(entry.page) && entry.page >= 1 && entry.page <= 72, entry.id + ' placement page')
+  assert(Number.isInteger(entry.index) && entry.index >= 1, entry.id + ' placement order')
+  assert(Array.isArray(entry.bbox) && entry.bbox.length === 4 && entry.bbox.every(Number.isFinite), entry.id + ' placement bbox')
+  const [px0, py0, px1, py1] = entry.bbox
+  assert(px0 >= 0 && py0 >= 0 && px1 <= 612 && py1 <= 792 && px1 > px0 && py1 > py0, entry.id + ' placement bbox bounds')
+  if (entry.status === 'reference') {
+    reference++
+    assert(entry.asset === null && entry.concept === null && entry.item === null, entry.id + ' reference has no links')
+    assert(typeof entry.rationale === 'string' && entry.rationale.trim().length > 20, entry.id + ' reference rationale')
+    continue
+  }
+  assert.equal(entry.status, 'instructional', entry.id + ' status')
+  instructional++
+  const concept = byId.get(entry.concept)
+  assert(concept, entry.id + ' names a real concept')
+  if (entry.item === 'review') {
+    const question = review[entry.question - 1]
+    assert(question, entry.id + ' review question number')
+    assert(question.concepts.includes(entry.concept), entry.id + ' review question teaches the concept')
+    const files = question.optionFigures ?? (question.figure ? [question.figure.file] : [])
+    assert(files.includes(entry.asset + '.png'), entry.id + ' review asset is printed with the question')
+  } else {
+    assert(['practice', 'recall', 'variant'].includes(entry.item), entry.id + ' item kind')
+    assert(figures[entry.asset], entry.id + ' names a real figure')
+    const figure = figures[entry.asset]
+    const links = figure.placement ? [figure.placement] : figure.placements ?? []
+    assert(links.includes(entry.id), entry.id + ' figure links back to the placement')
+    if (entry.item === 'variant') assert(concept.variant, entry.id + ' concept has a variant')
+    if (entry.item === 'recall') assert(recall[entry.concept], entry.id + ' concept has a recall prompt')
+    const correct = entry.item === 'recall'
+      ? (typeof recall[entry.concept] === 'string' ? concept.practice.options[0] : recall[entry.concept].options[0])
+      : entry.item === 'variant' ? concept.variant.options[0] : concept.practice.options[0]
+    assert(!figure.alt.toLowerCase().includes(correct.toLowerCase()), entry.id + ' caption must not reveal the answer')
+  }
+}
+assert.equal(instructional, 141, '141 placements are instructional')
+assert.equal(reference, 6, 'six placements are reference only')
+for (const [id, figure] of Object.entries(figures)) {
+  for (const placementId of figure.placement ? [figure.placement] : figure.placements ?? []) {
+    const placement = placements.placements.find(entry => entry.id === placementId)
+    assert(placement && placement.asset === id, id + ' figure placement ' + placementId)
+  }
 }
 assert(readFileSync(new URL('driver-license-manual-2025-english.pdf', figureDirectory)).subarray(0, 5).toString() === '%PDF-', 'The pinned manual PDF must ship with the app')
 const prompts = new Set()

@@ -15,12 +15,12 @@
   "notes": "Baseline taken from the v0.2.0 dataset before the v0.3.0 expansion. The 117 concepts covered 54 of the 63 printed subsections; nine had no lesson."
  },
  "totals": {
-  "concepts": 189,
+  "concepts": 267,
   "subsectionsTotal": 63,
   "subsectionsWithLesson": 62,
   "subsectionsReference": 1,
   "subsectionsMissing": 0,
-  "figures": 52
+  "figures": 143
  },
  "chapters": [
   {
@@ -446,6 +446,18 @@
        "figure": null,
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "driver-phone",
+       "title": "Phones take your attention",
+       "page": "19",
+       "status": "covered",
+       "concept": "driver-phone",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "driver-phone",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -496,6 +508,30 @@
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
        "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "drink-equivalents",
+       "title": "Four drinks, one standard",
+       "page": "21",
+       "status": "covered",
+       "concept": "drink-equivalents",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "drink-equivalents",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "think-sign",
+       "title": "THINK memorial signs",
+       "page": "21",
+       "status": "covered",
+       "concept": "think-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "think-sign",
        "evidence": 1,
        "recall": true
       }
@@ -633,6 +669,30 @@
        "figure": null,
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "vehicle-check",
+       "title": "Check the vehicle before you drive",
+       "page": "23",
+       "status": "covered",
+       "concept": "vehicle-check",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "vehicle-check",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "tire-checks",
+       "title": "Two tire checks",
+       "page": "23",
+       "status": "covered",
+       "concept": "tire-checks",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "pressure-gauge",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -735,6 +795,18 @@
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
        "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "occupant-motion",
+       "title": "Restraints hold you in place",
+       "page": "26",
+       "status": "covered",
+       "concept": "occupant-motion",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "occupant-motion",
        "evidence": 1,
        "recall": true
       }
@@ -1255,6 +1327,18 @@
        "figure": null,
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "signal-order",
+       "title": "Signal lens order",
+       "page": "32",
+       "status": "covered",
+       "concept": "signal-order",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "signal-heads",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -1407,6 +1491,582 @@
        "figure": "guide-signs",
        "evidence": 2,
        "recall": true
+      },
+      {
+       "id": "side-road-sign",
+       "title": "Side road ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "side-road-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "side-road-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "t-intersection-sign",
+       "title": "T-intersection ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "t-intersection-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "t-intersection-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "y-intersection-sign",
+       "title": "Y-intersection ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "y-intersection-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "y-intersection-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "curvy-road-sign",
+       "title": "Curvy road ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "curvy-road-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "curvy-road-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "right-curve-sign",
+       "title": "Right curve ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "right-curve-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "right-curve-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "divided-highway-ends",
+       "title": "Divided highway ends",
+       "page": "33",
+       "status": "covered",
+       "concept": "divided-highway-ends",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "divided-highway-ends",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "lane-ends-sign",
+       "title": "Lane ends ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "lane-ends-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "lane-ends-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "merging-traffic-sign",
+       "title": "Merging traffic ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "merging-traffic-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "merging-traffic-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "added-lane-sign",
+       "title": "Added lane ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "added-lane-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "added-lane-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "signal-ahead-sign",
+       "title": "Traffic signal ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "signal-ahead-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "signal-ahead-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "stop-ahead-sign",
+       "title": "Stop sign ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "stop-ahead-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "stop-ahead-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "curve-advisory-sign",
+       "title": "Advisory speed for a curve",
+       "page": "33",
+       "status": "covered",
+       "concept": "curve-advisory-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "curve-advisory-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "advisory-speed-plate",
+       "title": "Advisory speed plate",
+       "page": "33",
+       "status": "covered",
+       "concept": "advisory-speed-plate",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "advisory-speed-plate",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "school-crossing-sign",
+       "title": "School crossing ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "school-crossing-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "school-crossing-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "pedestrian-crossing-sign",
+       "title": "Pedestrian crossing ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "pedestrian-crossing-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "pedestrian-crossing-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "share-road-bicycles-sign",
+       "title": "Share the road with bicycles",
+       "page": "33",
+       "status": "covered",
+       "concept": "share-road-bicycles-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "share-road-bicycles-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "bicycle-crossing-sign",
+       "title": "Bicycle crossing ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "bicycle-crossing-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "bicycle-crossing-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "slippery-when-wet-sign",
+       "title": "Slippery when wet",
+       "page": "33",
+       "status": "covered",
+       "concept": "slippery-when-wet-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "slippery-when-wet-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "steep-hill-sign",
+       "title": "Steep hill ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "steep-hill-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "steep-hill-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "roundabout-ahead-sign",
+       "title": "Roundabout ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "roundabout-ahead-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "roundabout-ahead-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "low-clearance-sign",
+       "title": "Low clearance ahead",
+       "page": "33",
+       "status": "covered",
+       "concept": "low-clearance-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "low-clearance-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "crossbuck-sign",
+       "title": "Crossbuck at the crossing",
+       "page": "33",
+       "status": "covered",
+       "concept": "crossbuck-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "crossbuck-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "rail-emergency-sign",
+       "title": "Rail emergency sign",
+       "page": "34",
+       "status": "covered",
+       "concept": "rail-emergency-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "rail-emergency-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "channelizing-devices",
+       "title": "Channelizing devices",
+       "page": "34",
+       "status": "covered",
+       "concept": "channelizing-devices",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "drum",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "road-closed-sign",
+       "title": "Road closed",
+       "page": "34",
+       "status": "covered",
+       "concept": "road-closed-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "road-closed-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "rail-crossing-tracks",
+       "title": "How many tracks",
+       "page": "34",
+       "status": "covered",
+       "concept": "rail-crossing-tracks",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "rail-crossing-tracks",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "active-crossing-lights",
+       "title": "Active crossing lights",
+       "page": "34",
+       "status": "covered",
+       "concept": "active-crossing-lights",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "active-crossing-lights",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "flagger-paddles",
+       "title": "Flagger STOP and SLOW",
+       "page": "34",
+       "status": "covered",
+       "concept": "flagger-paddles",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "flagger-paddles",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "no-right-turn-sign",
+       "title": "No right turn",
+       "page": "35",
+       "status": "covered",
+       "concept": "no-right-turn-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "no-right-turn-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "no-u-turn-sign",
+       "title": "No U-turn",
+       "page": "35",
+       "status": "covered",
+       "concept": "no-u-turn-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "no-u-turn-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "straight-only-sign",
+       "title": "Straight only",
+       "page": "35",
+       "status": "covered",
+       "concept": "straight-only-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "straight-only-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "left-turn-only-sign",
+       "title": "Left turn only",
+       "page": "35",
+       "status": "covered",
+       "concept": "left-turn-only-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "left-turn-only-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "straight-or-right-sign",
+       "title": "Straight or turn",
+       "page": "35",
+       "status": "covered",
+       "concept": "straight-or-right-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "straight-or-right-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "no-parking-sign",
+       "title": "No parking",
+       "page": "35",
+       "status": "covered",
+       "concept": "no-parking-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "no-parking-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "do-not-enter-sign",
+       "title": "Do not enter",
+       "page": "35",
+       "status": "covered",
+       "concept": "do-not-enter-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "do-not-enter-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "fines-double-sign",
+       "title": "Fines double in work zones",
+       "page": "35",
+       "status": "covered",
+       "concept": "fines-double-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "fines-double-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "left-turn-yield-sign",
+       "title": "Left turn yield on green",
+       "page": "35",
+       "status": "covered",
+       "concept": "left-turn-yield-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "left-turn-yield-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "speed-limit-signs",
+       "title": "Maximum and minimum speeds",
+       "page": "35",
+       "status": "covered",
+       "concept": "speed-limit-signs",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "speed-limit-signs",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "do-not-pass-sign",
+       "title": "Do not pass",
+       "page": "35",
+       "status": "covered",
+       "concept": "do-not-pass-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "do-not-pass-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "no-passing-pennant",
+       "title": "No passing zone pennant",
+       "page": "35",
+       "status": "covered",
+       "concept": "no-passing-pennant",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "no-passing-pennant",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "route-markers",
+       "title": "Route markers",
+       "page": "36",
+       "status": "covered",
+       "concept": "route-markers",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "route-markers",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "rest-area-sign",
+       "title": "Rest area ahead",
+       "page": "36",
+       "status": "covered",
+       "concept": "rest-area-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "rest-area-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "flagger-ahead-sign",
+       "title": "Flagger ahead",
+       "page": "34",
+       "status": "covered",
+       "concept": "flagger-ahead-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "flagger-ahead-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "workers-ahead-sign",
+       "title": "Workers ahead",
+       "page": "34",
+       "status": "covered",
+       "concept": "workers-ahead-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "workers-ahead-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "road-construction-sign",
+       "title": "Road construction distance",
+       "page": "34",
+       "status": "covered",
+       "concept": "road-construction-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "road-construction-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "one-lane-road-sign",
+       "title": "One lane road distance",
+       "page": "34",
+       "status": "covered",
+       "concept": "one-lane-road-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "one-lane-road-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "detour-sign",
+       "title": "Detour",
+       "page": "34",
+       "status": "covered",
+       "concept": "detour-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "detour-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "no-left-turn-sign",
+       "title": "No left turn",
+       "page": "35",
+       "status": "covered",
+       "concept": "no-left-turn-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "regulatory-signs",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -1463,6 +2123,42 @@
        "figure": null,
        "evidence": 2,
        "recall": true
+      },
+      {
+       "id": "marking-double-solid",
+       "title": "Double solid yellow line",
+       "page": "36",
+       "status": "covered",
+       "concept": "marking-double-solid",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "marking-double-solid",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "marking-solid-broken",
+       "title": "Solid and broken yellow line",
+       "page": "36",
+       "status": "covered",
+       "concept": "marking-solid-broken",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "marking-solid-broken",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "marking-broken-yellow",
+       "title": "Broken yellow line",
+       "page": "36",
+       "status": "covered",
+       "concept": "marking-broken-yellow",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "marking-broken-yellow",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -1517,6 +2213,18 @@
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
        "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "center-lane-only-sign",
+       "title": "Center lane only",
+       "page": "37",
+       "status": "covered",
+       "concept": "center-lane-only-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "center-lane-only-sign",
        "evidence": 1,
        "recall": true
       }
@@ -1604,6 +2312,30 @@
        "instruction": "lesson",
        "practice": "practice and recall",
        "figure": "three-point-turnabout",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "forward-two-point-turnabout",
+       "title": "Forward two-point turnabout",
+       "page": "38",
+       "status": "covered",
+       "concept": "forward-two-point-turnabout",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "forward-two-point-turnabout",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "u-turn-path",
+       "title": "The U-turn path",
+       "page": "39",
+       "status": "covered",
+       "concept": "u-turn-path",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "u-turn-path",
        "evidence": 1,
        "recall": true
       }
@@ -1710,6 +2442,18 @@
        "figure": "cloverleaf-weaving",
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "ddi-path",
+       "title": "A path through the diverging diamond",
+       "page": "42",
+       "status": "covered",
+       "concept": "ddi-path",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "ddi-path",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -1808,6 +2552,30 @@
        "instruction": "lesson",
        "practice": "practice and recall",
        "figure": "parallel-park-position",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "uphill-no-curb",
+       "title": "Uphill without a curb",
+       "page": "43",
+       "status": "covered",
+       "concept": "uphill-no-curb",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "parking-hill",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "back-out-angled",
+       "title": "Backing out of an angled space",
+       "page": "44",
+       "status": "covered",
+       "concept": "back-out-angled",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "back-out-angled",
        "evidence": 1,
        "recall": true
       }
@@ -2161,6 +2929,30 @@
        "figure": null,
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "space-cushion",
+       "title": "A cushion of space all around",
+       "page": "51",
+       "status": "covered",
+       "concept": "space-cushion",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "space-cushion",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "sight-distance",
+       "title": "Four-second sight distance",
+       "page": "51",
+       "status": "covered",
+       "concept": "sight-distance",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "sight-distance",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -2227,6 +3019,18 @@
        "instruction": "lesson",
        "practice": "practice and recall",
        "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "arm-signals",
+       "title": "Left-arm turn signals",
+       "page": "49",
+       "status": "covered",
+       "concept": "arm-signals",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "arm-signals",
        "evidence": 1,
        "recall": true
       }
@@ -2360,6 +3164,18 @@
        "figure": null,
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "warning-triangle",
+       "title": "Warn traffic behind your stalled vehicle",
+       "page": "55",
+       "status": "covered",
+       "concept": "warning-triangle",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "warning-triangle",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -2414,6 +3230,18 @@
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
        "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "side-collision",
+       "title": "If you are hit from the side",
+       "page": "59",
+       "status": "covered",
+       "concept": "side-collision",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "side-collision",
        "evidence": 1,
        "recall": true
       }
@@ -2477,6 +3305,30 @@
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
        "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "school-speed-flashing",
+       "title": "School speed when flashing",
+       "page": "61",
+       "status": "covered",
+       "concept": "school-speed-flashing",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "school-speed-flashing",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "yield-pedestrian-sign",
+       "title": "Yield within the crosswalk",
+       "page": "61",
+       "status": "covered",
+       "concept": "yield-pedestrian-sign",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "yield-pedestrian-sign",
        "evidence": 1,
        "recall": true
       }
@@ -2555,6 +3407,30 @@
        "figure": null,
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "motorcycle-intersection",
+       "title": "Motorcycles at intersections",
+       "page": "62",
+       "status": "covered",
+       "concept": "motorcycle-intersection",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "motorcycle-intersection",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "motorcycle-blindspot",
+       "title": "Motorcycles in the blind spot",
+       "page": "56",
+       "status": "covered",
+       "concept": "motorcycle-blindspot",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "motorcycle-blindspot",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -2597,6 +3473,30 @@
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
        "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "large-vehicle-band",
+       "title": "Room for large vehicles",
+       "page": "62",
+       "status": "covered",
+       "concept": "large-vehicle-band",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "truck-bus-band",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "truck-following",
+       "title": "Directly behind a large vehicle",
+       "page": "63",
+       "status": "covered",
+       "concept": "truck-following",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "truck-following",
        "evidence": 1,
        "recall": true
       }
@@ -2655,6 +3555,18 @@
        "figure": null,
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "move-over-lane",
+       "title": "Move over for amber lights",
+       "page": "2",
+       "status": "covered",
+       "concept": "move-over-lane",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "move-over-lane",
+       "evidence": 1,
+       "recall": true
       }
      ]
     },
@@ -2699,6 +3611,30 @@
        "figure": null,
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "tractor-warning",
+       "title": "Farm machinery warning",
+       "page": "65",
+       "status": "covered",
+       "concept": "tractor-warning",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "slow-tractor",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "animal-vehicle-signs",
+       "title": "Buggy and horseback warnings",
+       "page": "65",
+       "status": "covered",
+       "concept": "animal-vehicle-signs",
+       "instruction": "lesson",
+       "practice": "practice and recall",
+       "figure": "buggy-horse",
+       "evidence": 1,
+       "recall": true
       }
      ]
     }
@@ -2718,13 +3654,13 @@
       {
        "id": "night-beams",
        "title": "Dim high beams",
-       "page": "66",
+       "page": "54-55,66",
        "status": "covered",
        "concept": "night-beams",
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
-       "figure": null,
-       "evidence": 1,
+       "figure": "headlight-500",
+       "evidence": 2,
        "recall": true
       },
       {

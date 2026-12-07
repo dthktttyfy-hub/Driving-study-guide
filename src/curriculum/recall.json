@@ -383,5 +383,629 @@
   "lane-change-gap-signal": "What should you do after signaling and before steering into the new lane?",
   "headlights-for-visibility": "Which lights help other drivers see your moving vehicle when visibility is poor?",
   "night-following-gap": "How much extra following time should you allow on an unfamiliar road at night?",
-  "uncontrolled-rural-intersection": "How should you approach an uncontrolled rural intersection?"
+  "uncontrolled-rural-intersection": "How should you approach an uncontrolled rural intersection?",
+  "move-over-lane": {
+    "prompt": "On a highway with two or more lanes in your direction, what does the manual require 300 feet before a stopped vehicle with amber lights?",
+    "options": [
+      "Merge into the lane farthest from it",
+      "Sound the horn and continue",
+      "Change lanes after passing it"
+    ]
+  },
+  "driver-phone": {
+    "prompt": "What does the manual say about texting and reading texts while driving on a public road?",
+    "options": [
+      "The law prohibits it",
+      "It is fine in light traffic",
+      "It is allowed at a stop light"
+    ]
+  },
+  "drink-equivalents": {
+    "prompt": "According to the manual, can any amount of alcohol be safe before driving?",
+    "options": [
+      "No, alcohol impairs judgment and driving",
+      "Yes, one drink is always safe",
+      "Yes, if the driver eats first"
+    ]
+  },
+  "think-sign": {
+    "prompt": "What does the manual say a THINK sign provides for the family of a crash victim?",
+    "options": [
+      "A memorial and a reminder about dangerous driving",
+      "A free roadside marker",
+      "A warning of bridge ice"
+    ]
+  },
+  "vehicle-check": {
+    "prompt": "What does the manual say is preventable through tire maintenance?",
+    "options": [
+      "Crashes caused by tire problems",
+      "All traffic crashes",
+      "Bad weather"
+    ]
+  },
+  "tire-checks": {
+    "prompt": "The manual's pictures show a gauge and a penny used on a tire. Which tool checks tread depth?",
+    "options": [
+      "The penny",
+      "The gauge",
+      "The air hose"
+    ]
+  },
+  "occupant-motion": {
+    "prompt": "The manual's crash drawing shows an unrestrained occupant. What should everyone in the vehicle use?",
+    "options": [
+      "A safety belt",
+      "Only an air bag",
+      "A knee bolster"
+    ]
+  },
+  "signal-order": {
+    "prompt": "In a vertical traffic signal, which color appears at the bottom?",
+    "options": [
+      "Green",
+      "Red",
+      "Yellow"
+    ]
+  },
+  "side-road-sign": {
+    "prompt": "The manual's side-road warning sign has a branch on one side. What should you be ready for?",
+    "options": [
+      "Vehicles entering from the right",
+      "Vehicles entering from the left",
+      "A divided highway ahead"
+    ]
+  },
+  "t-intersection-sign": {
+    "prompt": "The T-shaped warning sign tells a driver that the road ahead does what?",
+    "options": [
+      "Ends in a T",
+      "Bends sharply",
+      "Narrows"
+    ]
+  },
+  "y-intersection-sign": {
+    "prompt": "What does the Y-shaped warning sign tell a driver to expect?",
+    "options": [
+      "A Y-shaped split in the road",
+      "A cul-de-sac",
+      "A bridge"
+    ]
+  },
+  "curvy-road-sign": {
+    "prompt": "The curvy road sign warns of what kind of road ahead?",
+    "options": [
+      "Several curves in a row",
+      "One right-angle turn",
+      "A divided highway"
+    ]
+  },
+  "right-curve-sign": {
+    "prompt": "Which way does the road bend ahead when this curve sign points right?",
+    "options": [
+      "To the right",
+      "To the left",
+      "It does not bend"
+    ]
+  },
+  "divided-highway-ends": {
+    "prompt": "When the divider ends near the bottom of the sign, what is the road ahead?",
+    "options": [
+      "The divided highway ends",
+      "Traffic is separated by a barrier",
+      "A one-way street begins"
+    ]
+  },
+  "lane-ends-sign": {
+    "prompt": "The lane-ends sign shows one lane ending. Which lane ends?",
+    "options": [
+      "The right lane",
+      "The left lane",
+      "The center lane"
+    ]
+  },
+  "merging-traffic-sign": {
+    "prompt": "The merging traffic sign warns that another lane does what?",
+    "options": [
+      "Joins the road you are on",
+      "Leaves the road you are on",
+      "Turns across your path"
+    ]
+  },
+  "added-lane-sign": {
+    "prompt": "The added lane sign means a new lane joins and drivers in your lane should do what?",
+    "options": [
+      "Stay in their lane",
+      "Merge left immediately",
+      "Stop and yield"
+    ]
+  },
+  "signal-ahead-sign": {
+    "prompt": "The signal-ahead warning sign tells a driver to prepare for what?",
+    "options": [
+      "A traffic signal",
+      "A crossing guard",
+      "A roundabout"
+    ]
+  },
+  "stop-ahead-sign": {
+    "prompt": "The stop-ahead warning sign means the driver must prepare for what?",
+    "options": [
+      "A stop sign ahead",
+      "A parking area",
+      "A pedestrian crossing"
+    ]
+  },
+  "curve-advisory-sign": {
+    "prompt": "The plate under the curve warning sign gives what kind of speed?",
+    "options": [
+      "A recommended safe speed",
+      "A legal minimum",
+      "The speed for trucks only"
+    ]
+  },
+  "advisory-speed-plate": {
+    "prompt": "What does the number on an advisory speed plate tell a driver?",
+    "options": [
+      "A safe speed for the road condition",
+      "The speed limit for trucks",
+      "The distance to the hazard"
+    ]
+  },
+  "school-crossing-sign": {
+    "prompt": "The school crossing sign tells a driver to watch for whom?",
+    "options": [
+      "Children crossing",
+      "Crossing guards only",
+      "School buses only"
+    ]
+  },
+  "pedestrian-crossing-sign": {
+    "prompt": "The pedestrian crossing sign warns drivers to expect what?",
+    "options": [
+      "People crossing the road",
+      "A crossroad",
+      "A school bus"
+    ]
+  },
+  "share-road-bicycles-sign": {
+    "prompt": "What does the Share the Road sign with a bicycle tell a driver?",
+    "options": [
+      "Expect bicyclists on the road",
+      "The road is for bicycles only",
+      "A bicycle shop is ahead"
+    ]
+  },
+  "bicycle-crossing-sign": {
+    "prompt": "The bicycle crossing sign warns that bicyclists will do what?",
+    "options": [
+      "Cross the road",
+      "Ride on the shoulder",
+      "Dismount"
+    ]
+  },
+  "slippery-when-wet-sign": {
+    "prompt": "The slippery when wet sign tells a driver to expect what in wet weather?",
+    "options": [
+      "Less tire grip",
+      "More traction",
+      "A closed lane"
+    ]
+  },
+  "steep-hill-sign": {
+    "prompt": "The steep hill warning sign tells a driver the road ahead does what?",
+    "options": [
+      "Drops steeply",
+      "Rises to a plateau",
+      "Turns sharply"
+    ]
+  },
+  "roundabout-ahead-sign": {
+    "prompt": "What does the roundabout warning sign tell a driver to expect?",
+    "options": [
+      "A circular intersection",
+      "A U-turn area",
+      "A traffic circle is prohibited"
+    ]
+  },
+  "low-clearance-sign": {
+    "prompt": "The low clearance sign gives what measurement for the structure ahead?",
+    "options": [
+      "Its height",
+      "Its width",
+      "Its length"
+    ]
+  },
+  "crossbuck-sign": {
+    "prompt": "The crossbuck sign is placed at which point of a railroad route?",
+    "options": [
+      "The crossing itself",
+      "The last intersection before the tracks",
+      "The station"
+    ]
+  },
+  "rail-emergency-sign": {
+    "prompt": "What is printed on the blue sign at the crossing for drivers to use in an emergency?",
+    "options": [
+      "A phone number and a crossing number",
+      "The train schedule",
+      "The speed of the trains"
+    ]
+  },
+  "channelizing-devices": {
+    "prompt": "What do the orange channelizing devices in the manual's pictures do?",
+    "options": [
+      "Guide traffic around the work",
+      "Reserve parking for workers",
+      "Measure the speed limit"
+    ]
+  },
+  "road-closed-sign": {
+    "prompt": "The Road Closed sign means the road ahead is what?",
+    "options": [
+      "Closed to traffic",
+      "Open for local traffic only",
+      "Closed at night only"
+    ]
+  },
+  "rail-crossing-tracks": {
+    "prompt": "The number on the panel below the crossbuck tells a driver about what?",
+    "options": [
+      "The tracks at the crossing",
+      "The speed limit",
+      "The number of crossings in the county"
+    ]
+  },
+  "active-crossing-lights": {
+    "prompt": "What do the flashing red lights at a railroad crossing mean?",
+    "options": [
+      "A train is coming",
+      "The crossing is out of service",
+      "The train has just passed"
+    ]
+  },
+  "flagger-paddles": {
+    "prompt": "A flagger turns the SLOW paddle toward a driver. What must the driver do?",
+    "options": [
+      "Slow down",
+      "Stop completely",
+      "Continue at the same speed"
+    ]
+  },
+  "no-right-turn-sign": {
+    "prompt": "What action does the red circle and slash over the right-turn arrow prohibit?",
+    "options": [
+      "Turning right",
+      "Turning left",
+      "Going straight"
+    ]
+  },
+  "no-u-turn-sign": {
+    "prompt": "The sign with the slashed curved arrow prohibits which movement?",
+    "options": [
+      "A U-turn",
+      "A left turn",
+      "A right turn"
+    ]
+  },
+  "straight-only-sign": {
+    "prompt": "The straight-only sign allows which movement from the lane?",
+    "options": [
+      "Straight ahead",
+      "A right turn",
+      "A left turn"
+    ]
+  },
+  "left-turn-only-sign": {
+    "prompt": "The left-turn-only sign allows which movement from the lane?",
+    "options": [
+      "A left turn",
+      "A U-turn",
+      "A right turn"
+    ]
+  },
+  "straight-or-right-sign": {
+    "prompt": "The sign showing a straight arrow with a right branch allows which movements?",
+    "options": [
+      "Straight or right",
+      "Straight or left",
+      "Right or left"
+    ]
+  },
+  "no-parking-sign": {
+    "prompt": "What does the slashed letter P prohibit?",
+    "options": [
+      "Parking",
+      "Passing",
+      "U-turns"
+    ]
+  },
+  "do-not-enter-sign": {
+    "prompt": "The Do Not Enter sign tells a driver that the road ahead is what?",
+    "options": [
+      "Closed to entering traffic",
+      "One-way in your direction",
+      "A dead end"
+    ]
+  },
+  "fines-double-sign": {
+    "prompt": "What happens to the penalty for a traffic violation in a work zone with the Fines Double sign?",
+    "options": [
+      "It is doubled",
+      "It is waived",
+      "It stays the same"
+    ]
+  },
+  "left-turn-yield-sign": {
+    "prompt": "At a green light with the Left Turn Yield on Green sign, who has the right-of-way?",
+    "options": [
+      "Oncoming traffic",
+      "The left-turning driver",
+      "The driver behind you"
+    ]
+  },
+  "speed-limit-signs": {
+    "prompt": "What is the difference between the two black-and-white speed signs in the manual?",
+    "options": [
+      "One is a maximum and one is a minimum",
+      "One is for day and one for night",
+      "One is for cars and one for trucks"
+    ]
+  },
+  "do-not-pass-sign": {
+    "prompt": "The Do Not Pass sign tells a driver what about passing?",
+    "options": [
+      "It is not allowed",
+      "It is allowed at any speed",
+      "It is allowed on the shoulder"
+    ]
+  },
+  "no-passing-pennant": {
+    "prompt": "The pennant-shaped sign marks the beginning of what zone?",
+    "options": [
+      "A no-passing zone",
+      "A school zone",
+      "A work zone"
+    ]
+  },
+  "route-markers": {
+    "prompt": "What do the different shapes and colors of route markers identify?",
+    "options": [
+      "The type of road",
+      "The number of lanes",
+      "The nearest city"
+    ]
+  },
+  "center-lane-only-sign": {
+    "prompt": "What does the Center Lane Only sign reserve the shared center lane for?",
+    "options": [
+      "Left turns",
+      "Through traffic",
+      "Parking"
+    ]
+  },
+  "rest-area-sign": {
+    "prompt": "The blue sign with a picnic table and tree symbol points to what?",
+    "options": [
+      "A rest area",
+      "A park entrance",
+      "A roadside market"
+    ]
+  },
+  "forward-two-point-turnabout": {
+    "prompt": "The forward two-point turnabout uses a driveway or alley and then does what?",
+    "options": [
+      "Backs out the other way",
+      "Returns to the road the same way",
+      "Parks in the driveway"
+    ]
+  },
+  "u-turn-path": {
+    "prompt": "How far away must a driver be able to see and be seen before making the manual's U-turn?",
+    "options": [
+      "500 feet",
+      "100 feet",
+      "One block"
+    ]
+  },
+  "ddi-path": {
+    "prompt": "In a diverging diamond interchange, what happens to the two directions of traffic between the signals?",
+    "options": [
+      "They cross to the opposite sides",
+      "They divide around a median",
+      "They share one lane"
+    ]
+  },
+  "uphill-no-curb": {
+    "prompt": "With no curb, which way do the front wheels turn so the car rolls away from traffic?",
+    "options": [
+      "To the right",
+      "To the left",
+      "Straight"
+    ]
+  },
+  "back-out-angled": {
+    "prompt": "Before turning out of an angled parking space, what must be clear?",
+    "options": [
+      "The front bumper",
+      "The rear window",
+      "The fuel tank"
+    ]
+  },
+  "arm-signals": {
+    "prompt": "A driver's left arm is straight out the window. What is the driver signaling?",
+    "options": [
+      "A left turn",
+      "A right turn",
+      "A stop"
+    ]
+  },
+  "warning-triangle": {
+    "prompt": "Why does the manual have a driver place flares or triangles behind a stalled vehicle?",
+    "options": [
+      "So other drivers can change lanes in time",
+      "To mark a parking space",
+      "To keep the trunk closed"
+    ]
+  },
+  "side-collision": {
+    "prompt": "In a side collision, which safety feature keeps the driver behind the wheel?",
+    "options": [
+      "The lap and shoulder belts",
+      "The front air bags",
+      "The horn"
+    ]
+  },
+  "school-speed-flashing": {
+    "prompt": "In a school zone when lights are flashing or children are present, what speed limit applies?",
+    "options": [
+      "The slower school speed",
+      "The normal posted speed",
+      "No limit"
+    ]
+  },
+  "yield-pedestrian-sign": {
+    "prompt": "The sign that reads within crosswalk reminds a driver to yield to whom?",
+    "options": [
+      "A pedestrian in the crosswalk",
+      "A crossing guard",
+      "A bicyclist on the sidewalk"
+    ]
+  },
+  "motorcycle-intersection": {
+    "prompt": "Why is a motorcycle hard to see at an intersection?",
+    "options": [
+      "It is small and easy to miss",
+      "It is quieter than a car",
+      "It has no lights"
+    ]
+  },
+  "motorcycle-blindspot": {
+    "prompt": "Where can a motorcycle hide from a driver's mirrors?",
+    "options": [
+      "In the blind spot",
+      "Directly in front",
+      "In the oncoming lane"
+    ]
+  },
+  "space-cushion": {
+    "prompt": "What is the space around a vehicle on all sides called in the manual?",
+    "options": [
+      "A space cushion",
+      "A blind spot",
+      "A stopping zone"
+    ]
+  },
+  "flagger-ahead-sign": {
+    "prompt": "A person with a flag controls traffic in the work zone. What must you do?",
+    "options": [
+      "Follow the flagger instructions",
+      "Continue at the posted speed",
+      "Pass the flagger when the lane is clear"
+    ]
+  },
+  "workers-ahead-sign": {
+    "prompt": "The workers ahead sign warns that people are working near the road. What should you do?",
+    "options": [
+      "Slow down and be ready to stop",
+      "Move closer to the workers",
+      "Sound the horn continuously"
+    ]
+  },
+  "road-construction-sign": {
+    "prompt": "The Road Construction sign gives a distance. What does that distance tell you?",
+    "options": [
+      "How far ahead the work begins",
+      "How long the work lasts",
+      "How wide the work zone is"
+    ]
+  },
+  "one-lane-road-sign": {
+    "prompt": "The One Lane Road sign warns about a single lane ahead. What should you expect?",
+    "options": [
+      "Oncoming traffic may share the open lane",
+      "The road is closed",
+      "A passing lane is added"
+    ]
+  },
+  "detour-sign": {
+    "prompt": "A Detour sign with an arrow directs traffic. What should you do?",
+    "options": [
+      "Follow the arrow along the temporary route",
+      "Continue straight through the work",
+      "Park and wait for the route to reopen"
+    ]
+  },
+  "marking-double-solid": {
+    "prompt": "A double solid yellow line marks the center of a two-way road. May you pass?",
+    "options": [
+      "No, passing is prohibited in both directions",
+      "Yes, passing is permitted",
+      "Yes, when the road is clear"
+    ]
+  },
+  "marking-solid-broken": {
+    "prompt": "A solid yellow line is on your side and a broken line on the other. May you pass?",
+    "options": [
+      "No, the solid line is on your side",
+      "Yes, passing is permitted",
+      "Yes, if the other driver waves"
+    ]
+  },
+  "marking-broken-yellow": {
+    "prompt": "A dashed yellow line is on your side of the center. May you pass?",
+    "options": [
+      "Yes, when it is safe",
+      "No, passing is prohibited",
+      "Only when the road is one-way"
+    ]
+  },
+  "sight-distance": {
+    "prompt": "The diagram marks a four-second sight distance. What does it measure?",
+    "options": [
+      "The space the driver can see ahead",
+      "The car speed",
+      "The braking distance"
+    ]
+  },
+  "large-vehicle-band": {
+    "prompt": "Large trucks and buses need more room. What should other drivers give them?",
+    "options": [
+      "Extra room to stop, turn and change lanes",
+      "The right lane only",
+      "A warning honk"
+    ]
+  },
+  "truck-following": {
+    "prompt": "You are directly behind a large truck. What does the manual say about this position?",
+    "options": [
+      "The truck cannot see you and you cannot see ahead",
+      "The truck can see you in the mirrors",
+      "You are safe from a rear-end crash"
+    ]
+  },
+  "tractor-warning": {
+    "prompt": "A tractor warning sign means farm machinery may be on the road. What should you do?",
+    "options": [
+      "Slow down and pass with caution",
+      "Pass quickly with the horn",
+      "Follow closely until the field entrance"
+    ]
+  },
+  "animal-vehicle-signs": {
+    "prompt": "The buggy and horseback signs warn about animal-drawn vehicles. What should you do?",
+    "options": [
+      "Pass with caution and without the horn",
+      "Sound the horn to warn the rider",
+      "Follow closely until the road widens"
+    ]
+  },
+  "no-left-turn-sign": {
+    "prompt": "A red circle and slash over a left-turn arrow means what?",
+    "options": [
+      "No left turn",
+      "No right turn",
+      "No U-turn"
+    ]
+  }
 }

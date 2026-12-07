@@ -26,6 +26,8 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run validate
+      - name: Verify the placement inventory against the pinned PDF
+        run: node scripts/verify-manual-placements.mjs
       - run: npm run build
       - run: npx playwright install --with-deps chromium webkit
       - name: Test the built app

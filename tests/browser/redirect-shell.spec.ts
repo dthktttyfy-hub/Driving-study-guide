@@ -50,8 +50,11 @@ for (const upgrade of [false, true]) {
         await page.getByRole('button', { name: 'Resume activity' }).click()
         await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
         await page.getByRole('button', { name: 'Save and exit' }).click()
-        await page.getByRole('button', { name: 'Apply update' }).click()
-        await page.waitForFunction(async () => !(await navigator.serviceWorker.ready).waiting)
+        await Promise.all([
+          page.waitForEvent('framenavigated', { predicate: frame => frame === page.mainFrame() }),
+          page.getByRole('button', { name: 'Apply update' }).click(),
+        ])
+        await expect(page).toHaveTitle('Road Ready SD')
       }
       await page.reload()
       await expect(page).toHaveTitle('Road Ready SD')
