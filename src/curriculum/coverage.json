@@ -3486,13 +3486,13 @@
       {
        "id": "night-beams",
        "title": "Dim high beams",
-       "page": "66",
+       "page": "54-55,66",
        "status": "covered",
        "concept": "night-beams",
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
-       "figure": null,
-       "evidence": 1,
+       "figure": "headlight-500",
+       "evidence": 2,
        "recall": true
       },
       {

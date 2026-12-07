@@ -22,7 +22,7 @@ The pinned manual prints **147 image placements**: **141 instructional figures**
 | Placement | Page | Figure | What it shows | Taught by | Scored item |
 | --- | --- | --- | --- | --- | --- |
 | 1.1 | 1 | — | Reference only | — | — |
-| 2.1 | 2 | move-over-lane | Diagram of a two-lane highway with a car stopped on the shoulder beside a warning sign, as another car passes in the travel lane. | Move over for amber lights (Sharing the Road · Emergency Vehicles) | practice |
+| 2.1 | 2 | move-over-lane | Two lanes run in the same direction. An amber-lit vehicle occupies the right lane, and the gray driving path bends to pass it. | Move over for amber lights (Sharing the Road · Emergency Vehicles) | practice |
 | 15.1 | 15 | — | Reference only | — | — |
 | 15.2 | 15 | — | Reference only | — | — |
 | 16.1 | 16 | — | Reference only | — | — |
@@ -147,8 +147,8 @@ The pinned manual prints **147 image placements**: **141 instructional figures**
 | 51.3 | 51 | following-gap | Driver view of a car ahead with the gap between the two vehicles marked as four seconds. | Four-second following distance (Safe Driving Tips · Cushion of Space (Space Management)) | practice |
 | 52.1 | 52 | bicycle-gap | A car moving around a bicyclist with clear space left between them on a two-way road. | Know the minimum bicycle gap (Sharing the Road · Bicyclists) | practice |
 | 52.2 | 52 | tailgater | A car holding a steady speed with another vehicle following behind it. | Manage a tailgater (Safe Driving Tips · Cushion of Space (Space Management)) | practice |
-| 54.1 | 54 | headlight-500 | Diagram of two cars showing the distance headlights are visible from the front and the rear, marked at 500 feet. | Use headlights so other drivers can see you (Safe Driving Tips · Communicating) | practice |
-| 55.1 | 55 | warning-triangle | Drawing of a stalled car on the shoulder with a warning triangle standing on the road behind it and a distance marked beneath. | Warn traffic behind your stalled vehicle (Emergency Situations and Avoiding Crashes · Vehicle Malfunctions) | practice |
+| 54.1 | 54 | headlight-500 | Two panels mark 500 feet for meeting and following other vehicles. | Dim high beams (Special Driving Situations · Night Driving) | practice |
+| 55.1 | 55 | warning-triangle | A stalled car sits on the shoulder. A warning flare is on the shoulder 200 to 300 feet back, and a green car moves over before passing. | Warn traffic behind your stalled vehicle (Emergency Situations and Avoiding Crashes · Vehicle Malfunctions) | practice |
 | 56.1 | 56 | truck-blind | Diagram of the blind areas ahead of, beside and behind a large truck | Truck blind areas (Sharing the Road · Large Trucks and Buses) | practice |
 | 56.2 | 56 | hand-right | Three drawings showing a driver holding their hand straight out, up and down | Hand signal for a right turn (Safe Driving Tips · Communicating) | practice |
 | 57.1 | 57 | skid | Two illustrations of a car skidding and its steering-wheel direction | Recover traction (Emergency Situations and Avoiding Crashes · Emergencies and Avoiding Crashes) | practice |
@@ -169,4 +169,4 @@ The pinned manual prints **147 image placements**: **141 instructional figures**
 | 68.1 | 68 | review-divided-begins | Printed review figure: divided begins | Divided highway begins (Rules of the Road · Traffic Signs) | printed review, question 4 |
 | 68.2 | 68 | review-chevron | Printed review figure: chevron | Sharp curve warning (Rules of the Road · Traffic Signs) | printed review, question 5 |
 
-The inventory contains no unresolved rows: each instructional placement resolves to a real crop file, a live lesson and a scored item exercised by the unit and browser suites.
+The inventory records figure and question destinations. The placement and rendering checks do not establish whether each question requires interpretation of its figure.

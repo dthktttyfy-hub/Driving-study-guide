@@ -10,6 +10,7 @@ export type Figure = {
   crop?: readonly number[]
   review?: boolean
   question?: boolean
+  enlarge?: boolean
   placement?: string
   placements?: readonly string[]
 }
@@ -52,5 +53,5 @@ export function selectFigures (index: PlacementIndex, catalog: Readonly<Record<s
   const list = index.get(conceptId)
   if (!list) return catalog[conceptId] ? [conceptId] : []
   const selected = item === null ? list : list.filter(entry => entry.item === item)
-  return (selected.length ? selected : list).map(entry => entry.asset!)
+  return [...new Set((selected.length ? selected : list).map(entry => entry.asset!))]
 }

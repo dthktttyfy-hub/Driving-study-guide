@@ -456,7 +456,7 @@
   },
   "move-over-lane": {
     "page": 2,
-    "alt": "Diagram of a two-lane highway with a car stopped on the shoulder beside a warning sign, as another car passes in the travel lane.",
+    "alt": "Two lanes run in the same direction. An amber-lit vehicle occupies the right lane, and the gray driving path bends to pass it.",
     "crop": [
       35,
       35,
@@ -1133,6 +1133,7 @@
   },
   "ddi-path": {
     "page": 42,
+    "enlarge": true,
     "alt": "Overhead diagram of a diverging diamond interchange with colored paths crossing between two signalized intersections.",
     "crop": [
       51.5,
@@ -1223,7 +1224,7 @@
   },
   "headlight-500": {
     "page": 54,
-    "alt": "Diagram of two cars showing the distance headlights are visible from the front and the rear, marked at 500 feet.",
+    "alt": "Two panels mark 500 feet between cars. In the upper panel their front ends face one another. In the lower panel the cars face the same way.",
     "crop": [
       369.5,
       516.73,
@@ -1234,12 +1235,12 @@
   },
   "warning-triangle": {
     "page": 55,
-    "alt": "Drawing of a stalled car on the shoulder with a warning triangle standing on the road behind it and a distance marked beneath.",
+    "alt": "A stalled car sits on the shoulder. A warning flare is on the shoulder 200 to 300 feet back, and a green car moves over before passing.",
     "crop": [
       375,
       509.31,
       200.25,
-      118.69
+      135
     ],
     "placement": "55.1"
   },

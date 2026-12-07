@@ -1077,7 +1077,7 @@
         ]
       },
       "variant": {
-        "prompt": "You and a car on your right reach a four-way stop together. Who goes first if the way is clear?",
+        "prompt": "You approach from the left edge of the diagram and stop at the same time as the car with the red arrow. Who goes first when the way is clear?",
         "options": [
           "The car on your right",
           "You, because traffic goes left to right",
@@ -1965,11 +1965,11 @@
       "section": "special",
       "subsection": "night-driving",
       "revision": 1,
-      "pages": "66",
+      "pages": "54-55,66",
       "title": "Dim high beams",
-      "lesson": "Dim high beams for approaching traffic and use low beams when following another vehicle.",
+      "lesson": "Dim high beams for approaching traffic and use low beams when following another vehicle. The two panels show the 500-foot distance for meeting an oncoming vehicle and following a vehicle ahead.",
       "practice": {
-        "prompt": "When should you dim high beams at night?",
+        "prompt": "What driving situations do the two panels show for dimming your high beams at the marked distance?",
         "options": [
           "When traffic approaches or you follow another vehicle",
           "Only when the road has street lights",
@@ -4458,13 +4458,13 @@
       "revision": 1,
       "pages": "2",
       "title": "Move over for amber lights",
-      "lesson": "On a two-lane highway, slow to at least 20 mph below the posted limit at least 300 feet before a stopped vehicle that displays amber, yellow or blue warning lights, and pass with caution. On an interstate or highway with two or more lanes in your direction, merge into the lane farthest from the vehicle at least 300 feet before it.",
+      "lesson": "For a stopped vehicle displaying amber, yellow or blue warning lights, act at least 300 feet before reaching it unless otherwise directed. On a highway with two or more lanes in your direction, move to the farthest lane and proceed with caution. On a two-lane highway, slow to at least 20 mph below the posted limit, or to 5 mph where the posted limit is 20 mph or lower, and proceed with caution.",
       "practice": {
-        "prompt": "The manual's diagram shows a vehicle with amber lights stopped on the shoulder. What must the driver in the near lane do?",
+        "prompt": "Which lane does the diagram show the moving driver taking at least 300 feet before reaching the stopped vehicle?",
         "options": [
-          "Move into the far lane and pass with caution",
-          "Stay in the lane and keep the same speed",
-          "Stop behind the vehicle until it moves"
+          "The left lane",
+          "The right lane",
+          "The shoulder"
         ]
       }
     },
@@ -4596,7 +4596,7 @@
       "title": "Side road ahead",
       "lesson": "A yellow diamond warning sign with a small branch line on the right tells you a side road enters from the right ahead. Slow down and watch for vehicles turning or entering.",
       "practice": {
-        "prompt": "The yellow diamond sign shows a branch on the right. What does it warn you about?",
+        "prompt": "What junction does this sign warn you about?",
         "options": [
           "A side road enters from the right",
           "A side road enters from the left",
@@ -5429,11 +5429,11 @@
       "title": "Warn traffic behind your stalled vehicle",
       "lesson": "If the vehicle stalls where other drivers may not see it in time, warn them. Get the vehicle off the road when you can, turn on the hazard flashers, and place emergency flares or triangles about 200 to 300 feet behind it so drivers can change lanes.",
       "practice": {
-        "prompt": "The manual's picture shows a stalled car with a warning triangle behind it. How far behind should the warning be placed?",
+        "prompt": "Where does the diagram place the first warning so traffic can move over before reaching the stalled car?",
         "options": [
-          "About 200 to 300 feet",
-          "About 20 to 30 feet",
-          "Just behind the rear bumper"
+          "On the shoulder behind the stalled car",
+          "In the passing lane beside the stalled car",
+          "On the shoulder in front of the stalled car"
         ]
       }
     },

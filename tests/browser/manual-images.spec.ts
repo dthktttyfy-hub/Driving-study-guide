@@ -56,7 +56,7 @@ test('a newly taught sign shows its manual figure in the lesson and the scored c
   // The scored check shows the same crop with the question, and a same-family
   // distractor is graded wrong against the manual's answer.
   await startGroupCheck(page)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/branch on the right/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What junction does this sign warn you about?')
   await expect(page.locator('.lesson-card').getByRole('img', { name: /branch line to the right/ })).toBeVisible()
   await page.getByRole('button', { name: 'A side road enters from the left' }).click()
   await expect(page.getByRole('heading', { name: 'Incorrect' })).toBeVisible()
@@ -84,7 +84,7 @@ test('a new sign is reached through the Learn chapter and answered in the group 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Side road ahead')
   await expect(page.locator('.lesson-card').getByRole('img', { name: /branch line to the right/ })).toBeVisible()
   await startGroupCheck(page)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/branch on the right/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What junction does this sign warn you about?')
   await page.getByRole('button', { name: 'A side road enters from the right' }).click()
   await expect(page.getByRole('heading', { name: 'Correct!' })).toBeVisible()
 })
@@ -102,6 +102,16 @@ test('a many-figure concept shows both figures while teaching and the item figur
   const question = page.locator('.lesson-card')
   await expect(question.getByRole('img', { name: /arrows marking the example movement/ })).toBeVisible()
   await expect(question.getByRole('img', { name: /arrows marking a vertical movement/ })).toHaveCount(0)
+})
+
+test('the diverging diamond question links to a full-size manual diagram', async ({ page }) => {
+  await resume(page, seededRun('browser-ddi-figure', [{ conceptId: 'ddi-path', kind: 'practice' }], 'quiz'))
+  const figure = page.getByRole('img', { name: /paths crossing between two signalized intersections/ })
+  await expect(figure).toBeVisible()
+  const enlarged = page.getByRole('link', { name: 'Open full-size figure (new tab)' })
+  await expect(enlarged).toHaveAttribute('href', /\/manual\/ddi-path\.png$/)
+  await page.keyboard.press('Tab')
+  await expect(enlarged).toBeFocused()
 })
 
 test('the shuffled answer mapping keeps the correct choice graded', async ({ page }) => {
@@ -151,17 +161,23 @@ test('a visual question can be answered from the keyboard', async ({ page }) => 
 })
 
 test('a scored figure reloads offline at phone width', async ({ page, context }) => {
+  await page.goto('/#settings')
+  await expect(page.getByText('Ready for offline study on this installation.')).toBeVisible({ timeout: 25_000 })
   await resume(page, seededRun('browser-offline', [
     { conceptId: 'side-road-sign', kind: 'practice', phase: 'teach' },
     { conceptId: 'side-road-sign', kind: 'practice', phase: 'check' },
   ]))
-  await page.waitForFunction(() => !!navigator.serviceWorker.controller)
+  await startGroupCheck(page)
   await expect(page.locator('.lesson-card').getByRole('img', { name: /branch line to the right/ })).toBeVisible()
+  await page.getByRole('button', { name: 'A side road enters from the right' }).click()
+  await expect(page.getByRole('heading', { name: 'Correct!' })).toBeVisible()
+  await page.getByRole('button', { name: 'Save and exit' }).click()
   await context.setOffline(true)
-  await page.getByRole('link', { name: 'Today', exact: true }).click()
-  await page.reload()
-  await page.getByRole('button', { name: 'Resume activity' }).click()
-  const offlineFigure = page.locator('.lesson-card').getByRole('img', { name: /branch line to the right/ })
+  const relaunched = await context.newPage()
+  await relaunched.goto('/')
+  await relaunched.getByRole('button', { name: 'Resume activity' }).click()
+  await expect(relaunched.getByRole('heading', { name: 'Correct!' })).toBeVisible()
+  const offlineFigure = relaunched.locator('.lesson-card').getByRole('img', { name: /branch line to the right/ })
   await expect.poll(() => offlineFigure.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   await context.setOffline(false)
 })

@@ -89,8 +89,8 @@ Side-by-side checks: the printed page (left) and the bundled crop (right) for ev
 | sight-distance | 51 | 51.1 | 420.5, 315.5, 156.4, 87.8 | sight-distance.png | Four-second following distance |
 | space-cushion | 51 | 51.2 | 384.5, 35.5, 192.1, 109.7 | space-cushion.png | A cushion of space all around |
 | following-gap | 51 | 51.3 | 431, 199, 145.3, 108.5 | following-gap.png | Four-second following distance |
-| headlight-500 | 54 | 54.1 | 369.5, 516.7, 206.8, 80 | headlight-500.png | Use headlights so other drivers can see you |
-| warning-triangle | 55 | 55.1 | 375, 509.3, 200.3, 118.7 | warning-triangle.png | Warn traffic behind your stalled vehicle |
+| headlight-500 | 54 | 54.1 | 369.5, 516.7, 206.8, 80 | headlight-500.png | Dim high beams |
+| warning-triangle | 55 | 55.1 | 375, 509.3, 200.3, 135 | warning-triangle.png | Warn traffic behind your stalled vehicle |
 | side-collision | 59 | 59.1 | 391.6, 72.8, 184.9, 108.1 | side-collision.png | If you are hit from the side |
 | school-speed-flashing | 61 | 61.1 | 531.5, 257.8, 45.4, 106 | school-speed-flashing.jpg | School speed when flashing |
 | yield-pedestrian-sign | 61 | 61.2 | 530, 93.9, 46.5, 128 | yield-pedestrian-sign.jpg | Yield within the crosswalk |

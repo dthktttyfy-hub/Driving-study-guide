@@ -6,10 +6,12 @@ export function ManualFigure({ id, className = 'manual-figure', review = false, 
   const figure = manualFigures[id]
   if (!figure || (figure.review && !figure.question && !review && !teaching)) return null
   const suffix = figure.format === 'jpeg' ? '.jpg' : '.png'
-  const image = <img className={className} src={import.meta.env.BASE_URL + 'manual/' + (figure.file ?? id) + suffix} alt={figure.alt} />
-  if (!review) return image
+  const source = import.meta.env.BASE_URL + 'manual/' + (figure.file ?? id) + suffix
+  const image = <img className={className} src={source} alt={figure.alt} />
+  const art = figure.enlarge ? <div>{image}<a href={source} target="_blank" rel="noreferrer">Open full-size figure (new tab)</a></div> : image
+  if (!review) return art
   return <figure className="manual-figure-review">
-    {image}
+    {art}
     <figcaption><a href={curriculum.source.url + '#page=' + figure.page} target="_blank" rel="noreferrer">Manual figure · p. {figure.page}</a></figcaption>
   </figure>
 }
