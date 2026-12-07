@@ -2,29 +2,7 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { emptyProgress } from '../../src/state/model'
 import type { Progress } from '../../src/state/model'
-
-async function seed(page: Page, progress: Progress) {
-  await page.evaluate(async value => {
-    const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open('road-ready-sd', 1)
-      request.onupgradeneeded = () => {
-        if (!request.result.objectStoreNames.contains('progress')) request.result.createObjectStore('progress')
-      }
-      request.onsuccess = () => resolve(request.result)
-      request.onerror = () => reject(request.error)
-    })
-    await new Promise<void>((resolve, reject) => {
-      const transaction = database.transaction('progress', 'readwrite')
-      transaction.objectStore('progress').put(value, 'student')
-      transaction.oncomplete = () => resolve()
-      transaction.onerror = () => reject(transaction.error)
-    })
-    database.close()
-    const channel = new BroadcastChannel('road-ready-progress')
-    channel.postMessage('changed')
-    channel.close()
-  }, progress)
-}
+import { seedProgress } from './progress-store'
 
 const hazardConcepts = ['crosswalk', 'back-up', 'scan']
 const coachConcepts = ['equal-arrival', 'following', 'slick-space']
@@ -51,7 +29,7 @@ const crosswalkCheckpoint = {
  */
 async function seedAndReload(page: Page, progress: Progress, route = '/#practice/story') {
   await page.goto('/')
-  await seed(page, progress)
+  await seedProgress(page, progress)
   const [path, hash = ''] = route.split('#')
   await page.goto(path + '?seed=' + Date.now() + '#' + hash)
 }
