@@ -2,6 +2,7 @@ import { minimumGroup, runBlocks } from '../study/grouping.ts'
 import { validProfile } from '../profile/profile.ts'
 import { validCampaign } from '../story/campaign.ts'
 import { validActivities } from './activity-validation.ts'
+import { levelPolicy, sectionExamLimit } from './model.ts'
 import type { Attempt, Item, Mode, Progress, StudyRun } from './model.ts'
 
 const format = 'road-ready-sd-progress'
@@ -38,6 +39,23 @@ function item(value: unknown) {
 
 function form(value: unknown) { return value === 'A' || value === 'B' || value === 'C' }
 
+function sectionCountMap(value: unknown) {
+  return object(value) && Object.keys(value).length > 0 && Object.values(value).every(row =>
+    object(row) && integer(row.correct, 0, 100) && integer(row.total, 1, 100) && row.correct <= row.total)
+}
+
+/** The stored section counts must add up to the summary's own score. */
+function sectionCountsReconcile(value: unknown, total: number, score: number) {
+  if (!sectionCountMap(value)) return false
+  const rows = Object.values(value as Record<string, { correct: number; total: number }>)
+  return rows.reduce((sum, row) => sum + row.total, 0) === total &&
+    rows.reduce((sum, row) => sum + row.correct, 0) === score
+}
+
+function validSectionOf(run: Record<string, unknown>, items: Item[]) {
+  return Array.isArray(run.sectionOf) && run.sectionOf.length === items.length && run.sectionOf.every(name)
+}
+
 function validAttempt(value: unknown) {
   return object(value) && item(value) && name(value.sessionId) && mode(value.mode) &&
     integer(value.selected, 0, 2) && value.correct === (value.selected === 0) && timestamp(value.at) &&
@@ -46,9 +64,26 @@ function validAttempt(value: unknown) {
 }
 
 function validCompletion(value: unknown) {
-  return object(value) && name(value.id) && mode(value.mode) && timestamp(value.at) &&
-    integer(value.total, 1, 100) && integer(value.score, 0, value.total) &&
-    (value.mode === 'exam' ? form(value.form) && value.total === 25 : value.form === undefined)
+  if (!object(value) || !name(value.id) || !mode(value.mode) || !timestamp(value.at) ||
+    !integer(value.total, 1, 100) || !integer(value.score, 0, value.total)) return false
+  if (value.mode !== 'exam') {
+    return value.form === undefined && value.scope === undefined && value.section === undefined &&
+      value.sections === undefined && value.levelPolicy === undefined
+  }
+  // A legacy fixed form keeps its v0.9.0 shape.
+  if (value.form !== undefined) {
+    return form(value.form) && value.total === 25 && value.scope === undefined && value.section === undefined &&
+      value.sections === undefined && value.levelPolicy === undefined
+  }
+  if (value.scope === 'full') {
+    return value.section === undefined && value.total === 25 && value.levelPolicy === levelPolicy &&
+      sectionCountsReconcile(value.sections, value.total, value.score)
+  }
+  if (value.scope === 'section') {
+    return name(value.section) && value.total <= sectionExamLimit && value.levelPolicy === levelPolicy &&
+      sectionCountsReconcile(value.sections, value.total, value.score)
+  }
+  return false
 }
 
 function validRun(run: unknown): run is StudyRun {
@@ -65,13 +100,20 @@ function validRun(run: unknown): run is StudyRun {
         !teaches.every((entry, index) => sameItem(entry, checks[index]))) return false
     }
   }
-  if (run.mode === 'exam') return form(run.form) && run.items.length === 25 &&
-    new Set(run.items.map(item => item.conceptId)).size === run.items.length &&
-    run.items.every(item => item.kind === 'variant' && item.retry === undefined)
+  if (run.mode === 'exam') {
+    if (new Set(run.items.map(item => item.conceptId)).size !== run.items.length) return false
+    if (!run.items.every(item => item.kind === 'variant' && item.retry === undefined)) return false
+    if (run.form !== undefined) {
+      return form(run.form) && run.items.length === 25 && run.scope === undefined && run.section === undefined && run.sectionOf === undefined
+    }
+    if (run.scope === 'full') return run.items.length === 25 && run.section === undefined && validSectionOf(run, run.items)
+    if (run.scope === 'section') return name(run.section) && run.items.length <= sectionExamLimit && validSectionOf(run, run.items)
+    return false
+  }
   // A teaching card carries no answer, so only the checks before the cursor must be answered.
   const teaching = items.map(entry => entry.phase === 'teach')
   if (run.answers.some((answer, index) => teaching[index] && answer !== null)) return false
-  return run.form === undefined &&
+  return run.form === undefined && run.scope === undefined && run.section === undefined && run.sectionOf === undefined &&
     run.answers.slice(0, run.cursor).every((answer, index) => teaching[index] || answer !== null) &&
     run.answers.slice(run.cursor + 1).every(answer => answer === null)
 }

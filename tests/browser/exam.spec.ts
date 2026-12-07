@@ -27,12 +27,21 @@ test('a form saves choices, keeps feedback hidden, and scores after submission',
     await expect(page.getByRole('button', { pressed: true })).toBeVisible()
   }
   await page.getByRole('button', { name: 'Submit exam' }).click()
-  await expect(page.getByRole('region', { name: 'Practice exam history' })).toBeVisible()
+
+  // The results screen grades the attempt and offers the full review.
+  await expect(page.getByText('TEST COMPLETE')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'By section' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Practise next' })).toBeVisible()
   await page.locator('summary').first().click()
-  await expect(page.getByText('Correct answer', { exact: false })).toHaveCount(25)
-  await expect(page.locator('.manual-source')).toHaveCount(25)
+  await expect(page.locator('.exam-review').getByText('Correct answer', { exact: false })).toHaveCount(25)
+  await expect(page.locator('.exam-review .manual-source')).toHaveCount(25)
   await page.getByText('Read the manual passage', { exact: true }).first().click()
   await expect(page.getByRole('link', { name: 'Instruction Permit (Under 18 years of age) · p. 8' })).toBeVisible()
+
+  // Back on the Test tab the attempt is part of a durable history.
+  await page.getByRole('button', { name: 'Back to Test' }).click()
+  await expect(page.getByRole('region', { name: 'Practice exam history' })).toBeVisible()
+  await expect(page.locator('.exam-history summary').first()).toContainText('Practice form A')
 
   // A finished exam never appears resumable.
   await expect(formCard(page, 'A').getByRole('button', { name: 'Start form A' })).toBeVisible()
