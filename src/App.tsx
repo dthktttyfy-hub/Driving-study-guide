@@ -154,6 +154,9 @@ export function App() {
   const ActiveSession = displayedRun?.mode === 'exam' ? ExamRunView : SessionView
   const finishedExam = progress?.completed.find(completion => completion.id === finished && completion.mode === 'exam')
   const leave = () => { location.hash = screen; setRoute(location.hash); focusMain() }
+  // A results recommendation must open even when it points at the section that
+  // was just tested, where assigning the same hash fires no hashchange.
+  const openSection = (sectionId: string) => { setFinished(''); location.hash = 'test/exams/section/' + sectionId; setRoute(location.hash); focusMain() }
   const resumeRun = () => { if (progress?.run) { setPlaying(progress.run.id) } focusMain() }
   const tools: Tools | undefined = progress ? { progress, update, start, leave, resume: resumeRun } : undefined
   return <Shell screen={screen}><div className="stack">
@@ -177,7 +180,7 @@ export function App() {
           else setFinished(displayedRun.title)
           focusMain()
         }} /> :
-      finishedExam ? <ExamResults progress={progress} completion={finishedExam} start={start}
+      finishedExam ? <ExamResults progress={progress} completion={finishedExam} start={start} open={openSection}
         back={() => { setFinished(''); location.hash = 'test'; focusMain() }} /> :
       finished ? <section className="hero"><p className="eyebrow">SESSION COMPLETE</p><h1>Nice work!</h1><p>{finished} is saved to your progress.</p><button className="action" onClick={() => { setFinished(''); location.hash = 'today'; focusMain() }}>Back to Today</button></section> :
       screen === 'today' ? <Today progress={progress} start={start} resume={resumeRun} /> :

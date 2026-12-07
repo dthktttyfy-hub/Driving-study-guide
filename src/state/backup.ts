@@ -60,7 +60,8 @@ function validAttempt(value: unknown) {
   return object(value) && item(value) && name(value.sessionId) && mode(value.mode) &&
     integer(value.selected, 0, 2) && value.correct === (value.selected === 0) && timestamp(value.at) &&
     (value.phase === undefined || (value.mode === 'lesson' && value.phase === 'check')) &&
-    (value.mode !== 'exam' || (value.kind === 'variant' && value.retry === undefined))
+    // A generated exam scores the reserved variant or the source-backed practice item.
+    (value.mode !== 'exam' || ((value.kind === 'variant' || value.kind === 'practice') && value.retry === undefined))
 }
 
 function validCompletion(value: unknown) {
@@ -102,9 +103,11 @@ function validRun(run: unknown): run is StudyRun {
   }
   if (run.mode === 'exam') {
     if (new Set(run.items.map(item => item.conceptId)).size !== run.items.length) return false
-    if (!run.items.every(item => item.kind === 'variant' && item.retry === undefined)) return false
+    if (!run.items.every(item => (item.kind === 'variant' || item.kind === 'practice') && item.retry === undefined)) return false
     if (run.form !== undefined) {
-      return form(run.form) && run.items.length === 25 && run.scope === undefined && run.section === undefined && run.sectionOf === undefined
+      // The legacy fixed forms are 25 reserved variant scenarios, unchanged.
+      return form(run.form) && run.items.length === 25 && run.items.every(item => item.kind === 'variant') &&
+        run.scope === undefined && run.section === undefined && run.sectionOf === undefined
     }
     if (run.scope === 'full') return run.items.length === 25 && run.section === undefined && validSectionOf(run, run.items)
     if (run.scope === 'section') return name(run.section) && run.items.length <= sectionExamLimit && validSectionOf(run, run.items)

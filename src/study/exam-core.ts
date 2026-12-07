@@ -9,7 +9,9 @@ export const rotatingSlots = fullExamLength - sectionsPerFullExam * 10
 export const practicePassScore = 20
 
 export type ExamSection = { id: string; title: string }
-export type PoolEntry = { concept: { id: string; revision: number; section: string }; source: string; order: number }
+/** An exam item kind: the reserved variant, or the source-backed practice question. */
+export type ExamItemKind = 'practice' | 'variant'
+export type PoolEntry = { concept: { id: string; revision: number; section: string }; kind: ExamItemKind; source: string; order: number }
 export type ExamComposition = { items: Item[]; sectionOf: string[] }
 
 export function poolBySection (pool: readonly PoolEntry[], sections: readonly ExamSection[]): Map<string, PoolEntry[]> {
@@ -17,6 +19,23 @@ export function poolBySection (pool: readonly PoolEntry[], sections: readonly Ex
   for (const section of sections) bySection.set(section.id, [])
   for (const entry of pool) bySection.get(entry.concept.section)?.push(entry)
   return bySection
+}
+
+/**
+ * The pool covers every curriculum objective: a concept with a reserved exam
+ * scenario is scored by its variant, and every other objective by its
+ * source-backed practice question. A concept outside the printed sections is a
+ * content defect, not a silent omission.
+ */
+export function buildPool<T extends { id: string; revision: number; section: string; pages: string; variant?: unknown }> (
+  concepts: readonly T[],
+  sections: readonly ExamSection[],
+): PoolEntry[] {
+  const known = new Set(sections.map(section => section.id))
+  return concepts.map((concept, index) => {
+    if (!known.has(concept.section)) throw new Error(`The exam pool maps ${concept.id} to the unknown section ${concept.section}.`)
+    return { concept, kind: concept.variant ? 'variant' : 'practice', source: concept.pages, order: index }
+  })
 }
 
 /**
@@ -33,6 +52,12 @@ export function assertExamPool (pool: readonly PoolEntry[], sections: readonly E
     }
   }
   if (pool.length < fullExamLength) throw new Error(`The exam pool needs at least ${fullExamLength} questions; the curriculum offers ${pool.length}.`)
+  // The five rotating slots each need a third candidate in a distinct section,
+  // so those five sections must offer at least three questions each.
+  const rotatingSections = sections.filter(section => (bySection.get(section.id) ?? []).length >= sectionsPerFullExam + 1).length
+  if (rotatingSections < rotatingSlots) {
+    throw new Error(`The exam pool needs at least ${rotatingSlots} sections with ${sectionsPerFullExam + 1} questions for the rotating slots; the curriculum offers ${rotatingSections}.`)
+  }
 }
 
 /** How often a question has appeared in a scored exam attempt. */
@@ -52,7 +77,7 @@ function leastSeen (entries: readonly PoolEntry[], progress: Pick<Progress, 'att
     .slice(0, count)
 }
 
-const asItem = (entry: PoolEntry): Item => ({ conceptId: entry.concept.id, revision: entry.concept.revision, kind: 'variant' })
+const asItem = (entry: PoolEntry): Item => ({ conceptId: entry.concept.id, revision: entry.concept.revision, kind: entry.kind })
 
 /**
  * A full simulation: two questions from each of the ten sections, plus five
@@ -191,14 +216,31 @@ export type HistoryStats<T> = {
 }
 
 /**
- * Latest, personal best and the percentage-point change against the preceding
- * comparable attempt for the current filter.
+ * Two attempts are comparable when they are the same test: the same scope, the
+ * same section for a section test, and the same fixed form for a legacy form.
+ * A full exam and a section test score out of different denominators, so their
+ * percentages must not be compared.
  */
-export function historyStats<T extends { score: number; total: number } & CompletionShape> (completed: readonly T[], filter: HistoryFilter = { kind: 'all' }): HistoryStats<T> {
-  const attempts = filterAttempts(completed, filter)
+function comparable (row: CompletionShape, latest: CompletionShape) {
+  const kind = attemptKind(latest)
+  if (attemptKind(row) !== kind) return false
+  if (kind === 'section') return row.section === latest.section
+  if (kind === 'legacy') return row.form === latest.form
+  return true
+}
+
+/**
+ * Latest, personal best and the percentage-point change against the preceding
+ * comparable attempt for the current filter. The All-tests view only reports a
+ * change when an earlier attempt of the same scope (and section or form) exists.
+ */
+export function historyStats<T extends { score: number; total: number; mode: string; at: number } & CompletionShape> (completed: readonly T[], filter: HistoryFilter = { kind: 'all' }): HistoryStats<T> {
+  // Test history is exam history: lesson, quiz and game completions never
+  // belong in the chart or the dated attempt list.
+  const attempts = filterAttempts(scoredAttempts(completed), filter)
   if (!attempts.length) return { attempts }
   const latest = attempts[attempts.length - 1]
-  const previous = attempts[attempts.length - 2]
+  const previous = attempts.slice(0, -1).reverse().find(row => comparable(row, latest))
   const best = attempts.reduce((winner, row) => row.score / row.total > winner.score / winner.total ? row : winner, attempts[0])
   return {
     attempts,

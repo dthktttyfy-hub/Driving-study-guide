@@ -6,19 +6,33 @@ import type { Progress } from '../../src/state/model'
 import { readStoredRun, seedProgress } from './progress-store'
 
 const content = JSON.parse(readFileSync(new URL('../../src/curriculum/content.json', import.meta.url), 'utf8')) as {
-  concepts: { id: string; section: string; revision: number; variant?: { prompt: string; options: string[] } }[]
+  concepts: { id: string; section: string; revision: number; practice: { prompt: string; options: string[] }; variant?: { prompt: string; options: string[] } }[]
+  forms: Record<'A' | 'B' | 'C', string[]>
 }
 
+type ExamItem = { conceptId: string; kind: 'practice' | 'variant' }
 const pool = content.concepts.filter(concept => concept.variant)
 const conceptsById = new Map(content.concepts.map(concept => [concept.id, concept]))
-type Run = { id: string; title: string; items: { conceptId: string }[]; sectionOf?: string[] }
+/** The scored item kind the app maps each objective to. */
+const poolKind = new Map(content.concepts.map(concept => [concept.id, concept.variant ? 'variant' : 'practice'] as const))
+const questionFor = (item: ExamItem) => {
+  const concept = conceptsById.get(item.conceptId)!
+  return item.kind === 'variant' ? concept.variant! : concept.practice
+}
+type Run = { id: string; title: string; items: ExamItem[]; sectionOf?: string[] }
 
 const storedRun = (page: Page) => readStoredRun(page) as Promise<Run>
 
 /** Click the stored correct option; the shuffled display keeps its text. */
-async function answerCorrectly (page: Page, conceptId: string) {
-  const concept = conceptsById.get(conceptId)!
-  await page.getByRole('button', { name: concept.variant!.options[0], exact: true }).click()
+async function answerCorrectly (page: Page, item: ExamItem) {
+  await page.getByRole('button', { name: questionFor(item).options[0], exact: true }).click()
+  await expect(page.locator('.answer[aria-pressed="true"]')).toHaveCount(1)
+}
+
+/** Click any wrong option, for a deliberately imperfect attempt. */
+async function answerIncorrectly (page: Page, item: ExamItem) {
+  const question = questionFor(item)
+  await page.getByRole('button', { name: question.options.find(option => option !== question.options[0])!, exact: true }).click()
   await expect(page.locator('.answer[aria-pressed="true"]')).toHaveCount(1)
 }
 
@@ -26,7 +40,7 @@ async function answerCorrectly (page: Page, conceptId: string) {
 async function finishRunCorrectly (page: Page, title: string) {
   const run = await storedRun(page)
   for (let index = 0; index < run.items.length; index++) {
-    await answerCorrectly(page, run.items[index].conceptId)
+    await answerCorrectly(page, run.items[index])
     if (index < run.items.length - 1) {
       await page.getByRole('button', { name: 'Next question' }).click()
       await expect(page.getByText(title + ' · QUESTION ' + (index + 2), { exact: false })).toBeVisible()
@@ -94,6 +108,7 @@ function pausedFullExam (score: number): Progress {
 }
 
 test('a full practice exam grades every section, shows the level, and rotates the retake', async ({ page }) => {
+  test.slow() // 25 answered questions; the iPhone profile can exceed the default timeout under load
   await page.goto('/#test')
   await expect(page.getByRole('heading', { name: 'Full practice exam' })).toBeVisible()
   await page.getByRole('button', { name: 'Start full practice exam' }).click()
@@ -101,6 +116,9 @@ test('a full practice exam grades every section, shows the level, and rotates th
   const first = await storedRun(page)
   expect(first.items).toHaveLength(25)
   expect(new Set(first.items.map(item => item.conceptId)).size).toBe(25)
+  // Every question is scored by its own reviewed item: the reserved variant or
+  // the source-backed practice question.
+  expect(first.items.every(item => poolKind.get(item.conceptId) === item.kind)).toBe(true)
 
   await finishRunCorrectly(page, 'Full practice exam')
 
@@ -152,7 +170,35 @@ test('the full exam pass mark is exactly 20 of 25', async ({ page }) => {
   await expect(page.getByText('Not yet', { exact: true })).toBeVisible()
 })
 
+test('a failed save keeps the finished attempt and the next submit succeeds', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = IDBObjectStore.prototype.put
+    let failures = 0
+    ;(window as unknown as { __failNextWrite?: (count: number) => void }).__failNextWrite = (count: number) => { failures = count }
+    IDBObjectStore.prototype.put = function (this: IDBObjectStore, value: unknown, key?: IDBValidKey) {
+      if (failures > 0 && this.name === 'progress') {
+        failures -= 1
+        throw new DOMException('Simulated storage failure', 'QuotaExceededError')
+      }
+      return original.call(this, value, key)
+    }
+  })
+  await page.goto('/')
+  await seedProgress(page, pausedFullExam(20))
+  await page.goto('/?seed=' + Date.now() + '#test')
+  await page.getByRole('button', { name: 'Resume full exam' }).click()
+  await page.evaluate(() => (window as unknown as { __failNextWrite: (count: number) => void }).__failNextWrite(1))
+  await page.getByRole('button', { name: 'Submit exam' }).click()
+  await expect(page.getByRole('alert')).toContainText('That change could not be saved')
+  // The finished answers are still in the run and can be submitted again.
+  await expect(page.getByRole('button', { name: 'Submit exam' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Resume full exam' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Submit exam' }).click()
+  await expect(page.getByRole('heading', { name: '20 / 25 correct' })).toBeVisible()
+})
+
 test('a section test shows its length, scores one section and rotates the retake', async ({ page }) => {
+  test.slow() // ten answered questions plus the retake
   await page.goto('/#test')
   const card = page.locator('article.panel').filter({ hasText: 'Rules of the Road' })
   await expect(card.getByText('10 questions')).toBeVisible()
@@ -176,6 +222,70 @@ test('a section test shows its length, scores one section and rotates the retake
   const seen = new Set(first.items.map(item => item.conceptId))
   expect(second.items).toHaveLength(10)
   expect(second.items.every(item => !seen.has(item.conceptId))).toBe(true)
+})
+
+test('an imperfect section test recommends its own section and reopens it from the same hash', async ({ page }) => {
+  test.slow() // ten answered questions
+  await page.goto('/#test/exams/section/rules')
+  await page.getByRole('button', { name: 'Start section test (10 questions)' }).click()
+  await expect(page.getByText('Section test: Rules of the Road · QUESTION 1', { exact: false })).toBeVisible()
+  const run = await storedRun(page)
+  for (let index = 0; index < run.items.length; index++) {
+    await answerIncorrectly(page, run.items[index])
+    if (index < run.items.length - 1) {
+      await page.getByRole('button', { name: 'Next question' }).click()
+      await expect(page.getByText('Section test: Rules of the Road · QUESTION ' + (index + 2), { exact: false })).toBeVisible()
+    }
+  }
+  await page.getByRole('button', { name: 'Submit exam' }).click()
+  await expect(page.getByText('TEST COMPLETE')).toBeVisible()
+  await expect(page.getByRole('heading', { name: '0 / 10 correct' })).toBeVisible()
+  // The results stay on the section's own deep link, so the link must still
+  // reopen the test instead of waiting for a hashchange that never fires.
+  const recommend = page.getByRole('link', { name: 'Practise Rules of the Road' })
+  await expect(recommend).toBeVisible()
+  expect(new URL(page.url()).hash).toBe('#test/exams/section/rules')
+  await recommend.click()
+  await expect(page.getByRole('heading', { name: 'Rules of the Road' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Start section test (10 questions)' })).toBeVisible()
+})
+
+test('a scored practice item shows its manual figure for interpretation and in the review', async ({ page }) => {
+  const downhill = conceptsById.get('downhill-parking')!
+  const uphill = conceptsById.get('uphill-no-curb')!
+  await page.goto('/')
+  await seedProgress(page, {
+    ...emptyProgress(),
+    run: {
+      id: 'figure-run', mode: 'exam', title: 'Section test: General Driving', scope: 'section', section: 'general', cursor: 0,
+      items: [
+        { conceptId: downhill.id, revision: downhill.revision, kind: 'practice' },
+        { conceptId: uphill.id, revision: uphill.revision, kind: 'practice' },
+      ],
+      sectionOf: ['general', 'general'],
+      answers: [null, null],
+    },
+  })
+  await page.goto('/?seed=' + Date.now() + '#test')
+  await page.getByRole('button', { name: 'Resume section test' }).click()
+  await expect(page.getByText('Section test: General Driving · QUESTION 1', { exact: false })).toBeVisible()
+  // The scored practice item asks about the panel, so the crop shows beside it.
+  await expect(page.getByRole('heading', { name: downhill.practice.prompt })).toBeVisible()
+  const questionFigure = page.locator('.lesson-card img').first()
+  await expect(questionFigure).toHaveAttribute('alt', /Three cars showing how their front wheels face/)
+  await expect.poll(() => questionFigure.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+
+  await answerCorrectly(page, { conceptId: downhill.id, kind: 'practice' })
+  await page.getByRole('button', { name: 'Next question' }).click()
+  await answerCorrectly(page, { conceptId: uphill.id, kind: 'practice' })
+  await page.getByRole('button', { name: 'Submit exam' }).click()
+
+  // The review resolves the same practice item and repeats its figure.
+  await page.locator('summary').first().click()
+  const item = page.locator('.exam-review li').filter({ hasText: downhill.practice.prompt })
+  await expect(item.locator('img').first()).toHaveAttribute('alt', /Three cars showing how their front wheels face/)
+  await expect(item.getByText('Correct answer', { exact: false })).toBeVisible()
+  await expect(item.locator('.manual-source')).toBeVisible()
 })
 
 test('a section deep link opens the focused picker and can start there by keyboard', async ({ page }) => {
@@ -214,7 +324,7 @@ test('a paused full exam resumes offline from the saved answers', async ({ page,
   await page.getByRole('button', { name: 'Start full practice exam' }).click()
   await expect(page.getByText('Full practice exam · QUESTION 1', { exact: false })).toBeVisible()
   const run = await storedRun(page)
-  await answerCorrectly(page, run.items[0].conceptId)
+  await answerCorrectly(page, run.items[0])
   await page.getByRole('button', { name: 'Next question' }).click()
   await page.getByRole('button', { name: 'Save and exit' }).click()
 
@@ -224,6 +334,32 @@ test('a paused full exam resumes offline from the saved answers', async ({ page,
   await expect(page.getByText('Full practice exam · QUESTION 2', { exact: false })).toBeVisible()
   await page.getByRole('button', { name: 'Previous question' }).click()
   await expect(page.locator('.answer[aria-pressed="true"]')).toHaveCount(1)
+})
+
+test('a legacy form history opens offline after a reload', async ({ page, context }) => {
+  await page.goto('/')
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller)
+  const now = Date.now()
+  const ids = content.forms.A
+  const attempts = ids.map((id, index) => ({
+    conceptId: id, revision: conceptsById.get(id)!.revision, kind: 'variant' as const, sessionId: 'legacy-offline',
+    mode: 'exam' as const, selected: 0, correct: true, at: now - 1000 + index,
+  }))
+  await seedProgress(page, {
+    ...emptyProgress(),
+    attempts,
+    completed: [{ id: 'legacy-offline', mode: 'exam', at: now - 1000, score: 25, total: 25, form: 'A' }],
+  })
+  await page.goto('/?seed=' + Date.now() + '#test')
+  await expect(page.locator('.exam-attempts summary').first()).toContainText('Practice form A')
+
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.locator('.exam-attempts summary').first()).toContainText('Practice form A')
+  await page.locator('.exam-attempts summary').first().click()
+  await expect(page.locator('.exam-questions > li')).toHaveCount(25)
+  await page.locator('.exam-questions .manual-source summary').first().click()
+  await expect(page.locator('.exam-questions blockquote').first()).toBeVisible()
 })
 
 test('history filters, drill-down and legacy breakdown stay usable', async ({ page }) => {
@@ -250,11 +386,16 @@ test('history filters, drill-down and legacy breakdown stay usable', async ({ pa
   }))
   rows.push(...legacyAttempts)
   completed.push({ id: 'seeded-legacy', mode: 'exam', at: now + 100, score: 25, total: 25, form: 'A' })
+  // Lesson and game completions must never appear in the test history.
+  completed.push({ id: 'seeded-lesson', mode: 'lesson', at: now + 200, score: 3, total: 4 })
+  completed.push({ id: 'seeded-game', mode: 'game', at: now + 300, score: 4, total: 5 })
 
   await seedProgress(page, { ...emptyProgress(), attempts: rows, completed })
   await page.goto('/?seed=' + Date.now() + '#test')
   await expect(page.getByRole('region', { name: 'Practice exam history' })).toBeVisible()
   await expect(page.locator('.exam-attempts > li')).toHaveCount(3)
+  await expect(page.locator('.exam-attempts')).not.toContainText('3 / 4')
+  await expect(page.locator('.exam-chart')).toHaveAttribute('aria-label', /3\) 25\/25$/)
   await expect(page.locator('.exam-chart')).toBeVisible()
   const filter = page.locator('.exam-filter select')
   await filter.selectOption('full')
@@ -299,12 +440,16 @@ test('two full exams and two section tests chart distinct, comparable histories'
   const stats = page.locator('.exam-stats')
   await expect(stats).toContainText('8 / 10')
   await expect(stats).toContainText('21 / 25')
-  await expect(stats).toContainText('up 10 pts')
+  // The latest attempt is a safe-section test and the one before it is a rules
+  // test, so the All-tests change must not compare across scopes.
+  await expect(stats).toContainText('First attempt')
 
   // Full exams and each section filter separately.
   const filter = page.locator('.exam-filter select')
   await filter.selectOption('full')
   await expect(page.locator('.exam-attempts > li')).toHaveCount(2)
+  // Within one scope the change compares the two comparable full exams.
+  await expect(stats).toContainText('up 12 pts')
   await filter.selectOption('section:rules')
   await expect(page.locator('.exam-attempts > li')).toHaveCount(1)
   await expect(page.locator('.exam-attempts')).toContainText('7 / 10')
@@ -351,6 +496,12 @@ test('a long attempt history renders completely', async ({ page }) => {
   await expect(page.locator('.exam-attempts > li')).toHaveCount(30)
   await expect(page.locator('.exam-chart')).toHaveAttribute('aria-label', /Scores over time: 1\) 1\/1, 2\) 0\/1, 3\) 1\/1/)
   await expect(page.locator('.exam-chart')).toHaveAttribute('aria-label', /30\) 0\/1$/)
+  // The thirtieth bar must sit inside the chart, not clip off the viewBox.
+  const lastBar = await page.locator('.exam-chart rect').last().evaluate(rect => ({
+    right: rect.x.baseVal.value + rect.width.baseVal.value,
+    viewBox: rect.ownerSVGElement!.viewBox.baseVal.width,
+  }))
+  expect(lastBar.right).toBeLessThanOrEqual(lastBar.viewBox + 0.5)
 })
 
 test('exam history survives a backup and restore into a fresh browser', async ({ page, browser, baseURL }) => {

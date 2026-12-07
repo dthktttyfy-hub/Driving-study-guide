@@ -1,22 +1,21 @@
 import { curriculum } from '../curriculum'
 import { sectionExamLimit } from '../state/model'
 import type { Progress, StudyRun } from '../state/model'
-import { composeFullExam, composeSectionExam } from './exam-core'
+import { buildPool, composeFullExam, composeSectionExam } from './exam-core'
 import type { ExamComposition, PoolEntry } from './exam-core'
 
 export * from './exam-core'
 export { levelPolicy, sectionExamLimit } from '../state/model'
 
 /**
- * The assessable pool: every concept that reserves an exam scenario, mapped to
- * its section and printed manual pages. This is the reviewed question bank
- * behind the fixed forms, the full simulation and the section tests.
+ * The assessable pool: every curriculum objective mapped to its section, its
+ * printed manual pages and the reviewed item that scores it. A concept with a
+ * reserved exam scenario uses its variant; every other objective uses its
+ * source-backed practice question, so no objective is left out of the rotating
+ * exams. This is the reviewed bank behind the fixed forms too.
  */
 export function examPool (): PoolEntry[] {
-  const order = new Map(curriculum.concepts.map((concept, index) => [concept.id, index]))
-  return curriculum.concepts
-    .filter(concept => concept.variant)
-    .map(concept => ({ concept, source: concept.pages, order: order.get(concept.id) ?? 0 }))
+  return buildPool(curriculum.concepts, curriculum.sections)
 }
 
 function buildExamRun (title: string, composition: ExamComposition, extra: Partial<StudyRun>): StudyRun {

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ConceptFigures } from '../study/ManualFigure'
 import { ManualSource } from '../study/ManualSource'
 import { AnswerCorrection, AnswerOutcome } from '../study/AnswerFeedback'
-import { conceptsById, curriculum } from '../curriculum'
+import { conceptsById, curriculum, itemContent } from '../curriculum'
 import type { Form } from '../curriculum'
 import { canResume, createRun } from '../study/session'
 import {
@@ -15,9 +15,11 @@ import type { StudyFeature, Tools } from '../study/types'
 import '../study/exam.css'
 
 const scopeName = (completion: Completion) => {
-  if (attemptKind(completion) === 'legacy') return 'Practice form ' + completion.form
-  if (attemptKind(completion) === 'section') return 'Section test · ' + sectionTitle(completion.section!)
-  return 'Full practice exam'
+  const kind = attemptKind(completion)
+  if (kind === 'legacy') return 'Practice form ' + completion.form
+  if (kind === 'section') return 'Section test · ' + sectionTitle(completion.section!)
+  if (kind === 'full') return 'Full practice exam'
+  return 'Practice exam'
 }
 
 function sectionTitle (id: string) {
@@ -134,13 +136,18 @@ function AttemptQuestions ({ completion, attempts }: { completion: Completion; a
   if (!rows.length) return <p className="muted">The questions for this attempt are not stored.</p>
   return <ol className="exam-questions">{rows.map(attempt => {
     const concept = conceptsById.get(attempt.conceptId)
-    if (!concept?.variant || attempt.revision !== concept.revision) {
+    // The scored item is the reserved variant or the source-backed practice
+    // question; both resolve and route their manual figure here.
+    const kind = attempt.kind === 'variant' ? 'variant' : 'practice'
+    const scored = concept && (kind === 'practice' || concept.variant)
+    if (!concept || !scored || attempt.revision !== concept.revision) {
       return <li key={attempt.conceptId}><p className="muted">This question has since been revised, so its historical detail is not shown.</p></li>
     }
-    return <li key={attempt.conceptId}><strong>{concept.variant.prompt}</strong><ConceptFigures concept={concept} item="variant" />
+    const question = itemContent(concept, kind)
+    return <li key={attempt.conceptId}><strong>{question.prompt}</strong><ConceptFigures concept={concept} item={kind} />
       <div className={'feedback ' + (attempt.correct ? 'positive' : 'negative')}>
         <AnswerOutcome correct={attempt.correct} inReview />
-        <AnswerCorrection selected={concept.variant.options[attempt.selected]} correct={concept.variant.options[0]} />
+        <AnswerCorrection selected={question.options[attempt.selected]} correct={question.options[0]} />
       </div>
       <p>{concept.lesson}</p><ManualSource concept={concept} /></li>
   })}</ol>
@@ -155,10 +162,12 @@ const filterLabel = (filter: HistoryFilter) => {
 
 function AttemptChart ({ attempts }: { attempts: Completion[] }) {
   if (!attempts.length) return null
-  const width = 320
   const height = 120
   const gap = 6
-  const bar = Math.max(8, Math.min(34, (width - gap * (attempts.length + 1)) / attempts.length))
+  // A long history widens the viewBox instead of clipping the last bars; the
+  // chart still scales to the container.
+  const bar = Math.max(6, Math.min(34, (320 - gap * (attempts.length + 1)) / attempts.length))
+  const width = gap + attempts.length * (bar + gap)
   const label = 'Scores over time: ' + attempts.map((row, index) => `${index + 1}) ${row.score}/${row.total}`).join(', ')
   return <div className="exam-chart-wrap">
     <svg className="exam-chart" viewBox={`0 0 ${width} ${height + 18}`} role="img" aria-label={label}>
@@ -238,8 +247,10 @@ function AttemptHistory ({ progress }: { progress: Progress }) {
 /**
  * The results screen after a submission: score and percent, the practice pass
  * result for a full exam, every tested section and the sections to practise.
+ * The open callback lets a recommendation win even when it points at the
+ * section that was just tested and the hash does not change.
  */
-export function ExamResults ({ progress, completion, start, back }: { progress: Progress; completion: Completion; start: (run: StudyRun) => void; back: () => void }) {
+export function ExamResults ({ progress, completion, start, open, back }: { progress: Progress; completion: Completion; start: (run: StudyRun) => void; open: (section: string) => void; back: () => void }) {
   const level = attemptLevel(completion.score, completion.total)
   const next = nextLevel(completion.score, completion.total)
   const counts = breakdownFor(completion, progress.attempts, conceptId => conceptsById.get(conceptId)?.section) ?? {}
@@ -272,7 +283,8 @@ export function ExamResults ({ progress, completion, start, back }: { progress: 
       {recommendations.length
         ? <ul className="exam-recommendations">{recommendations.map(row => <li key={row.section.id}>
           <span>{row.section.title}</span><em>{row.correct} / {row.total} correct</em>
-          <a className="action secondary" href={'#test/exams/section/' + row.section.id}>Practise {row.section.title}</a>
+          <a className="action secondary" href={'#test/exams/section/' + row.section.id}
+            onClick={event => { event.preventDefault(); open(row.section.id) }}>Practise {row.section.title}</a>
         </li>)}</ul>
         : <p className="muted">Nothing to review in this attempt{full ? ' — every section was perfect.' : '.'} Take another full exam to keep your skills sharp.</p>}
       <div className="exam-controls">

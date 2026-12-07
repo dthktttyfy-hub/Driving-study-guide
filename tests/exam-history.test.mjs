@@ -7,9 +7,10 @@ import { emptyProgress, levelPolicy, submitExam } from '../src/state/model.ts'
 const at = 1745500000000
 const sections = ['license', 'fitness', 'before', 'basic', 'rules', 'general', 'safe', 'emergencies', 'sharing', 'special']
 
-function examRun (id, { scope = 'full', section, size = 25, correct = 20, sectionOf = sections.flatMap(name => [name, name]).concat(sections.slice(0, 5)) } = {}) {
+function examRun (id, { scope = 'full', section, size = 25, correct = 20, kinds, sectionOf = sections.flatMap(name => [name, name]).concat(sections.slice(0, 5)) } = {}) {
   const items = Array.from({ length: size }, (_, index) => ({
-    conceptId: `${scope}-${section ?? 'all'}-${index}`, revision: 1, kind: 'variant',
+    conceptId: `${scope}-${section ?? 'all'}-${index}`, revision: 1,
+    kind: kinds ? kinds[index % kinds.length] : 'variant',
   }))
   return {
     id, mode: 'exam', title: scope === 'section' ? 'Section test: ' + section : 'Full practice exam',
@@ -80,7 +81,31 @@ test('the new summaries and paused runs survive a backup round trip', () => {
   assert.deepEqual(restored, paused)
 })
 
-test('a v0.9.0 backup still validates and keeps its legacy forms', () => {
+test('a generated run mixes practice and variant items through submit and restore', () => {
+  const kinds = Array.from({ length: 25 }, (_, index) => index % 2 ? 'practice' : 'variant')
+  const run = examRun('mixed-1', { kinds, correct: 20 })
+  const after = submitExam({ ...emptyProgress(), run }, 'mixed-1', at)
+  const completion = after.completed[0]
+  assert.equal(completion.score, 20)
+  assert.equal(completion.total, 25)
+  const totals = Object.values(completion.sections).reduce((sum, row) => sum + row.total, 0)
+  assert.equal(totals, 25, 'every item is counted in a section')
+  assert.deepEqual(after.attempts.map(row => row.kind), run.items.map(item => item.kind), 'the practice and variant kinds are stored')
+  const restored = roundTrip(after)
+  assert.deepEqual(restored, after, 'practice-kind exam items pass the backup invariants')
+})
+
+test('a generated section test with practice items stores and reconciles its score', () => {
+  const run = examRun('section-mixed', {
+    scope: 'section', section: 'rules', size: 10, correct: 7,
+    kinds: Array(10).fill('practice'), sectionOf: Array(10).fill('rules'),
+  })
+  const after = submitExam({ ...emptyProgress(), run }, 'section-mixed', at)
+  assert.deepEqual(after.completed[0].sections, { rules: { correct: 7, total: 10 } })
+  assert.deepEqual(roundTrip(after), after)
+})
+
+test('a v0.9.0 legacy backup with partial history still validates and keeps its forms', () => {
   const run = { ...examRun('legacy-run'), form: 'A' }
   delete run.scope
   delete run.sectionOf
@@ -94,8 +119,17 @@ test('a v0.9.0 backup still validates and keeps its legacy forms', () => {
   assert.equal(restored.completed[0].form, 'A')
   assert.equal(restored.completed[0].scope, undefined)
   assert.equal(restored.run.form, 'A')
+  assert.deepEqual(restored.run.answers.slice(0, 2), run.answers.slice(0, 2), 'the saved partial answers survive')
+  assert(restored.run.answers.slice(2).every(answer => answer === null), 'unanswered questions stay unanswered')
   const paused = restoreCompatible(restored, () => 1)
   assert.equal(paused.pausedActivityUpdated, false)
+
+  // A paused exam may jump between questions, so a gap is fine, but an answer
+  // outside the three choices is corrupt.
+  const jumped = { ...legacy, run: { ...legacy.run, answers: [0, null, 0, ...Array(22).fill(null)] } }
+  assert.deepEqual(roundTrip(jumped), jumped, 'a paused exam may answer out of order')
+  const invalid = { ...legacy, run: { ...legacy.run, answers: [0, 3, ...Array(23).fill(null)] } }
+  assert.throws(() => roundTrip(invalid), /damaged/)
 })
 
 test('damaged or half-written exam summaries are rejected before a restore', () => {
@@ -112,6 +146,18 @@ test('damaged or half-written exam summaries are rejected before a restore', () 
   const sectionProgress = submitExam({ ...emptyProgress(), run: sectionRun }, 'section-3', at)
   assert.throws(() => roundTrip({ ...sectionProgress, completed: [{ ...sectionProgress.completed[0], scope: 'section', section: undefined }] }), /damaged/)
   assert.throws(() => roundTrip({ ...sectionProgress, completed: [{ ...sectionProgress.completed[0], scope: 'section', total: 11 }] }), /damaged/)
+})
+
+test('a recall item or a practice item in a legacy form is rejected on restore', () => {
+  const recall = examRun('recall-1')
+  recall.items[0] = { ...recall.items[0], kind: 'recall' }
+  assert.throws(() => roundTrip({ ...emptyProgress(), run: recall }), /damaged/)
+
+  const legacy = { ...examRun('legacy-practice'), form: 'A' }
+  delete legacy.scope
+  delete legacy.sectionOf
+  legacy.items[10] = { ...legacy.items[10], kind: 'practice' }
+  assert.throws(() => roundTrip({ ...emptyProgress(), run: legacy }), /damaged/, 'fixed forms stay reserved variants')
 })
 
 test('a paused exam that cannot be reconstructed is rejected on restore', () => {

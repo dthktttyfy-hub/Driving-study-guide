@@ -2,39 +2,85 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import {
-  attemptKind, attemptLevel, composeFullExam, composeSectionExam, filterAttempts, fullExamLength,
+  attemptKind, attemptLevel, buildPool, composeFullExam, composeSectionExam, filterAttempts, fullExamLength,
   historyStats, nextLevel, percentLabel, poolBySection, recommendSections,
 } from '../src/study/exam-core.ts'
+import { indexPlacements, selectFigures } from '../src/curriculum/placements.ts'
 import { emptyProgress, sectionCounts } from '../src/state/model.ts'
 
 const content = JSON.parse(readFileSync(new URL('../src/curriculum/content.json', import.meta.url), 'utf8'))
 const evidence = JSON.parse(readFileSync(new URL('../src/curriculum/manual-evidence.json', import.meta.url), 'utf8'))
+const placements = JSON.parse(readFileSync(new URL('../src/curriculum/manual-placements.json', import.meta.url), 'utf8')).placements
+const figures = JSON.parse(readFileSync(new URL('../src/curriculum/manual-figures.json', import.meta.url), 'utf8'))
 const sections = content.sections
-const pool = content.concepts
-  .filter(concept => concept.variant)
-  .map((concept, index) => ({ concept, source: concept.pages, order: index }))
+// The same mapping the app uses: every objective is scored by its reserved
+// variant or its source-backed practice question.
+const pool = buildPool(content.concepts, sections)
+const byId = new Map(pool.map(entry => [entry.concept.id, entry]))
 
 const attemptsFor = (items, round = 0, sessionId = 'seed-' + round) =>
   items.map((item, index) => ({ ...item, sessionId, mode: 'exam', selected: 0, correct: true, at: 1745500000000 + round * 1000 + index }))
 const progressWith = (attempts = []) => ({ ...emptyProgress(), attempts })
 const completion = (overrides) => ({ id: 'c' + Math.random(), mode: 'exam', at: 1745500000000, score: 20, total: 25, ...overrides })
 
-test('the assessed pool maps every section to reviewed, manual-cited questions', () => {
+test('the pool maps every curriculum objective, not only the reserved variants', () => {
+  const expected = {
+    license: { total: 21, variant: 20 }, fitness: { total: 13, variant: 9 }, before: { total: 21, variant: 13 },
+    basic: { total: 11, variant: 10 }, rules: { total: 89, variant: 23 }, general: { total: 36, variant: 17 },
+    safe: { total: 22, variant: 16 }, emergencies: { total: 15, variant: 12 }, sharing: { total: 28, variant: 14 },
+    special: { total: 11, variant: 7 },
+  }
+  assert.equal(pool.length, content.concepts.length, 'every concept is a pool objective')
+  assert.equal(pool.length, 267)
+  assert.equal(pool.filter(entry => entry.kind === 'variant').length, 141, 'the reserved variants')
+  assert.equal(pool.filter(entry => entry.kind === 'practice').length, 126, 'the source-backed practice items')
   const bySection = poolBySection(pool, sections)
-  let total = 0
   for (const section of sections) {
     const entries = bySection.get(section.id)
-    assert(entries.length >= 2, section.id + ' needs at least two exam questions')
+    assert.equal(entries.length, expected[section.id].total, section.id + ' objective count')
+    assert.equal(entries.filter(entry => entry.kind === 'variant').length, expected[section.id].variant, section.id + ' variant count')
     for (const entry of entries) {
-      assert(entry.concept.variant.prompt.trim(), entry.concept.id + ' has an exam question')
-      assert.equal(entry.concept.variant.options.length, 3, entry.concept.id + ' options')
+      const variant = Boolean(entry.concept.variant)
+      assert.equal(entry.kind, variant ? 'variant' : 'practice', entry.concept.id + ' uses its reserved item')
+      const question = variant ? entry.concept.variant : entry.concept.practice
+      assert(question.prompt.trim(), entry.concept.id + ' has a prompt')
+      assert.equal(question.options.length, 3, entry.concept.id + ' options')
       assert.match(entry.source, /^\d+(-\d+)?(,\d+(-\d+)?)*$/, entry.concept.id + ' cites printed pages')
       assert(Array.isArray(evidence[entry.concept.id]) && evidence[entry.concept.id].length, entry.concept.id + ' has manual evidence')
     }
-    total += entries.length
   }
-  assert.equal(total, pool.length)
-  assert(pool.length >= 25, 'the pool fills a full simulation')
+  // A concept outside the printed sections fails the mapping instead of vanishing.
+  assert.throws(() => buildPool([{ id: 'x', revision: 1, section: 'unknown', pages: '1' }], sections), /unknown section unknown/)
+})
+
+test('every instructional placement is routed through the exam item, with one audited equivalent', () => {
+  const index = indexPlacements(placements)
+  const notRouted = []
+  let checked = 0
+  for (const placement of placements) {
+    if (placement.status !== 'instructional' || !placement.concept || !placement.asset) continue
+    checked++
+    const entry = byId.get(placement.concept)
+    assert(entry, placement.id + ' maps to a pool objective')
+    const selected = selectFigures(index, figures, placement.concept, entry.kind)
+    if (!selected.includes(placement.asset)) notRouted.push(placement.id)
+  }
+  assert.equal(checked, 141, 'instructional placements')
+  assert.deepEqual(notRouted, ['31.2'], 'the equal-arrival practice panel is covered by the variant figure for the same objective')
+  // The audited equivalent keeps both figures: practice beside its practice
+  // item, and the four-way-vertical beside the scored variant.
+  assert(selectFigures(index, figures, 'equal-arrival', 'practice').includes('equal-arrival'))
+  assert(selectFigures(index, figures, 'equal-arrival', 'variant').includes('four-way-vertical'))
+})
+
+test('a figure-dependent scored item routes its crop for interpretation', () => {
+  const index = indexPlacements(placements)
+  const entry = byId.get('downhill-parking')
+  assert.equal(entry.kind, 'practice', 'the objective has no reserved variant')
+  const questionFigures = selectFigures(index, figures, entry.concept.id, entry.kind).filter(id => figures[id].question)
+  assert(questionFigures.length, 'the scored item shows an unannotated figure beside the question')
+  assert(questionFigures.every(id => figures[id].question))
+  assert(!entry.concept.variant, 'the review resolves the practice item, not a variant')
 })
 
 test('a full exam is 25 unique questions with two from every section', () => {
@@ -42,7 +88,10 @@ test('a full exam is 25 unique questions with two from every section', () => {
   assert.equal(items.length, fullExamLength)
   assert.equal(sectionOf.length, items.length)
   assert.equal(new Set(items.map(item => item.conceptId)).size, items.length, 'unique objectives within a run')
-  assert(items.every(item => item.kind === 'variant'))
+  for (const item of items) {
+    const entry = byId.get(item.conceptId)
+    assert.equal(item.kind, entry.kind, item.conceptId + ' is scored by its own item')
+  }
   const counts = {}
   for (const section of sectionOf) counts[section] = (counts[section] ?? 0) + 1
   assert.deepEqual(Object.keys(counts).sort(), sections.map(section => section.id).sort(), 'all ten sections are tested')
@@ -50,17 +99,35 @@ test('a full exam is 25 unique questions with two from every section', () => {
   assert.equal(sections.filter(section => counts[section.id] === 3).length, 5, 'five rotating slots in distinct sections')
 })
 
-test('the rotating slots move to other sections on the next attempt', () => {
+test('the rotating slots prefer unseen objectives and the pool cycles every one', () => {
   const first = composeFullExam(pool, progressWith(), sections)
   const second = composeFullExam(pool, progressWith(attemptsFor(first.items, 0)), sections)
   const firstIds = new Set(first.items.map(item => item.conceptId))
   assert(second.items.some(item => !firstIds.has(item.conceptId)), 'the next attempt rotates to unseen questions')
+  assert(second.items.every(item => !firstIds.has(item.conceptId)), 'the whole second attempt prefers unseen objectives')
+
+  // Everyone has seen the first two attempts here, so the third must still prefer the unseen pool.
   const third = composeFullExam(pool, progressWith([...attemptsFor(first.items, 0), ...attemptsFor(second.items, 1)]), sections)
   const seen = new Set([...first.items, ...second.items].map(item => item.conceptId))
   assert(third.items.every(item => !seen.has(item.conceptId)), 'the rotation keeps preferring unseen objectives until the pool cycles')
+
+  // Draw exams until the whole real pool has appeared once. Dense sections
+  // (rules, 89 objectives) take the longest at up to three slots per exam.
+  let attempts = []
+  const covered = new Set()
+  let runs = 0
+  while (covered.size < pool.length && runs < 40) {
+    const exam = composeFullExam(pool, progressWith(attempts), sections)
+    assert.equal(new Set(exam.items.map(item => item.conceptId)).size, 25)
+    for (const item of exam.items) covered.add(item.conceptId)
+    attempts = attempts.concat(attemptsFor(exam.items, runs))
+    runs++
+  }
+  assert.equal(covered.size, pool.length, 'every objective appears in a full exam within the cycle')
+  assert(runs <= 32, 'the full 267-objective pool cycles within thirty-two attempts')
 })
 
-test('a section test samples up to ten distinct questions from its section', () => {
+test('a section test samples up to ten distinct objectives from its section', () => {
   const rules = pool.filter(entry => entry.concept.section === 'rules')
   const first = composeSectionExam(rules, progressWith())
   assert.equal(first.items.length, 10)
@@ -70,17 +137,20 @@ test('a section test samples up to ten distinct questions from its section', () 
   const firstIds = new Set(first.items.map(item => item.conceptId))
   assert(second.items.every(item => !firstIds.has(item.conceptId)), 'the retake rotates to unseen questions')
   const third = composeSectionExam(rules, progressWith([...attemptsFor(first.items, 0), ...attemptsFor(second.items, 1)]), 10)
-  const uncovered = new Set(rules.map(entry => entry.concept.id))
-  for (const item of first.items) uncovered.delete(item.conceptId)
-  for (const item of second.items) uncovered.delete(item.conceptId)
-  assert.equal(uncovered.size, rules.length - 20, 'three questions waited for the third attempt')
-  for (const id of uncovered) assert(third.items.some(item => item.conceptId === id), 'the cycle reaches the remaining questions')
-  // A smaller pool uses the whole section.
-  const special = pool.filter(entry => entry.concept.section === 'special')
-  assert(special.length < 10)
-  const whole = composeSectionExam(special, progressWith())
-  assert.equal(whole.items.length, special.length, 'a smaller pool uses the whole section')
-  const retake = composeSectionExam(special, progressWith(attemptsFor(whole.items, 0)), 10)
+  const seen = new Set([...first.items, ...second.items].map(item => item.conceptId))
+  assert(third.items.every(item => !seen.has(item.conceptId)), 'the third attempt still prefers the unseen rules objectives')
+
+  // Every section is large enough to fill a ten-question test.
+  for (const section of sections) {
+    const entries = pool.filter(entry => entry.concept.section === section.id)
+    assert(entries.length >= 10, section.id + ' fills a ten-question test')
+  }
+
+  // A smaller pool uses the whole section and cycles it on the retake.
+  const small = rules.slice(0, 6)
+  const whole = composeSectionExam(small, progressWith())
+  assert.equal(whole.items.length, 6, 'a smaller pool uses the whole section')
+  const retake = composeSectionExam(small, progressWith(attemptsFor(whole.items, 0)), 10)
   assert.deepEqual(retake.items.map(item => item.conceptId).sort(), whole.items.map(item => item.conceptId).sort(), 'the small pool cycles on the retake')
 })
 
@@ -90,6 +160,11 @@ test('the generator fails loudly when the content is insufficient', () => {
   const twoPerSection = sections.flatMap(section => pool.filter(entry => entry.concept.section === section.id).slice(0, 2))
   assert.equal(twoPerSection.length, 20)
   assert.throws(() => composeFullExam(twoPerSection, progressWith(), sections), /at least 25 questions/)
+  // 26 questions with two in every section, but only one section can supply a
+  // rotating slot: the full exam cannot reach 25 unique questions.
+  const lopsided = sections.flatMap((section, index) => pool.filter(entry => entry.concept.section === section.id).slice(0, index === sections.length - 1 ? 8 : 2))
+  assert.equal(lopsided.length, 26)
+  assert.throws(() => composeFullExam(lopsided, progressWith(), sections), /rotating slots/)
   assert.throws(() => composeSectionExam([], progressWith()), /no questions/)
 })
 
@@ -142,12 +217,16 @@ test('recommendations rank the weakest sections and cap at three', () => {
   assert.deepEqual(recommendSections({ license: { correct: 2, total: 2 } }, sections), [], 'a perfect attempt recommends nothing')
   const tie = recommendSections({ special: { correct: 1, total: 2 }, license: { correct: 1, total: 2 } }, sections)
   assert.deepEqual(tie.map(row => row.section.id), ['license', 'special'], 'ties break in printed order')
+  // An imperfect section test recommends its own section first, so its link must reopen it.
+  const own = recommendSections({ rules: { correct: 3, total: 10 } }, sections)
+  assert.deepEqual(own.map(row => row.section.id), ['rules'])
+  assert.deepEqual(own[0], { section: sections.find(section => section.id === 'rules'), correct: 3, total: 10, accuracy: 0.3 })
 })
 
 test('section counts reconcile with the score', () => {
   const items = [
-    { conceptId: 'a', revision: 1, kind: 'variant' },
-    { conceptId: 'b', revision: 1, kind: 'variant' },
+    { conceptId: 'a', revision: 1, kind: 'practice' },
+    { conceptId: 'b', revision: 1, kind: 'practice' },
     { conceptId: 'c', revision: 1, kind: 'variant' },
     { conceptId: 'd', revision: 1, kind: 'variant' },
   ]
@@ -157,26 +236,57 @@ test('section counts reconcile with the score', () => {
   assert.equal(total, 4)
 })
 
-test('history filters full exams and sections separately and compares comparable attempts', () => {
+test('history filters separate scopes and compares only comparable attempts', () => {
   const completed = [
     completion({ id: 'f1', at: 1, score: 18, total: 25, scope: 'full', levelPolicy: 1, sections: {} }),
-    completion({ id: 'legacy', at: 2, score: 22, total: 25, form: 'A' }),
+    completion({ id: 'legacyA', at: 2, score: 22, total: 25, form: 'A' }),
     completion({ id: 's1', at: 3, score: 6, total: 10, scope: 'section', section: 'rules', levelPolicy: 1, sections: {} }),
     completion({ id: 'f2', at: 4, score: 20, total: 25, scope: 'full', levelPolicy: 1, sections: {} }),
-    completion({ id: 's2', at: 5, score: 4, total: 10, scope: 'section', section: 'safe', levelPolicy: 1, sections: {} }),
+    completion({ id: 'safe1', at: 5, score: 4, total: 10, scope: 'section', section: 'safe', levelPolicy: 1, sections: {} }),
+    completion({ id: 'legacyB', at: 6, score: 24, total: 25, form: 'B' }),
+    completion({ id: 'safe2', at: 7, score: 8, total: 10, scope: 'section', section: 'safe', levelPolicy: 1, sections: {} }),
   ]
   assert.deepEqual(filterAttempts(completed, { kind: 'full' }).map(row => row.id), ['f1', 'f2'])
-  assert.deepEqual(filterAttempts(completed, { kind: 'legacy' }).map(row => row.id), ['legacy'])
+  assert.deepEqual(filterAttempts(completed, { kind: 'legacy' }).map(row => row.id), ['legacyA', 'legacyB'])
   assert.deepEqual(filterAttempts(completed, { kind: 'section', section: 'rules' }).map(row => row.id), ['s1'])
-  assert.deepEqual(filterAttempts(completed, { kind: 'all' }).map(row => row.id), ['f1', 'legacy', 's1', 'f2', 's2'])
+  assert.deepEqual(filterAttempts(completed, { kind: 'all' }).map(row => row.id), ['f1', 'legacyA', 's1', 'f2', 'safe1', 'legacyB', 'safe2'])
+
+  // Full exams compare with the preceding full exam, not with a section test.
   const full = historyStats(completed, { kind: 'full' })
   assert.equal(full.latest.id, 'f2')
   assert.equal(full.best.id, 'f2')
+  assert.equal(full.changeFrom.id, 'f1')
   assert(Math.abs(full.change - 8) < 1e-9, '20/25 improved on 18/25 by 8 points')
+
+  // All tests: the latest attempt compares with the previous comparable scope.
   const all = historyStats(completed)
-  assert.equal(all.latest.id, 's2')
-  assert.equal(all.best.id, 'legacy')
-  assert(Math.abs(all.change - (4 / 10 - 20 / 25) * 100) < 1e-9)
+  assert.equal(all.latest.id, 'safe2')
+  assert.equal(all.changeFrom.id, 'safe1')
+  assert(Math.abs(all.change - (8 / 10 - 4 / 10) * 100) < 1e-9)
+  assert.equal(all.best.id, 'legacyB')
+
+  // Cross-scope neighbours never contribute a change.
+  const noComparable = historyStats(completed.slice(0, 5))
+  assert.equal(noComparable.latest.id, 'safe1')
+  assert.equal(noComparable.change, undefined)
+
+  // Two different fixed forms are not the same test.
+  const legacy = historyStats(completed, { kind: 'legacy' })
+  assert.equal(legacy.latest.id, 'legacyB')
+  assert.equal(legacy.change, undefined)
+
+  const rules = historyStats(completed, { kind: 'section', section: 'rules' })
+  assert.equal(rules.latest.id, 's1')
+  assert.equal(rules.change, undefined)
+
+  // Test history is exam history: lessons, quizzes and games never appear.
+  const mixed = [...completed, completion({ id: 'lesson', mode: 'lesson', at: 8, score: 3, total: 4 }), completion({ id: 'game', mode: 'game', at: 9, score: 1, total: 5 })]
+  const examOnly = historyStats(mixed)
+  assert.equal(examOnly.attempts.length, 7)
+  assert(!examOnly.attempts.some(row => row.id === 'lesson' || row.id === 'game'))
+  assert.equal(examOnly.latest.id, 'safe2')
+  assert.equal(historyStats(mixed, { kind: 'all' }).attempts.every(row => row.mode === 'exam'), true)
+
   const single = historyStats([completed[0]])
   assert.equal(single.change, undefined)
   assert.equal(single.latest.id, 'f1')
