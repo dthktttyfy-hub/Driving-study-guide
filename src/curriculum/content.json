@@ -4239,7 +4239,7 @@
       "title": "Stay in your lane through the turn",
       "lesson": "When more than one lane can turn, choose your lane before entering the intersection and stay within it until the turn is complete. Check for traffic before changing lanes after the turn.",
       "practice": {
-        "prompt": "Follow one car?s dotted path in the diagram. What should you do with your lane position through the turn?",
+        "prompt": "Follow the dotted path of one car in the diagram. What should you do with your lane position through the turn?",
         "options": [
           "Stay in the lane you selected until the turn is complete",
           "Move into the next lane halfway through the turn",
@@ -5057,7 +5057,7 @@
       "practice": {
         "prompt": "If you approach the flagger on the left in this figure, how should you respond to the paddle?",
         "options": [
-          "Slow down and follow the flagger?s directions",
+          "Slow down and follow the directions from the flagger",
           "Stop and wait for the other flagger",
           "Continue at the same speed"
         ]
@@ -5650,7 +5650,7 @@
       "title": "Solid and broken yellow line",
       "lesson": "A solid yellow line beside a broken yellow line: passing is permitted only for the driver whose side has the broken line.",
       "practice": {
-        "prompt": "Look at the lines on each side of the road?s center. Which driver may pass?",
+        "prompt": "Look at the lines on each side of the center of the road. Which driver may pass?",
         "options": [
           "Only the driver on the broken-line side",
           "Both drivers",
