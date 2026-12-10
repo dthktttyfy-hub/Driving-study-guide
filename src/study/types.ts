@@ -7,6 +7,8 @@ export type BackupTools = {
   /** How well this browser protects the stored progress, once known. */
   durability: StorageDurability | undefined
   meta: StorageMeta
+  /** True when the stored record failed the load-time shape check. */
+  damaged: boolean
   recordBackup: () => Promise<void>
   dismissBackupReminder: () => Promise<void>
 }

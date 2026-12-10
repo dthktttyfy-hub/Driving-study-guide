@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ErrorBoundary } from './ErrorBoundary'
 import { OfflineStatus } from './offline/OfflineStatus'
 import { useProgress } from './state/storage'
 import type { StudyRun, Update } from './state/model'
@@ -80,7 +81,7 @@ const features = Object.values(import.meta.glob<StudyFeature>(['./features/*.tsx
 
 export function App() {
   const screen = useScreen()
-  const { progress, problem, refresh, update, durability, meta, recordBackup, dismissBackupReminder } = useProgress()
+  const { progress, problem, refresh, update, durability, meta, damaged, recordBackup, dismissBackupReminder } = useProgress()
   const [playing, setPlaying] = useState<string | null>(null)
   const [startChanged, setStartChanged] = useState(false)
   const [route, setRoute] = useState(() => location.hash)
@@ -158,8 +159,15 @@ export function App() {
   // was just tested, where assigning the same hash fires no hashchange.
   const openSection = (sectionId: string) => { setFinished(''); location.hash = 'test/exams/section/' + sectionId; setRoute(location.hash); focusMain() }
   const resumeRun = () => { if (progress?.run) { setPlaying(progress.run.id) } focusMain() }
-  const tools: Tools | undefined = progress ? { progress, update, start, leave, resume: resumeRun, backup: { durability, meta, recordBackup, dismissBackupReminder } } : undefined
-  return <Shell screen={screen}><div className="stack">
+  const tools: Tools | undefined = progress ? { progress, update, start, leave, resume: resumeRun, backup: { durability, meta, damaged, recordBackup, dismissBackupReminder } } : undefined
+  return <Shell screen={screen}>
+    <ErrorBoundary resetKey={route} fallback={reset => <section className="panel stack" role="alert">
+      <h1>This screen couldn't load</h1>
+      <p>Something went wrong while drawing this screen. Your saved progress is safe.</p>
+      <button className="action" onClick={() => { location.hash = 'today'; reset() }}>Back to Today</button>
+      <button className="action secondary" onClick={reset}>Try again</button>
+    </section>}>
+    <div className="stack">
     {screen === 'settings' && <h1 className="settings-heading">Settings</h1>}
     <OfflineStatus busy={playing !== null || !!active} settings={screen === 'settings'} />
     {problem && <div className="notice" role="alert">{problem} <button className="action secondary" onClick={refresh}>Retry</button></div>}
@@ -215,5 +223,7 @@ export function App() {
       </section>}
     {screen === 'settings' && <><AboutBuild /><SoundSettings /></>}
     {screen === 'settings' && progress && <ProfileSettings profile={progress.profile} update={update} />}
-  </div></Shell>
+    </div>
+    </ErrorBoundary>
+  </Shell>
 }
