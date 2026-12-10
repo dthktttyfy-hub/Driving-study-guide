@@ -167,3 +167,10 @@ test('an outdated paused run is not offered and points at the next lesson', asyn
   await expect(hero.getByRole('button', { name: 'Start studying' })).toBeVisible()
   await expect(hero.getByRole('button', { name: 'Resume activity' })).toHaveCount(0)
 })
+
+test('an unknown activity link opens the Practice directory and canonicalizes', async ({ page }) => {
+  await page.goto('/#practice/does-not-exist')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Practice')
+  await expect(page.getByRole('link', { name: 'Story Mode' })).toBeVisible()
+  await expect(page).toHaveURL(/#practice$/)
+})

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { formatRoute, parseRoute } from '../routing'
 import { playCue } from '../audio/player'
 import type { Cue } from '../audio/sound-design'
 import { LearnerBadge } from '../profile/LearnerProfile'
@@ -26,9 +27,9 @@ import { StoryArt } from './StoryArt'
 import './story.css'
 import '../story/story.css'
 
-const mapHash = '#practice/story'
-const tripHash = '#practice/story/trip'
-const onTripRoute = () => location.hash === tripHash
+const mapHash = formatRoute({ screen: 'practice', feature: 'story' })
+const tripHash = formatRoute({ screen: 'practice', feature: 'story', trip: true })
+const onTripRoute = () => parseRoute(location.hash).trip === true
 const skillTitles = new Map(skills.map(skill => [skill.id, skill.title]))
 
 function actionLabel(action: Exclude<RouteAction, null>) {

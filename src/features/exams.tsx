@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { parseRoute } from '../routing'
 import { ConceptFigures } from '../study/ManualFigure'
 import { ManualSource } from '../study/ManualSource'
 import { AnswerCorrection, AnswerOutcome } from '../study/AnswerFeedback'
@@ -26,28 +27,13 @@ function sectionTitle (id: string) {
   return curriculum.sections.find(section => section.id === id)?.title ?? id
 }
 
-/** The section a deep link such as #test/exams/section/rules points at. */
-function sectionFromHash () {
-  const [screen, feature, kind, id] = location.hash.split('/')
-  if (screen !== '#test' || feature !== 'exams' || kind !== 'section' || !id) return undefined
-  return curriculum.sections.some(section => section.id === id) ? id : undefined
-}
-
-function useSectionLink () {
-  const [section, setSection] = useState(sectionFromHash)
-  useEffect(() => {
-    const update = () => setSection(sectionFromHash())
-    window.addEventListener('hashchange', update)
-    return () => window.removeEventListener('hashchange', update)
-  }, [])
-  return section
-}
-
 function Exams (tools: Tools) {
   const { progress } = tools
   const paused = progress.run && progress.run.mode === 'exam' && canResume(progress.run) ? progress.run : undefined
   const bySection = poolBySection(examPool(), curriculum.sections)
-  const focus = useSectionLink()
+  // A deep link such as #test/exams/section/rules; the app route re-renders
+  // this screen on every hashchange, so no second listener is needed (#129).
+  const focus = parseRoute(location.hash).examSection
 
   if (focus) {
     const entries = bySection.get(focus) ?? []
