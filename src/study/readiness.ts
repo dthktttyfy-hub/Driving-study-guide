@@ -1,4 +1,6 @@
+import { levelPolicy } from '../state/model.ts'
 import type { Completion, Progress } from '../state/model.ts'
+import { fullExamLength, readinessExamScore } from './exam-core.ts'
 import { day, localStudyDay } from './review.ts'
 
 type Topic = { id: string; section: string; revision: number }
@@ -7,15 +9,23 @@ type Section = { id: string; title: string }
 export function examEvidence(completed: Completion[], now: number) {
   const latestByForm = new Map<string, number>()
   const qualified: Completion[] = []
-  for (const exam of completed.filter(row => row.mode === 'exam' && row.form && row.at <= now).sort((a, b) => a.at - b.at)) {
-    const previous = latestByForm.get(exam.form!)
-    latestByForm.set(exam.form!, exam.at)
-    if (exam.total === 25 && exam.score >= 22 && exam.at >= now - 14 * day && (previous === undefined || exam.at - previous >= 7 * day)) {
+  for (const exam of completed.filter(row => row.mode === 'exam' && row.at <= now).sort((a, b) => a.at - b.at)) {
+    if (exam.form !== undefined) {
+      // A legacy fixed form keeps the original rules: threshold, 14-day window and a 7-day gap between repeats.
+      const previous = latestByForm.get(exam.form)
+      latestByForm.set(exam.form, exam.at)
+      if (exam.total === 25 && exam.score >= readinessExamScore && exam.at >= now - 14 * day && (previous === undefined || exam.at - previous >= 7 * day)) {
+        qualified.push(exam)
+      }
+    } else if (exam.scope === 'full' && exam.total === fullExamLength && exam.levelPolicy === levelPolicy &&
+      exam.score >= readinessExamScore && exam.at >= now - 14 * day) {
+      // A generated full exam draws a fresh question set every time, so no repeat gap applies.
       qualified.push(exam)
     }
   }
   const pair = qualified.some((exam, index) => qualified.slice(index + 1).some(other =>
-    exam.form !== other.form && localStudyDay(exam.at) !== localStudyDay(other.at)))
+    (exam.form === undefined || other.form === undefined || exam.form !== other.form) &&
+    localStudyDay(exam.at) !== localStudyDay(other.at)))
   return pair ? 2 : qualified.length ? 1 : 0
 }
 

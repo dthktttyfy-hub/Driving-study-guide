@@ -66,7 +66,7 @@ test('rejects unsupported exam scores without changing readiness or saved progre
   const before = await exportedProgress()
   await page.getByRole('link', { name: 'Progress' }).click()
   const readiness = await page.getByRole('region', { name: 'Practice readiness' }).innerText()
-  await expect(page.getByText('0/2 qualifying practice forms')).toBeVisible()
+  await expect(page.getByText('0/2 qualifying practice exams')).toBeVisible()
   await expect(page.getByText('10 XP')).toBeVisible()
   await page.getByRole('link', { name: 'Settings' }).click()
   const now = Date.now()

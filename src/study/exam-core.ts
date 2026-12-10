@@ -7,6 +7,8 @@ export const fullExamLength = 25
 export const sectionsPerFullExam = 2
 export const rotatingSlots = fullExamLength - sectionsPerFullExam * 10
 export const practicePassScore = 20
+/** Readiness asks for a safety margin over the practice pass mark. */
+export const readinessExamScore = 22
 
 export type ExamSection = { id: string; title: string }
 /** An exam item kind: the reserved variant, or the source-backed practice question. */

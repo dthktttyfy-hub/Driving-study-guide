@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { learningRewards, studyStreak } from '../src/study/rewards.ts'
-import { emptyProgress } from '../src/state/model.ts'
+import { emptyProgress, levelPolicy } from '../src/state/model.ts'
 
 const at = (year, month, date) => new Date(year, month - 1, date, 12).getTime()
 
@@ -66,4 +66,14 @@ test('a large consecutive set counts every day exactly once', () => {
     return date.getTime()
   })
   assert.deepEqual(studyStreak(dates, dates.at(-1)), { current: 4000, best: 4000 })
+})
+
+test('the practice podium badge and readiness share the same qualifying exam', () => {
+  const podium = progress => learningRewards(progress).badges.find(badge => badge.title === 'Practice podium').earned
+  const completion = (overrides = {}) => ({ id: 'podium', mode: 'exam', at: at(2026, 11, 24), score: 22, total: 25, levelPolicy, ...overrides })
+  assert.equal(podium({ ...emptyProgress(), completed: [{ ...completion(), scope: 'full' }] }), true)
+  assert.equal(podium({ ...emptyProgress(), completed: [{ ...completion(), scope: 'full', score: 21 }] }), false)
+  assert.equal(podium({ ...emptyProgress(), completed: [{ ...completion(), form: 'A' }] }), true)
+  assert.equal(podium({ ...emptyProgress(), completed: [{ ...completion(), form: 'A', score: 21 }] }), false)
+  assert.equal(podium({ ...emptyProgress(), completed: [{ ...completion(), scope: 'section', section: 'rules', total: 10, score: 10 }] }), false)
 })

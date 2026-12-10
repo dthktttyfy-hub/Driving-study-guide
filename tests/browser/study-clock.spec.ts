@@ -48,10 +48,10 @@ test('recall becomes eligible at its deadline while Progress stays open', async 
     { id: 'exam-b', mode: 'exam', form: 'B', at: noon - 13 * day, total: 25, score: 25 },
   )
   await seed(page, progress)
-  await expect(page.getByText('2/2 qualifying practice forms', { exact: true })).toBeVisible()
+  await expect(page.getByText('2/2 qualifying practice exams', { exact: true })).toBeVisible()
   await expect(page.getByText('Come back at least 24 hours after your baseline to check recall.')).toBeVisible()
   await page.clock.fastForward(6000)
-  await expect(page.getByText('1/2 qualifying practice forms', { exact: true })).toBeVisible()
+  await expect(page.getByText('1/2 qualifying practice exams', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Take the delayed recall check' })).toBeVisible()
 })
 
