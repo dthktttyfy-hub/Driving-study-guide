@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { ErrorBoundary } from './ErrorBoundary'
 import { OfflineStatus } from './offline/OfflineStatus'
 import { useProgress } from './state/storage'
@@ -10,6 +10,8 @@ import { AboutBuild } from './study/AboutBuild'
 import { Learn, Today } from './study/Screens'
 import { ExamRunView } from './study/ExamRunView'
 import { ExamResults } from './features/exams'
+import { storyMeta } from './features/story.meta'
+import { signsMeta } from './features/signs.meta'
 import { ManualReader } from './study/ManualReader'
 import { KnowledgeCheck } from './study/KnowledgeCheck'
 import { SessionView } from './study/SessionView'
@@ -77,7 +79,22 @@ export function useScreen() {
   return screen
 }
 
-const features = Object.values(import.meta.glob<StudyFeature>(['./features/*.tsx', '!./features/StoryArt.tsx', '!./features/FieldKit.tsx'], { eager: true, import: 'default' }))
+const eagerFeatures = Object.values(import.meta.glob<StudyFeature>(['./features/*.tsx', '!./features/StoryArt.tsx', '!./features/KitArt.tsx', '!./features/FieldKit.tsx', '!./features/story.tsx', '!./features/signs.tsx'], { eager: true, import: 'default' }))
+
+/** A feature view that loads on demand, while its registry metadata stays eager (#128). */
+function lazyView (load: () => Promise<{ default: StudyFeature }>) {
+  return lazy(async () => ({ default: (await load()).default.View }))
+}
+
+// Story Mode and the sign arcade are the heaviest views (the arcade renders
+// through the shared figure catalog, which is loaded on demand too), so their
+// views load on demand. The service worker precaches every chunk, so the first
+// offline visit still renders (#128).
+const features: StudyFeature[] = [
+  ...eagerFeatures,
+  { ...storyMeta, View: lazyView(() => import('./features/story')) },
+  { ...signsMeta, View: lazyView(() => import('./features/signs')) },
+]
 
 export function App() {
   const screen = useScreen()
@@ -171,6 +188,7 @@ export function App() {
     {screen === 'settings' && <h1 className="settings-heading">Settings</h1>}
     <OfflineStatus busy={playing !== null || !!active} settings={screen === 'settings'} />
     {problem && <div className="notice" role="alert">{problem} <button className="action secondary" onClick={refresh}>Retry</button></div>}
+    <Suspense fallback={<section className="panel stack"><p className="muted">Loading activity…</p></section>}>
     {!progress ? (screen === 'settings' ? null : <h1>Road Ready SD</h1>) :
       interrupted || startChanged ? <section className="panel stack" role="status">
         <h1>Activity changed in another tab</h1>
@@ -221,6 +239,7 @@ export function App() {
           {feature.symbol && <span className="activity-icon" aria-hidden="true">{feature.symbol}</span>}<h2>{feature.title}</h2><p>{feature.description}</p><span className="activity-open">Open activity</span>
         </a>)}</div>
       </section>}
+    </Suspense>
     {screen === 'settings' && <><AboutBuild /><SoundSettings /></>}
     {screen === 'settings' && progress && <ProfileSettings profile={progress.profile} update={update} />}
     </div>

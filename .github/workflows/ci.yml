@@ -30,6 +30,7 @@ jobs:
       - name: Verify the placement inventory against the pinned PDF
         run: node scripts/verify-manual-placements.mjs
       - run: npm run build
+      - run: npm run size
       - run: npx playwright install --with-deps chromium webkit
       - name: Test the built app
         id: browser

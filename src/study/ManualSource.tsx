@@ -1,13 +1,38 @@
+import { useEffect, useState } from 'react'
 import { citation, curriculum, type Concept } from '../curriculum'
 import { ConceptFigures } from './ManualFigure'
-import evidence from '../curriculum/manual-evidence.json'
 
 type Passage = { page: number; section: string; excerpts: readonly string[] }
-const passages: Readonly<Partial<Record<string, readonly Passage[]>>> = evidence
+type Evidence = Readonly<Partial<Record<string, readonly Passage[]>>>
+
+/**
+ * The manual evidence bank is the largest curriculum file, so it loads on
+ * demand (#128). One cached promise serves every citation on the page, and the
+ * service worker precaches the chunk for offline use.
+ */
+let evidencePromise: Promise<Evidence> | undefined
+function loadEvidence(): Promise<Evidence> {
+  evidencePromise ??= import('../curriculum/manual-evidence.json').then(module => module.default)
+  return evidencePromise
+}
 
 export function ManualSource({ concept }: { concept: Concept }) {
-  const entries = passages[concept.id]
-  if (!entries) return <p className="source">{citation(concept)}</p>
+  const [evidence, setEvidence] = useState<Evidence | null>(null)
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    let live = true
+    loadEvidence()
+      .then(loaded => { if (live) setEvidence(loaded) })
+      .catch(() => { if (live) setFailed(true) })
+    return () => { live = false }
+  }, [])
+
+  const entries = evidence?.[concept.id]
+  if (!entries) return <>
+    <p className="source">{citation(concept)}</p>
+    {!evidence && !failed && <p className="source muted">Loading source…</p>}
+  </>
 
   return <div className="source manual-source">
     <p>{citation(concept)}</p>

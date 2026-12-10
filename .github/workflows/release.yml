@@ -110,6 +110,7 @@ jobs:
       - run: npm test
       - run: npm run validate
       - run: npm run build
+      - run: npm run size
       - name: Verify the built app version
         env:
           RELEASE_VERSION: ${{ inputs.version }}

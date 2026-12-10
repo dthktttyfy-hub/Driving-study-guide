@@ -20,7 +20,9 @@ import { BadlandsLandmark, LibraryLandmark, PrairieLandmark, RouteMarkerIcon, St
 import type { Progress } from '../state/model'
 import type { StudyFeature, Tools } from '../study/types'
 import { FieldKit } from './FieldKit'
-import { NotebookArt, PatchArt, StoryArt } from './StoryArt'
+import { NotebookArt, PatchArt } from './KitArt'
+import { storyMeta } from './story.meta'
+import { StoryArt } from './StoryArt'
 import './story.css'
 import '../story/story.css'
 
@@ -422,4 +424,4 @@ function Story({ progress, update, leave }: Tools) {
   </section>
 }
 
-export default { id: 'story', section: 'practice', title: 'Story Mode', description: 'Start a trip or pick up where you left off.', symbol: '◇', View: Story } satisfies StudyFeature
+export default { ...storyMeta, View: Story } satisfies StudyFeature
