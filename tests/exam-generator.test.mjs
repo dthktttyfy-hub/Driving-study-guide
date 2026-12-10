@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { performance } from 'node:perf_hooks'
 import test from 'node:test'
 import {
   attemptKind, attemptLevel, buildPool, composeFullExam, composeSectionExam, filterAttempts, fullExamLength,
-  historyStats, nextLevel, percentLabel, poolBySection, recommendSections,
+  historyStats, nextLevel, percentLabel, poolBySection, recommendSections, rotatingSlots, sectionsPerFullExam,
 } from '../src/study/exam-core.ts'
 import { indexPlacements, selectFigures } from '../src/curriculum/placements.ts'
 import { emptyProgress, sectionCounts } from '../src/state/model.ts'
@@ -307,4 +308,91 @@ test('history filters separate scopes and compares only comparable attempts', ()
   assert.equal(attemptKind(completed[0]), 'full')
   assert.equal(attemptKind(completed[1]), 'legacy')
   assert.equal(attemptKind(completed[2]), 'section')
+})
+
+/* ---------------------------------------------------------------------------
+ * The pre-refactor composition, copied from the v0.10.0 implementation
+ * (commit 738a0c3), kept here as the equivalence oracle for the single-pass
+ * exposure map.
+ * ------------------------------------------------------------------------- */
+function referenceExposure (progress, conceptId) {
+  return progress.attempts.filter(attempt => attempt.mode === 'exam' && attempt.conceptId === conceptId).length
+}
+
+function referenceSectionExposure (progress, entries) {
+  const ids = new Set(entries.map(entry => entry.concept.id))
+  return progress.attempts.filter(attempt => attempt.mode === 'exam' && ids.has(attempt.conceptId)).length
+}
+
+function referenceLeastSeen (entries, progress, count) {
+  return [...entries]
+    .sort((left, right) => referenceExposure(progress, left.concept.id) - referenceExposure(progress, right.concept.id) || left.order - right.order)
+    .slice(0, count)
+}
+
+const referenceItem = entry => ({ conceptId: entry.concept.id, revision: entry.concept.revision, kind: entry.kind })
+
+function referenceFullExam (pool, progress, sections) {
+  const bySection = poolBySection(pool, sections)
+  const picks = []
+  const rotating = []
+  for (const section of sections) {
+    const entries = bySection.get(section.id)
+    const chosen = referenceLeastSeen(entries, progress, sectionsPerFullExam + 1)
+    picks.push(...chosen.slice(0, sectionsPerFullExam))
+    if (chosen[sectionsPerFullExam]) rotating.push({ entry: chosen[sectionsPerFullExam], sectionEntries: entries })
+  }
+  rotating.sort((left, right) =>
+    referenceExposure(progress, left.entry.concept.id) - referenceExposure(progress, right.entry.concept.id) ||
+    referenceSectionExposure(progress, left.sectionEntries) - referenceSectionExposure(progress, right.sectionEntries) ||
+    left.entry.order - right.entry.order)
+  picks.push(...rotating.slice(0, rotatingSlots).map(slot => slot.entry))
+  return { items: picks.map(referenceItem), sectionOf: picks.map(entry => entry.concept.section) }
+}
+
+function referenceSectionExam (entries, progress, limit = 10) {
+  const picks = referenceLeastSeen(entries, progress, Math.min(limit, entries.length))
+  return { items: picks.map(referenceItem), sectionOf: picks.map(entry => entry.concept.section) }
+}
+
+const mulberry32 = seed => () => {
+  let t = (seed += 0x6D2B79F5)
+  t = Math.imul(t ^ (t >>> 15), t | 1)
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+}
+
+const syntheticModes = ['lesson', 'quiz', 'review', 'diagnostic', 'recall', 'game', 'exam', 'exam']
+
+/** A deterministic mixed history of the given size. */
+function syntheticAttempts (size, seed) {
+  const rand = mulberry32(seed)
+  return Array.from({ length: size }, (_, index) => {
+    const entry = pool[Math.floor(rand() * pool.length)]
+    const conceptId = rand() < 0.05 ? 'retired-' + Math.floor(rand() * 5) : entry.concept.id
+    return {
+      conceptId, revision: entry.concept.revision, kind: 'practice',
+      sessionId: 's' + Math.floor(rand() * 10), mode: syntheticModes[Math.floor(rand() * syntheticModes.length)],
+      selected: 0, correct: true, at: 1745500000000 + index,
+    }
+  })
+}
+
+test('the single-pass exposure map composes the same exams as the pre-refactor code', () => {
+  const sizes = [0, 1, 50, 2000]
+  for (let seed = 1; seed <= 20; seed++) {
+    const progress = progressWith(syntheticAttempts(sizes[seed % sizes.length], seed))
+    assert.deepEqual(composeFullExam(pool, progress, sections), referenceFullExam(pool, progress, sections), 'full exam seed ' + seed)
+    const sectionEntries = pool.filter(entry => entry.concept.section === sections[seed % sections.length].id)
+    assert.deepEqual(composeSectionExam(sectionEntries, progress), referenceSectionExam(sectionEntries, progress), 'section exam seed ' + seed)
+  }
+})
+
+test('a committed history composes a full exam quickly', () => {
+  const progress = progressWith(syntheticAttempts(30_000, 42))
+  composeFullExam(pool, progress, sections)
+  const started = performance.now()
+  composeFullExam(pool, progress, sections)
+  const elapsed = performance.now() - started
+  assert.ok(elapsed < 60, `composeFullExam took ${elapsed.toFixed(1)} ms with 30,000 stored attempts`)
 })

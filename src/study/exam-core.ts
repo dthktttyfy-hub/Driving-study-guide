@@ -68,20 +68,37 @@ export function assertExamPool (pool: readonly PoolEntry[], sections: readonly E
   }
 }
 
-/** How often a question has appeared in a scored exam attempt. */
-function exposure (progress: Pick<Progress, 'attempts'>, conceptId: string) {
-  return progress.attempts.filter(attempt => attempt.mode === 'exam' && attempt.conceptId === conceptId).length
+/** How often questions appeared in scored exam attempts, read once per composition. */
+type ExamExposure = {
+  concept: (conceptId: string) => number
+  section: (sectionId: string) => number
 }
 
-function sectionExposure (progress: Pick<Progress, 'attempts'>, entries: readonly PoolEntry[]) {
-  const ids = new Set(entries.map(entry => entry.concept.id))
-  return progress.attempts.filter(attempt => attempt.mode === 'exam' && ids.has(attempt.conceptId)).length
+/**
+ * One pass over the stored attempts builds every count a composition needs:
+ * per concept, and per pool section. The previous shape rescanned the whole
+ * history for each pool entry, so cost grew with pool size times history.
+ */
+function examExposure (progress: Pick<Progress, 'attempts'>, pool: readonly PoolEntry[]): ExamExposure {
+  const conceptCounts = new Map<string, number>()
+  const conceptSection = new Map(pool.map(entry => [entry.concept.id, entry.concept.section]))
+  const sectionCounts = new Map<string, number>()
+  for (const attempt of progress.attempts) {
+    if (attempt.mode !== 'exam') continue
+    conceptCounts.set(attempt.conceptId, (conceptCounts.get(attempt.conceptId) ?? 0) + 1)
+    const section = conceptSection.get(attempt.conceptId)
+    if (section !== undefined) sectionCounts.set(section, (sectionCounts.get(section) ?? 0) + 1)
+  }
+  return {
+    concept: conceptId => conceptCounts.get(conceptId) ?? 0,
+    section: sectionId => sectionCounts.get(sectionId) ?? 0,
+  }
 }
 
 /** The least seen questions in a section, so retakes cycle through the pool. */
-function leastSeen (entries: readonly PoolEntry[], progress: Pick<Progress, 'attempts'>, count: number) {
+function leastSeen (entries: readonly PoolEntry[], exposure: ExamExposure, count: number) {
   return [...entries]
-    .sort((left, right) => exposure(progress, left.concept.id) - exposure(progress, right.concept.id) || left.order - right.order)
+    .sort((left, right) => exposure.concept(left.concept.id) - exposure.concept(right.concept.id) || left.order - right.order)
     .slice(0, count)
 }
 
@@ -95,26 +112,27 @@ const asItem = (entry: PoolEntry): Item => ({ conceptId: entry.concept.id, revis
 export function composeFullExam (pool: readonly PoolEntry[], progress: Pick<Progress, 'attempts'>, sections: readonly ExamSection[]): ExamComposition {
   assertExamPool(pool, sections)
   const bySection = poolBySection(pool, sections)
+  const exposure = examExposure(progress, pool)
   const picks: PoolEntry[] = []
-  const rotating: { entry: PoolEntry; sectionEntries: PoolEntry[] }[] = []
+  const rotating: PoolEntry[] = []
   for (const section of sections) {
     const entries = bySection.get(section.id)!
-    const chosen = leastSeen(entries, progress, sectionsPerFullExam + 1)
+    const chosen = leastSeen(entries, exposure, sectionsPerFullExam + 1)
     picks.push(...chosen.slice(0, sectionsPerFullExam))
-    if (chosen[sectionsPerFullExam]) rotating.push({ entry: chosen[sectionsPerFullExam], sectionEntries: entries })
+    if (chosen[sectionsPerFullExam]) rotating.push(chosen[sectionsPerFullExam])
   }
   rotating.sort((left, right) =>
-    exposure(progress, left.entry.concept.id) - exposure(progress, right.entry.concept.id) ||
-    sectionExposure(progress, left.sectionEntries) - sectionExposure(progress, right.sectionEntries) ||
-    left.entry.order - right.entry.order)
-  picks.push(...rotating.slice(0, rotatingSlots).map(slot => slot.entry))
+    exposure.concept(left.concept.id) - exposure.concept(right.concept.id) ||
+    exposure.section(left.concept.section) - exposure.section(right.concept.section) ||
+    left.order - right.order)
+  picks.push(...rotating.slice(0, rotatingSlots))
   return { items: picks.map(asItem), sectionOf: picks.map(entry => entry.concept.section) }
 }
 
 /** A focused test: up to ten least seen questions from one section. */
 export function composeSectionExam (entries: readonly PoolEntry[], progress: Pick<Progress, 'attempts'>, limit = 10): ExamComposition {
   if (!entries.length) throw new Error('This section has no questions in the exam pool.')
-  const picks = leastSeen(entries, progress, Math.min(limit, entries.length))
+  const picks = leastSeen(entries, examExposure(progress, entries), Math.min(limit, entries.length))
   return { items: picks.map(asItem), sectionOf: picks.map(entry => entry.concept.section) }
 }
 
