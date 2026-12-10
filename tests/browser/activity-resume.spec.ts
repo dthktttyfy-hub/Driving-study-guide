@@ -1,17 +1,24 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
+import type { Activity } from '../../src/state/activity'
+import type { Attempt } from '../../src/state/model'
 
-async function snapshot(page: Page) {
+type Snapshot = { attempts: Attempt[]; activities: Record<string, Activity> }
+
+async function snapshot(page: Page): Promise<Snapshot> {
   return page.evaluate(async () => {
     const request = indexedDB.open('road-ready-sd', 1)
-    const database = await new Promise<IDBDatabase>((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error) })
-    const result = await new Promise<any>((resolve, reject) => {
+    const database = await new Promise<IDBDatabase>((resolve, reject) => {
+      request.onsuccess = () => resolve(request.result)
+      request.onerror = () => reject(new Error(request.error?.message ?? 'IndexedDB open failed'))
+    })
+    const result = await new Promise<unknown>((resolve, reject) => {
       const read = database.transaction('progress').objectStore('progress').get('student')
       read.onsuccess = () => resolve(read.result)
-      read.onerror = () => reject(read.error)
+      read.onerror = () => reject(new Error(read.error?.message ?? 'IndexedDB read failed'))
     })
     database.close()
-    return result
+    return result as Snapshot
   })
 }
 
@@ -78,7 +85,7 @@ test('flashcards and memory checkpoints survive reload and backup into a fresh i
   const downloading = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Back Up Progress', exact: true }).click()
   const backup = await downloading
-  const buffer = await readFile((await backup.path())!)
+  const buffer = await readFile(await backup.path())
   const other = await browser.newPage({ baseURL })
   try {
     await other.goto('/#settings')

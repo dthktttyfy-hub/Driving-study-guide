@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
-import { displayOptions } from '../../src/curriculum/resolve'
+import { displayOptions, type RecallEntry } from '../../src/curriculum/resolve'
 import { emptyProgress } from '../../src/state/model'
 import type { Progress } from '../../src/state/model'
 import { seedProgress } from './progress-store'
 import { startGroupCheck } from './lesson-flow'
 
-const content: { concepts: { id: string; section: string; subsection: string; revision: number }[] } = JSON.parse(readFileSync('src/curriculum/content.json', 'utf8'))
-const recall = JSON.parse(readFileSync('src/curriculum/recall.json', 'utf8'))
+const content = JSON.parse(readFileSync('src/curriculum/content.json', 'utf8')) as { concepts: { id: string; section: string; subsection: string; revision: number }[] }
+const recall = JSON.parse(readFileSync('src/curriculum/recall.json', 'utf8')) as Record<string, RecallEntry>
 const concept = (id: string) => content.concepts.find(entry => entry.id === id)!
 
 type SeedItem = { conceptId: string; kind: 'practice' | 'recall' | 'variant'; phase?: 'teach' | 'check' }

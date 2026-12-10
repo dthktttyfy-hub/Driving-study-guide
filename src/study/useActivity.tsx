@@ -22,7 +22,8 @@ export function useActivity(tools: Tools, key: string, kind: ActivityKind, items
         throw new Error('This activity changed in another tab. Reopen it to continue.')
       }
       return saveActivity(progress, key, initial)
-    }).catch(error => setError(error.message))
+    }).catch(error => setError(error instanceof Error ? error.message : 'The activity could not be saved.'))
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- registration is keyed to the activity's initial state; key, items and tools stay stable while it is mounted.
   }, [initial])
 
   async function commit(apply: (activity: Activity, progress: Progress) => Progress) {

@@ -9,7 +9,7 @@ function getDatabase() {
   if (!connection) connection = new Promise<IDBDatabase>((resolve, reject) => {
     const request = indexedDB.open(dbName, 1)
     request.onupgradeneeded = () => request.result.createObjectStore('progress')
-    request.onerror = () => reject(request.error)
+    request.onerror = () => reject(new Error(request.error?.message ?? 'Progress storage could not be opened.'))
     request.onsuccess = () => {
       const database = request.result
       database.onversionchange = () => { database.close(); connection = undefined }
@@ -28,7 +28,7 @@ async function transact(update?: (value: Progress) => Progress) {
     let next: Progress
     let failure: unknown
     request.onsuccess = () => {
-      const previous: Progress = request.result ?? emptyProgress()
+      const previous: Progress = (request.result ?? emptyProgress()) as Progress
       try {
         next = update ? update(previous) : previous
         // Same-reference updaters write nothing. Any real write advances the
@@ -43,8 +43,8 @@ async function transact(update?: (value: Progress) => Progress) {
       }
     }
     transaction.oncomplete = () => resolve(next)
-    transaction.onabort = () => reject(failure ?? transaction.error ?? new Error('Progress could not be saved.'))
-    transaction.onerror = () => reject(transaction.error)
+    transaction.onabort = () => reject(failure instanceof Error ? failure : new Error(transaction.error?.message ?? 'Progress could not be saved.'))
+    transaction.onerror = () => reject(new Error(transaction.error?.message ?? 'Progress could not be saved.'))
   })
 }
 

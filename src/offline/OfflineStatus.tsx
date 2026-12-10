@@ -9,7 +9,10 @@ function cachedInstallation(worker: ServiceWorker, repair: boolean) {
       resolve(ready)
     }
     const timeout = window.setTimeout(() => finish(false), 30000)
-    channel.port1.onmessage = event => finish(event.data?.ready === true)
+    channel.port1.onmessage = event => {
+      const data = event.data as { ready?: boolean } | undefined
+      finish(data?.ready === true)
+    }
     worker.postMessage({ type: 'VERIFY_OFFLINE_CACHE', repair }, [channel.port2])
   })
 }

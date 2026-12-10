@@ -53,12 +53,12 @@ test('challenge answer placement varies while canonical scores and feedback stay
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('road-ready-sd', 1)
       request.onsuccess = () => resolve(request.result)
-      request.onerror = () => reject(request.error)
+      request.onerror = () => reject(new Error(request.error?.message ?? 'IndexedDB open failed'))
     })
     const progress = await new Promise<{ attempts: { selected: number; correct: boolean }[] }>((resolve, reject) => {
       const request = database.transaction('progress').objectStore('progress').get('student')
-      request.onsuccess = () => resolve(request.result)
-      request.onerror = () => reject(request.error)
+      request.onsuccess = () => resolve(request.result as { attempts: { selected: number; correct: boolean }[] })
+      request.onerror = () => reject(new Error(request.error?.message ?? 'IndexedDB open failed'))
     })
     database.close()
     return progress.attempts

@@ -177,6 +177,7 @@ test('the full exam pass mark is exactly 20 of 25', async ({ page }) => {
 
 test('a failed save keeps the finished attempt and the next submit succeeds', async ({ page }) => {
   await page.addInitScript(() => {
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- the captured method is re-applied with the same receiver below.
     const original = IDBObjectStore.prototype.put
     let failures = 0
     ;(window as unknown as { __failNextWrite?: (count: number) => void }).__failNextWrite = (count: number) => { failures = count }

@@ -6,13 +6,13 @@ async function storedProgress(page: Page) {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('road-ready-sd', 1)
       request.onsuccess = () => resolve(request.result)
-      request.onerror = () => reject(request.error)
+      request.onerror = () => reject(new Error(request.error?.message ?? 'IndexedDB open failed'))
     })
     try {
       return await new Promise<{ attempts: { sessionId: string }[]; completed: { id: string }[]; run: { id: string; title: string } | null }>((resolve, reject) => {
         const request = database.transaction('progress').objectStore('progress').get('student')
-        request.onsuccess = () => resolve(request.result)
-        request.onerror = () => reject(request.error)
+        request.onsuccess = () => resolve(request.result as { attempts: { sessionId: string }[]; completed: { id: string }[]; run: { id: string; title: string } | null })
+        request.onerror = () => reject(new Error(request.error?.message ?? 'IndexedDB open failed'))
       })
     } finally { database.close() }
   })
@@ -22,6 +22,7 @@ async function storedProgress(page: Page) {
 // reject stale actions using the current IndexedDB value.
 async function delayBroadcasts(page: Page) {
   await page.addInitScript(() => {
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- the captured method is re-applied with the same receiver below.
     const nativeAdd = BroadcastChannel.prototype.addEventListener
     BroadcastChannel.prototype.addEventListener = function (
       ...args: Parameters<typeof window.addEventListener>

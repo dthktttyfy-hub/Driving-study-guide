@@ -34,10 +34,11 @@ test('plays the library trip with a wrong hotspot, a saved checkpoint, a debrief
   await context.setOffline(true)
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Back Up Progress' }).click()
-  const buffer = await readFile((await (await download).path())!)
+  const buffer = await readFile(await (await download).path())
   const input = page.getByLabel('Choose a backup file')
 
-  const invalid = JSON.parse(buffer.toString())
+  type BackupJson = { progress: { campaign: { checkpoint: { decisionId: string } } } }
+  const invalid = JSON.parse(buffer.toString()) as BackupJson
   invalid.progress.campaign.checkpoint.decisionId = 'unknown-decision'
   await input.setInputFiles({ name: 'damaged.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(invalid)) })
   await expect(page.getByRole('alert')).toContainText('damaged or inconsistent')

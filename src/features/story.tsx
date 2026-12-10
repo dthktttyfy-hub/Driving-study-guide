@@ -171,12 +171,14 @@ function Story({ progress, update, leave }: Tools) {
   async function activateScan() {
     if (!checkpoint) return
     setScanning(true)
+    // eslint-disable-next-line react-hooks/rules-of-hooks -- useSkill is a pure campaign reducer, not a React hook.
     await save(current => useSkill(current, checkpoint.token, 'hazard-scan'))
   }
 
   async function activateCoach() {
     if (!checkpoint) return
     setComparison(true)
+    // eslint-disable-next-line react-hooks/rules-of-hooks -- useSkill is a pure campaign reducer, not a React hook.
     await save(current => useSkill(current, checkpoint.token, 'replay-coach'))
   }
 

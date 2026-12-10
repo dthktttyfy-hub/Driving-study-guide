@@ -59,8 +59,6 @@ const signs = [
   { id: 'center-lane-only-sign', meaning: 'Left turns from either direction' },
 ] as const
 
-type Sign = typeof signs[number]
-
 function SignArt({ id }: { id: string }) {
   const concept = conceptsById.get(id)
   const figure = concept ? figuresFor(concept, null)[0] : undefined

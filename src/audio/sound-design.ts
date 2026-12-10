@@ -6,7 +6,7 @@ export const defaultSound: SoundPreferences = { music: false, effects: false }
 
 export function readSoundPreferences(raw: string | null): SoundPreferences {
   try {
-    const value = raw ? JSON.parse(raw) : null
+    const value = (raw ? JSON.parse(raw) : null) as Partial<SoundPreferences> | null
     return { music: value?.music === true, effects: value?.effects === true }
   } catch { return defaultSound }
 }

@@ -106,6 +106,7 @@ jobs:
           JS
       - run: npm ci
       - run: npm run check
+      - run: npm run lint
       - run: npm test
       - run: npm run validate
       - run: npm run build

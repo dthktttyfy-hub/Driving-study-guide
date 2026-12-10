@@ -1,18 +1,21 @@
 import { startGroupCheck } from './lesson-flow'
 import { expect, test, type Page } from '@playwright/test'
+import type { Progress } from '../../src/state/model'
+
+type StoredProgress = { profile?: { firstName: string }; attempts: unknown[]; rev?: number }
 
 async function storedProgress(page: Page) {
   return page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('road-ready-sd', 1)
       request.onsuccess = () => resolve(request.result)
-      request.onerror = () => reject(request.error)
+      request.onerror = () => reject(new Error(request.error?.message ?? 'IndexedDB open failed'))
     })
     try {
-      return await new Promise<{ profile?: { firstName: string }; attempts: unknown[]; rev?: number }>((resolve, reject) => {
+      return await new Promise<StoredProgress>((resolve, reject) => {
         const request = database.transaction('progress').objectStore('progress').get('student')
-        request.onsuccess = () => resolve(request.result)
-        request.onerror = () => reject(request.error)
+        request.onsuccess = () => resolve(request.result as StoredProgress)
+        request.onerror = () => reject(new Error(request.error?.message ?? 'IndexedDB read failed'))
       })
     } finally { database.close() }
   })
@@ -58,7 +61,7 @@ test('rejects unsupported exam scores without changing readiness or saved progre
     await page.getByRole('button', { name: 'Back Up Progress' }).click()
     const file = await downloading
     const path = await file.path()
-    return JSON.parse(await import('node:fs/promises').then(fs => fs.readFile(path, 'utf8')))
+    return JSON.parse(await import('node:fs/promises').then(fs => fs.readFile(path, 'utf8'))) as { progress: Progress }
   }
   const before = await exportedProgress()
   await page.getByRole('link', { name: 'Progress' }).click()
@@ -125,7 +128,7 @@ test('refuses a restore when another tab changes progress after the file is chos
   const downloading = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Back Up Progress' }).click()
   const path = await (await downloading).path()
-  const buffer = await import('node:fs/promises').then(fs => fs.readFile(path!))
+  const buffer = await import('node:fs/promises').then(fs => fs.readFile(path))
 
   // Tab A chooses the backup and captures the revision it confirmed.
   await page.getByLabel('Choose a backup file').setInputFiles({ name: 'progress.json', mimeType: 'application/json', buffer })

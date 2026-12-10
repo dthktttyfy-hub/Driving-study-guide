@@ -3,9 +3,8 @@ import type { Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { seedProgress as seed } from './progress-store'
 import { emptyProgress } from '../../src/state/model'
-import type { Progress } from '../../src/state/model'
 
-const curriculum: { concepts: { id: string; section: string; revision: number }[] } = JSON.parse(readFileSync('src/curriculum/content.json', 'utf8'))
+const curriculum = JSON.parse(readFileSync('src/curriculum/content.json', 'utf8')) as { concepts: { id: string; section: string; revision: number }[] }
 
 
 const chapters = (page: Page) => page.locator('details.route-stop.chapter')

@@ -43,7 +43,7 @@ export function ManualReader({ progress, resume }: { progress: Progress; resume:
   useEffect(() => {
     let live = true
     import('../curriculum/manual-text.json')
-      .then(module => { if (live) setText(module.default as ManualText) })
+      .then(module => { if (live) setText(module.default) })
       .catch(() => { if (live) setFailed(true) })
     return () => { live = false }
   }, [])
