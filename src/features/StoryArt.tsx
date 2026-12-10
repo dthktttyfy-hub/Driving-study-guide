@@ -337,4 +337,3 @@ export function StoryArt({ scene, answer, choose, disabled, scan }: {
     )}
   </div>
 }
-

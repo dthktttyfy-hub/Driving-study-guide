@@ -187,7 +187,7 @@ function consistentHistory(progress: Progress) {
     row.mode === run.mode && sameItem(row, answered[index].item) && row.selected === answered[index].answer)
 }
 
-export function encodeBackup(progress: Progress, curriculumVersion: number, at = Date.now()) {
+export function encodeBackup(progress: unknown, curriculumVersion: number, at = Date.now()) {
   return JSON.stringify({ format, version: containerVersion, savedAt: at, curriculumVersion, progress }, null, 2)
 }
 

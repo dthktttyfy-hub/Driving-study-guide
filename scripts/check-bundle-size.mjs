@@ -6,9 +6,9 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 
-const MIN_LIMIT = 600 * 1024
-const GZIP_LIMIT = 180 * 1024
-const kb = bytes => (bytes / 1024).toFixed(1) + ' kB'
+const MIN_LIMIT = 600_000
+const GZIP_LIMIT = 180_000
+const kb = bytes => (bytes / 1000).toFixed(1) + ' kB'
 
 const html = readFileSync('dist/index.html', 'utf8')
 const entry = html.match(/<script[^>]*\bsrc="([^"]+\.js)"/)?.[1]?.replace(/^\//, '')

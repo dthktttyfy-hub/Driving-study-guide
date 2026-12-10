@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { hasProgress } from './backup.ts'
-import { requestPersistence } from './durability.ts'
+import { requestPersistence, storageDurability } from './durability.ts'
 import type { StorageDurability } from './durability.ts'
 import { looksIntact } from './integrity.ts'
 import { emptyProgress } from './model.ts'
@@ -29,51 +29,49 @@ function getDatabase() {
   return connection
 }
 
-async function readMeta(): Promise<StorageMeta> {
-  const database = await getDatabase()
-  return new Promise<StorageMeta>((resolve, reject) => {
-    const transaction = database.transaction('progress', 'readonly')
-    const request = transaction.objectStore('progress').get('meta')
-    request.onsuccess = () => resolve((request.result ?? {}) as StorageMeta)
-    request.onerror = () => reject(new Error(request.error?.message ?? 'Progress storage could not be opened.'))
-  })
-}
-
-async function writeMeta(meta: StorageMeta) {
-  const database = await getDatabase()
-  return new Promise<void>((resolve, reject) => {
-    const transaction = database.transaction('progress', 'readwrite')
-    transaction.objectStore('progress').put(meta, 'meta')
-    transaction.oncomplete = () => resolve()
-    transaction.onerror = () => reject(new Error(transaction.error?.message ?? 'Progress storage could not be opened.'))
-  })
-}
-
-async function readStored(): Promise<unknown> {
+async function readRecord(key: 'meta' | 'student'): Promise<unknown> {
   const database = await getDatabase()
   return new Promise<unknown>((resolve, reject) => {
     const transaction = database.transaction('progress', 'readonly')
-    const request = transaction.objectStore('progress').get('student')
+    const request = transaction.objectStore('progress').get(key)
     request.onsuccess = () => resolve(request.result)
     request.onerror = () => reject(new Error(request.error?.message ?? 'Progress storage could not be opened.'))
   })
 }
 
-async function transact(update?: (value: Progress) => Progress) {
+async function updateMeta(change: StorageMeta) {
+  const database = await getDatabase()
+  return new Promise<StorageMeta>((resolve, reject) => {
+    const transaction = database.transaction('progress', 'readwrite')
+    const store = transaction.objectStore('progress')
+    const request = store.get('meta')
+    let next: StorageMeta
+    request.onsuccess = () => {
+      next = { ...(request.result as StorageMeta | undefined), ...change }
+      store.put(next, 'meta')
+    }
+    transaction.oncomplete = () => resolve(next)
+    transaction.onabort = () => reject(new Error(transaction.error?.message ?? 'Progress storage could not be saved.'))
+  })
+}
+
+async function transact(update: (value: Progress) => Progress) {
   const database = await getDatabase()
   return new Promise<Progress>((resolve, reject) => {
-    const transaction = database.transaction('progress', update ? 'readwrite' : 'readonly')
+    const transaction = database.transaction('progress', 'readwrite')
     const store = transaction.objectStore('progress')
     const request = store.get('student')
     let next: Progress
     let failure: unknown
     request.onsuccess = () => {
-      const previous: Progress = (request.result ?? emptyProgress()) as Progress
       try {
-        next = update ? update(previous) : previous
+        const record: unknown = request.result
+        if (record !== undefined && !looksIntact(record)) throw new DamagedProgressError(damagedMessage)
+        const previous = record === undefined ? emptyProgress() : record
+        next = update(previous)
         // Same-reference updaters write nothing. Any real write advances the
         // device-local revision so a later restore can detect intervening writes.
-        if (update && next !== previous) {
+        if (next !== previous) {
           next = { ...next, rev: (previous.rev ?? 0) + 1 }
           store.put(next, 'student')
         }
@@ -89,6 +87,7 @@ async function transact(update?: (value: Progress) => Progress) {
 }
 
 const broadcast = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('road-ready-progress')
+class DamagedProgressError extends Error {}
 
 export function useProgress() {
   const [progress, setProgress] = useState<Progress>()
@@ -98,7 +97,7 @@ export function useProgress() {
   const [damaged, setDamaged] = useState(false)
   const damagedRef = useRef(false)
   const refresh = useCallback(() => {
-    readStored().then(record => {
+    readRecord('student').then(record => {
       if (record !== undefined && !looksIntact(record)) {
         // Keep the stored record untouched; render a throwaway copy so the
         // learner can still open Settings and download it.
@@ -110,16 +109,19 @@ export function useProgress() {
       }
       damagedRef.current = false
       setDamaged(false)
-      setProgress(record === undefined || record === null ? emptyProgress() : record)
+      setProgress(record === undefined ? emptyProgress() : record)
       setProblem('')
     }).catch(() => setProblem('Progress storage could not be opened. Check Safari storage settings and try again.'))
-    readMeta().then(setMeta).catch(() => undefined)
+    readRecord('meta').then(value => setMeta((value ?? {}) as StorageMeta)).catch(() => undefined)
   }, [])
   useEffect(() => {
     refresh()
     broadcast?.addEventListener('message', refresh)
     return () => broadcast?.removeEventListener('message', refresh)
   }, [refresh])
+  useEffect(() => {
+    void storageDurability().then(status => setDurability(current => current ?? status))
+  }, [])
   const update: Update = useCallback(async apply => {
     if (damagedRef.current) throw new Error(damagedMessage)
     try {
@@ -134,22 +136,22 @@ export function useProgress() {
         void requestPersistence().then(setDurability)
       }
     } catch (error) {
+      if (error instanceof DamagedProgressError) {
+        refresh()
+        throw error
+      }
       setProblem('That change could not be saved. Try again.')
       // Keep the updater's own error so callers can distinguish a conflict
       // (for example a restore) from a generic storage failure.
       throw error instanceof Error ? error : new Error('Progress could not be saved.')
     }
-  }, [])
+  }, [refresh])
   const recordBackup = useCallback(async () => {
-    const next = { ...await readMeta(), lastBackupAt: Date.now() }
-    await writeMeta(next)
-    setMeta(next)
+    setMeta(await updateMeta({ lastBackupAt: Date.now() }))
     broadcast?.postMessage('changed')
   }, [])
   const dismissBackupReminder = useCallback(async () => {
-    const next = { ...await readMeta(), reminderDismissedAt: Date.now() }
-    await writeMeta(next)
-    setMeta(next)
+    setMeta(await updateMeta({ reminderDismissedAt: Date.now() }))
     broadcast?.postMessage('changed')
   }, [])
   return { progress, problem, refresh, update, durability, meta, damaged, recordBackup, dismissBackupReminder }

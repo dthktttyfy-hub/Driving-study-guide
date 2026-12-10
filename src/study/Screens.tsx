@@ -27,7 +27,7 @@ export function Today({ progress, start, resume, backup }: {
   const next = nextLesson(progress)
   const review = reviewRun(progress, now)
   const dismissed = backup?.reminderDismissedAt !== undefined && now - backup.reminderDismissedAt < 7 * day
-  const backupReminder = backup !== undefined && backup.durability !== 'persisted' && !dismissed &&
+  const backupReminder = backup?.durability !== undefined && backup.durability !== 'persisted' && !dismissed &&
     backupDue(backup.lastBackupAt, hasProgress(progress), now)
   const resumable = progress.run && canResume(progress.run) ? progress.run : undefined
   const activity = resumable

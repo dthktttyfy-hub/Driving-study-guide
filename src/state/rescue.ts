@@ -1,6 +1,5 @@
 import { encodeBackup } from './backup.ts'
 import { emptyProgress } from './model.ts'
-import type { Progress } from './model.ts'
 import { localStudyDay } from '../study/review.ts'
 
 /**
@@ -24,7 +23,7 @@ export async function downloadRescue(curriculumVersion: number): Promise<'downlo
       })
       const at = Date.now()
       const file = new File(
-        [encodeBackup((record ?? emptyProgress()) as Progress, curriculumVersion, at)],
+        [encodeBackup(record === undefined ? emptyProgress() : record, curriculumVersion, at)],
         'road-ready-sd-progress-rescue-' + localStudyDay(at) + '.json',
         { type: 'application/json' },
       )

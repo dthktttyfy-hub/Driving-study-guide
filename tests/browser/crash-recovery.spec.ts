@@ -77,6 +77,22 @@ test('a screen crash keeps the header and bottom navigation usable', async ({ pa
   await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
 })
 
+test('an open tab preserves a record damaged after it loaded and can rescue the raw value', async ({ page }) => {
+  await page.goto('/#settings')
+  await page.getByLabel('First name').fill('Jordan')
+  await seedRaw(page, null)
+  await page.getByRole('button', { name: 'Save profile' }).click()
+  const backupPanel = page.getByRole('region', { name: 'Back up progress' })
+  await expect(backupPanel.getByRole('alert')).toContainText('Saved progress looks damaged.')
+  expect(await readRaw(page)).toBeNull()
+
+  const downloading = page.waitForEvent('download')
+  await backupPanel.getByRole('button', { name: 'Download damaged progress' }).click()
+  const file = await downloading
+  const container = JSON.parse(await readFile(await file.path(), 'utf8')) as { progress: unknown }
+  expect(container.progress).toBeNull()
+})
+
 test('a root-level crash offers a rescue download of the raw record', async ({ page }) => {
   await page.goto('/')
   // Another real white-screen seed on main: a null completion breaks the app frame itself.
