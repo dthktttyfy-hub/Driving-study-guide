@@ -65,7 +65,7 @@ jobs:
           git checkout --detach "$RELEASE_COMMIT"
       - uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version-file: .nvmrc
           cache: npm
       - name: Verify the selected release version
         env:

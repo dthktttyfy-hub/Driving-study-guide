@@ -5,6 +5,7 @@ const preview = 'npm run preview -- --host 127.0.0.1 --port ' + port + ' --stric
 
 export default defineConfig({
   testDir: './tests/browser',
+  forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [['dot'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: 'http://127.0.0.1:' + port, trace: process.env.CI ? 'retain-on-failure' : 'off' },
   projects: [

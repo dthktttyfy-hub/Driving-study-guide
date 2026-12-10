@@ -23,8 +23,10 @@ async function storedProgress(page: Page) {
 async function delayBroadcasts(page: Page) {
   await page.addInitScript(() => {
     const nativeAdd = BroadcastChannel.prototype.addEventListener
-    BroadcastChannel.prototype.addEventListener = function (type, listener, options) {
-      if (type !== 'message') return nativeAdd.call(this, type, listener, options)
+    BroadcastChannel.prototype.addEventListener = function (
+      ...args: Parameters<typeof window.addEventListener>
+    ) {
+      if (args[0] !== 'message') return nativeAdd.apply(this, args)
     }
   })
 }

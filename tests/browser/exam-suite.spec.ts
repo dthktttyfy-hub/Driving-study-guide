@@ -502,10 +502,13 @@ test('a long attempt history renders completely', async ({ page }) => {
   await expect(page.locator('.exam-chart')).toHaveAttribute('aria-label', /Scores over time: 1\) 1\/1, 2\) 0\/1, 3\) 1\/1/)
   await expect(page.locator('.exam-chart')).toHaveAttribute('aria-label', /30\) 0\/1$/)
   // The thirtieth bar must sit inside the chart, not clip off the viewBox.
-  const lastBar = await page.locator('.exam-chart rect').last().evaluate(rect => ({
-    right: rect.x.baseVal.value + rect.width.baseVal.value,
-    viewBox: rect.ownerSVGElement!.viewBox.baseVal.width,
-  }))
+  const lastBar = await page.locator('.exam-chart rect').last().evaluate(rect => {
+    if (!(rect instanceof SVGRectElement)) throw new Error('Expected the last chart bar to be an SVG rect')
+    return {
+      right: rect.x.baseVal.value + rect.width.baseVal.value,
+      viewBox: rect.ownerSVGElement!.viewBox.baseVal.width,
+    }
+  })
   expect(lastBar.right).toBeLessThanOrEqual(lastBar.viewBox + 0.5)
 })
 
