@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatRoute, parseRoute } from '../routing'
+import { preloadManualContent } from '../curriculum/manual-preload'
 import { playCue } from '../audio/player'
 import type { Cue } from '../audio/sound-design'
 import { LearnerBadge } from '../profile/LearnerProfile'
@@ -134,6 +135,7 @@ function Story({ progress, update, leave }: Tools) {
   const clues = notebookClues(progress.campaign)
 
   useEffect(() => {
+    preloadManualContent()
     const sync = () => setTripRoute(onTripRoute())
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)

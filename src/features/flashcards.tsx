@@ -1,6 +1,7 @@
 import { ManualSource } from '../study/ManualSource'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, useEffect } from 'react'
 import { conceptsById, itemContent } from '../curriculum'
+import { preloadManualContent } from '../curriculum/manual-preload'
 import type { StudyFeature, Tools } from '../study/types'
 import { shuffled } from '../study/shuffle'
 import { completeActivity, saveActivity } from '../state/activity'
@@ -31,6 +32,7 @@ function Flashcards({ tools, back }: { tools: Tools; back: () => void }) {
     const target = completion.current ?? (activity?.flipped ? answer.current : question.current)
     target?.focus()
   }, [checkpoint, activity?.flipped])
+  useEffect(() => { preloadManualContent() }, [])
   if (!activity) return <OpeningActivity error={error} back={tools.leave} />
   const { id, index, flipped, version } = activity
   const concept = deck[index]

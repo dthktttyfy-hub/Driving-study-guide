@@ -29,10 +29,16 @@ export function ManualSource({ concept }: { concept: Concept }) {
   }, [])
 
   const entries = evidence?.[concept.id]
-  if (!entries) return <>
-    <p className="source">{citation(concept)}</p>
-    {!evidence && !failed && <p className="source muted">Loading source…</p>}
-  </>
+  // The loaded state renders one collapsed <details> row; the pending state
+  // mirrors that shape so a card never grows under the learner's cursor when
+  // the bank arrives a moment later (#128).
+  if (!entries) {
+    if (evidence || failed) return <p className="source">{citation(concept)}</p>
+    return <div className="source manual-source">
+      <p>{citation(concept)}</p>
+      <details><summary>Loading source…</summary></details>
+    </div>
+  }
 
   return <div className="source manual-source">
     <p>{citation(concept)}</p>

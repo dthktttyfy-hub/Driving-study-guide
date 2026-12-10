@@ -1,6 +1,7 @@
 import { ConceptFigures } from './ManualFigure'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, useEffect } from 'react'
 import { displayOptions, itemContent } from '../curriculum'
+import { preloadManualContent } from '../curriculum/manual-preload'
 import { moveExam, setExamAnswer, submitExam } from '../state/model'
 import type { StudyRun, Update } from '../state/model'
 import { currentConcept } from './session'
@@ -10,6 +11,7 @@ export function ExamRunView({ run, update, close, finished }: { run: StudyRun; u
   const [saving, setSaving] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   useLayoutEffect(() => { heading.current?.focus() }, [run.id, run.cursor])
+  useEffect(() => { preloadManualContent() }, [])
   const concept = currentConcept(run)
   const item = run.items[run.cursor]
   const index = run.cursor

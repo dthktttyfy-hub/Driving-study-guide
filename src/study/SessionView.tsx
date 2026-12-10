@@ -1,7 +1,8 @@
 import { ConceptFigures } from './ManualFigure'
 import { ManualSource } from './ManualSource'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, useEffect } from 'react'
 import { citation, displayOptions, itemContent } from '../curriculum'
+import { preloadManualContent } from '../curriculum/manual-preload'
 import { advance, advanceTeaching, recordAnswer } from '../state/model'
 import type { StudyRun, Update } from '../state/model'
 import { playCue } from '../audio/player'
@@ -26,6 +27,7 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
     if (teaching || answer === null) heading.current?.focus()
     else feedback.current?.focus()
   }, [run.id, run.cursor, showPrompt, answer, teaching])
+  useEffect(() => { preloadManualContent() }, [])
   if (!concept || !item) return <section className="panel"><h1>Activity updated</h1><p>Return to Today to start with the revised curriculum.</p><button className="action" onClick={close}>Back to Today</button></section>
 
   const prompt = itemContent(concept, item.kind)
