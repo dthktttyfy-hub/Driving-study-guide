@@ -10,6 +10,10 @@ for (const [name, type, device] of [['Chromium', chromium, devices['Desktop Chro
   try {
     const context = await browser.newContext(device)
     const page = await context.newPage()
+    const response = await page.request.get(url.href)
+    const policy = response.headers()['content-security-policy'] ?? ''
+    assert.match(policy, /frame-ancestors 'none'/, 'the hosted response needs frame-ancestors none')
+    assert.match(policy, /script-src 'self'/, 'the hosted response needs script-src self')
     await page.goto(url.href)
     await page.waitForFunction(() => !!navigator.serviceWorker.controller)
     await page.getByRole('button', { name: 'Start studying' }).click()
