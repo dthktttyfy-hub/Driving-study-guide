@@ -1,5 +1,15 @@
 import type { Progress, StudyRun, Update } from '../state/model'
+import type { StorageDurability } from '../state/durability'
+import type { StorageMeta } from '../state/storage'
 import type { ComponentType } from 'react'
+
+export type BackupTools = {
+  /** How well this browser protects the stored progress, once known. */
+  durability: StorageDurability | undefined
+  meta: StorageMeta
+  recordBackup: () => Promise<void>
+  dismissBackupReminder: () => Promise<void>
+}
 
 export type Tools = {
   progress: Progress
@@ -8,6 +18,7 @@ export type Tools = {
   leave: () => void
   /** Resume the paused run in place, where the screen offers the learner that action. */
   resume?: () => void
+  backup: BackupTools
 }
 
 export type StudyFeature = {

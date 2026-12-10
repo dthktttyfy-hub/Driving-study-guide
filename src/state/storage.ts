@@ -1,9 +1,16 @@
 import { useCallback, useEffect, useState } from 'react'
+import { hasProgress } from './backup'
+import { requestPersistence } from './durability'
+import type { StorageDurability } from './durability'
 import { emptyProgress } from './model'
 import type { Progress, Update } from './model'
 
 const dbName = 'road-ready-sd'
 let connection: Promise<IDBDatabase> | undefined
+let persistenceRequested = false
+
+/** Local metadata kept beside the progress record under the 'meta' key. */
+export type StorageMeta = { lastBackupAt?: number; reminderDismissedAt?: number }
 
 function getDatabase() {
   if (!connection) connection = new Promise<IDBDatabase>((resolve, reject) => {
@@ -17,6 +24,26 @@ function getDatabase() {
     }
   }).catch(error => { connection = undefined; throw error })
   return connection
+}
+
+async function readMeta(): Promise<StorageMeta> {
+  const database = await getDatabase()
+  return new Promise<StorageMeta>((resolve, reject) => {
+    const transaction = database.transaction('progress', 'readonly')
+    const request = transaction.objectStore('progress').get('meta')
+    request.onsuccess = () => resolve((request.result ?? {}) as StorageMeta)
+    request.onerror = () => reject(new Error(request.error?.message ?? 'Progress storage could not be opened.'))
+  })
+}
+
+async function writeMeta(meta: StorageMeta) {
+  const database = await getDatabase()
+  return new Promise<void>((resolve, reject) => {
+    const transaction = database.transaction('progress', 'readwrite')
+    transaction.objectStore('progress').put(meta, 'meta')
+    transaction.oncomplete = () => resolve()
+    transaction.onerror = () => reject(new Error(transaction.error?.message ?? 'Progress storage could not be opened.'))
+  })
 }
 
 async function transact(update?: (value: Progress) => Progress) {
@@ -53,8 +80,11 @@ const broadcast = typeof BroadcastChannel === 'undefined' ? null : new Broadcast
 export function useProgress() {
   const [progress, setProgress] = useState<Progress>()
   const [problem, setProblem] = useState('')
+  const [durability, setDurability] = useState<StorageDurability>()
+  const [meta, setMeta] = useState<StorageMeta>({})
   const refresh = useCallback(() => {
     transact().then(value => { setProgress(value); setProblem('') }).catch(() => setProblem('Progress storage could not be opened. Check Safari storage settings and try again.'))
+    readMeta().then(setMeta).catch(() => undefined)
   }, [])
   useEffect(() => {
     refresh()
@@ -67,6 +97,12 @@ export function useProgress() {
       setProgress(value)
       setProblem('')
       broadcast?.postMessage('changed')
+      // Ask for persistent storage once, after real engagement, so the browser
+      // sees a reason to protect this origin's data.
+      if (!persistenceRequested && hasProgress(value)) {
+        persistenceRequested = true
+        void requestPersistence().then(setDurability)
+      }
     } catch (error) {
       setProblem('That change could not be saved. Try again.')
       // Keep the updater's own error so callers can distinguish a conflict
@@ -74,5 +110,17 @@ export function useProgress() {
       throw error instanceof Error ? error : new Error('Progress could not be saved.')
     }
   }, [])
-  return { progress, problem, refresh, update }
+  const recordBackup = useCallback(async () => {
+    const next = { ...await readMeta(), lastBackupAt: Date.now() }
+    await writeMeta(next)
+    setMeta(next)
+    broadcast?.postMessage('changed')
+  }, [])
+  const dismissBackupReminder = useCallback(async () => {
+    const next = { ...await readMeta(), reminderDismissedAt: Date.now() }
+    await writeMeta(next)
+    setMeta(next)
+    broadcast?.postMessage('changed')
+  }, [])
+  return { progress, problem, refresh, update, durability, meta, recordBackup, dismissBackupReminder }
 }

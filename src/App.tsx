@@ -80,7 +80,7 @@ const features = Object.values(import.meta.glob<StudyFeature>(['./features/*.tsx
 
 export function App() {
   const screen = useScreen()
-  const { progress, problem, refresh, update } = useProgress()
+  const { progress, problem, refresh, update, durability, meta, recordBackup, dismissBackupReminder } = useProgress()
   const [playing, setPlaying] = useState<string | null>(null)
   const [startChanged, setStartChanged] = useState(false)
   const [route, setRoute] = useState(() => location.hash)
@@ -158,7 +158,7 @@ export function App() {
   // was just tested, where assigning the same hash fires no hashchange.
   const openSection = (sectionId: string) => { setFinished(''); location.hash = 'test/exams/section/' + sectionId; setRoute(location.hash); focusMain() }
   const resumeRun = () => { if (progress?.run) { setPlaying(progress.run.id) } focusMain() }
-  const tools: Tools | undefined = progress ? { progress, update, start, leave, resume: resumeRun } : undefined
+  const tools: Tools | undefined = progress ? { progress, update, start, leave, resume: resumeRun, backup: { durability, meta, recordBackup, dismissBackupReminder } } : undefined
   return <Shell screen={screen}><div className="stack">
     {screen === 'settings' && <h1 className="settings-heading">Settings</h1>}
     <OfflineStatus busy={playing !== null || !!active} settings={screen === 'settings'} />
@@ -183,7 +183,10 @@ export function App() {
       finishedExam ? <ExamResults progress={progress} completion={finishedExam} start={start} open={openSection}
         back={() => { setFinished(''); location.hash = 'test'; focusMain() }} /> :
       finished ? <section className="hero"><p className="eyebrow">SESSION COMPLETE</p><h1>Nice work!</h1><p>{finished} is saved to your progress.</p><button className="action" onClick={() => { setFinished(''); location.hash = 'today'; focusMain() }}>Back to Today</button></section> :
-      screen === 'today' ? <Today progress={progress} start={start} resume={resumeRun} /> :
+      screen === 'today' ? <Today progress={progress} start={start} resume={resumeRun} backup={{
+        durability, lastBackupAt: meta.lastBackupAt, reminderDismissedAt: meta.reminderDismissedAt,
+        dismiss: () => void dismissBackupReminder(),
+      }} /> :
       screen === 'learn' ? (active === 'manual' ? <ManualReader progress={progress} resume={resumeRun} />
         : active === 'knowledge-check' ? <KnowledgeCheck />
         : <Learn progress={progress} start={start} chapterId={isChapter ? chapterId : ''} />) :

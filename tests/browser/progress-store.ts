@@ -42,6 +42,30 @@ export function seedProgress(page: Page, progress: Progress) {
   }, progress))
 }
 
+/** Seed the local metadata record beside the progress record. */
+export function seedMeta(page: Page, meta: { lastBackupAt?: number; reminderDismissedAt?: number }) {
+  return resilient(() => page.evaluate(async value => {
+    const database = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open('road-ready-sd', 1)
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains('progress')) request.result.createObjectStore('progress')
+      }
+      request.onsuccess = () => resolve(request.result)
+      request.onerror = () => reject(new Error(request.error?.message ?? 'IndexedDB open failed'))
+    })
+    await new Promise<void>((resolve, reject) => {
+      const transaction = database.transaction('progress', 'readwrite')
+      transaction.objectStore('progress').put(value, 'meta')
+      transaction.oncomplete = () => resolve()
+      transaction.onerror = () => reject(new Error(transaction.error?.message ?? 'IndexedDB write failed'))
+    })
+    database.close()
+    const channel = new BroadcastChannel('road-ready-progress')
+    channel.postMessage('changed')
+    channel.close()
+  }, meta))
+}
+
 export function readStoredRun(page: Page) {
   return resilient(() => page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {

@@ -3,21 +3,32 @@ import { LearnerBadge } from '../profile/LearnerProfile'
 import hero from '../assets/badlands.webp'
 import { curriculum } from '../curriculum'
 import { conceptsIn, outline, type Chapter } from '../curriculum/outline'
+import { hasProgress } from '../state/backup'
+import { backupDue } from '../state/durability'
+import type { StorageDurability } from '../state/durability'
 import type { Progress, StudyRun } from '../state/model'
 import { canResume, lessonRun, nextLesson, quickQuiz, reviewRun, studied } from './session'
 import { learningRewards } from './rewards.ts'
-import { localStudyDay } from './review'
+import { day, localStudyDay } from './review'
 import { DailyChallengeArt, DailyChallengeIcon, NextLessonArt, NextLessonIcon, RouteArt, RouteIcon } from './TodayArt'
 import { routeMap } from '../story/map'
 import { StoryMapArt } from '../story/StoryArt'
 import { useStudyClock } from './useStudyClock'
 import '../story/story.css'
 
-export function Today({ progress, start, resume }: { progress: Progress; start: (run: StudyRun) => void; resume: () => void }) {
+export function Today({ progress, start, resume, backup }: {
+  progress: Progress
+  start: (run: StudyRun) => void
+  resume: () => void
+  backup?: { durability: StorageDurability | undefined; lastBackupAt?: number; reminderDismissedAt?: number; dismiss: () => void }
+}) {
   const now = useStudyClock(progress)
   const rewards = learningRewards(progress, now)
   const next = nextLesson(progress)
   const review = reviewRun(progress, now)
+  const dismissed = backup?.reminderDismissedAt !== undefined && now - backup.reminderDismissedAt < 7 * day
+  const backupReminder = backup !== undefined && backup.durability !== 'persisted' && !dismissed &&
+    backupDue(backup.lastBackupAt, hasProgress(progress), now)
   const resumable = progress.run && canResume(progress.run) ? progress.run : undefined
   const activity = resumable
     ? { eyebrow: 'PAUSED ACTIVITY', title: resumable.title, action: 'Resume activity', begin: resume }
@@ -41,6 +52,7 @@ export function Today({ progress, start, resume }: { progress: Progress; start: 
       <img className="hero-art" src={hero} alt="" />
     </section>
     <LearnerBadge profile={progress.profile} />
+    {backupReminder && <p className="notice" role="status">Your progress is not backed up yet. <a href="#settings">Back up your progress</a> <button className="action secondary" onClick={backup.dismiss}>Dismiss</button></p>}
     {progress.run && !resumable && <p className="notice">The curriculum changed a question in your paused activity. Start a fresh activity to use the updated questions. Your recorded answers are still saved.</p>}
     <a className="panel home-stats" href="#progress"><span>LEVEL {rewards.level}</span><strong>{rewards.xp} XP</strong><span>{rewards.streak.current} day streak</span></a>
     <div className="home-grid">
