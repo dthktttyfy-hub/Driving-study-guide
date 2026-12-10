@@ -65,7 +65,7 @@ test('the form A visual objective shows its manual crop through a pause and in t
   }
 
   await page.getByRole('button', { name: 'Submit exam' }).click()
-  await expect(page.getByRole('region', { name: 'Practice exam history' })).toBeVisible()
+  await expect(page.getByText('TEST COMPLETE')).toBeVisible()
   await page.locator('summary').first().click()
   const item = page.locator('.exam-review li').filter({ hasText: 'You pass a yellow diamond with two arrows curving away' })
   await expect(item.locator('img').first()).toHaveAttribute('alt', /curving away from a black divider/)

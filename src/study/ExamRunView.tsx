@@ -6,11 +6,12 @@ import type { StudyRun, Update } from '../state/model'
 import { currentConcept } from './session'
 import './exam.css'
 
-export function ExamRunView({ run, update, close, finished }: { run: StudyRun; update: Update; close: () => void; finished: () => void }) {
+export function ExamRunView({ run, update, close, finished }: { run: StudyRun; update: Update; close: () => void; finished: (resultId?: string) => void }) {
   const [saving, setSaving] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   useLayoutEffect(() => { heading.current?.focus() }, [run.id, run.cursor])
   const concept = currentConcept(run)
+  const item = run.items[run.cursor]
   const index = run.cursor
   const answered = run.answers.filter(answer => answer !== null).length
   const selected = run.answers[index]
@@ -30,9 +31,9 @@ export function ExamRunView({ run, update, close, finished }: { run: StudyRun; u
     <header className="session-top"><button className="action secondary" onClick={close}>Save and exit</button><span>{answered} of {run.items.length} answered</span></header>
     <progress aria-label="Exam questions answered" value={answered} max={run.items.length} />
     <article className="panel lesson-card stack">
-      <div><p className="eyebrow">{run.title} · QUESTION {index + 1}</p><h1 ref={heading} tabIndex={-1}>{itemContent(concept, 'variant').prompt}</h1></div>
-      <ConceptFigures concept={concept} item="variant" />
-      <div className="answers">{displayOptions(concept, 'variant', run.id).map(({ index: option, text }) =>
+      <div><p className="eyebrow">{run.title} · QUESTION {index + 1}</p><h1 ref={heading} tabIndex={-1}>{itemContent(concept, item.kind).prompt}</h1></div>
+      <ConceptFigures concept={concept} item={item.kind} />
+      <div className="answers">{displayOptions(concept, item.kind, run.id).map(({ index: option, text }) =>
         <button key={option} className={'answer ' + (selected === option ? 'selected' : '')} aria-pressed={selected === option} disabled={saving}
           onClick={() => void save(() => update(progress => setExamAnswer(progress, run.id, index, option)))}>{text}</button>)}</div>
       <div className="exam-controls">
@@ -46,7 +47,7 @@ export function ExamRunView({ run, update, close, finished }: { run: StudyRun; u
       </label>
       {ready && <button className="action" disabled={saving} onClick={() => void save(async () => {
         await update(progress => submitExam(progress, run.id, Date.now()))
-        finished()
+        finished(run.id)
       })}>Submit exam</button>}
     </article>
   </section>

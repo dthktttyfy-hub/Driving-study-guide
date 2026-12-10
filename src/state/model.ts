@@ -6,6 +6,14 @@ import type { Campaign } from '../story/campaign.ts'
 export type Mode = 'lesson' | 'quiz' | 'daily' | 'review' | 'exam' | 'diagnostic' | 'recall' | 'game'
 export type Item = { conceptId: string; revision: number; kind: ItemKind; retry?: boolean; phase?: 'teach' | 'check' }
 export type Attempt = Item & { sessionId: string; mode: Mode; selected: number; correct: boolean; at: number }
+/** A full ten-section simulation or a focused test of one section. */
+export type ExamScope = 'full' | 'section'
+export type SectionCount = { correct: number; total: number }
+export type SectionCounts = Record<string, SectionCount>
+/** Bump only when the level bands change; stored attempts keep the policy they were scored under. */
+export const levelPolicy = 1
+/** A focused section test samples at most this many questions. */
+export const sectionExamLimit = 10
 export type StudyRun = {
   id: string
   mode: Mode
@@ -16,8 +24,37 @@ export type StudyRun = {
   cursor: number
   answers: (number | null)[]
   form?: Form
+  scope?: ExamScope
+  section?: string
+  /** The printed section of each item, recorded when the run was generated. */
+  sectionOf?: string[]
 }
-export type Completion = { id: string; mode: Mode; at: number; score: number; total: number; form?: Form }
+export type Completion = {
+  id: string
+  mode: Mode
+  at: number
+  score: number
+  total: number
+  form?: Form
+  scope?: ExamScope
+  section?: string
+  sections?: SectionCounts
+  levelPolicy?: number
+}
+
+/** Counts one attempt's answers by the printed section each question came from. */
+export function sectionCounts (items: Item[], answers: (number | null)[], sectionOf: readonly string[]): SectionCounts {
+  const counts: SectionCounts = {}
+  items.forEach((item, index) => {
+    const section = sectionOf[index]
+    if (!section) return
+    const row = counts[section] ?? { correct: 0, total: 0 }
+    row.total += 1
+    if (answers[index] === 0) row.correct += 1
+    counts[section] = row
+  })
+  return counts
+}
 export type Progress = {
   schema: 1
   /** Monotonic device-local revision. Absent on records written before revisions existed, which counts as 0. */
@@ -68,7 +105,16 @@ export function advanceTeaching(progress: Progress, runId: string, cursor: numbe
 function finishRun(progress: Progress, run: StudyRun, at: number): Progress {
   const scored = run.items.filter(item => item.phase !== 'teach')
   const score = run.answers.filter((answer, index) => answer === 0 && run.items[index].phase !== 'teach').length
-  const completed = [...progress.completed, { id: run.id, mode: run.mode, at, score, total: scored.length, ...(run.form ? { form: run.form } : {}) }]
+  // One immutable summary per submission. Exam runs the generator composed also
+  // record the scope, the per-section counts and the level policy they used.
+  const summary: Completion = { id: run.id, mode: run.mode, at, score, total: scored.length, ...(run.form ? { form: run.form } : {}) }
+  if (run.mode === 'exam' && run.scope) {
+    summary.scope = run.scope
+    summary.levelPolicy = levelPolicy
+    summary.sections = sectionCounts(run.items, run.answers, run.sectionOf ?? [])
+    if (run.section) summary.section = run.section
+  }
+  const completed = [...progress.completed, summary]
   const attempts = run.mode === 'exam'
     ? [...progress.attempts, ...run.items.map((item, index) => ({ ...item, sessionId: run.id, mode: run.mode, selected: run.answers[index]!, correct: run.answers[index] === 0, at }))]
     : progress.attempts

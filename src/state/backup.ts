@@ -2,11 +2,15 @@ import { minimumGroup, runBlocks } from '../study/grouping.ts'
 import { validProfile } from '../profile/profile.ts'
 import { validCampaign } from '../story/campaign.ts'
 import { validActivities } from './activity-validation.ts'
+import outline from '../curriculum/outline.json' with { type: 'json' }
+import { fullExamLength, sectionsPerFullExam } from '../study/exam-core.ts'
+import { levelPolicy, sectionExamLimit } from './model.ts'
 import type { Attempt, Item, Mode, Progress, StudyRun } from './model.ts'
 
 const format = 'road-ready-sd-progress'
 const containerVersion = 1
 const modes = ['lesson', 'quiz', 'daily', 'review', 'exam', 'diagnostic', 'recall', 'game'] as const
+const examSections = new Set(outline.chapters.map(chapter => chapter.id))
 export const backupLimit = 20 * 1024 * 1024
 
 function object(value: unknown): value is Record<string, unknown> {
@@ -38,17 +42,67 @@ function item(value: unknown) {
 
 function form(value: unknown) { return value === 'A' || value === 'B' || value === 'C' }
 
+function sectionId(value: unknown): value is string {
+  return typeof value === 'string' && examSections.has(value)
+}
+
+function validSectionTotals(totals: ReadonlyMap<string, number>, section?: string) {
+  if (section !== undefined) return totals.size === 1 && sectionId(section) && totals.has(section)
+  return totals.size === examSections.size && Array.from(examSections).every(id =>
+    integer(totals.get(id), sectionsPerFullExam, sectionsPerFullExam + 1))
+}
+
+/** The stored section counts must add up to the summary's own score. */
+function sectionCountsReconcile(value: unknown, total: number, score: number, section?: string) {
+  if (!object(value)) return false
+  const totals = new Map<string, number>()
+  let correct = 0
+  let asked = 0
+  for (const [id, row] of Object.entries(value)) {
+    if (!object(row) || !integer(row.total, 1, total) || !integer(row.correct, 0, row.total)) return false
+    totals.set(id, row.total)
+    asked += row.total
+    correct += row.correct
+  }
+  return asked === total && correct === score && validSectionTotals(totals, section)
+}
+
+function validSectionOf(value: unknown, length: number, section?: string) {
+  if (!Array.isArray(value) || value.length !== length || !value.every(sectionId)) return false
+  const totals = new Map<string, number>()
+  for (const id of value) totals.set(id, (totals.get(id) ?? 0) + 1)
+  return validSectionTotals(totals, section)
+}
+
 function validAttempt(value: unknown) {
   return object(value) && item(value) && name(value.sessionId) && mode(value.mode) &&
     integer(value.selected, 0, 2) && value.correct === (value.selected === 0) && timestamp(value.at) &&
     (value.phase === undefined || (value.mode === 'lesson' && value.phase === 'check')) &&
-    (value.mode !== 'exam' || (value.kind === 'variant' && value.retry === undefined))
+    // A generated exam scores the reserved variant or the source-backed practice item.
+    (value.mode !== 'exam' || ((value.kind === 'variant' || value.kind === 'practice') && value.retry === undefined))
 }
 
 function validCompletion(value: unknown) {
-  return object(value) && name(value.id) && mode(value.mode) && timestamp(value.at) &&
-    integer(value.total, 1, 100) && integer(value.score, 0, value.total) &&
-    (value.mode === 'exam' ? form(value.form) && value.total === 25 : value.form === undefined)
+  if (!object(value) || !name(value.id) || !mode(value.mode) || !timestamp(value.at) ||
+    !integer(value.total, 1, 100) || !integer(value.score, 0, value.total)) return false
+  if (value.mode !== 'exam') {
+    return value.form === undefined && value.scope === undefined && value.section === undefined &&
+      value.sections === undefined && value.levelPolicy === undefined
+  }
+  // A legacy fixed form keeps its v0.9.0 shape.
+  if (value.form !== undefined) {
+    return form(value.form) && value.total === 25 && value.scope === undefined && value.section === undefined &&
+      value.sections === undefined && value.levelPolicy === undefined
+  }
+  if (value.scope === 'full') {
+    return value.section === undefined && value.total === fullExamLength && value.levelPolicy === levelPolicy &&
+      sectionCountsReconcile(value.sections, value.total, value.score)
+  }
+  if (value.scope === 'section') {
+    return sectionId(value.section) && value.total <= sectionExamLimit && value.levelPolicy === levelPolicy &&
+      sectionCountsReconcile(value.sections, value.total, value.score, value.section)
+  }
+  return false
 }
 
 function validRun(run: unknown): run is StudyRun {
@@ -65,13 +119,22 @@ function validRun(run: unknown): run is StudyRun {
         !teaches.every((entry, index) => sameItem(entry, checks[index]))) return false
     }
   }
-  if (run.mode === 'exam') return form(run.form) && run.items.length === 25 &&
-    new Set(run.items.map(item => item.conceptId)).size === run.items.length &&
-    run.items.every(item => item.kind === 'variant' && item.retry === undefined)
+  if (run.mode === 'exam') {
+    if (new Set(run.items.map(item => item.conceptId)).size !== run.items.length) return false
+    if (!run.items.every(item => (item.kind === 'variant' || item.kind === 'practice') && item.retry === undefined)) return false
+    if (run.form !== undefined) {
+      // The legacy fixed forms are 25 reserved variant scenarios, unchanged.
+      return form(run.form) && run.items.length === 25 && run.items.every(item => item.kind === 'variant') &&
+        run.scope === undefined && run.section === undefined && run.sectionOf === undefined
+    }
+    if (run.scope === 'full') return items.length === fullExamLength && run.section === undefined && validSectionOf(run.sectionOf, items.length)
+    if (run.scope === 'section') return sectionId(run.section) && items.length <= sectionExamLimit && validSectionOf(run.sectionOf, items.length, run.section)
+    return false
+  }
   // A teaching card carries no answer, so only the checks before the cursor must be answered.
   const teaching = items.map(entry => entry.phase === 'teach')
   if (run.answers.some((answer, index) => teaching[index] && answer !== null)) return false
-  return run.form === undefined &&
+  return run.form === undefined && run.scope === undefined && run.section === undefined && run.sectionOf === undefined &&
     run.answers.slice(0, run.cursor).every((answer, index) => teaching[index] || answer !== null) &&
     run.answers.slice(run.cursor + 1).every(answer => answer === null)
 }
@@ -107,7 +170,8 @@ function consistentHistory(progress: Progress) {
     // games save only a completion. Their totals do not describe answer rows.
     if (completion.mode === 'game') continue
     if (rows.length !== completion.total || rows.filter(row => row.correct).length !== completion.score) return false
-    if (completion.mode === 'exam' && new Set(rows.map(row => row.conceptId)).size !== rows.length) return false
+    if (completion.mode === 'exam' && (new Set(rows.map(row => row.conceptId)).size !== rows.length ||
+      (completion.form && rows.some(row => row.kind !== 'variant')))) return false
   }
   // Exam answers are written atomically with submission, never while paused.
   for (const [id, rows] of bySession) {

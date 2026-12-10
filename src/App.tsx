@@ -8,6 +8,7 @@ import { ProfileSettings } from './profile/LearnerProfile'
 import { AboutBuild } from './study/AboutBuild'
 import { Learn, Today } from './study/Screens'
 import { ExamRunView } from './study/ExamRunView'
+import { ExamResults } from './features/exams'
 import { ManualReader } from './study/ManualReader'
 import { KnowledgeCheck } from './study/KnowledgeCheck'
 import { SessionView } from './study/SessionView'
@@ -151,7 +152,11 @@ export function App() {
     if (!changed) throw new Error('This activity changed in another tab.')
   }
   const ActiveSession = displayedRun?.mode === 'exam' ? ExamRunView : SessionView
+  const finishedExam = progress?.completed.find(completion => completion.id === finished && completion.mode === 'exam')
   const leave = () => { location.hash = screen; setRoute(location.hash); focusMain() }
+  // A results recommendation must open even when it points at the section that
+  // was just tested, where assigning the same hash fires no hashchange.
+  const openSection = (sectionId: string) => { setFinished(''); location.hash = 'test/exams/section/' + sectionId; setRoute(location.hash); focusMain() }
   const resumeRun = () => { if (progress?.run) { setPlaying(progress.run.id) } focusMain() }
   const tools: Tools | undefined = progress ? { progress, update, start, leave, resume: resumeRun } : undefined
   return <Shell screen={screen}><div className="stack">
@@ -169,12 +174,14 @@ export function App() {
       </section> :
       displayedRun ? <ActiveSession key={displayedRun.id + '/' + displayedRun.cursor} run={displayedRun} update={sessionUpdate}
         close={() => { setPlaying(null); focusMain() }}
-        finished={() => {
+        finished={(resultId?: string) => {
           setPlaying(null)
-          if (displayedRun.mode === 'exam') location.hash = 'test'
+          if (displayedRun.mode === 'exam') setFinished(resultId ?? displayedRun.id)
           else setFinished(displayedRun.title)
           focusMain()
         }} /> :
+      finishedExam ? <ExamResults progress={progress} completion={finishedExam} start={start} open={openSection}
+        back={() => { setFinished(''); location.hash = 'test'; focusMain() }} /> :
       finished ? <section className="hero"><p className="eyebrow">SESSION COMPLETE</p><h1>Nice work!</h1><p>{finished} is saved to your progress.</p><button className="action" onClick={() => { setFinished(''); location.hash = 'today'; focusMain() }}>Back to Today</button></section> :
       screen === 'today' ? <Today progress={progress} start={start} resume={resumeRun} /> :
       screen === 'learn' ? (active === 'manual' ? <ManualReader progress={progress} resume={resumeRun} />
