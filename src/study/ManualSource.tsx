@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { citation, curriculum, type Concept } from '../curriculum'
 import { ConceptFigures } from './ManualFigure'
 
-type Passage = { page: number; section: string; excerpts: readonly string[] }
+type Excerpt = string | { text: string; kind: 'transcription' | 'explanation' }
+type Passage = { page: number; section: string; excerpts: readonly Excerpt[]; source?: string; updated?: string }
 type Evidence = Readonly<Partial<Record<string, readonly Passage[]>>>
 
 /**
@@ -12,7 +13,7 @@ type Evidence = Readonly<Partial<Record<string, readonly Passage[]>>>
  */
 let evidencePromise: Promise<Evidence> | undefined
 function loadEvidence(): Promise<Evidence> {
-  evidencePromise ??= import('../curriculum/manual-evidence.json').then(module => module.default)
+  if (!evidencePromise) evidencePromise = import('../curriculum/manual-evidence.json').then(module => module.default as Evidence)
   return evidencePromise
 }
 
@@ -44,9 +45,16 @@ export function ManualSource({ concept }: { concept: Concept }) {
     <p>{citation(concept)}</p>
     <details>
       <summary>Read the manual passage</summary>
-      {entries.map(({ page, section, excerpts }) => <div key={page + section}>
+      {entries.map(({ page, section, excerpts, source, updated }) => <div key={page + section}>
         <p><a href={curriculum.source.url + '#page=' + page} target="_blank" rel="noreferrer">{section} · p. {page}</a></p>
-        <blockquote>{excerpts.map(excerpt => <p key={excerpt}>{excerpt}</p>)}</blockquote>
+        <blockquote>{excerpts.map((excerpt, index) => {
+          const text = typeof excerpt === 'string' ? excerpt : excerpt.text
+          const kind = typeof excerpt === 'string' ? 'quote' : excerpt.kind
+          return <p key={index}>{kind === 'quote'
+            ? text
+            : <><span className="source-kind">{kind === 'transcription' ? 'Figure transcription: ' : 'App explanation: '}</span>{text}</>}</p>
+        })}</blockquote>
+        {source && <p className="source">Current source checked {updated}: <a href={source} target="_blank" rel="noreferrer">{source}</a></p>}
       </div>)}
       <ConceptFigures concept={concept} review />
       <p>{curriculum.source.title} · {curriculum.source.edition}</p>
