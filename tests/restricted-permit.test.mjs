@@ -47,21 +47,46 @@ test('the recall paths key the same permit rules', () => {
 })
 
 test('a red-light-only trigger and the proceed condition both stop and release', () => {
-  assertGraded('school-bus', 'practice', 'Stop and wait', 'Continue if the stop arm is not out')
+  assertGraded('school-bus', 'practice', 'Stop at least 15 feet away and wait for the red lights to go out', 'Continue if the stop arm is not extended')
   assertGraded('school-bus', 'recall', 'Proceed slowly, watching for children', 'Wait until the bus moves first')
 })
 
-test('the painted centerline, physical barrier and same-direction cases stay distinct', () => {
-  assertGraded('school-bus', 'variant', 'Stop, because a painted line is not a physical barrier', 'Continue because the roadways are separated')
-  assertGraded('school-bus-barrier', 'practice', 'No, because a physical barrier separates the roadways', 'Yes, at all times')
-  assertGraded('school-bus-barrier', 'variant', 'Stop and wait for the red lights and stop arm to end', 'Continue because the highway is divided')
+test('the lane-count, barrier, turning-lane and same-direction cases stay distinct', () => {
+  assertGraded('school-bus', 'variant', 'Continue, because oncoming traffic is not required to stop on that highway', 'Stop, because any flashing school-bus red light requires a stop')
+  assertGraded('school-bus-barrier', 'practice', 'Yes, because the road has fewer than two travel lanes in each direction', 'No, because a physical barrier separates the roadways')
+  assertGraded('school-bus-barrier', 'variant', 'Yes, because a turning lane is not a travel lane', 'No, because the center lane gives the road two lanes in each direction')
+  assertGraded('school-bus-amber', 'practice', 'Reduce speed to 15 mph or less and proceed past with caution', 'Keep the posted speed until the red lights come on')
 })
 
 test('the changed teaching meaning carries a revision bump', () => {
-  for (const id of ['permit-wait', 'school-bus', 'school-bus-barrier']) assert.equal(byId.get(id).revision, 2, id + ' revision')
+  for (const id of ['permit-wait', 'school-bus', 'school-bus-barrier']) assert(byId.get(id).revision >= 2, id + ' revision')
   assert.match(byId.get('permit-wait').lesson, /80% or better on both the written and driving portions/)
-  assert.match(byId.get('school-bus').lesson, /own direction is a stop even on a divided highway/)
-  assert.match(byId.get('school-bus-barrier').lesson, /Wait for the red lights to stop flashing/)
+  assert.match(byId.get('school-bus').lesson, /two or more travel lanes in each direction/)
+  assert.match(byId.get('school-bus-barrier').lesson, /fewer than two travel lanes in each direction/)
+  assert.match(byId.get('school-bus-barrier').lesson, /not by a barrier or median/)
+  assert.equal(byId.get('school-bus-amber').revision, 1)
+  assert.match(byId.get('school-bus-amber').lesson, /15 mph or less/)
+})
+
+test('the five graded school-bus cases stay scored with a stated lane count', () => {
+  const graded = [
+    ['school-bus', 'practice', 'Stop at least 15 feet away and wait for the red lights to go out'],
+    ['school-bus', 'variant', 'Continue, because oncoming traffic is not required to stop on that highway'],
+    ['school-bus-barrier', 'practice', 'Yes, because the road has fewer than two travel lanes in each direction'],
+    ['school-bus-barrier', 'variant', 'Yes, because a turning lane is not a travel lane'],
+    ['school-bus-amber', 'practice', 'Reduce speed to 15 mph or less and proceed past with caution'],
+  ]
+  for (const [id, kind, fact] of graded) {
+    const item = resolveItem(byId.get(id), recall, kind)
+    assert.equal(item.options[0], fact, id + ' ' + kind + ' keyed fact')
+    assert(!/because a physical barrier separates/i.test(item.options[0]), id + ' has no barrier-based key')
+    assert.match(item.prompt, /lane/, id + ' states the lane count')
+  }
+  const laneCount = resolveItem(byId.get('school-bus-barrier'), recall, 'recall')
+  assert.match(laneCount.prompt, /excuses oncoming traffic/i)
+  assert.equal(laneCount.options[0], 'A highway with two or more travel lanes in each direction')
+  const amberRecall = resolveItem(byId.get('school-bus-amber'), recall, 'recall')
+  assert.equal(amberRecall.options[0], '15 mph or less')
 })
 
 test('the evidence stays on printed pp. 8 and 43', () => {

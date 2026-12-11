@@ -263,5 +263,5 @@ test('the finale combines the earlier deer clue with the glare and weather decis
   assert.equal(wet.conceptId, 'hydroplaning')
   assert.deepEqual(finale.evidence.map(entry => entry.page), [66])
   assert.deepEqual(fog.evidence.map(entry => entry.page), [66, 66])
-  assert.deepEqual(wet.evidence.map(entry => entry.page), [50])
+  assert.deepEqual(wet.evidence.map(entry => entry.page), [50, 50])
 })

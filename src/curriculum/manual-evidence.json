@@ -5,7 +5,9 @@
       "section": "Attention",
       "excerpts": [
         "South Dakota law requires all motorists from any direction approaching an authorized emergency vehicle making use of red visual signals, to come to a complete stop before reaching the stopped emergency vehicle and may, unless otherwise directed, proceed with caution only after making sure it is safe to do so."
-      ]
+      ],
+      "source": "https://sdlegislature.gov/Statutes/32-31-6.1",
+      "updated": "2026-12-11"
     }
   ],
   "warning-amber": [
@@ -42,8 +44,10 @@
       "page": 8,
       "section": "Instruction Permit (Under 18 years of age)",
       "excerpts": [
-        "Restrictions: Drive under adult supervision. The adult must be a parent/legal guardian or other adult with a valid driver’s license and at least one year of driving experience. The adult must be seated beside the Instruction Permit holder. The driver must complete 50"
-      ]
+        "Restrictions: Drive under adult supervision. The adult must be a parent/legal guardian or other adult with a valid driver’s license and at least one year of driving experience. The adult must be seated beside the Instruction Permit holder."
+      ],
+      "source": "https://sdlegislature.gov/Statutes/32-12-11",
+      "updated": "2026-12-11"
     }
   ],
   "permit-hours": [
@@ -96,8 +100,10 @@
       "page": 8,
       "section": "Restricted Minor’s Permit",
       "excerpts": [
-        "During the hours of 10 p.m. to 6 a.m. the minor must be accompanied by a parent or legal guardian who is occupying the seat beside the driver. The Restricted Permit holder must drive on the Restricted Permit for a minimum of 6 months and no passengers are allowed except for immediate family or members of household for first 6 months on the Restricted Permit. Upon reaching age 18, the permit automatically converts to an Operator’s License."
-      ]
+        "The Restricted Permit holder must drive on the Restricted Permit for a minimum of 6 months and no passengers are allowed except for immediate family or members of household for first 6 months on the Restricted Permit."
+      ],
+      "source": "https://sdlegislature.gov/Statutes/32-12-12.5",
+      "updated": "2026-12-11"
     }
   ],
   "vision": [
@@ -620,8 +626,14 @@
       "page": 43,
       "section": "Rules for School Buses",
       "excerpts": [
-        "You must always stop for a school bus that has its red lights flashing or its stop arm extended at all times unless the roadway is separated by a physical barrier. After the school bus’s red lights have stopped flashing and the stop arm is no longer visible, proceed slowly watching for children."
-      ]
+        "You must always stop for a school bus that has its red lights flashing or its stop arm extended at all times unless the roadway is separated by a physical barrier. After the school bus’s red lights have stopped flashing and the stop arm is no longer visible, proceed slowly watching for children.",
+        {
+          "text": "SDCL 32-32-6 as amended in 2025: the stopped vehicle must stay at least 15 feet from the school bus, and a lane designated only for turning is not a lane of travel for this section.",
+          "kind": "explanation"
+        }
+      ],
+      "source": "https://sdlegislature.gov/Statutes/32-32-6",
+      "updated": "2026-12-11"
     }
   ],
   "parking-hill": [
@@ -971,7 +983,9 @@
       "section": "Emergency Vehicles",
       "excerpts": [
         "Emergency vehicles will be equipped with sirens, flashing lights, and special horns to help them move through traffic. As a driver you must yield right-of-way to an emergency vehicle when the flashing lights and sirens are on by pulling over to the edge of the road so the emergency vehicle(s) may pass. Avoid blocking intersections."
-      ]
+      ],
+      "source": "https://sdlegislature.gov/Statutes/32-31-6",
+      "updated": "2026-12-11"
     }
   ],
   "slow-triangle": [
@@ -1140,7 +1154,11 @@
         "The beacon head consists of two red lenses above a single yellow lens.",
         "The lenses remain \"dark\" until a pedestrian desiring to cross the street pushes the call button to activate the beacon.",
         "The signal then initiates a yellow to red lighting sequence consisting of steady and flashing lights that direct motorists to slow and come to a stop.",
-        "Once the pedestrian has safely crossed, the hybrid beacon goes dark again."
+        "Once the pedestrian has safely crossed, the hybrid beacon goes dark again.",
+        {
+          "text": "In the beacon sequence, a steady yellow means slow and prepare to come to a stop, a steady red means stop and remain stopped while the pedestrian crosses, and alternating flashing red means stop first and then proceed once the crosswalk is clear.",
+          "kind": "explanation"
+        }
       ]
     }
   ],
@@ -1267,8 +1285,14 @@
       "page": 43,
       "section": "Rules for School Buses",
       "excerpts": [
-        "You must always stop for a school bus that has its red lights flashing or its stop arm extended at all times unless the roadway is separated by a physical barrier."
-      ]
+        "You must always stop for a school bus that has its red lights flashing or its stop arm extended at all times unless the roadway is separated by a physical barrier.",
+        {
+          "text": "SDCL 32-32-6 as amended in 2025: oncoming traffic is released from the school-bus stop only on a highway providing two or more lanes of travel in each direction. A physical barrier, median, painted centerline or a lane designated only for turning does not release oncoming traffic.",
+          "kind": "explanation"
+        }
+      ],
+      "source": "https://sdlegislature.gov/Statutes/32-32-6",
+      "updated": "2026-12-11"
     }
   ],
   "rural-parking": [
@@ -1375,7 +1399,9 @@
       "excerpts": [
         "Your driver license is valid for 5 years and will expire on your birthday or 30 days after your birthday if you are turning 21.",
         "You will be required to take a vision test when renewing. If the driver license you surrender is expired, a knowledge test will also be required."
-      ]
+      ],
+      "source": "https://sdlegislature.gov/Statutes/32-12-42",
+      "updated": "2026-12-11"
     }
   ],
   "renewal-180-day-window": [
@@ -1394,7 +1420,9 @@
       "section": "Revocation",
       "excerpts": [
         "Following a revocation, all applicable tests will be required in addition to the application fee and a $50-$225 reinstatement fee."
-      ]
+      ],
+      "source": "https://www.sd.gov/kb_view.do?sysparm_article=KB0043708",
+      "updated": "2026-12-11"
     },
     {
       "page": 12,
@@ -1407,10 +1435,10 @@
   "minor-suspension-30-days": [
     {
       "page": 13,
-      "section": "Instruction and Restricted Minor's Permit",
+      "section": "Instruction and Restricted Minor’s Permit",
       "excerpts": [
         "If the Department receives record of a conviction for a traffic violation or a violation of the Instruction Permit, Restricted Permit or Driver License for a minor under 16 years of age, the driving privileges shall be suspended for a period of thirty days or as otherwise required by law.",
-        "If convicted of a second traffic violation, a violation of a Restricted Permit, or a Felony/Class 1 Misdemeanor while driving on an Instruction or Restricted Minor's Permit, the suspension period will be 180 days or the driver's 16th birthday, whichever is longer."
+        "If convicted of a second traffic violation, a violation of a Restricted Permit, or a Felony/Class 1 Misdemeanor while driving on an Instruction or Restricted Minor’s Permit, the suspension period will be 180 days or the driver’s 16th birthday, whichever is longer."
       ]
     }
   ],
@@ -1941,8 +1969,8 @@
       "page": 26,
       "section": "Air Bags",
       "excerpts": [
-        "Air bags are supplemental restraints that must be used with safety belts.",
-        "The safety belt helps keep you in the proper position for the air bag to work."
+        "Air bags are supplemental restraints and are designed to work best in combination with seatbelts.",
+        "Seatbelts help to properly position your body to maximize the air bag’s benefits and help restrain you during the initial and any after crashes."
       ]
     }
   ],
@@ -2180,28 +2208,29 @@
   "rail-emergency-sign": [
     {
       "page": 34,
-      "section": "Railroad Crossing Warning Signs",
+      "section": "Railroad Emergency Notification System (ENS)",
       "excerpts": [
-        "A blue sign with a 1-800 number and a crossing number is located at the crossing. It is used to report an emergency or a problem."
+        "Every crossing has an emergency dispatch phone number for contacting the railroad to report problems with the crossing, tracks or train.",
+        "The sign also contains a DOT number that identifies the crossing’s physical location so emergency crews or railroad personnel can respond."
       ]
     }
   ],
   "channelizing-devices": [
     {
       "page": 34,
-      "section": "Work Zone",
+      "section": "Work Zone Signs",
       "excerpts": [
-        "Channelizing devices such as drums, cones, tubes and barricades guide traffic through or around the work area."
+        "Barriers, such as drums, cones, tubes (panels), and barricades are used to keep traffic out of hazardous work zones.",
+        "Along with signs and road markings, they guide you safely through the work zone."
       ]
     }
   ],
   "road-closed-sign": [
     {
       "page": 34,
-      "section": "Work Zone",
+      "section": "Work Zone Signs",
       "excerpts": [
-        "A road closed sign means the road is closed to traffic.",
-        "Follow the detour or choose another route."
+        "Barriers may be used to keep drivers from entering closed roads or other areas where it is dangerous to drive."
       ]
     }
   ],
@@ -2210,8 +2239,8 @@
       "page": 34,
       "section": "Railroad Crossing Warning Signs",
       "excerpts": [
-        "The number of tracks is shown below the crossbuck sign.",
-        "Wait for the train to clear and check for a second train."
+        "At highway-railroad grade crossings with more than one train track, the number of tracks will be posted.",
+        "Not all highway-railroad grade crossings with more than one train track will have these signs though, so it is important to check for more than one track, train, or railroad vehicle at each highway-railroad grade crossing."
       ]
     }
   ],
@@ -2220,17 +2249,16 @@
       "page": 34,
       "section": "Railroad Crossing Warning Signs",
       "excerpts": [
-        "Flashing red lights and a bell at a crossing warn of an approaching train.",
-        "Stop behind the stop line or before the tracks."
+        "At some crossings, along with the cross-buck sign, you will see side-by-side lights that will flash alternately when a train is approaching. When the lights are flashing, you must stop."
       ]
     }
   ],
   "flagger-paddles": [
     {
       "page": 34,
-      "section": "Flagger",
+      "section": "Work Zone Signs",
       "excerpts": [
-        "A flagger uses a STOP and a SLOW paddle to control traffic through the work zone."
+        "In work zones, traffic may be controlled by a person with a sign or flag to tell you which direction to travel, to slow down, or to stop. You must follow their instructions."
       ]
     }
   ],
@@ -2261,8 +2289,11 @@
       "page": 35,
       "section": "Regulatory Signs",
       "excerpts": [
-        "Regulatory signs direct traffic to keep the flow of traffic moving in the proper direction.",
-        "Straight"
+        "These signs are square, rectangular, or have a special shape and are white with black, red, or green letters and/or symbols. These signs talk about specific laws that you must obey, such as rules for traffic direction, lane use, turning, speed, parking, and other special situations.",
+        {
+          "text": "Square white sign with a single black arrow pointing straight up (symbol only).",
+          "kind": "transcription"
+        }
       ]
     }
   ],
@@ -2271,8 +2302,11 @@
       "page": 35,
       "section": "Regulatory Signs",
       "excerpts": [
-        "Regulatory signs direct traffic to keep the flow of traffic moving in the proper direction.",
-        "Left Turn Only"
+        "These signs are square, rectangular, or have a special shape and are white with black, red, or green letters and/or symbols. These signs talk about specific laws that you must obey, such as rules for traffic direction, lane use, turning, speed, parking, and other special situations.",
+        {
+          "text": "Square white sign with a single black arrow pointing left (symbol only).",
+          "kind": "transcription"
+        }
       ]
     }
   ],
@@ -2281,8 +2315,11 @@
       "page": 35,
       "section": "Regulatory Signs",
       "excerpts": [
-        "Regulatory signs direct traffic to keep the flow of traffic moving in the proper direction.",
-        "Straight or Turn"
+        "These signs are square, rectangular, or have a special shape and are white with black, red, or green letters and/or symbols. These signs talk about specific laws that you must obey, such as rules for traffic direction, lane use, turning, speed, parking, and other special situations.",
+        {
+          "text": "White sign with one black arrow that branches straight up and to the right (symbol only).",
+          "kind": "transcription"
+        }
       ]
     }
   ],
@@ -2328,8 +2365,10 @@
       "page": 35,
       "section": "Regulatory Signs",
       "excerpts": [
-        "Some common types of regulatory signs are shown below:",
-        "Left Turn Yield on Green"
+        {
+          "text": "Left Turn Yield on Green",
+          "kind": "transcription"
+        }
       ]
     }
   ],
@@ -2350,26 +2389,31 @@
       "section": "Regulatory Signs",
       "excerpts": [
         "These signs talk about specific laws that you must obey, such as rules for traffic direction, lane use, turning, speed, parking, and other special situations.",
-        "Do Not Pass"
+        {
+          "text": "DO NOT PASS",
+          "kind": "transcription"
+        }
       ]
     }
   ],
   "no-passing-pennant": [
     {
       "page": 35,
-      "section": "Regulatory Signs",
+      "section": "No Passing Signs",
       "excerpts": [
-        "These signs talk about specific laws that you must obey, such as rules for traffic direction, lane use, turning, speed, parking, and other special situations.",
-        "No Passing Zone"
+        {
+          "text": "No Passing Zone",
+          "kind": "transcription"
+        }
       ]
     }
   ],
   "route-markers": [
     {
       "page": 36,
-      "section": "Route/Guide Signs",
+      "section": "Route Number Signs",
       "excerpts": [
-        "Route marker signs identify the road you are on."
+        "The shape and color of route number signs indicate the type of roadway: interstate, U. S., state, city, county, or local road."
       ]
     }
   ],
@@ -2386,9 +2430,9 @@
   "rest-area-sign": [
     {
       "page": 36,
-      "section": "Route/Guide Signs",
+      "section": "Service Signs",
       "excerpts": [
-        "Green, brown or blue rectangular signs give directions, service information, or points of interest, such as rest areas, fuel, food and lodging."
+        "These signs are square or rectangular shaped and are blue with white letters or symbols. They show the location of various services such as rest areas, gas stations, campgrounds, or hospitals."
       ]
     }
   ],
@@ -2439,11 +2483,11 @@
   "back-out-angled": [
     {
       "page": 44,
-      "section": "Parking",
+      "section": "Perpendicular and Angle Parking",
       "excerpts": [
-        "When backing out of an angled or perpendicular space, check for traffic in all directions.",
-        "Continue scanning and back straight until your front bumper clears the vehicle next to you.",
-        "Then turn the wheel in the direction the rear of your car needs to move."
+        "Check for traffic in all directions",
+        "Continue to check traffic and move straight back until the front bumper clears the vehicle parked beside you",
+        "Turn the steering wheel sharply in the direction that the rear of the vehicle should move to"
       ]
     }
   ],
@@ -2687,6 +2731,70 @@
         "Some regulatory signs have a red circle with a red slash over a symbol, which prohibits certain actions.",
         "No Left Turn"
       ]
+    }
+  ],
+  "points-thresholds": [
+    {
+      "page": 14,
+      "section": "South Dakota Point System",
+      "excerpts": [
+        "Any operator who accumulates 15 points in any 12 consecutive months, or 22 points in any 24 consecutive months, is subject to a driver license suspension."
+      ],
+      "source": "https://sdlegislature.gov/Statutes/32-12-49.2",
+      "updated": "2026-12-11"
+    }
+  ],
+  "implied-consent": [
+    {
+      "page": 20,
+      "section": "Alcohol and the Law",
+      "excerpts": [
+        "South Dakota's implied consent law is based on the principle that when you get your driver's license, you have implicitly consented to a lawfully requested test to determine the alcohol content of your blood, breath, urine, or other bodily substance if suspected of impaired driving. You can lose your driver's license for one year if you refuse to take a BAC test."
+      ]
+    }
+  ],
+  "flooded-road": [
+    {
+      "page": 50,
+      "section": "Speed Management",
+      "excerpts": [
+        "Flooded roadways--Do not drive through large bodies of standing water on a road. If you see a flooded roadway, find another route to get to your destination."
+      ]
+    }
+  ],
+  "engine-power-loss": [
+    {
+      "page": 58,
+      "section": "Vehicle Malfunctions",
+      "excerpts": [
+        "Keep a strong grip on the steering wheel. Be aware that the steering wheel may be difficult to turn, but you can still turn it.",
+        "Look for an escape path. Do not brake hard. Instead, brake with steady pressure on the pedal to slow down, and then pull off the roadway.",
+        "Stop and try to restart the engine. If unsuccessful, raise the hood and turn on the emergency flashers. Call for help."
+      ]
+    }
+  ],
+  "postpone-travel": [
+    {
+      "page": 67,
+      "section": "Winter Driving Safety Tips",
+      "excerpts": [
+        "Plan ahead. Plan on trips taking extra time. Leave earlier. Consider an alternate route. STAY HOME if conditions are too bad.",
+        "Pay attention to closed roads. If travelling on a closed road and you get stuck, emergency services may not be able to reach you immediately, especially in a snowstorm."
+      ]
+    }
+  ],
+  "school-bus-amber": [
+    {
+      "page": 43,
+      "section": "Rules for School Buses",
+      "excerpts": [
+        {
+          "text": "SDCL 32-32-6: a driver approaching a school bus with amber warning lights flashing on a road with fewer than two lanes of travel in each direction (or a private road) must reduce speed to 15 mph or less and proceed past the bus with caution. The same 15 mph reduction applies to traffic moving the same direction as the bus on a highway with two or more lanes in each direction.",
+          "kind": "explanation"
+        }
+      ],
+      "source": "https://sdlegislature.gov/Statutes/32-32-6",
+      "updated": "2026-12-11"
     }
   ]
 }

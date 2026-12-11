@@ -12,7 +12,7 @@ test('hazard figures and the water hotspot all grade their decision', async ({ p
   await expect(page.locator('.feedback')).toContainText('South Dakota Driver’s License Manual, pp. 31,61')
 
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
-  await page.getByRole('button', { name: 'Tap Standing water across your lane', exact: true }).click()
+  await page.getByRole('button', { name: 'Tap Water pooled across your lane', exact: true }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
@@ -28,7 +28,7 @@ test('the note-only bus answer is a retry, not credit', async ({ page }) => {
   await page.goto('/#practice/hazards')
   await page.getByRole('button', { name: 'Stop and let the pedestrian cross', exact: true }).click()
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
-  await page.getByRole('button', { name: 'Tap Standing water across your lane', exact: true }).click()
+  await page.getByRole('button', { name: 'Tap Water pooled across your lane', exact: true }).click()
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
   await page.getByRole('button', { name: 'As soon as the children step off the bus', exact: true }).click()
   await expect(page.getByText('Incorrect', { exact: true })).toBeVisible()
