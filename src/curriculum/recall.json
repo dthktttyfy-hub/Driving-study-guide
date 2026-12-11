@@ -1007,5 +1007,53 @@
       "No right turn",
       "No U-turn"
     ]
+  },
+  "points-thresholds": {
+    "prompt": "At how many points does South Dakota suspend a driver license over 12 months and over 24 months?",
+    "options": [
+      "15 points in 12 months or 22 points in 24 months",
+      "12 points in 12 months or 15 points in 24 months",
+      "22 points in 12 months or 15 points in 24 months"
+    ]
+  },
+  "implied-consent": {
+    "prompt": "What does South Dakota’s implied consent law mean for a licensed driver?",
+    "options": [
+      "You have already consented to a lawfully requested test if suspected of impaired driving",
+      "You must sign a consent form at the stop before any test",
+      "You consent only after a first DWI conviction"
+    ]
+  },
+  "flooded-road": {
+    "prompt": "What does the manual say to do at a flooded roadway?",
+    "options": [
+      "Find another route",
+      "Drive through it slowly",
+      "Wait for the water to drop"
+    ]
+  },
+  "engine-power-loss": {
+    "prompt": "The engine shuts off while you are driving. What does the manual say about steering and braking?",
+    "options": [
+      "Steering may be hard but still works; brake with steady pressure, not hard",
+      "Steering locks completely and the brakes fail",
+      "You must stop at once in your lane"
+    ]
+  },
+  "postpone-travel": {
+    "prompt": "What does the manual say about travelling on a closed road?",
+    "options": [
+      "If you get stuck, help may be delayed and you could be ticketed and charged for the rescue",
+      "It is allowed if you drive slowly",
+      "It is allowed if you have four-wheel drive"
+    ]
+  },
+  "school-bus-amber": {
+    "prompt": "What speed does South Dakota law require when a school bus ahead on a two-lane road flashes its amber warning lights?",
+    "options": [
+      "15 mph or less",
+      "20 mph or less",
+      "The posted speed limit"
+    ]
   }
 }

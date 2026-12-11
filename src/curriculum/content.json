@@ -5777,6 +5777,131 @@
           "A U-turn"
         ]
       }
+    },
+    {
+      "id": "points-thresholds",
+      "section": "license",
+      "subsection": "financial-responsibility",
+      "revision": 1,
+      "pages": "14",
+      "title": "Points that suspend a license",
+      "lesson": "South Dakota suspends a driver who accumulates 15 points in any 12 consecutive months, or 22 points in any 24 consecutive months. Points are assessed for moving convictions, including out-of-state convictions.",
+      "practice": {
+        "prompt": "How many points in 12 consecutive months bring a driver license suspension in South Dakota?",
+        "options": [
+          "15 points",
+          "12 points",
+          "22 points"
+        ]
+      },
+      "variant": {
+        "prompt": "How many points in 24 consecutive months bring a driver license suspension in South Dakota?",
+        "options": [
+          "22 points",
+          "15 points",
+          "30 points"
+        ]
+      }
+    },
+    {
+      "id": "implied-consent",
+      "section": "fitness",
+      "subsection": "alcohol-other-drugs-and-driving",
+      "revision": 1,
+      "pages": "20",
+      "title": "Implied consent to a BAC test",
+      "lesson": "Under South Dakota’s implied consent law, when you get a driver license you consent in advance to a lawfully requested test of your blood, breath, urine or other bodily substance if an officer suspects impaired driving. Refusing the test can cost your license.",
+      "practice": {
+        "prompt": "Under South Dakota’s implied consent law, what do you agree to when you get a driver license?",
+        "options": [
+          "A lawfully requested test of your blood, breath or urine if suspected of impaired driving",
+          "A search of your vehicle without a warrant",
+          "A test only after a first DWI conviction"
+        ]
+      },
+      "variant": {
+        "prompt": "An officer lawfully asks you to take a BAC test under implied consent. What does South Dakota law expect?",
+        "options": [
+          "Take the test; refusing can cost your driver license",
+          "Refuse, because consent must be given at the stop",
+          "Take the test only if you are over 21"
+        ]
+      }
+    },
+    {
+      "id": "flooded-road",
+      "section": "safe",
+      "subsection": "speed-management",
+      "revision": 1,
+      "pages": "50",
+      "title": "Flooded road versus a puddle",
+      "lesson": "A shallow puddle on wet pavement calls for slowing down. A flooded roadway is different: do not drive through large bodies of standing water. If you see a flooded roadway, find another route.",
+      "practice": {
+        "prompt": "You reach a road covered by a large body of standing water. What should you do?",
+        "options": [
+          "Find another route",
+          "Drive through it slowly",
+          "Speed up to cross quickly"
+        ]
+      },
+      "variant": {
+        "prompt": "How does a flooded roadway differ from a shallow puddle on wet pavement?",
+        "options": [
+          "A flooded roadway calls for another route; a shallow puddle calls for slowing down",
+          "Both should be crossed at speed",
+          "A shallow puddle is more dangerous than a flooded roadway"
+        ]
+      }
+    },
+    {
+      "id": "engine-power-loss",
+      "section": "emergencies",
+      "subsection": "vehicle-malfunctions",
+      "revision": 1,
+      "pages": "58",
+      "title": "When the engine shuts off",
+      "lesson": "If the engine shuts off while you are driving, keep a strong grip on the steering wheel; it may be hard to turn but still works. Do not brake hard: brake with steady pressure, then pull off the roadway. Stop and try to restart the engine; if it will not restart, raise the hood, turn on the emergency flashers and call for help.",
+      "practice": {
+        "prompt": "The engine shuts off while you are driving. What should you do first?",
+        "options": [
+          "Keep a strong grip and brake with steady pressure while you look for an escape path",
+          "Brake as hard as you can",
+          "Shift to park while the vehicle is moving"
+        ]
+      },
+      "variant": {
+        "prompt": "The engine will not restart after it shuts off on the road. What should you do?",
+        "options": [
+          "Raise the hood, turn on the emergency flashers and call for help",
+          "Keep driving on the shoulder",
+          "Coast in the travel lane until it restarts"
+        ]
+      }
+    },
+    {
+      "id": "postpone-travel",
+      "section": "special",
+      "subsection": "winter-driving-safety-tips",
+      "revision": 1,
+      "pages": "67",
+      "title": "Postpone travel and respect closed roads",
+      "lesson": "In severe winter weather, plan ahead and consider postponing the trip; stay home if conditions are too bad. Pay attention to closed roads: if you get stuck on a closed road, emergency services may not reach you and you could be ticketed and charged for the rescue.",
+      "practice": {
+        "prompt": "A severe winter storm is closing in. What does the manual say to do?",
+        "options": [
+          "Consider postponing the trip and stay home if conditions are too bad",
+          "Drive faster to arrive before the storm",
+          "Follow the car ahead closely"
+        ]
+      },
+      "variant": {
+        "prompt": "You are travelling on a road that is closed for the storm. What does the manual warn?",
+        "options": [
+          "If you get stuck, help may not reach you and you could be ticketed and charged for the rescue",
+          "The road is safe if you drive slowly",
+          "You may drive around the closure at your own risk"
+        ]
+      }
     }
   ],
   "forms": {
