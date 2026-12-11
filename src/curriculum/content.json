@@ -1215,24 +1215,24 @@
       "id": "school-bus",
       "section": "general",
       "subsection": "rules-for-school-buses",
-      "revision": 2,
+      "revision": 3,
       "pages": "43",
       "title": "Stopped school bus",
-      "lesson": "You must stop for a school bus that is flashing its red lights or has its stop arm extended. Wait until both warning conditions have ended, then proceed slowly and watch for children. A bus ahead of you in your own direction is a stop even on a divided highway; a physical barrier only releases oncoming traffic.",
+      "lesson": "You must stop for a school bus with its red lights flashing or its stop arm extended. On a road with fewer than two travel lanes in each direction, traffic in both directions must stop at least 15 feet from the bus and wait until the red lights go out. On a highway with two or more travel lanes in each direction, only traffic moving the same direction as the bus must stop; oncoming traffic may continue. A lane used only for turning does not count as a travel lane. After the lights stop and the arm is no longer visible, proceed slowly and watch for children.",
       "practice": {
-        "prompt": "A school bus ahead in your lane switches on its red lights but has not extended its stop arm. What must you do?",
+        "prompt": "A school bus ahead in your lane on a two-lane road turns on its red lights but has not extended its stop arm. What must you do?",
         "options": [
-          "Stop and wait",
-          "Continue if the stop arm is not out",
-          "Pass only on the left"
+          "Stop at least 15 feet away and wait for the red lights to go out",
+          "Continue if the stop arm is not extended",
+          "Pass on the left once the children are clear"
         ]
       },
       "variant": {
-        "prompt": "A school bus on the opposite side of a road divided only by a painted centerline has its stop arm out. What do you do?",
+        "prompt": "A school bus traveling the opposite direction on a highway with two travel lanes in each direction has its red lights flashing. What must you do?",
         "options": [
-          "Stop, because a painted line is not a physical barrier",
-          "Continue because the roadways are separated",
-          "Slow down and pass with caution"
+          "Continue, because oncoming traffic is not required to stop on that highway",
+          "Stop, because any flashing school-bus red light requires a stop",
+          "Stop only if the bus extends its stop arm"
         ]
       }
     },
@@ -1865,24 +1865,24 @@
       "id": "emergency-moving",
       "section": "sharing",
       "subsection": "emergency-vehicles",
-      "revision": 1,
+      "revision": 2,
       "pages": "64",
       "title": "Moving emergency vehicle",
-      "lesson": "Yield to moving emergency vehicles using lights and sirens. Pull toward the edge safely and avoid blocking intersections.",
+      "lesson": "When an authorized emergency vehicle approaches with its siren or flashing lights (an audible or visual signal), drive as near as possible and parallel to the right-hand edge or curb, or to the nearest edge on a one-way road, clear of any intersection, and stop. Remain stopped unless a police or traffic officer directs you otherwise, until the emergency vehicle has passed.",
       "practice": {
-        "prompt": "What should you do for a moving emergency vehicle using lights and siren?",
+        "prompt": "An authorized emergency vehicle approaches with its siren and flashing lights. What must you do?",
         "options": [
-          "Pull over safely and let it pass",
-          "Accelerate ahead of it",
-          "Stop in the middle of an intersection"
+          "Pull to the right edge, clear of intersections, and stop until it passes",
+          "Speed up to stay ahead of it",
+          "Stop in the middle of the next intersection"
         ]
       },
       "variant": {
-        "prompt": "An ambulance comes up behind with its lights and siren on. How should you make room?",
+        "prompt": "A police car approaches with only its flashing lights on, no siren. What does South Dakota law require?",
         "options": [
-          "Move safely to the edge without blocking an intersection",
-          "Drive behind it through traffic",
-          "Continue without changing speed or position"
+          "Pull to the right edge, clear of intersections, and stop until it passes",
+          "Continue, because a siren is required",
+          "Move to the left edge and stop"
         ]
       }
     },
@@ -3126,24 +3126,49 @@
       "id": "school-bus-barrier",
       "section": "general",
       "subsection": "rules-for-school-buses",
-      "revision": 2,
+      "revision": 4,
       "pages": "43",
-      "title": "The physical barrier exception",
-      "lesson": "You must stop for a school bus with its red lights flashing or its stop arm extended unless the roadway is separated by a physical barrier. A physical barrier releases oncoming traffic from the stop, but a bus ahead of you in your own direction still requires you to stop and wait. Wait for the red lights to stop flashing and the stop arm to be no longer visible before you proceed.",
+      "title": "The lane-count exception",
+      "lesson": "Oncoming traffic is released from the school-bus stop by the number of travel lanes, not by a barrier or median. If the road you share with the bus has fewer than two travel lanes in each direction, every driver must stop, even where a median or physical barrier separates the roadways. Oncoming traffic does not need to stop only on a highway that provides two or more travel lanes in each direction. A painted centerline or a lane designated only for turning does not count as a travel lane. A bus ahead of you in your own direction always requires you to stop.",
       "practice": {
-        "prompt": "A school bus on the far side of a divided highway behind a physical barrier flashes its red lights. Must you stop?",
+        "prompt": "A school bus traveling in the opposite direction on a divided highway separated by a physical barrier flashes its red lights. The road has one travel lane in each direction. Must you stop?",
         "options": [
+          "Yes, because the road has fewer than two travel lanes in each direction",
           "No, because a physical barrier separates the roadways",
-          "Yes, at all times",
-          "Only if children are visible near the bus"
+          "No, because the bus is traveling in the opposite direction"
         ]
       },
       "variant": {
-        "prompt": "A school bus ahead of you in your own lane extends its stop arm on a divided highway. What do you do?",
+        "prompt": "A school bus traveling in the opposite direction stops with its red lights flashing on a road with one travel lane in each direction and a center lane designated only for turning. Must you stop?",
         "options": [
-          "Stop and wait for the red lights and stop arm to end",
-          "Pass slowly using the left lane",
-          "Continue because the highway is divided"
+          "Yes, because a turning lane is not a travel lane",
+          "No, because the center lane gives the road two lanes in each direction",
+          "No, because the bus is traveling in the opposite direction"
+        ]
+      }
+    },
+    {
+      "id": "school-bus-amber",
+      "section": "general",
+      "subsection": "rules-for-school-buses",
+      "revision": 1,
+      "pages": "43",
+      "title": "Amber lights: slow to 15 mph",
+      "lesson": "When a school bus ahead of you turns on its amber warning lights to prepare for a stop, South Dakota law requires a driver on a road with fewer than two travel lanes in each direction (or a private road) to reduce speed to 15 mph or less and pass the bus with caution. On a highway with two or more travel lanes in each direction, the same 15 mph reduction applies to traffic moving in the same direction as the bus; oncoming traffic does not need to slow for amber lights. The caution speed applies only while the amber lights flash: once the bus shows red lights or extends its stop arm, you stop and wait.",
+      "practice": {
+        "prompt": "A school bus ahead of you in your lane on a road with one travel lane in each direction turns on its amber warning lights as it prepares to stop. What must you do?",
+        "options": [
+          "Reduce speed to 15 mph or less and proceed past with caution",
+          "Stop at least 15 feet behind the bus",
+          "Keep the posted speed until the red lights come on"
+        ]
+      },
+      "variant": {
+        "prompt": "A school bus traveling in the opposite direction on a highway with two travel lanes in each direction turns on its amber warning lights. What does South Dakota law say about your speed?",
+        "options": [
+          "No speed reduction is required for oncoming traffic on that highway",
+          "Reduce speed to 15 mph or less",
+          "Stop until the amber lights go out"
         ]
       }
     },
