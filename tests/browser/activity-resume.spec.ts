@@ -26,7 +26,7 @@ test('visual challenges resume feedback, stable choices and subsequent questions
   await page.goto('/#practice/intersections')
   await expect(page.locator('.answers button')).toHaveCount(3)
   const answers = await page.locator('.answers button').allTextContents()
-  await page.getByRole('button', { name: 'At an all-way stop, yield to the driver on your right when you arrive at the same time', exact: true }).click()
+  await page.getByRole('button', { name: 'The car on your right', exact: true }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
   const saved = await snapshot(page)
   await page.getByRole('button', { name: 'Back to Practice', exact: true }).click()

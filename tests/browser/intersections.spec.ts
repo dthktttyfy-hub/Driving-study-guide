@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const stopChoice = 'At an all-way stop, yield to the driver on your right when you arrive at the same time'
+const stopChoice = 'The car on your right'
 
 test('the four-way stop figure is the first presentation and returns with the review', async ({ page }) => {
   await page.goto('/#practice/intersections')

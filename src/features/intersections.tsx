@@ -24,11 +24,11 @@ const scenes: Scene[] = [
   {
     conceptId: 'equal-arrival',
     figure: 'equal-arrival',
-    prompt: 'Two cars reach a four-way stop at the same time. The manual’s figure shows the car on the right moving first. Which rule is the example applying?',
+    prompt: 'You and another car reach a four-way stop at the same time, and the other car is on your right. Which car moves first?',
     choices: [
-      'At an all-way stop, yield to the driver on your right when you arrive at the same time',
-      'The driver on the right always goes first, even if you arrived earlier',
-      'Whoever begins moving first has the right-of-way',
+      'The car on your right',
+      'The car on the left',
+      'The car that arrived first',
     ],
   },
   {
