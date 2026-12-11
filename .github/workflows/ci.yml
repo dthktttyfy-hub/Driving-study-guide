@@ -18,17 +18,19 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - name: Check production dependency advisories
         run: npm audit --omit=dev --audit-level=high
       - run: npm run check
+      - run: npm run lint
       - run: npm test
       - run: npm run validate
       - name: Verify the placement inventory against the pinned PDF
         run: node scripts/verify-manual-placements.mjs
       - run: npm run build
+      - run: npm run size
       - run: npx playwright install --with-deps chromium webkit
       - name: Test the built app
         id: browser

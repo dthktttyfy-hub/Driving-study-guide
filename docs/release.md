@@ -30,6 +30,10 @@ When upgrading the preview from the worker deployed before #30, keep an existing
 
 Record checks and the tested SHA in issue #14. Keep production gated on those checks.
 
+## Dependency updates
+
+Dependabot opens weekly grouped pull requests for npm packages and GitHub Actions, labelled `dependencies`. They go through the same review, CI and browser tests as any other change, and are never merged automatically. CodeQL analyses `javascript-typescript` and `actions` on every pull request to `main` and weekly, while the dependency review blocks pull requests that introduce dependencies with a moderate or higher severity advisory. The Cloudflare deploy step pins `cloudflare/wrangler-action` to a full commit SHA; Dependabot keeps the pin current.
+
 ## Publish or roll back
 
 Run the workflow manually with the approved SHA and version, and select `production`. Confirm the iPhone and content checks in the workflow input. CI builds and tests the exact commit, uploads an artifact, and deploys to the project's production alias. Verify the run summary, public URL, no-index header, and Home Screen launch. Export the learner's backup from the preview before switching to the production URL. Restore it from Settings on production so the learner can continue with the same progress.

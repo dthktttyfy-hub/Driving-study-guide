@@ -1,4 +1,6 @@
+import { levelPolicy } from '../state/model.ts'
 import type { Progress } from '../state/model.ts'
+import { fullExamLength, readinessExamScore } from './exam-core.ts'
 import { day, localStudyDay } from './review.ts'
 
 const millisecondsPerDay = 86_400_000
@@ -48,7 +50,7 @@ export function learningRewards(progress: Progress, now = Date.now()) {
     { title: 'Ten on the dash', description: 'Answer ten different concepts correctly.', earned: firsts.size >= 10, symbol: '✦' },
     { title: 'Back for more', description: 'Complete a three-day study streak.', earned: streak.best >= 3, symbol: '⚡' },
     { title: 'Sticks with you', description: 'Recall a concept correctly on a later day.', earned: delayedDays.size > 0, symbol: '●' },
-    { title: 'Practice podium', description: 'Score at least 22 on an app practice form.', earned: progress.completed.some(c => c.mode === 'exam' && c.total === 25 && c.score >= 22), symbol: '🏆' },
+    { title: 'Practice podium', description: 'Score at least ' + readinessExamScore + ' on a full practice exam or fixed form.', earned: progress.completed.some(c => c.mode === 'exam' && c.score >= readinessExamScore && (c.form !== undefined ? c.total === 25 : c.scope === 'full' && c.total === fullExamLength && c.levelPolicy === levelPolicy)), symbol: '🏆' },
   ]
   return { xp, level: 1 + Math.floor(xp / 100), streak, badges, distinct: firsts.size }
 }

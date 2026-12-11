@@ -1,11 +1,9 @@
 import { expect, test } from '@playwright/test'
-import type { Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { seedProgress as seed, readStoredRun as storedRun } from './progress-store'
 import { emptyProgress } from '../../src/state/model'
-import type { Progress } from '../../src/state/model'
 
-const curriculum: { concepts: { id: string; section: string; revision: number }[] } = JSON.parse(readFileSync('src/curriculum/content.json', 'utf8'))
+const curriculum = JSON.parse(readFileSync('src/curriculum/content.json', 'utf8')) as { concepts: { id: string; section: string; revision: number }[] }
 
 
 
@@ -168,4 +166,11 @@ test('an outdated paused run is not offered and points at the next lesson', asyn
   await expect(hero.getByText('NEXT LESSON', { exact: true })).toBeVisible()
   await expect(hero.getByRole('button', { name: 'Start studying' })).toBeVisible()
   await expect(hero.getByRole('button', { name: 'Resume activity' })).toHaveCount(0)
+})
+
+test('an unknown activity link opens the Practice directory and canonicalizes', async ({ page }) => {
+  await page.goto('/#practice/does-not-exist')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Practice')
+  await expect(page.getByRole('link', { name: 'Story Mode' })).toBeVisible()
+  await expect(page).toHaveURL(/#practice$/)
 })

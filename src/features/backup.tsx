@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { conceptsById, curriculum } from '../curriculum'
 import { backupLimit, decodeBackup, encodeBackup, hasProgress, isProgressChangedError, restoreCompatible, restoreProgress, revisionOf } from '../state/backup.ts'
+import { downloadRescue } from '../state/rescue.ts'
 import { localStudyDay } from '../study/review'
 import type { StudyFeature, Tools } from '../study/types'
 
@@ -33,12 +34,14 @@ function Backup(tools: Tools) {
       const data = { files: [file] }
       if (navigator.canShare?.(data)) {
         await navigator.share(data)
+        await tools.backup.recordBackup().catch(() => undefined)
         return
       }
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') return
     }
     download(file)
+    await tools.backup.recordBackup().catch(() => undefined)
     setMessage('Backup download started. In Files, move the file to iCloud Drive or On My iPhone if needed.')
   }
 
@@ -55,6 +58,12 @@ function Backup(tools: Tools) {
     } catch (error) {
       setProblem(error instanceof Error ? error.message : 'The backup could not be read.')
     } finally { setBusy(false) }
+  }
+
+  async function rescue() {
+    setProblem('')
+    setMessage('')
+    if (await downloadRescue(curriculum.version) === 'unreadable') setProblem('Progress could not be read')
   }
 
   async function restore() {
@@ -76,8 +85,12 @@ function Backup(tools: Tools) {
   }
 
   return <section className="stack settings-backup">
-    <section className="panel stack" aria-label="Back up progress"><div><h2>Back Up Progress</h2><p>Choose Save to Files, then select iCloud Drive or On My iPhone. A backup is a snapshot. You can recover study and exam history, rewards, and saved lessons, exams, game activities, Story Mode trips, and your driving profile as of the day you saved it.</p></div>
+    <section className="panel stack" aria-label="Back up progress"><div><h2>Back Up Progress</h2><p>Choose Save to Files, then select iCloud Drive or On My iPhone. A backup is a snapshot. You can recover study and exam history, rewards, and saved lessons, exams, game activities, Story Mode trips, and your driving profile as of the day you saved it.</p>
+      <p className="muted">Storage: {tools.backup.durability === 'persisted' ? 'Protected from automatic clearing.' : 'This browser may clear your progress if the app is unused. Add Road Ready SD to your Home Screen and keep a backup.'}</p>
+      <p className="muted">Last backup: {tools.backup.meta.lastBackupAt !== undefined ? new Date(tools.backup.meta.lastBackupAt).toLocaleDateString() : 'No backup yet'}</p>
+      {tools.backup.damaged && <p role="alert">Saved progress looks damaged. Download it and keep the file safe before making changes.</p>}</div>
       <button className="action" disabled={busy} onClick={() => void exportFile()}>Back Up Progress</button>
+      {tools.backup.damaged && <button className="action secondary" disabled={busy} onClick={() => void rescue()}>Download damaged progress</button>}
     </section>
     <section className="panel stack" aria-label="Restore from backup"><div><h2>Restore from Backup</h2><p>Choose a Road Ready SD backup from Files. If the file is in iCloud Drive, download it before going offline.</p></div>
       <input aria-label="Choose a backup file" type="file" accept=".json,application/json" disabled={busy} onChange={event => {

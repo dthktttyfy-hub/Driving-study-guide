@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { parseRoute } from '../routing'
 import { curriculum } from '../curriculum'
 import type { Progress } from '../state/model'
 import { canResume } from './session'
-import { chapterForPage, clampPage, manualPageImages, manualWindow, pageFromHash, type ManualText } from './manual'
+import { chapterForPage, clampPage, manualPageImages, manualWindow, type ManualText } from './manual'
 
 const chapters = curriculum.sections
 
@@ -13,7 +14,7 @@ const firstPage = manualWindow.first
 export function ManualReader({ progress, resume }: { progress: Progress; resume: () => void }) {
   const [text, setText] = useState<ManualText | null>(null)
   const [failed, setFailed] = useState(false)
-  const [page, setPage] = useState<number>(() => clampPage(pageFromHash(location.hash) ?? manualWindow.first, manualWindow.pageCount))
+  const [page, setPage] = useState<number>(() => clampPage(parseRoute(location.hash).manualPage ?? manualWindow.first, manualWindow.pageCount))
   const resumable = !!progress.run && canResume(progress.run)
 
   const pageRef = useRef(page)
@@ -28,7 +29,7 @@ export function ManualReader({ progress, resume }: { progress: Progress; resume:
 
   useEffect(() => {
     const openRequestedPage = () => {
-      const target = pageFromHash(location.hash)
+      const target = parseRoute(location.hash).manualPage
       if (location.hash.split('/')[1] !== 'manual') return
       const requested = target === undefined ? pageRef.current : clampPage(target, manualWindow.pageCount)
       const canonical = '#learn/manual/' + requested
@@ -43,7 +44,7 @@ export function ManualReader({ progress, resume }: { progress: Progress; resume:
   useEffect(() => {
     let live = true
     import('../curriculum/manual-text.json')
-      .then(module => { if (live) setText(module.default as ManualText) })
+      .then(module => { if (live) setText(module.default) })
       .catch(() => { if (live) setFailed(true) })
     return () => { live = false }
   }, [])

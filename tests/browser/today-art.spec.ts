@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { emptyProgress } from '../../src/state/model'
 import type { Progress } from '../../src/state/model'
 
-const curriculum: { sections: { id: string }[]; concepts: { id: string; section: string; revision: number }[] } = JSON.parse(readFileSync('src/curriculum/content.json', 'utf8'))
+const curriculum = JSON.parse(readFileSync('src/curriculum/content.json', 'utf8')) as { sections: { id: string }[]; concepts: { id: string; section: string; revision: number }[] }
 
 async function seed(page: Page, progress: Progress) {
   await page.evaluate(async value => {
@@ -14,13 +14,13 @@ async function seed(page: Page, progress: Progress) {
         if (!request.result.objectStoreNames.contains('progress')) request.result.createObjectStore('progress')
       }
       request.onsuccess = () => resolve(request.result)
-      request.onerror = () => reject(request.error)
+      request.onerror = () => reject(new Error(request.error?.message ?? 'IndexedDB open failed'))
     })
     await new Promise<void>((resolve, reject) => {
       const transaction = database.transaction('progress', 'readwrite')
       transaction.objectStore('progress').put(value, 'student')
       transaction.oncomplete = () => resolve()
-      transaction.onerror = () => reject(transaction.error)
+      transaction.onerror = () => reject(new Error(transaction.error?.message ?? 'IndexedDB write failed'))
     })
     database.close()
     const channel = new BroadcastChannel('road-ready-progress')

@@ -71,13 +71,16 @@ test('backing out of a check keeps every answer and finishes with the group scor
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('road-ready-sd', 1)
       request.onsuccess = () => resolve(request.result)
-      request.onerror = () => reject(request.error)
+      request.onerror = () => reject(new Error(request.error?.message ?? 'IndexedDB open failed'))
     })
     try {
       return await new Promise<{ total: number; score: number }>((resolve, reject) => {
         const request = database.transaction('progress').objectStore('progress').get('student')
-        request.onsuccess = () => resolve(request.result.completed.at(-1))
-        request.onerror = () => reject(request.error)
+        request.onsuccess = () => {
+          const stored = request.result as { completed: { total: number; score: number }[] }
+          resolve(stored.completed.at(-1)!)
+        }
+        request.onerror = () => reject(new Error(request.error?.message ?? 'IndexedDB open failed'))
       })
     } finally { database.close() }
   })

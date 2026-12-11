@@ -50,6 +50,7 @@ test('audio is opt-in, stays separate per setting, and cues do not replay on rel
     if (typeof AudioContext === 'undefined' || typeof AudioBufferSourceNode === 'undefined') return
     const played: boolean[] = []
     Object.assign(window, { played })
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- the captured method is re-applied with the same receiver below.
     const start = AudioBufferSourceNode.prototype.start
     AudioBufferSourceNode.prototype.start = function (...args) {
       played.push(this.loop)

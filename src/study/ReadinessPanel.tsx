@@ -1,4 +1,5 @@
 import { conceptsById, curriculum } from '../curriculum'
+import { fullExamLength, readinessExamScore } from './exam-core.ts'
 import { evaluateReadiness } from './readiness.ts'
 import { day } from './review'
 import { useStudyClock } from './useStudyClock'
@@ -24,7 +25,7 @@ export function ReadinessPanel(tools: Tools) {
     <ul className="readiness-list">
       <li><strong>{passing}/10 sections</strong><span>Get at least 4 of the latest 5 distinct concepts right in each section.</span></li>
       <li><strong>{result.recall ? result.recall.score + '/10 on delayed recall' : 'Delayed recall pending'}</strong><span>Score at least 8 of 10 using new questions at least 24 hours after your baseline.</span></li>
-      <li><strong>{result.exams}/2 qualifying practice forms</strong><span>Score 22 or higher on two forms on different days within 14 days. Repeat forms need a 7-day gap.</span></li>
+      <li><strong>{result.exams}/2 qualifying practice exams</strong><span>Score {readinessExamScore} or higher ({Math.round(readinessExamScore / fullExamLength * 100)}%) on two full practice exams or fixed forms, on different days within 14 days. The practice pass mark is 20, but readiness asks for a safety margin. Repeat fixed forms need a 7-day gap.</span></li>
     </ul>
     {result.baseline && <p className="muted">Baseline {result.baseline.score}/10{result.recall ? ' · Delayed recall ' + result.recall.score + '/10' : ''}</p>}
     {!result.baseline && <button className="action" onClick={() => tools.start(createRun('diagnostic', 'Baseline check', diagnosticConcepts))}>Take a baseline check</button>}

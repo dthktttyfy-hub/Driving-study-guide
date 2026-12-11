@@ -1,14 +1,12 @@
 import { expect, test } from '@playwright/test'
-import type { Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { seedProgress as seed, readStoredRun as storedRun } from './progress-store'
 import { emptyProgress } from '../../src/state/model'
-import type { Progress } from '../../src/state/model'
 
-const curriculum: {
+const curriculum = JSON.parse(readFileSync('src/curriculum/content.json', 'utf8')) as {
   sections: { id: string; title: string }[]
   concepts: { id: string; section: string; revision: number }[]
-} = JSON.parse(readFileSync('src/curriculum/content.json', 'utf8'))
+}
 
 
 

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { formatRoute, parseRoute } from '../routing'
+import { preloadManualContent } from '../curriculum/manual-preload'
 import { playCue } from '../audio/player'
 import type { Cue } from '../audio/sound-design'
 import { LearnerBadge } from '../profile/LearnerProfile'
@@ -20,13 +22,15 @@ import { BadlandsLandmark, LibraryLandmark, PrairieLandmark, RouteMarkerIcon, St
 import type { Progress } from '../state/model'
 import type { StudyFeature, Tools } from '../study/types'
 import { FieldKit } from './FieldKit'
-import { NotebookArt, PatchArt, StoryArt } from './StoryArt'
+import { NotebookArt, PatchArt } from './KitArt'
+import { storyMeta } from './story.meta'
+import { StoryArt } from './StoryArt'
 import './story.css'
 import '../story/story.css'
 
-const mapHash = '#practice/story'
-const tripHash = '#practice/story/trip'
-const onTripRoute = () => location.hash === tripHash
+const mapHash = formatRoute({ screen: 'practice', feature: 'story' })
+const tripHash = formatRoute({ screen: 'practice', feature: 'story', trip: true })
+const onTripRoute = () => parseRoute(location.hash).trip === true
 const skillTitles = new Map(skills.map(skill => [skill.id, skill.title]))
 
 function actionLabel(action: Exclude<RouteAction, null>) {
@@ -131,6 +135,7 @@ function Story({ progress, update, leave }: Tools) {
   const clues = notebookClues(progress.campaign)
 
   useEffect(() => {
+    preloadManualContent()
     const sync = () => setTripRoute(onTripRoute())
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
@@ -171,12 +176,14 @@ function Story({ progress, update, leave }: Tools) {
   async function activateScan() {
     if (!checkpoint) return
     setScanning(true)
+    // eslint-disable-next-line react-hooks/rules-of-hooks -- useSkill is a pure campaign reducer, not a React hook.
     await save(current => useSkill(current, checkpoint.token, 'hazard-scan'))
   }
 
   async function activateCoach() {
     if (!checkpoint) return
     setComparison(true)
+    // eslint-disable-next-line react-hooks/rules-of-hooks -- useSkill is a pure campaign reducer, not a React hook.
     await save(current => useSkill(current, checkpoint.token, 'replay-coach'))
   }
 
@@ -420,4 +427,4 @@ function Story({ progress, update, leave }: Tools) {
   </section>
 }
 
-export default { id: 'story', section: 'practice', title: 'Story Mode', description: 'Start a trip or pick up where you left off.', symbol: '◇', View: Story } satisfies StudyFeature
+export default { ...storyMeta, View: Story } satisfies StudyFeature

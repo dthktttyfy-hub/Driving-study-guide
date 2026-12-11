@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { conceptsById, figuresFor } from '../curriculum'
+import { conceptsById } from '../curriculum'
+import { figuresFor } from '../curriculum/figure-catalog'
+import { signsMeta } from './signs.meta'
 import { Challenge } from '../study/Challenges'
 import type { Scene } from '../study/Challenges'
 import { ManualFigure } from '../study/ManualFigure'
@@ -59,11 +61,9 @@ const signs = [
   { id: 'center-lane-only-sign', meaning: 'Left turns from either direction' },
 ] as const
 
-type Sign = typeof signs[number]
-
 function SignArt({ id }: { id: string }) {
   const concept = conceptsById.get(id)
-  const figure = concept ? figuresFor(concept, null)[0] : undefined
+  const figure = concept ? figuresFor(concept.id, null)[0] : undefined
   return figure ? <ManualFigure id={figure} className="sign-art" /> : null
 }
 
@@ -96,4 +96,4 @@ function Signs(tools: Tools) {
   </section>
 }
 
-export default { id: 'signs', section: 'practice', title: 'Road sign arcade', description: 'Read signs at a glance and match each one to its meaning.', symbol: '◆', View: Signs } satisfies StudyFeature
+export default { ...signsMeta, View: Signs } satisfies StudyFeature

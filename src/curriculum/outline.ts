@@ -10,7 +10,7 @@ export type Outline = { sourcePage: string; review: { title: string; page: numbe
  * The printed table of contents (pp. 3–4) of the pinned manual, in printed order.
  * Chapter and subsection names and starting pages are copied verbatim from it.
  */
-export const outline = data as Outline
+export const outline: Outline = data
 
 export function chapterFor(sectionId: string): Chapter | undefined {
   return outline.chapters.find(chapter => chapter.id === sectionId)

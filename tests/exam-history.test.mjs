@@ -23,24 +23,6 @@ const attemptRows = run => run.items.map((item, index) => ({
   ...item, sessionId: run.id, mode: 'exam', selected: run.answers[index], correct: run.answers[index] === 0, at,
 }))
 
-function examHistory (run) {
-  return { ...emptyProgress(), attempts: attemptRows(run), completed: [{ ...completionFor(run) }] }
-}
-
-function completionFor (run, overrides = {}) {
-  const score = run.answers.filter(answer => answer === 0).length
-  const counts = {}
-  run.sectionOf.slice(0, run.items.length).forEach((section, index) => {
-    counts[section] = counts[section] ?? { correct: 0, total: 0 }
-    counts[section].total += 1
-    if (run.answers[index] === 0) counts[section].correct += 1
-  })
-  return {
-    id: run.id, mode: 'exam', at, score, total: run.items.length,
-    scope: run.scope, ...(run.section ? { section: run.section } : {}), levelPolicy, sections: counts, ...overrides,
-  }
-}
-
 const roundTrip = value => decodeBackup(encodeBackup(value, 6, at), 6).progress
 
 test('a submitted full exam stores one immutable summary with section counts', () => {

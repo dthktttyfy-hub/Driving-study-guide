@@ -179,7 +179,7 @@ export function validCampaign(value: unknown): boolean {
       const chapter = reachable.find(entry => entry.id === assist.chapterId)
       const scene = chapter?.scenes.find(entry => entry.id === assist.decisionId)
       if (!skill || !scene || !supportsSkill(scene, skill.id)) return false
-      const key = assist.decisionId + ':' + skill.id
+      const key = String(assist.decisionId) + ':' + skill.id
       if (seen.has(key)) return false
       seen.add(key)
     }

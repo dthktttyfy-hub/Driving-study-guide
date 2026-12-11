@@ -26,8 +26,10 @@ export function Challenge({ title, scenes, tools }: { title: string; scenes: Sce
   const { activity, saving, error, commit, restart } = useActivity(tools, key, 'challenge', items, scenes.length)
   const heading = useRef<HTMLHeadingElement>(null)
   const feedback = useRef<HTMLDivElement>(null)
+  const activityId = activity?.id
+  const activityAnswer = activity?.answer
   useLayoutEffect(() => { heading.current?.focus() }, [activity?.id, activity?.index])
-  useLayoutEffect(() => { if (activity && activity.answer !== null) feedback.current?.focus() }, [activity?.id, activity?.answer])
+  useLayoutEffect(() => { if (activityId !== undefined && activityAnswer != null) feedback.current?.focus() }, [activityId, activityAnswer])
   if (!activity) return <OpeningActivity error={error} back={tools.leave} />
   const { id, index: round, answer, score } = activity
   const scene = scenes[round]
@@ -36,8 +38,8 @@ export function Challenge({ title, scenes, tools }: { title: string; scenes: Sce
   function choose(selected: number) {
     if (answer !== null || saving || !concept) return
     void commit((current, progress) => {
-      const attempt = { sessionId: id, mode: 'game' as const, conceptId: concept!.id, revision: concept!.revision, kind: 'practice' as const, selected, correct: selected === 0, at: Date.now() }
-      const attempts = progress.attempts.some(row => row.sessionId === id && row.conceptId === concept!.id) ? progress.attempts : [...progress.attempts, attempt]
+      const attempt = { sessionId: id, mode: 'game' as const, conceptId: concept.id, revision: concept.revision, kind: 'practice' as const, selected, correct: selected === 0, at: Date.now() }
+      const attempts = progress.attempts.some(row => row.sessionId === id && row.conceptId === concept.id) ? progress.attempts : [...progress.attempts, attempt]
       return saveActivity({ ...progress, attempts }, key, { ...current, answer: selected, score: score + Number(selected === 0) })
     }).then(saved => { if (saved) playCue(selected === 0 ? 'correct' : 'incorrect') })
   }

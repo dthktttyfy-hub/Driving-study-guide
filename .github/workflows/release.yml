@@ -65,7 +65,7 @@ jobs:
           git checkout --detach "$RELEASE_COMMIT"
       - uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version-file: .nvmrc
           cache: npm
       - name: Verify the selected release version
         env:
@@ -106,9 +106,11 @@ jobs:
           JS
       - run: npm ci
       - run: npm run check
+      - run: npm run lint
       - run: npm test
       - run: npm run validate
       - run: npm run build
+      - run: npm run size
       - name: Verify the built app version
         env:
           RELEASE_VERSION: ${{ inputs.version }}
@@ -144,7 +146,7 @@ jobs:
           retention-days: 30
       - name: Deploy verified artifact
         id: pages
-        uses: cloudflare/wrangler-action@v4
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

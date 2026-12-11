@@ -2,7 +2,7 @@ import type { Progress, Update } from '../state/model'
 import { equipPatch } from '../story/campaign'
 import { collectionState, itemArtKey } from '../story/collection'
 import type { CollectionEntry } from '../story/collection'
-import { NotebookArt, PatchArt } from './StoryArt'
+import { NotebookArt, PatchArt } from './KitArt'
 import './story.css'
 
 function ItemArt({ item }: { item: CollectionEntry }) {

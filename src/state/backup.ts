@@ -5,7 +5,7 @@ import { validActivities } from './activity-validation.ts'
 import outline from '../curriculum/outline.json' with { type: 'json' }
 import { fullExamLength, sectionsPerFullExam } from '../study/exam-core.ts'
 import { levelPolicy, sectionExamLimit } from './model.ts'
-import type { Attempt, Item, Mode, Progress, StudyRun } from './model.ts'
+import type { Attempt, Completion, Item, Mode, Progress, StudyRun } from './model.ts'
 
 const format = 'road-ready-sd-progress'
 const containerVersion = 1
@@ -120,11 +120,11 @@ function validRun(run: unknown): run is StudyRun {
     }
   }
   if (run.mode === 'exam') {
-    if (new Set(run.items.map(item => item.conceptId)).size !== run.items.length) return false
-    if (!run.items.every(item => (item.kind === 'variant' || item.kind === 'practice') && item.retry === undefined)) return false
+    if (new Set(items.map(item => item.conceptId)).size !== items.length) return false
+    if (!items.every(item => (item.kind === 'variant' || item.kind === 'practice') && item.retry === undefined)) return false
     if (run.form !== undefined) {
       // The legacy fixed forms are 25 reserved variant scenarios, unchanged.
-      return form(run.form) && run.items.length === 25 && run.items.every(item => item.kind === 'variant') &&
+      return form(run.form) && items.length === 25 && items.every(item => item.kind === 'variant') &&
         run.scope === undefined && run.section === undefined && run.sectionOf === undefined
     }
     if (run.scope === 'full') return items.length === fullExamLength && run.section === undefined && validSectionOf(run.sectionOf, items.length)
@@ -143,8 +143,9 @@ function validateProgress(value: unknown): value is Progress {
   if (!object(value) || value.schema !== 1 || !Array.isArray(value.attempts) || !Array.isArray(value.completed) ||
     !value.attempts.every(validAttempt) || !value.completed.every(validCompletion) ||
     !(value.run === null || validRun(value.run))) return false
-  const ids = new Set(value.completed.map(completion => completion.id))
-  return ids.size === value.completed.length && (!value.run || !ids.has(value.run.id)) &&
+  const completed = value.completed as Completion[]
+  const ids = new Set(completed.map(completion => completion.id))
+  return ids.size === completed.length && (!value.run || !ids.has(value.run.id)) &&
     consistentHistory(value as Progress) && validActivities(value as Progress) && validCampaign(value.campaign) && validProfile(value.profile)
 }
 
@@ -186,7 +187,7 @@ function consistentHistory(progress: Progress) {
     row.mode === run.mode && sameItem(row, answered[index].item) && row.selected === answered[index].answer)
 }
 
-export function encodeBackup(progress: Progress, curriculumVersion: number, at = Date.now()) {
+export function encodeBackup(progress: unknown, curriculumVersion: number, at = Date.now()) {
   return JSON.stringify({ format, version: containerVersion, savedAt: at, curriculumVersion, progress }, null, 2)
 }
 

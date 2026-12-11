@@ -10,20 +10,22 @@ for (const upgrade of [false, true]) {
   test(`${upgrade ? 'the deployed worker recovers during update' : 'a fresh installation reloads'} on a redirecting host`, async ({ page, context }) => {
     const dist = resolve('dist')
     let serveOldWorker = upgrade
-    const server = createServer(async (req, res) => {
-      try {
-        const path = new URL(req.url ?? '/', 'http://127.0.0.1').pathname
-        if (path === '/index.html') { res.writeHead(308, { Location: '/' }).end(); return }
-        const file = resolve(dist, '.' + (path === '/' ? '/index.html' : path))
-        if (!file.startsWith(dist + sep)) { res.writeHead(404).end(); return }
-        let body: string | Buffer = await readFile(file)
-        if (serveOldWorker && path === '/') body = body.toString().replace('<title>Road Ready SD</title>', '<title>Road Ready SD previous release</title>')
-        if (serveOldWorker && path === '/sw.js') {
-          const constants = body.toString().split('\n').slice(0, 2).join('\n').replace(/const RELEASE = "[^"]+"/, 'const RELEASE = "deployed-worker"')
-          body = constants + '\n' + await readFile('tests/browser/fixtures/deployed-worker.js', 'utf8')
-        }
-        res.writeHead(200, { 'Content-Type': types[file.split('.').at(-1)!] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(body)
-      } catch { res.writeHead(404).end() }
+    const server = createServer((req, res) => {
+      void (async () => {
+        try {
+          const path = new URL(req.url ?? '/', 'http://127.0.0.1').pathname
+          if (path === '/index.html') { res.writeHead(308, { Location: '/' }).end(); return }
+          const file = resolve(dist, '.' + (path === '/' ? '/index.html' : path))
+          if (!file.startsWith(dist + sep)) { res.writeHead(404).end(); return }
+          let body: string | Buffer = await readFile(file)
+          if (serveOldWorker && path === '/') body = body.toString().replace('<title>Road Ready SD</title>', '<title>Road Ready SD previous release</title>')
+          if (serveOldWorker && path === '/sw.js') {
+            const constants = body.toString().split('\n').slice(0, 2).join('\n').replace(/const RELEASE = "[^"]+"/, 'const RELEASE = "deployed-worker"')
+            body = constants + '\n' + await readFile('tests/browser/fixtures/deployed-worker.js', 'utf8')
+          }
+          res.writeHead(200, { 'Content-Type': types[file.split('.').at(-1)!] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(body)
+        } catch { res.writeHead(404).end() }
+      })()
     })
     await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
     try {

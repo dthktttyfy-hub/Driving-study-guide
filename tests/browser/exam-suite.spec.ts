@@ -177,6 +177,7 @@ test('the full exam pass mark is exactly 20 of 25', async ({ page }) => {
 
 test('a failed save keeps the finished attempt and the next submit succeeds', async ({ page }) => {
   await page.addInitScript(() => {
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- the captured method is re-applied with the same receiver below.
     const original = IDBObjectStore.prototype.put
     let failures = 0
     ;(window as unknown as { __failNextWrite?: (count: number) => void }).__failNextWrite = (count: number) => { failures = count }
@@ -502,10 +503,13 @@ test('a long attempt history renders completely', async ({ page }) => {
   await expect(page.locator('.exam-chart')).toHaveAttribute('aria-label', /Scores over time: 1\) 1\/1, 2\) 0\/1, 3\) 1\/1/)
   await expect(page.locator('.exam-chart')).toHaveAttribute('aria-label', /30\) 0\/1$/)
   // The thirtieth bar must sit inside the chart, not clip off the viewBox.
-  const lastBar = await page.locator('.exam-chart rect').last().evaluate(rect => ({
-    right: rect.x.baseVal.value + rect.width.baseVal.value,
-    viewBox: rect.ownerSVGElement!.viewBox.baseVal.width,
-  }))
+  const lastBar = await page.locator('.exam-chart rect').last().evaluate(rect => {
+    if (!(rect instanceof SVGRectElement)) throw new Error('Expected the last chart bar to be an SVG rect')
+    return {
+      right: rect.x.baseVal.value + rect.width.baseVal.value,
+      viewBox: rect.ownerSVGElement!.viewBox.baseVal.width,
+    }
+  })
   expect(lastBar.right).toBeLessThanOrEqual(lastBar.viewBox + 0.5)
 })
 

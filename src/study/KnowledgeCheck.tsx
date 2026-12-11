@@ -29,7 +29,7 @@ function ReviewQuestion({ question, selected, choose }: { question: Question; se
       </button>)}</div>
     {answered && <div className={'feedback ' + (selected === question.answer ? 'positive' : 'negative')} role="status">
       <p>{selected === question.answer ? 'Correct.' : 'The manual answers ' + letters[question.answer] + '.'}
-        {selected !== question.answer && ' You chose ' + letters[selected!] + ': ' + question.options[selected!]}</p>
+        {selected !== question.answer && ' You chose ' + letters[selected] + ': ' + question.options[selected]}</p>
       <p className="review-explanation">{question.explanation}</p>
       <TeachingLink id={question.concepts[0]} />
     </div>}

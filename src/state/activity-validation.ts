@@ -1,4 +1,4 @@
-import type { Progress } from './model.ts'
+import type { Item, Progress } from './model.ts'
 import type { Activity } from './activity.ts'
 
 function object(value: unknown): value is Record<string, unknown> {
@@ -16,17 +16,19 @@ function validActivity(value: unknown): value is Activity {
     !Array.isArray(value.matched) || !value.matched.every(text) || new Set(value.matched).size !== value.matched.length ||
     !Array.isArray(value.revealed) || value.revealed.length > 2 || !value.revealed.every(index => integer(index, 0, value.total as number * 2 - 1)) ||
     new Set(value.revealed).size !== value.revealed.length) return false
-  const ids = value.items.map(item => item.conceptId)
+  const items = value.items as Item[]
+  const ids = items.map(item => item.conceptId)
+  const matched = value.matched
+  const revealed = value.revealed
   if (new Set(ids).size !== ids.length) return false
   if (value.index === value.total && value.answer !== null) return false
-  if (value.matched.some(id => !ids.includes(id)) || (value.selected !== null && !ids.includes(value.selected))) return false
-  if (value.kind === 'challenge') return !value.flipped && value.selected === null && value.matched.length === 0 && value.revealed.length === 0 && value.score <= value.index + Number(value.answer !== null)
-  if (value.kind === 'flashcards') return value.answer === null && value.selected === null && value.matched.length === 0 && value.revealed.length === 0 && value.score === value.index
-  if (value.index !== 0 || value.answer !== null || value.flipped || value.score !== value.matched.length) return false
-  if (value.kind === 'matching') return value.revealed.length === 0 && (value.selected === null || !value.matched.includes(value.selected))
-  const matched = value.matched
-  return value.selected === null && value.revealed.every(index => !matched.includes(ids[Math.floor(index / 2)])) &&
-    (value.revealed.length < 2 || Math.floor(value.revealed[0] / 2) !== Math.floor(value.revealed[1] / 2))
+  if (matched.some(id => !ids.includes(id)) || (value.selected !== null && !ids.includes(value.selected))) return false
+  if (value.kind === 'challenge') return !value.flipped && value.selected === null && matched.length === 0 && revealed.length === 0 && value.score <= value.index + Number(value.answer !== null)
+  if (value.kind === 'flashcards') return value.answer === null && value.selected === null && matched.length === 0 && revealed.length === 0 && value.score === value.index
+  if (value.index !== 0 || value.answer !== null || value.flipped || value.score !== matched.length) return false
+  if (value.kind === 'matching') return revealed.length === 0 && (value.selected === null || !matched.includes(value.selected))
+  return value.selected === null && revealed.every(index => !matched.includes(ids[Math.floor(index / 2)])) &&
+    (revealed.length < 2 || Math.floor(revealed[0] / 2) !== Math.floor(revealed[1] / 2))
 }
 
 export function validActivities(progress: Progress) {

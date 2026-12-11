@@ -1,6 +1,6 @@
 import { conceptsById, curriculum } from '../curriculum'
 import type { Concept, Form, ItemKind } from '../curriculum'
-import { chapterFor, conceptsIn, outline } from '../curriculum/outline'
+import { chapterFor, conceptsIn } from '../curriculum/outline'
 import { lessonGroups } from './grouping'
 import { scheduleReview } from './review'
 import type { Item, Mode, Progress, StudyRun } from '../state/model'

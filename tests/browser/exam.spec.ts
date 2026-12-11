@@ -88,7 +88,7 @@ test('a stale paused exam never appears resumable', async ({ page }) => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('road-ready-sd', 1)
       request.onsuccess = () => resolve(request.result)
-      request.onerror = () => reject(request.error)
+      request.onerror = () => reject(new Error(request.error?.message ?? 'IndexedDB open failed'))
     })
     await new Promise<void>((resolve, reject) => {
       const transaction = database.transaction('progress', 'readwrite')
@@ -100,7 +100,7 @@ test('a stale paused exam never appears resumable', async ({ page }) => {
         store.put(value, 'student')
       }
       transaction.oncomplete = () => resolve()
-      transaction.onerror = () => reject(transaction.error)
+      transaction.onerror = () => reject(new Error(transaction.error?.message ?? 'IndexedDB write failed'))
     })
     database.close()
   })
