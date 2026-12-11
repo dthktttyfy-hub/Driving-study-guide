@@ -140,24 +140,24 @@
       "id": "permit-adult",
       "section": "license",
       "subsection": "types-of-drivers-licenses-and-drivers-permits",
-      "revision": 1,
+      "revision": 2,
       "pages": "8",
       "title": "Supervised driving",
-      "lesson": "An adult with a valid license and at least a year of driving experience must sit beside the instruction permit holder.",
+      "lesson": "A minor on an instruction permit may drive from 6 a.m. to 10 p.m. only with a person holding a valid operator’s license who is at least 18 years old, has at least one year of driving experience, and rides in the seat beside the holder. From 10 p.m. to 6 a.m. the person beside the holder must be the parent or legal guardian.",
       "practice": {
-        "prompt": "Where should the supervising adult sit?",
+        "prompt": "At 11 p.m., who must sit beside a minor driving on an instruction permit?",
         "options": [
-          "Beside the driver",
-          "Directly behind the driver",
-          "Anywhere in the vehicle"
+          "The parent or legal guardian",
+          "Any licensed adult at least 18 years old",
+          "Any adult passenger"
         ]
       },
       "variant": {
-        "prompt": "Which passenger meets both supervision requirements?",
+        "prompt": "At 8 p.m., who may supervise a minor driving on an instruction permit?",
         "options": [
-          "A licensed adult with two years of experience beside the driver",
-          "A licensed adult with two months of experience beside the driver",
-          "A licensed adult with two years of experience in the back seat"
+          "A licensed adult at least 18 with one year of driving experience",
+          "Only the parent or legal guardian",
+          "Any passenger at least 16 years old"
         ]
       }
     },
@@ -240,10 +240,10 @@
       "id": "restricted-passengers",
       "section": "license",
       "subsection": "types-of-drivers-licenses-and-drivers-permits",
-      "revision": 1,
+      "revision": 2,
       "pages": "8",
       "title": "Initial passenger limits",
-      "lesson": "For the first six months on a restricted minor’s permit, passengers must be immediate family or members of the household.",
+      "lesson": "For the first six months on a restricted minor’s permit, the only passengers allowed are immediate family or household members. After the first six months, the holder may carry no more than one passenger under 18 who is not immediate family or a household member. A parent or guardian, or a passenger at least 18 with one year of driving experience from the same household, may ride without the limit.",
       "practice": {
         "prompt": "Who may ride during the first six months of a restricted minor’s permit?",
         "options": [
@@ -253,11 +253,11 @@
         ]
       },
       "variant": {
-        "prompt": "A driver has held a restricted permit for two months. Which passenger is allowed under the initial passenger limit?",
+        "prompt": "A driver has held a restricted minor’s permit for eight months. How many passengers under 18 who are not family or household members may ride?",
         "options": [
-          "A sibling",
-          "A classmate who lives elsewhere",
-          "A friend from another household"
+          "One",
+          "Two",
+          "None"
         ]
       }
     },
@@ -3401,12 +3401,12 @@
       "id": "renewal-five-year-term",
       "section": "license",
       "subsection": "driver-license-renewal",
-      "revision": 1,
+      "revision": 3,
       "pages": "12",
       "title": "License term and renewal tests",
-      "lesson": "A South Dakota driver license is valid for 5 years and expires on your birthday, or 30 days after it if you are turning 21. A vision test is required at renewal, and a surrendered expired license also requires a knowledge test.",
+      "lesson": "A South Dakota driver license is valid for 5 years and expires on your birthday, or 30 days after it if you are turning 21. A license may also be renewed online or by mail under Skip the Trip; an in-person renewal at an exam station includes a vision test. A knowledge test is added only when the license is renewed 31 or more days after it expired; a license renewed within 30 days of expiration does not need one.",
       "practice": {
-        "prompt": "Which test is required of every driver license renewal applicant?",
+        "prompt": "An applicant renews a driver license in person at an exam station. Which test is required?",
         "options": [
           "Vision test",
           "Knowledge test",
@@ -3414,7 +3414,7 @@
         ]
       },
       "variant": {
-        "prompt": "An applicant renews a license that has already expired. Which extra test does the manual require?",
+        "prompt": "An applicant renews a license 31 days after it expired. Which test does South Dakota require?",
         "options": [
           "Knowledge test",
           "Driving test",
@@ -3451,14 +3451,14 @@
       "id": "revocation-reinstatement-tests",
       "section": "license",
       "subsection": "loss-of-driving-privileges",
-      "revision": 1,
+      "revision": 2,
       "pages": "12",
       "title": "Reinstatement after revocation or suspension",
-      "lesson": "After a revocation, all applicable tests are required again along with the application fee and a $50-$225 reinstatement fee. After a suspension, no testing is required unless the license has expired, and a $50 reinstatement fee applies.",
+      "lesson": "A revocation cancels the license and the privilege to drive; all applicable tests are required again, along with the application fee and a reinstatement fee of $75 to $225 depending on the offense. A suspension is a temporary loss of driving privileges; no testing is required unless the license has expired, and an application fee plus a $50 reinstatement fee apply.",
       "practice": {
         "prompt": "After a revocation, which requirements apply before a driver may be licensed again?",
         "options": [
-          "All applicable tests plus the application fee and a $50-$225 reinstatement fee",
+          "All applicable tests plus the application fee and a $75 to $225 reinstatement fee",
           "Only a $50 fee, with no tests",
           "Only a vision test"
         ]
@@ -3476,12 +3476,12 @@
       "id": "minor-suspension-30-days",
       "section": "license",
       "subsection": "loss-of-driving-privileges",
-      "revision": 1,
+      "revision": 3,
       "pages": "13",
       "title": "Suspension for drivers under 16",
-      "lesson": "A minor under 16 convicted of a traffic violation, or of violating permit restrictions, has driving privileges suspended for thirty days. A second such violation brings a suspension of 180 days or until the driver's 16th birthday, whichever is longer.",
+      "lesson": "A first conviction for a traffic violation, or a violation of permit restrictions, by a minor under 16 brings a 30-day suspension. A second traffic violation, a restricted-permit violation, or a Class 1 misdemeanor or felony while driving on a permit brings 180 days or the driver’s 16th birthday, whichever is longer. A Class 1 misdemeanor or felony conviction alone also brings 180 days or the 16th birthday.",
       "practice": {
-        "prompt": "A minor under 16 is convicted of a traffic violation. What suspension period does the manual state?",
+        "prompt": "A minor under 16 is convicted of a first traffic violation. What suspension period does South Dakota law state?",
         "options": [
           "Thirty days",
           "Sixty days",

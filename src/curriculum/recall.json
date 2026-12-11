@@ -217,10 +217,17 @@
   },
   "skill-test-vehicle": "You are ready for the on-the-road skill test. Who may ride along?",
   "donor-sixty-lives": "One organ and tissue donor can help how many people?",
-  "renewal-five-year-term": "A driver renews a license that has not expired. Which test does the manual require?",
+  "renewal-five-year-term": "A driver renews a license in person at an exam station. Which test does the manual require?",
   "renewal-180-day-window": "A driver wants to renew early. How far ahead of expiration may the renewal be completed?",
   "revocation-reinstatement-tests": "What must a driver complete after a revocation before driving again?",
-  "minor-suspension-30-days": "A minor under 16 is convicted of violating permit restrictions. What suspension applies?",
+  "minor-suspension-30-days": {
+    "prompt": "A minor under 16 is convicted for the first time of violating the instruction permit. What suspension applies?",
+    "options": [
+      "Thirty days",
+      "180 days or the 16th birthday, whichever is longer",
+      "One year exactly"
+    ]
+  },
   "registration-90-days": "Within how many days must a vehicle brought in from another state be registered in South Dakota?",
   "sr22-penalty": "What criminal and licensing penalties follow a conviction for failing to maintain proof of financial responsibility?",
   "hearing-loss-records": "What does the manual say about the crash records of hearing-impaired drivers compared with drivers who hear well?",
