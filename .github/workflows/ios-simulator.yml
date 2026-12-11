@@ -88,7 +88,7 @@ jobs:
           node scripts/test-ios-safari.mjs
       - name: Retain simulator logs and Safari screenshot
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ios-safari-simulator
           path: ${{ runner.temp }}/road-ready-ios-report/
