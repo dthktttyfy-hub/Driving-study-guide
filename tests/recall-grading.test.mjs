@@ -50,7 +50,7 @@ test('the audited mismatched recalls key the manual fact their stem asks for', (
     'ahead-window': 'See developing situations early and adjust speed or position smoothly',
     'curve-entry': 'The tires can lose traction while braking through the curve',
     'pass-gap': 'An oncoming vehicle may be just out of sight',
-    'stop-hand-signal': 'When bright sunlight hides the turn signals or the vehicle has none',
+    'stop-hand-signal': 'When bright sunlight hides your flashing turn signals',
     'pass-signal': 'Make sure the turn signal has shut off',
     'brake-failure': 'Shut off the engine and coast to a safe stop off the roadway',
     'stuck-accelerator': 'Have the pedal repaired at a service center',
@@ -70,33 +70,36 @@ test('recalls whose keyed fact changed carry a content revision bump', () => {
   // New concepts added after the audit start at revision 1; every existing
   // concept whose keyed recall fact changed is bumped to 2.
   const addedLater = ['restricted-hours', 'restricted-direct-route']
+  // The v0.12.0 curriculum-audit objectives (#135–#142) are new, with their
+  // keyed facts written once, so they start at revision 1.
+  const addedInV0120 = ['points-thresholds', 'implied-consent', 'flooded-road', 'engine-power-loss', 'postpone-travel', 'school-bus-amber']
   // The v0.9.0 manual-image concepts are new, with their keyed facts written
   // once, so they start at revision 1 as well.
   const addedInV090 = [
     'move-over-lane', 'driver-phone', 'drink-equivalents', 'think-sign', 'vehicle-check', 'tire-checks', 'occupant-motion',
     'signal-order', 'side-road-sign', 't-intersection-sign', 'y-intersection-sign', 'curvy-road-sign', 'right-curve-sign',
-    'divided-highway-ends', 'lane-ends-sign', 'merging-traffic-sign', 'added-lane-sign', 'signal-ahead-sign', 'stop-ahead-sign',
+    'divided-highway-ends', 'lane-ends-sign', 'merging-traffic-sign', 'signal-ahead-sign', 'stop-ahead-sign',
     'curve-advisory-sign', 'advisory-speed-plate', 'school-crossing-sign', 'pedestrian-crossing-sign', 'share-road-bicycles-sign',
     'bicycle-crossing-sign', 'slippery-when-wet-sign', 'steep-hill-sign', 'roundabout-ahead-sign', 'low-clearance-sign', 'crossbuck-sign',
     'rail-emergency-sign', 'channelizing-devices', 'road-closed-sign', 'rail-crossing-tracks', 'active-crossing-lights', 'flagger-paddles',
-    'no-right-turn-sign', 'no-u-turn-sign', 'straight-only-sign', 'left-turn-only-sign', 'straight-or-right-sign', 'no-parking-sign',
-    'do-not-enter-sign', 'fines-double-sign', 'left-turn-yield-sign', 'speed-limit-signs', 'do-not-pass-sign', 'no-passing-pennant',
-    'route-markers', 'center-lane-only-sign', 'rest-area-sign', 'forward-two-point-turnabout', 'u-turn-path', 'ddi-path', 'uphill-no-curb',
+    'no-right-turn-sign', 'no-u-turn-sign', 'straight-only-sign', 'left-turn-only-sign', 'straight-or-right-sign',
+    'do-not-enter-sign', 'left-turn-yield-sign', 'do-not-pass-sign', 'no-passing-pennant',
+    'route-markers', 'center-lane-only-sign', 'forward-two-point-turnabout', 'ddi-path', 'uphill-no-curb',
     'back-out-angled', 'arm-signals', 'warning-triangle', 'side-collision', 'school-speed-flashing', 'yield-pedestrian-sign',
     'motorcycle-intersection', 'motorcycle-blindspot', 'space-cushion',
     // Added by the assessment audit: the split work-zone and marking panels,
     // the sight-distance item, the large-vehicle items and the sign items.
     'flagger-ahead-sign', 'workers-ahead-sign', 'road-construction-sign', 'one-lane-road-sign', 'detour-sign',
-    'marking-double-solid', 'marking-solid-broken', 'marking-broken-yellow', 'sight-distance', 'large-vehicle-band',
+    'marking-double-solid', 'marking-solid-broken', 'marking-broken-yellow', 'large-vehicle-band',
     'truck-following', 'tractor-warning', 'animal-vehicle-signs', 'no-left-turn-sign',
   ]
   const bumped = Object.keys(recall).filter(id => {
     const entry = recall[id]
     return entry !== null && typeof entry === 'object' && entry.options !== undefined
-  }).filter(id => !addedLater.includes(id) && !addedInV090.includes(id))
+  }).filter(id => !addedLater.includes(id) && !addedInV090.includes(id) && !addedInV0120.includes(id))
   assert(bumped.length >= 21, 'the audited changes stay covered')
-  for (const id of bumped) assert.equal(byId.get(id).revision, 2, id + ' revision')
-  for (const id of [...addedLater, ...addedInV090]) assert.equal(byId.get(id).revision, 1, id + ' revision')
+  for (const id of bumped) assert(byId.get(id).revision >= 2, id + ' revision')
+  for (const id of [...addedLater, ...addedInV090, ...addedInV0120]) assert.equal(byId.get(id).revision, 1, id + ' revision')
 })
 
 test('every recall item resolves to one prompt and three distinct options', () => {

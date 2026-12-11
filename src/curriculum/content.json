@@ -1440,10 +1440,10 @@
       "id": "hydroplaning",
       "section": "safe",
       "subsection": "speed-management",
-      "revision": 1,
+      "revision": 2,
       "pages": "50",
       "title": "Standing water",
-      "lesson": "Tires can ride up on pooled water and lose traction. Reduce speed in wet conditions to lower the risk of hydroplaning.",
+      "lesson": "Tires can ride up on pooled water and lose traction. Reduce speed before wet pavement and shallow puddles to lower the risk of hydroplaning. A flooded roadway is different: do not drive through large standing water; find another route.",
       "practice": {
         "prompt": "What lowers the risk of hydroplaning?",
         "options": [
@@ -1515,10 +1515,10 @@
       "id": "signal-distance",
       "section": "safe",
       "subsection": "communicating",
-      "revision": 1,
+      "revision": 3,
       "pages": "56",
       "title": "Signal before turning",
-      "lesson": "Signal 100 feet before the intended turn. Watch for an intervening street or driveway where an early signal could mislead others.",
+      "lesson": "Signal continuously during at least the last 100 feet before the turn. Watch for an intervening street or driveway where an early signal could mislead others.",
       "practice": {
         "prompt": "How far ahead should you signal an intended turn?",
         "options": [
@@ -1528,9 +1528,9 @@
         ]
       },
       "variant": {
-        "prompt": "Drivers will use your signal to judge where you are turning. Which plan follows the manual?",
+        "prompt": "Which plan follows the manual’s stated signaling distance?",
         "options": [
-          "Signal about 100 feet ahead without misleading others about an earlier opening",
+          "Signal continuously during at least the last 100 feet before the turn, unless an intervening street makes an earlier signal misleading",
           "Wait until your wheels are already turning",
           "Signal several blocks early regardless of intervening driveways"
         ]
@@ -2692,11 +2692,19 @@
       "id": "bicycle-gap",
       "section": "sharing",
       "subsection": "bicyclists",
-      "revision": 1,
+      "revision": 2,
       "pages": "46,62",
       "title": "Know the minimum bicycle gap",
-      "lesson": "When overtaking a bicyclist traveling in the same direction, allow at least three feet at posted limits of 35 mph or less and six feet at higher limits. Count projections such as your mirror.",
+      "lesson": "When overtaking a bicyclist traveling the same direction, allow at least three feet at posted limits of 35 mph or less and six feet at higher limits, counting projections such as your mirror. You may cross the centerline to keep that gap only when it is safe to do so.",
       "practice": {
+        "prompt": "At a posted limit of exactly 35 mph, what minimum gap must you leave when overtaking a bicyclist?",
+        "options": [
+          "At least three feet",
+          "At least six feet",
+          "At least one foot"
+        ]
+      },
+      "variant": {
         "prompt": "At a posted limit of 45 mph, what minimum gap must you leave when overtaking a bicyclist?",
         "options": [
           "At least six feet",
@@ -2826,12 +2834,12 @@
       "id": "yield-first-arrival",
       "section": "rules",
       "subsection": "yielding-right-of-way",
-      "revision": 1,
+      "revision": 2,
       "pages": "31",
       "title": "Who arrived first",
       "lesson": "You must yield to the driver who is at the intersection or who arrives before you. Yielding rules only decide who goes first, and no driver should assume they automatically have the right-of-way. When two vehicles do reach an all-way stop at the same moment, the driver on the left yields to the driver on the right.",
       "practice": {
-        "prompt": "You reach an intersection a moment after another vehicle got there. Who must yield?",
+        "prompt": "You and another car are both stopped at a four-way stop. You reach it a moment after the other car. Who must yield?",
         "options": [
           "You, because the other driver arrived first",
           "The other driver, because you are on the right",
@@ -2839,10 +2847,10 @@
         ]
       },
       "variant": {
-        "prompt": "A car is already waiting at the intersection when you arrive. How do the right-of-way rules apply?",
+        "prompt": "You and another car are both stopped at a four-way stop, and you arrived first. What do the right-of-way rules say?",
         "options": [
-          "You yield to the driver already at the intersection",
-          "You go first because you are still moving",
+          "The other driver yields to you because you arrived first",
+          "You yield because the other driver is on your right",
           "The driver who signals first goes first"
         ]
       }
@@ -2851,24 +2859,24 @@
       "id": "pedestrian-hybrid-beacon",
       "section": "rules",
       "subsection": "traffic-control-devices",
-      "revision": 2,
+      "revision": 4,
       "pages": "31",
       "title": "Pedestrian hybrid beacon",
-      "lesson": "A pedestrian hybrid beacon has two red lenses above a single yellow lens and stays dark until a pedestrian pushes the call button. It then runs a yellow-to-red sequence of steady and flashing lights that directs motorists to slow and come to a stop while the pedestrian signal shows WALK. Once the pedestrian has safely crossed, the beacon goes dark again.",
+      "lesson": "A pedestrian hybrid beacon has two red lenses above a single yellow lens and stays dark until a pedestrian pushes the call button. It then runs a yellow-to-red sequence: a steady yellow that means slow and prepare to come to a stop; a steady red that means stop and remain stopped while the pedestrian crosses; and alternating flashing red, where you first stop and then proceed once the crosswalk is clear. Once the pedestrian has safely crossed, the beacon goes dark again.",
       "practice": {
-        "prompt": "A pedestrian has pressed the call button and the hybrid beacon is running its yellow-to-red sequence. What must you do?",
+        "prompt": "A pedestrian hybrid beacon over the crosswalk shows a steady red light as you approach. What must you do?",
         "options": [
-          "Slow down and come to a stop",
-          "Continue through at the same speed",
-          "Stop only if the pedestrian is already in your lane"
+          "Come to a stop and wait",
+          "Continue if no pedestrian is visible",
+          "Treat it as a flashing yellow"
         ]
       },
       "variant": {
-        "prompt": "The pedestrian has safely finished crossing at a hybrid beacon. What does the beacon do next?",
+        "prompt": "A pedestrian hybrid beacon shows a steady yellow light during its sequence. What does the yellow direct you to do?",
         "options": [
-          "It goes dark again",
-          "It holds a steady red until a car arrives",
-          "It flashes yellow until the next pedestrian"
+          "Slow down and prepare to come to a stop",
+          "Speed up to clear the crossing",
+          "Stop only if a pedestrian is in your lane"
         ]
       }
     },
@@ -2901,7 +2909,7 @@
       "id": "work-zone-orange",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 2,
       "pages": "34",
       "title": "Orange means work zone",
       "lesson": "Work zone signs are generally diamond or rectangular and orange with black letters or symbols. They warn of construction, maintenance, or emergency operations ahead such as workers, reduced speed, detours, slow-moving equipment, or poor pavement, and fines for speeding in a work zone may be doubled.",
@@ -2914,11 +2922,11 @@
         ]
       },
       "variant": {
-        "prompt": "A work zone warning sign shows a symbol of a traffic signal, and a white line is painted across your lane. What should you do?",
+        "prompt": "A temporary work-zone traffic signal turns red, and a white line is painted across your lane. Where must you stop?",
         "options": [
-          "Stop at the white line",
-          "Ignore the sign because the signal is temporary",
-          "Follow the car ahead without stopping"
+          "At the white line, if present",
+          "At the orange warning sign ahead of it",
+          "Only once your bumper reaches the intersection"
         ]
       }
     },
@@ -3051,10 +3059,10 @@
       "id": "u-turn-limits",
       "section": "general",
       "subsection": "turning-and-turnabouts",
-      "revision": 1,
+      "revision": 2,
       "pages": "39",
       "title": "Where U-turns are banned",
-      "lesson": "A U-turn is one smooth U-shaped turn that sends you in the opposite direction, and the manual bans it where signs prohibit it, mid-block in a business district or on a residential through highway, at an officer-controlled intersection unless the officer directs it, and on a curve or near a grade crest where you cannot be seen for 500 feet on an undivided highway. It is also prohibited anywhere it cannot be made safely without interfering with other traffic.",
+      "lesson": "A U-turn is one smooth U-shaped turn that sends you in the opposite direction, and the manual bans it where signs prohibit it, mid-block in a business district or on a residential through highway (except where the street or highway is divided and the turn is made at a legal opening or crossover), at an officer-controlled intersection unless the officer directs it, and on a curve or near a grade crest where you cannot be seen for 500 feet on an undivided highway. It is also prohibited anywhere it cannot be made safely without interfering with other traffic.",
       "practice": {
         "prompt": "Where does the manual prohibit a U-turn even when the road looks clear?",
         "options": [
@@ -3651,10 +3659,10 @@
       "id": "under-five-restraint",
       "section": "before",
       "subsection": "child-passenger-safety-laws",
-      "revision": 1,
+      "revision": 2,
       "pages": "27",
       "title": "Restraints for children under five",
-      "lesson": "An operator transporting a child under five must properly secure the child in a child passenger restraint system according to its manufacturer's instructions. A child under five who weighs at least forty pounds satisfies the requirement by being secured in a seatbelt.",
+      "lesson": "An operator transporting a child under five must properly secure the child in a child passenger restraint system according to its manufacturer’s instructions. A child under five who weighs at least forty pounds satisfies the law by being secured in a seatbelt, but the manual still recommends the rear seat and a child restraint for children age 12 and younger.",
       "practice": {
         "prompt": "For a child under five, what weight allows the restraint requirement to be met with a seatbelt?",
         "options": [
@@ -3726,7 +3734,7 @@
       "id": "parking-brake-start",
       "section": "basic",
       "subsection": "starting-the-engine",
-      "revision": 2,
+      "revision": 3,
       "pages": "29",
       "title": "Setting up before starting",
       "lesson": "Put your right foot on the brake, confirm the gear selector is in park, and check that the parking brake is on before starting. A manual transmission must not be in gear, and some vehicles require the clutch to be depressed.",
@@ -3851,7 +3859,7 @@
       "id": "blocked-view-creep",
       "section": "safe",
       "subsection": "visual-search",
-      "revision": 1,
+      "revision": 2,
       "pages": "48",
       "title": "Creep forward for a blocked view",
       "lesson": "A stopped position with a blocked cross street hides crossing traffic. Edge forward slowly until you can see, because that also lets crossing drivers see the front of your vehicle.",
@@ -3926,7 +3934,7 @@
       "id": "incline-gap",
       "section": "safe",
       "subsection": "cushion-of-space-space-management",
-      "revision": 1,
+      "revision": 2,
       "pages": "51",
       "title": "Extra room on an incline",
       "lesson": "When you stop on a hill or incline, the vehicle ahead may roll back as it starts moving. Leave extra space so that rollback does not reach your bumper.",
@@ -3976,10 +3984,10 @@
       "id": "stop-hand-signal",
       "section": "safe",
       "subsection": "communicating",
-      "revision": 2,
+      "revision": 3,
       "pages": "56",
       "title": "Arm signal for stopping",
-      "lesson": "The standard arm signals are hand straight out for a left turn, hand up for a right turn, and hand down for stopping or slowing. Hand signals supplement turn signals, for example in bright sun or in an antique vehicle without them.",
+      "lesson": "The standard arm signals are hand straight out for a left turn, hand up for a right turn, and hand down for stopping or slowing. Hand signals supplement turn signals, for example in bright sun, and are used alone on an antique vehicle (built before July 1, 1958) that has no turn signals.",
       "practice": {
         "prompt": "What does the standard arm signal for stopping or slowing look like?",
         "options": [
@@ -5365,14 +5373,14 @@
       "id": "u-turn-path",
       "section": "general",
       "subsection": "turning-and-turnabouts",
-      "revision": 1,
+      "revision": 2,
       "pages": "39",
       "title": "The U-turn path",
-      "lesson": "A U-turn is a smooth U-shaped turn that ends with the vehicle traveling the opposite way. Do not make one where signs prohibit it, where you cannot be seen for 500 feet, or any place it cannot be done safely.",
+      "lesson": "A U-turn is a smooth U-shaped turn that ends with the vehicle traveling the opposite way. Do not make one where signs prohibit it, on a curve or near a grade crest on an undivided highway where you cannot be seen for 500 feet, or any place it cannot be done safely. A legal opening or crossover in a divided highway is an exception.",
       "practice": {
         "prompt": "When may a driver make the U-turn shown in the panel?",
         "options": [
-          "When it is seen for 500 feet and is safe",
+          "On an undivided highway where the vehicle can be seen for 500 feet and the turn is safe",
           "At any intersection with a green light",
           "When the road is wide enough for two cars"
         ]
@@ -5705,15 +5713,15 @@
       "id": "sight-distance",
       "section": "safe",
       "subsection": "cushion-of-space-space-management",
-      "revision": 1,
+      "revision": 2,
       "pages": "51",
-      "title": "Four-second sight distance",
-      "lesson": "The four-second sight distance is the space a driver should see ahead. Following closely limits that view and the time to react.",
+      "title": "Four-second following distance",
+      "lesson": "The four-second diagram measures following distance: the gap between your car and the vehicle ahead. Keep at least a four-second following interval. This is separate from looking ahead: the visual-search chapter says to scan 20 to 30 seconds down the road.",
       "practice": {
-        "prompt": "What does the diagram measure in front of the car?",
+        "prompt": "What does the four-second diagram in the panel measure?",
         "options": [
+          "The following distance to the car ahead",
           "The distance the driver can see ahead",
-          "The distance to the car ahead",
           "The time to brake to a stop"
         ]
       }

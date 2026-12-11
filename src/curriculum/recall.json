@@ -76,7 +76,14 @@
   "hydroplaning": "Pooled water lies in your lane. What lowers the risk of losing tire contact?",
   "reaction-stop": "Why does your car need more room than the distance while the brakes are pressed?",
   "tailgater": "Someone is following very close behind you. What change to the space in front helps?",
-  "signal-distance": "At roughly what distance do you signal in advance of a turn?",
+  "signal-distance": {
+    "prompt": "How far before an intended turn does the manual say to signal?",
+    "options": [
+      "100 feet",
+      "10 feet",
+      "One block"
+    ]
+  },
   "blind-space": "You have been beside another car’s rear quarter for a while. How can you make your position safer?",
   "abs": "What pressure works with ABS during a hard emergency stop?",
   "skid": "Your car starts sliding. Where should you direct your attention?",
@@ -140,13 +147,27 @@
   "green-arrow": "The signal shows a green arrow pointing right. What movement is it authorizing?",
   "flagger": "A flagger holds a stop paddle even though the lane appears open. What is required?",
   "no-shoulder-pass": "You are behind a slow car and its right shoulder is paved. May you pass on the shoulder?",
-  "bicycle-gap": "You are overtaking a cyclist in a 40-mph zone. What passing clearance does the manual require?",
+  "bicycle-gap": {
+    "prompt": "You are overtaking a cyclist in a 40-mph zone. What passing clearance does the manual require?",
+    "options": [
+      "At least six feet",
+      "At least three feet",
+      "At least one foot"
+    ]
+  },
   "motorcycle-signal": "An approaching motorcycle signals a turn. When should you act on that information?",
   "divided-highway-begins": "What change in the roadway does this warning sign indicate?",
   "sharp-curve-sign": "What road condition should you expect when you see this black chevron?",
   "regulatory-signs": "A white sign gives a turn restriction. What is its purpose?",
   "midblock-pedestrian": "Someone steps into your lane midblock where there is no marked crossing. How should you respond?",
-  "yield-first-arrival": "One car is already waiting when you reach the intersection. Who must yield?",
+  "yield-first-arrival": {
+    "prompt": "Two cars are stopped at a four-way stop and one arrived first. Who must yield?",
+    "options": [
+      "The driver who arrived later",
+      "The driver on the right, always",
+      "Neither, because both must stop"
+    ]
+  },
   "pedestrian-hybrid-beacon": {
     "prompt": "A hybrid beacon sits dark over a midblock crossing. What makes it light up?",
     "options": [
@@ -248,7 +269,14 @@
     ]
   },
   "mirror-12-degrees": "By how many degrees does the recommended outside-mirror adjustment widen the view on each side of the vehicle?",
-  "under-five-restraint": "At what weight may a child under five satisfy the child passenger restraint law with a seatbelt alone?",
+  "under-five-restraint": {
+    "prompt": "For a child under five, at what weight may the restraint law be satisfied with a seatbelt alone?",
+    "options": [
+      "At least forty pounds",
+      "At least twenty pounds",
+      "At least sixty pounds"
+    ]
+  },
   "load-secure-standard": {
     "prompt": "When does the manual consider a load properly secured, and what can an unsecured load that causes a crash cost the driver?",
     "options": [
@@ -266,7 +294,7 @@
     ]
   },
   "parking-brake-start": {
-    "prompt": "What must be true of the parking brake and gear selector before you turn the ignition to start the engine?",
+    "prompt": "For an automatic transmission, what must be true of the parking brake and gear selector before you start the engine?",
     "options": [
       "The parking brake is on and the gear selector is in park",
       "The parking brake is released and the gear selector is in park",
@@ -291,7 +319,14 @@
       "Follow the vehicle ahead closely so its path stays clear"
     ]
   },
-  "blocked-view-creep": "Why does edging forward help when a parked vehicle hides the cross street?",
+  "blocked-view-creep": {
+    "prompt": "Why does edging forward help when a parked vehicle hides the cross street?",
+    "options": [
+      "It lets crossing drivers see your vehicle before you can see them",
+      "It gives you the right-of-way over cross traffic",
+      "It forces cross traffic to stop for you"
+    ]
+  },
   "curve-entry": {
     "prompt": "Why is hard braking after entering a curve a problem?",
     "options": [
@@ -308,7 +343,14 @@
       "Reaction time, following time, and braking distance"
     ]
   },
-  "incline-gap": "Where do you need extra space because the vehicle ahead may roll backward?",
+  "incline-gap": {
+    "prompt": "Why do you leave extra space when stopped behind a vehicle on a hill?",
+    "options": [
+      "The vehicle ahead may roll back when it starts to move",
+      "The vehicle ahead will accelerate faster uphill",
+      "The vehicle ahead’s brake lights stay on longer"
+    ]
+  },
   "pass-gap": {
     "prompt": "What should you assume about a hill or curve that hides the road ahead?",
     "options": [
@@ -318,9 +360,9 @@
     ]
   },
   "stop-hand-signal": {
-    "prompt": "When might a driver use hand and arm signals instead of turn signals?",
+    "prompt": "When does the manual suggest adding hand and arm signals to your turn signals?",
     "options": [
-      "When bright sunlight hides the turn signals or the vehicle has none",
+      "When bright sunlight hides your flashing turn signals",
       "Only for left turns at intersections",
       "Whenever a passenger is helping to navigate"
     ]
@@ -808,7 +850,7 @@
     ]
   },
   "u-turn-path": {
-    "prompt": "How far away must a driver be able to see and be seen before making the manual's U-turn?",
+    "prompt": "On an undivided highway, how far must a driver be able to see and be seen before making the manual’s U-turn?",
     "options": [
       "500 feet",
       "100 feet",
@@ -968,10 +1010,10 @@
     ]
   },
   "sight-distance": {
-    "prompt": "The diagram marks a four-second sight distance. What does it measure?",
+    "prompt": "The diagram marks a four-second interval. What does it measure?",
     "options": [
+      "The following distance to the car ahead",
       "The space the driver can see ahead",
-      "The car speed",
       "The braking distance"
     ]
   },
