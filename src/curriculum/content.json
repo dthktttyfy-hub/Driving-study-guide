@@ -2361,7 +2361,7 @@
       "id": "one-way",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 2,
       "pages": "35",
       "title": "One-way signs",
       "lesson": "A one-way sign allows travel in the direction shown by its arrow. Never go against the arrow.",
@@ -4753,16 +4753,16 @@
       "id": "added-lane-sign",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 3,
       "pages": "33",
       "title": "Added lane ahead",
-      "lesson": "The added lane sign shows a new lane joining from the right without a merge: you keep your lane and the new lane traffic adjusts.",
+      "lesson": "The added lane sign shows a new lane joining from the left without a merge. The new lane continues separately, so you keep your lane and neither lane has to merge.",
       "practice": {
         "prompt": "What does this sign show joining the road?",
         "options": [
-          "A new lane that does not require merging",
-          "A lane that merges into yours",
-          "A one-way street"
+          "A new lane that joins from the left without a merge",
+          "A new lane that joins from the right without a merge",
+          "A lane that merges into yours"
         ]
       }
     },
@@ -5178,16 +5178,16 @@
       "id": "no-parking-sign",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 2,
       "pages": "35,43",
       "title": "No parking",
-      "lesson": "The white sign with a red circle and slash over a P means no parking. Do not leave the vehicle there, even briefly, where the sign applies.",
+      "lesson": "A no-parking sign tells drivers not to leave the vehicle there, even briefly. The manual prints two forms: a white rectangle with the words NO PARKING on p. 35, and a red circle and slash over a black P on p. 43. Both mean the same prohibition.",
       "practice": {
-        "prompt": "What does the sign in the panel tell drivers not to do?",
+        "prompt": "A white rectangular sign reads NO PARKING. What does it tell drivers not to do?",
         "options": [
-          "Parking",
-          "Passing",
-          "U-turns"
+          "Leave the vehicle parked there",
+          "Pass another vehicle",
+          "Make a U-turn"
         ]
       }
     },
@@ -5212,10 +5212,10 @@
       "id": "fines-double-sign",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 2,
       "pages": "35",
       "title": "Fines double in work zones",
-      "lesson": "The Fines Double sign in a work zone means the penalty for a traffic violation is doubled there. Slow down and obey the signs.",
+      "lesson": "The Fines Double sign stands in advance of a work-zone speed limit. It means the fine for speeding in that zone is doubled while workers are present, up to the maximum for a Class 2 misdemeanor. Slow down and obey the posted limit and the signs.",
       "practice": {
         "prompt": "What does the sign in the panel warn about?",
         "options": [
@@ -5246,10 +5246,10 @@
       "id": "speed-limit-signs",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 2,
       "pages": "35",
       "title": "Maximum and minimum speeds",
-      "lesson": "Black-and-white speed signs show the maximum safe speed in ideal conditions or the minimum speed required. Drive the maximum only when conditions allow, and reduce speed when the road is wet, icy or foggy.",
+      "lesson": "Speed limit signs are black and white. One sign can show both a maximum and a minimum on the same post: here, a maximum of 65 and a minimum of 55. The other shows a single maximum of 50. Drive the maximum only in ideal conditions and reduce speed when conditions require; travel at least the posted minimum so you are not a hazard.",
       "practice": {
         "prompt": "What do the two signs in the panel show?",
         "options": [
@@ -5331,10 +5331,10 @@
       "id": "rest-area-sign",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 2,
       "pages": "36",
       "title": "Rest area ahead",
-      "lesson": "The blue service sign with a rest area symbol tells you that a rest area is ahead where you can stop, park and rest.",
+      "lesson": "The blue REST AREA 1 MILE sign tells you a rest area is one mile ahead, where you can stop, park and rest.",
       "practice": {
         "prompt": "What does the sign in the panel tell you?",
         "options": [

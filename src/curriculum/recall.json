@@ -114,7 +114,7 @@
   "red-arrow": "The turn you want to make is controlled by a red arrow. What does that arrow require?",
   "dark-signal": "A power outage has left every signal head at the crossing dark. How do you approach?",
   "railroad-gate": "One train has cleared and the crossing lights still flash. What is the safe action?",
-  "one-way": "The one-way arrow points left. Where does the sign allow traffic to travel?",
+  "one-way": "The one-way arrow points right. Where does the sign allow traffic to travel?",
   "white-lines": "The two lanes are divided by a broken white line. What does that say about their traffic flow?",
   "stop-line": "A marked stop line appears just before the crosswalk. Where should the front of your car stay when you stop?",
   "downhill-parking": "You park downhill at a right-side curb. Which direction do you turn the wheels?",
@@ -720,11 +720,11 @@
     ]
   },
   "no-parking-sign": {
-    "prompt": "What does the slashed letter P prohibit?",
+    "prompt": "What does the NO PARKING sign prohibit?",
     "options": [
-      "Parking",
-      "Passing",
-      "U-turns"
+      "Leaving the vehicle parked there",
+      "Passing another vehicle",
+      "Making a U-turn"
     ]
   },
   "do-not-enter-sign": {
@@ -736,11 +736,11 @@
     ]
   },
   "fines-double-sign": {
-    "prompt": "What happens to the penalty for a traffic violation in a work zone with the Fines Double sign?",
+    "prompt": "What does the Fines Double sign in a work zone mean for speeding while workers are present?",
     "options": [
-      "It is doubled",
-      "It is waived",
-      "It stays the same"
+      "The speeding fine is doubled in the work zone",
+      "The posted speed limit is doubled",
+      "All traffic penalties are doubled everywhere"
     ]
   },
   "left-turn-yield-sign": {
@@ -754,7 +754,7 @@
   "speed-limit-signs": {
     "prompt": "What is the difference between the two black-and-white speed signs in the manual?",
     "options": [
-      "One is a maximum and one is a minimum",
+      "One shows a maximum and a minimum; the other shows a single limit",
       "One is for day and one for night",
       "One is for cars and one for trucks"
     ]
@@ -792,11 +792,11 @@
     ]
   },
   "rest-area-sign": {
-    "prompt": "The blue sign with a picnic table and tree symbol points to what?",
+    "prompt": "What does the blue REST AREA 1 MILE sign tell you?",
     "options": [
-      "A rest area",
-      "A park entrance",
-      "A roadside market"
+      "A rest area is one mile ahead",
+      "A campground is one mile ahead",
+      "A hospital is one mile ahead"
     ]
   },
   "forward-two-point-turnabout": {
