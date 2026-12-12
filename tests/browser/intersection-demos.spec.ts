@@ -376,6 +376,10 @@ test('the Practice entry keeps the illustration and the description at 320px', a
   expect(box).not.toBeNull()
   expect(box!.x).toBeGreaterThanOrEqual(0)
   expect(box!.x + box!.width).toBeLessThanOrEqual(320)
+  // The picture has its own column: the title and description never cover it.
+  const picture = await art.boundingBox()
+  expect(picture).not.toBeNull()
+  expect(box!.x).toBeGreaterThanOrEqual(picture!.x + picture!.width)
   await expect.poll(async () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1)
 })
 

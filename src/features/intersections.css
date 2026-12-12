@@ -26,7 +26,8 @@
 
 /* The illustrated Practice entry for Intersection Decisions (#151). */
 .practice-row-art{display:block;width:5.25rem;aspect-ratio:19/12;object-fit:cover;border-radius:.7rem;border:1px solid var(--border)}
-@media(max-width:355px){.practice-row-art{width:3.4rem;border-radius:.55rem}}
+/* Narrow rows drop the icon column; a row with a picture keeps it. */
+@media(max-width:355px){.practice-row.has-art{grid-template-columns:auto minmax(0,1fr) auto}.practice-row-art{width:3.4rem;border-radius:.55rem}}
 
 /* The Learn invite expands the same walkthrough in place (#151). */
 .learn-walkthrough{display:grid;gap:.6rem;justify-items:start}

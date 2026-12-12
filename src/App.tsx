@@ -219,7 +219,7 @@ export function App() {
         return <section className="practice-group" key={group.id} aria-labelledby={'practice-group-' + group.id}>
           <h2 id={'practice-group-' + group.id}>{group.title}</h2>
           <ul className="practice-rows">{members.map(feature => <li key={feature.id}>
-            <a className="panel practice-row" href={'#' + screen + '/' + feature.id}>
+            <a className={'panel practice-row' + (feature.art ? ' has-art' : '')} href={'#' + screen + '/' + feature.id}>
               {feature.art ? <img className="practice-row-art" src={feature.art} alt="" draggable={false} /> : feature.symbol && <span className="activity-icon" aria-hidden="true">{feature.symbol}</span>}
               <span className="practice-row-copy"><strong>{feature.title}</strong><span className="muted">{feature.description}</span></span>
               <span className="activity-open" aria-hidden="true">Open</span>

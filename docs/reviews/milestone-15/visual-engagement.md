@@ -108,8 +108,9 @@ Rendered captures under `docs/reviews/milestone-15/renders/` (regenerable with t
 
 ## Final validation by the senior engineer
 
-Watching the replays repeatedly on `2115923` turned up three more items, all fixed before merge:
+Watching the replays repeatedly on `2115923` and checking narrow screens turned up four more items, all fixed before merge:
 
 - Play or Replay could drop the learner to "This screen couldn't load" (2 of 16 repeat runs on desktop). The first animation frame's timestamp can predate the tap handler, so playback stepped back to frame -1. The clock now starts at the first frame's own timestamp and never runs backwards. The new browser test shifts every frame timestamp back; it fails on the old code and passes now.
 - `tests/manual-artwork.test.mjs` failed on Windows checkouts because the recorded list was split on LF only. The list is now pinned to LF and the test accepts either ending.
 - The step counter and button changes sat inside the feedback's live region and could be announced throughout playback. The walkthrough section now opts out; its caption still announces while the walkthrough is still.
+- At 355 px and narrower, the Practice entry's title and description were drawn on top of the new picture, because narrow rows drop the icon column while this picture stays visible. The row now keeps a column for the picture, and the 320 px test measures the gap (it failed on the old layout).
