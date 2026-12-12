@@ -133,7 +133,7 @@ test('a checkpoint survives a game detour and both activities resume', async ({ 
   await page.getByRole('button', { name: 'Stop and let the pedestrian cross', exact: true }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What could make your tires lose traction?')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What could make your tires lose traction on this wet road?')
 
   // Today still offers the trip, and the trip resumes at the saved decision.
   await page.goto('/#today')
@@ -145,7 +145,7 @@ test('a checkpoint survives a game detour and both activities resume', async ({ 
 
   // The game kept its own checkpoint too.
   await page.goto('/#practice/hazards')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What could make your tires lose traction?')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What could make your tires lose traction on this wet road?')
 })
 
 test('a checkpoint survives an exam detour and both activities resume', async ({ page }) => {

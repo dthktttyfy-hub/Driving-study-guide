@@ -1,10 +1,26 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 
 const read = name => JSON.parse(readFileSync(new URL('../src/curriculum/' + name, import.meta.url), 'utf8'))
 const data = JSON.parse(readFileSync(new URL('../src/curriculum/content.json', import.meta.url), 'utf8'))
 const { source, sections, concepts, forms, version } = data
 const evidence = JSON.parse(readFileSync(new URL('../src/curriculum/manual-evidence.json', import.meta.url), 'utf8'))
+// The checked text derivative of the pinned PDF (#139). The file carries one
+// `===== PAGE n =====` marker per printed page, so a quotation must occur on
+// the page its passage cites, not merely somewhere in the manual. Figure
+// transcriptions and app explanations are labelled as such and are exempt.
+const manualSource = readFileSync(new URL('../src/curriculum/manual-source.txt', import.meta.url), 'utf8')
+const normalizeManual = value => value.toLowerCase()
+  .replace(/ﬁ/g, 'fi').replace(/ﬂ/g, 'fl').replace(/ﬀ/g, 'ff').replace(/ﬃ/g, 'ffi').replace(/ﬄ/g, 'ffl')
+  .replace(/[^a-z0-9]/g, '')
+const manualPages = new Map()
+{
+  const parts = manualSource.split(/^===== PAGE (\d+) =====\n/gm)
+  for (let index = 1; index < parts.length; index += 2) manualPages.set(Number(parts[index]), normalizeManual(parts[index + 1]))
+}
+assert.equal(manualPages.size, 72, 'one page marker per printed page')
+for (let page = 1; page <= 72; page++) assert(manualPages.has(page), 'page marker ' + page)
 const figures = JSON.parse(readFileSync(new URL('../src/curriculum/manual-figures.json', import.meta.url), 'utf8'))
 const figureDirectory = new URL('../public/manual/', import.meta.url)
 const recall = JSON.parse(readFileSync(new URL('../src/curriculum/recall.json', import.meta.url), 'utf8'))
@@ -13,6 +29,7 @@ const knowledgeCheck = read('knowledge-check.json')
 assert.equal(Object.keys(recall).length, concepts.length)
 assert(Number.isInteger(version) && version > 0)
 assert.match(source.sha256, /^[a-f0-9]{64}$/)
+assert.match(source.textSha256, /^[a-f0-9]{64}$/, 'the checked text derivative records its hash')
 assert.equal(new URL(source.url).origin, 'https://www.sd.gov')
 assert(source.edition.trim())
 assert.equal(sections.length, 10)
@@ -103,7 +120,10 @@ for (const [id, figure] of Object.entries(figures)) {
     assert(placement && placement.asset === id, id + ' figure placement ' + placementId)
   }
 }
-assert(readFileSync(new URL('driver-license-manual-2025-english.pdf', figureDirectory)).subarray(0, 5).toString() === '%PDF-', 'The pinned manual PDF must ship with the app')
+const manualPdf = readFileSync(new URL('driver-license-manual-2025-english.pdf', figureDirectory))
+assert.equal(manualPdf.subarray(0, 5).toString(), '%PDF-', 'The pinned manual PDF must ship with the app')
+assert.equal(createHash('sha256').update(manualPdf).digest('hex'), source.sha256, 'the bundled PDF matches its recorded hash')
+assert.equal(createHash('sha256').update(Buffer.from(manualSource, 'utf8')).digest('hex'), source.textSha256, 'the text derivative matches its recorded hash')
 const prompts = new Set()
 for (const concept of concepts) {
   assert.match(concept.id, /^[a-z]+[a-z0-9-]*$/)
@@ -118,10 +138,24 @@ for (const concept of concepts) {
   }
   const passages = evidence[concept.id]
   assert(Array.isArray(passages) && passages.length > 0, concept.id + ' passages')
-  for (const { page, section, excerpts } of passages) {
+  for (const { page, section, excerpts, source, updated } of passages) {
     assert(Number.isInteger(page) && citedPages.has(page), concept.id + ' passage page')
     assert(typeof section === 'string' && section.trim(), concept.id + ' passage section')
-    assert(Array.isArray(excerpts) && excerpts.length && excerpts.every(excerpt => typeof excerpt === 'string' && excerpt.trim()), concept.id + ' passage text')
+    assert(Array.isArray(excerpts) && excerpts.length, concept.id + ' passage text')
+    if (source !== undefined) {
+      assert(typeof source === 'string' && /^https:\/\/(www\.sd\.gov|sdlegislature\.gov)\//.test(source), concept.id + ' passage source')
+      assert(typeof updated === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(updated), concept.id + ' passage source date')
+    }
+    const pageText = manualPages.get(page)
+    for (const excerpt of excerpts) {
+      if (typeof excerpt === 'string') {
+        assert(excerpt.trim(), concept.id + ' excerpt')
+        assert(pageText.includes(normalizeManual(excerpt)), concept.id + ' excerpt is printed on cited p. ' + page + ': ' + excerpt.slice(0, 50))
+      } else {
+        assert(excerpt && (excerpt.kind === 'transcription' || excerpt.kind === 'explanation'), concept.id + ' excerpt kind')
+        assert(typeof excerpt.text === 'string' && excerpt.text.trim(), concept.id + ' excerpt text')
+      }
+    }
   }
   const entry = recall[concept.id]
   assert(typeof entry === 'string' || (entry !== null && typeof entry === 'object' && typeof entry.prompt === 'string'), concept.id + ' recall prompt')

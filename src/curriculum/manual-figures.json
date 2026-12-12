@@ -650,7 +650,7 @@
   },
   "merging-traffic-sign": {
     "page": 33,
-    "alt": "Yellow diamond warning sign with a black vertical arrow and a curved arrow joining it from the left.",
+    "alt": "Yellow diamond warning sign with a black vertical arrow and a shorter arrow joining it from the right.",
     "crop": [
       484.05,
       241.2,
@@ -661,7 +661,7 @@
   },
   "added-lane-sign": {
     "page": 33,
-    "alt": "Yellow diamond warning sign with a black arrow curving in from the left to join a straight vertical arrow.",
+    "alt": "Yellow diamond warning sign with a black arrow curving in from the left beside a straight vertical arrow, separated by a dashed lane line.",
     "crop": [
       53.2,
       309.47,
@@ -905,7 +905,7 @@
   },
   "flagger-paddles": {
     "page": 34,
-    "alt": "Two flaggers beside an intersection, one holding a round Stop paddle and one holding a round Slow paddle.",
+    "alt": "Two flaggers beside an intersection, each holding an octagonal paddle. The flagger on the left holds a SLOW paddle and the flagger on the right holds a STOP paddle.",
     "crop": [
       418.5,
       591.56,
@@ -972,17 +972,14 @@
   },
   "no-parking-sign": {
     "page": 35,
-    "alt": "White rectangular sign with a black letter P under a red circle and slash.",
+    "alt": "White rectangular sign with the printed words NO PARKING.",
     "crop": [
       196.2,
       179.05,
       39.6,
       53.33
     ],
-    "placements": [
-      "35.7",
-      "43.5"
-    ]
+    "placement": "35.7"
   },
   "do-not-enter-sign": {
     "page": 35,
@@ -1019,7 +1016,7 @@
   },
   "speed-limit-signs": {
     "page": 35,
-    "alt": "Two black-and-white speed limit signs side by side, one with a minimum speed below the maximum and one showing a lower limit.",
+    "alt": "Two black-and-white speed limit signs side by side. The left reads SPEED LIMIT 65 with MINIMUM 55; the right reads SPEED LIMIT 50.",
     "crop": [
       236,
       334.16,
@@ -1053,7 +1050,7 @@
   },
   "one-way": {
     "page": 35,
-    "alt": "Horizontal black sign with a white arrow pointing left and the words One Way.",
+    "alt": "Horizontal black sign with a white arrow pointing right and the words One Way.",
     "crop": [
       474.5,
       584.91,
@@ -1076,7 +1073,7 @@
   },
   "rest-area-sign": {
     "page": 36,
-    "alt": "Blue rectangular service sign with a white rest area symbol and an arrow.",
+    "alt": "Blue rectangular sign reading REST AREA 1 MILE.",
     "crop": [
       428.35,
       271.93,
@@ -1450,5 +1447,16 @@
       73.99
     ],
     "placement": "36.5"
+  },
+  "no-parking-slashed": {
+    "page": 43,
+    "alt": "White rectangular sign with a black letter P under a red circle and slash.",
+    "crop": [
+      488,
+      292.7,
+      88.25,
+      88.25
+    ],
+    "placement": "43.5"
   }
 }

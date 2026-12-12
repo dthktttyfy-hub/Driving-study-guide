@@ -18,6 +18,11 @@ export type Scene = {
   /** The manual figure for the scene, shown before answering and in the review. */
   figure?: string
   visual?: (choose: (index: number) => void, answer: number | null) => ReactNode
+  /**
+   * A supplemental practice demonstration revealed after the answer (#150,
+   * #151). It never replaces the manual figure and never affects grading.
+   */
+  demo?: ReactNode
 }
 
 export function Challenge({ title, scenes, tools }: { title: string; scenes: Scene[]; tools: Tools }) {
@@ -67,6 +72,7 @@ export function Challenge({ title, scenes, tools }: { title: string; scenes: Sce
         {answer !== 0 && <AnswerCorrection selected={scene.choices[answer]} correct={scene.choices[0]} />}
         <p>{concept.lesson}</p>
         <button className="action" disabled={saving} onClick={next}>{round === scenes.length - 1 ? 'Finish challenge' : 'Next challenge'}</button>
+        {scene.demo}
         <ManualSource concept={concept} />
       </div>}
     </article>

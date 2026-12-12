@@ -5,7 +5,7 @@ test('plays the library trip with a wrong hotspot, a saved checkpoint, a debrief
   const crosswalkPrompt = 'Nora spots movement between the parked cars. What should you look at first?'
   const wrongHotspot = 'Tap Empty parked car'
   const correctHotspot = 'Tap Person stepping out between the parked cars'
-  const junctionAnswer = 'The car on the right'
+  const junctionAnswer = 'The car on your right'
   await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: () => false }))
   await page.goto('/#practice')
   await page.getByRole('link', { name: /Story Mode/ }).click()
@@ -56,7 +56,7 @@ test('plays the library trip with a wrong hotspot, a saved checkpoint, a debrief
   await page.getByRole('button', { name: junctionAnswer, exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Correct!' })).toBeVisible()
   await page.getByRole('button', { name: 'Next decision', exact: true }).click()
-  await page.getByRole('button', { name: 'Tap Child walking behind the car', exact: true }).click()
+  await page.getByRole('button', { name: 'Tap Look behind the vehicle before getting in', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Correct!' })).toBeVisible()
   await page.getByRole('button', { name: 'Finish trip', exact: true }).click()
 
@@ -84,8 +84,8 @@ test('a wrong prediction stays on the same junction and can be retried', async (
   await expect(page.locator('.story-clue')).toContainText('all-way stop')
   await page.getByRole('button', { name: 'Try again', exact: true }).click()
   await expect(wrong).toBeEnabled()
-  await page.getByRole('button', { name: 'The car on the right', exact: true }).click()
+  await page.getByRole('button', { name: 'The car on your right', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Correct!' })).toBeVisible()
   await page.getByRole('button', { name: 'Next decision', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'You are about to back out. What do you check first?' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'You are at the driver door before getting in. What do you check first?' })).toBeVisible()
 })

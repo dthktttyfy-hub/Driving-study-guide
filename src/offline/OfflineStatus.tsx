@@ -23,7 +23,7 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null)
   const [reload, setReload] = useState(false)
   const [issue, setIssue] = useState(false)
-  const verify = useRef<() => void>(() => undefined)
+  const verify = useRef<(retrying?: boolean) => void>(() => undefined)
   useEffect(() => {
     function network() { setOnline(navigator.onLine) }
     window.addEventListener('online', network)
@@ -44,12 +44,15 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
     let request = 0
     let retries = 0
     let retry: number | undefined
-    async function checkCache() {
+    async function checkCache(retrying = false) {
       const current = ++request
       const worker = workers.controller ?? registration?.active
       if (!worker) return
-      setReady(false)
-      setIssue(false)
+      // Keep the last verified result on screen while this check runs. Resetting
+      // it first flips the status copy back to "Checking…", which reflows the
+      // page and can move a control out from under a tap or click that is
+      // already in flight (#147). Only a retry the learner asked for shows progress.
+      if (retrying) setIssue(false)
       const complete = await cachedInstallation(worker, navigator.onLine).catch(() => false)
       if (open && current === request) { setReady(complete); setIssue(!complete) }
       // A large offline download can outlast the first verification. Re-check while the
@@ -60,8 +63,10 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
         retry = window.setTimeout(() => { if (open) void checkCache() }, 3000)
       }
     }
-    verify.current = () => void checkCache()
-    function checkWaiting() { if (open) setWaiting(registration?.waiting ?? null) }
+    verify.current = retrying => void checkCache(retrying)
+    // Every first visit passes through "waiting" with no older worker to replace.
+    // Only a worker waiting behind an active one is an update (#147).
+    function checkWaiting() { if (open) setWaiting(registration?.active ? registration.waiting : null) }
     function observeWorker() {
       installing?.removeEventListener('statechange', checkWaiting)
       installing = registration?.installing ?? undefined
@@ -111,12 +116,12 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
   }, [reload, busy])
 
   return <>
-    {!online && <p className="notice" role="status">Offline · {ready ? 'Study activities are available.' : 'Reconnect to finish downloading the app.'}</p>}
-    {waiting && !busy && <div className="notice" role="status">An update is ready. <button className="action secondary" onClick={() => waiting.postMessage('ACTIVATE_READY_UPDATE')}>Apply update</button></div>}
+    {!online && <p className="notice offline-notice" role="status">Offline · {ready ? 'Study activities are available.' : 'Reconnect to finish downloading the app.'}</p>}
+    {waiting && !busy && <div className="notice toast" role="status">An update is ready. <button className="action secondary" onClick={() => waiting.postMessage('ACTIVATE_READY_UPDATE')}>Apply update</button></div>}
     {settings && <section className="panel"><h2>Install and use offline</h2>
       <p>In Safari, use Share, then Add to Home Screen. Turn on Open as Web App if the option appears.</p>
-      <p role="status">{ready ? 'Ready for offline study on this installation.' : issue ? 'Offline download is incomplete. Connect to download the missing files.' : 'Checking and downloading files for offline study.'}</p>
-      {issue && online && <button className="action secondary" onClick={() => verify.current()}>Retry offline download</button>}
+      <p className="offline-status" role="status">{ready ? 'Ready for offline study on this installation.' : issue ? 'Offline download is incomplete. Connect to download the missing files.' : 'Checking and downloading files for offline study.'}</p>
+      {issue && online && <button className="action secondary" onClick={() => verify.current(true)}>Retry offline download</button>}
     </section>}
   </>
 }

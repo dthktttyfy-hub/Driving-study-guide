@@ -1,4 +1,14 @@
-export type ManualText = { edition: string; pages: { page: number; lines: string[] }[] }
+export type ManualTable = {
+  table: boolean
+  caption?: string
+  headers: readonly string[]
+  rows: readonly (readonly string[])[]
+}
+/** A printed page is a sequence of prose lines and, where the PDF prints a
+ * table, a structured row/column block so the reader can keep the relationships
+ * a screen reader or a reflowing layout would otherwise lose (#140). */
+export type ManualLine = string | ManualTable
+export type ManualText = { edition: string; pages: { page: number; lines: readonly ManualLine[] }[] }
 export type Chapter = { id: string; title: string; pages: readonly number[] }
 
 /** The printed pages of the pinned manual that carry instructional text. */

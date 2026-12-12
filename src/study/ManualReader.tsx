@@ -95,7 +95,15 @@ export function ManualReader({ progress, resume }: { progress: Progress; resume:
           </div>
           <article className="manual-page" aria-label={`Manual page ${page}`}>
             {pageImage && <img className="manual-page-scan" src={import.meta.env.BASE_URL + 'manual/pages/page-' + page + '.jpg'} alt={pageImage} />}
-            {lines.length ? lines.map((line, index) => <p key={index}>{line}</p>)
+            {lines.length ? lines.map((line, index) => typeof line === 'string'
+              ? <p key={index}>{line}</p>
+              : <table className="manual-table" key={index}>
+                  {line.caption && <caption>{line.caption}</caption>}
+                  <thead><tr>{line.headers.map((header, column) => <th key={column} scope="col">{header}</th>)}</tr></thead>
+                  <tbody>{line.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, column) => column === 0
+                    ? <th key={column} scope="row">{cell}</th>
+                    : <td key={column}>{cell}</td>)}</tr>)}</tbody>
+                </table>)
               : !pageImage && <p className="muted">This page is a full-page image in the PDF. Open the PDF above to read it.</p>}
           </article>
           <p className="source">Excerpted from the {curriculum.source.title}, {curriculum.source.edition}. Text is reproduced for study and review.</p>
