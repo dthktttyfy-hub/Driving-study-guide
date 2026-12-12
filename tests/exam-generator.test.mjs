@@ -27,15 +27,15 @@ const completion = (overrides) => ({ id: 'c' + Math.random(), mode: 'exam', at: 
 
 test('the pool maps every curriculum objective, not only the reserved variants', () => {
   const expected = {
-    license: { total: 21, variant: 20 }, fitness: { total: 13, variant: 9 }, before: { total: 21, variant: 13 },
-    basic: { total: 11, variant: 10 }, rules: { total: 89, variant: 18 }, general: { total: 36, variant: 17 },
-    safe: { total: 22, variant: 16 }, emergencies: { total: 15, variant: 12 }, sharing: { total: 28, variant: 14 },
-    special: { total: 11, variant: 6 },
+    license: { total: 22, variant: 21 }, fitness: { total: 14, variant: 10 }, before: { total: 21, variant: 13 },
+    basic: { total: 11, variant: 10 }, rules: { total: 89, variant: 18 }, general: { total: 37, variant: 18 },
+    safe: { total: 23, variant: 17 }, emergencies: { total: 16, variant: 13 }, sharing: { total: 28, variant: 15 },
+    special: { total: 12, variant: 7 },
   }
   assert.equal(pool.length, content.concepts.length, 'every concept is a pool objective')
-  assert.equal(pool.length, 267)
-  assert.equal(pool.filter(entry => entry.kind === 'variant').length, 135, 'the reserved variants')
-  assert.equal(pool.filter(entry => entry.kind === 'practice').length, 132, 'the source-backed practice items')
+  assert.equal(pool.length, 273)
+  assert.equal(pool.filter(entry => entry.kind === 'variant').length, 142, 'the reserved variants')
+  assert.equal(pool.filter(entry => entry.kind === 'practice').length, 131, 'the source-backed practice items')
   assert.deepEqual(pool.filter(entry => entry.concept.variant && entry.kind === 'practice').map(entry => entry.concept.id).sort(),
     ['divided-highway-begins', 'guide-signs', 'night-beams', 'rr-sign', 'sharp-curve-sign', 'warn-sign'])
   const bySection = poolBySection(pool, sections)
@@ -138,7 +138,7 @@ test('the rotating slots prefer unseen objectives and the pool cycles every one'
     runs++
   }
   assert.equal(covered.size, pool.length, 'every objective appears in a full exam within the cycle')
-  assert(runs <= 32, 'the full 267-objective pool cycles within thirty-two attempts')
+  assert(runs <= 32, 'the full 273-objective pool cycles within thirty-two attempts')
 })
 
 test('a section test samples up to ten distinct objectives from its section', () => {

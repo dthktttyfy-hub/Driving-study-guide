@@ -169,20 +169,48 @@
         "New South Dakota driver license or ID card (includes transfer from another state*):",
         "1. One document proving your date of birth, identity and lawful status or presence. If possible, select a document that has your",
         "     current full legal name to avoid documenting any name change.",
-        "·Valid, unexpired U.S. Passport or U.S. Passport Card ·Unexpired Employment Authorization Card (Form I-766)",
-        "·Certified copy of a Birth Certificate issued by a state of ·Unexpired Permanent Resident Card (Form I-551)",
-        "the United States. It must be a certified copy and have ·Record of Arrival and Departure (I-94) with attached",
-        "the stamp or raised seal of the issuing authority. A  photo and stamped \"Temporary Proof of Lawful Permanent",
-        "hospital-issued certificate is not acceptable. A Certified Resident\"",
-        "Birth Certificate issued by Puerto Rico must be certified ·Record of Arrival and Departure (I-94) stamped \"Refugee,\"",
-        "as being issued on or after July 1, 2010.             \"Parolee\" or \"Asylee\"",
-        "·Consular Report of Birth Abroad issued by the U.S.   ·Unexpired foreign Passport accompanied by the approved",
-        "Department of State (Form FS-240, DS-1350 or FS-545) I-94 documenting applicant's most recent admittance into",
-        "                                                      the United States.",
-        "·Certificate of Naturalization (Form N-550, N-570 or N- ·Valid foreign Passport stamped \"Processed for I-551\"",
-        "578)                                                  ·Permit to Reenter the United States (I-327)",
-        "·Certificate of Citizenship (Form N-560, N-561 or N-  ·Refugee Travel Document (I-571)",
-        "645)",
+        {
+          "table": true,
+          "caption": "One document proving date of birth, identity and lawful status or presence",
+          "headers": [
+            "Document",
+            "Document"
+          ],
+          "rows": [
+            [
+              "Valid, unexpired U.S. Passport or U.S. Passport Card",
+              "Unexpired Employment Authorization Card (Form I-766)"
+            ],
+            [
+              "Certified copy of a Birth Certificate issued by a state of the United States. It must be a certified copy and have the stamp or raised seal of the issuing authority. A hospital-issued certificate is not acceptable. A Certified Birth Certificate issued by Puerto Rico must be certified as being issued on or after July 1, 2010.",
+              "Unexpired Permanent Resident Card (Form I-551)"
+            ],
+            [
+              "Consular Report of Birth Abroad issued by the U.S. Department of State (Form FS-240, DS-1350 or FS-545)",
+              "Record of Arrival and Departure (I-94) with attached photo and stamped “Temporary Proof of Lawful Permanent Resident”"
+            ],
+            [
+              "Certificate of Naturalization (Form N-550, N-570 or N-578)",
+              "Record of Arrival and Departure (I-94) stamped “Refugee,” “Parolee” or “Asylee”"
+            ],
+            [
+              "Certificate of Citizenship (Form N-560, N-561 or N-645)",
+              "Unexpired foreign Passport accompanied by the approved I-94 documenting applicant’s most recent admittance into the United States."
+            ],
+            [
+              "",
+              "Valid foreign Passport stamped “Processed for I-551”"
+            ],
+            [
+              "",
+              "Permit to Reenter the United States (I-327)"
+            ],
+            [
+              "",
+              "Refugee Travel Document (I-571)"
+            ]
+          ]
+        },
         "*Transfer of a federally compliant driver license or ID from another state requires the documents listed under \"Renewal of a driver",
         "license or ID card (must have a star on the front)\".",
         "2. Check your name. Is your current full legal name different from the name listed on the identity document you are providing in",
@@ -203,19 +231,69 @@
         "the official court seal (date stamps and file stamps are not the official court seals). Photocopies and faxes are not acceptable.",
         "3. Provide proof of your Social Security number (SSN). Select one document from the list below that contains your current name",
         "and full SSN.",
-        "·Social Security Card                                 ·I am a temporary foreign national not authorized for",
-        "·W-2 form                                             employment. (You do not have to document an SSN, but South",
-        "·Social Security Administration 1099 form             Dakota will verify your USCIS number. Make sure you are not",
-        "·Non-Social Security Administration 1099 form         authorized for employment. If you are eligible for employment but",
-        "·Paystub                                              do not have an SSN, you are required to obtain and present one.",
+        {
+          "table": true,
+          "caption": "One document proving your Social Security number",
+          "headers": [
+            "Document",
+            "Document"
+          ],
+          "rows": [
+            [
+              "Social Security Card",
+              "I am a temporary foreign national not authorized for employment. (You do not have to document an SSN, but South Dakota will verify your USCIS number. Make sure you are not authorized for employment. If you are eligible for employment but do not have an SSN, you are required to obtain and present one."
+            ],
+            [
+              "W-2 form",
+              ""
+            ],
+            [
+              "Social Security Administration 1099 form",
+              ""
+            ],
+            [
+              "Non-Social Security Administration 1099 form",
+              ""
+            ],
+            [
+              "Paystub",
+              ""
+            ]
+          ]
+        },
         "Note that we are prohibited from accepting any other documents to prove SSN.",
         "4. Two documents proving physical address in South Dakota (less than one year old). A parent's proof of address is acceptable for",
         "a minor child. The parent's name who is accompanying the minor must be on the address documents.",
-        "·Utility bill                                         ·Bank statement",
-        "·Pay stub or earnings statement                       ·Mortgage document",
-        "·Rent receipt                                         ·Tax document",
-        "·Phone bill                                           ·Homeowners/rent's insurance policy",
-        "·Transcript or report card from accredited school     ·Other items with your address can be reviewed by the examiner"
+        {
+          "table": true,
+          "caption": "Two documents proving physical address in South Dakota",
+          "headers": [
+            "Document",
+            "Document"
+          ],
+          "rows": [
+            [
+              "Utility bill",
+              "Bank statement"
+            ],
+            [
+              "Pay stub or earnings statement",
+              "Mortgage document"
+            ],
+            [
+              "Rent receipt",
+              "Tax document"
+            ],
+            [
+              "Phone bill",
+              "Homeowners/rent’s insurance policy"
+            ],
+            [
+              "Transcript or report card from accredited school",
+              "Other items with your address can be reviewed by the examiner"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -537,7 +615,49 @@
         "with the County Treasurer of the applicants' residence. You have 90 days to register a vehicle brought in from another state.",
         "Registration renewals are determined on a staggered registration renewal system based on the first letter in your last name. See",
         "chart below:",
-        "January       A, B        February   C, D, E  March                                                  F, G, J",
+        "Registration renewals are determined on a staggered registration renewal system based on the first letter in your last name. See chart below:",
+        {
+          "table": true,
+          "caption": "Registration renewal months by last-name initial",
+          "headers": [
+            "Month",
+            "Last name begins with",
+            "Month",
+            "Last name begins with"
+          ],
+          "rows": [
+            [
+              "January",
+              "A, B",
+              "February",
+              "C, D, E"
+            ],
+            [
+              "March",
+              "F, G, J",
+              "May",
+              "H, I, O"
+            ],
+            [
+              "June",
+              "K, L",
+              "July",
+              "M, N"
+            ],
+            [
+              "August",
+              "P, Q, R",
+              "September",
+              "S"
+            ],
+            [
+              "November",
+              "T, U, V, W, X, Y, Z",
+              "",
+              ""
+            ]
+          ]
+        },
         "May           H, I, O     June       K, L     July                                                   M, N",
         "August        P, Q, R     September  S        November                                               T, U, V, W, X, Y, Z",
         "A Certificate of Title is required to sell or transfer any vehicle. The Title should be kept in a safe place, not in the vehicle. The",
@@ -579,21 +699,74 @@
         "Department of Transportation for control of size and weight related damage to highways.",
         "Points are assessed on out-of-state convictions just as if they were committed in South Dakota. Upon operator's request, a hearing is",
         "provided before suspension.",
-        "Periods of Suspension:  60 days",
-        "First Suspension        6 months",
-        "Second Suspension       1 year",
-        "Subsequent Suspension",
-        "Points are assessed as follows:",
-        "                                                      Conviction           Points",
-        "                                 Driving While Intoxicated (DWI/DUI)        10*",
-        "                                 Reckless Driving                             8",
-        "                                 Eluding/Attempting to Elude                  6",
-        "                                 Drag Racing                                  6",
-        "                                 Failure to Yield Right-of-Way                4",
-        "                                 Improper Passing                             4",
-        "                                 Driving on the Wrong Side of the Roadway     4",
-        "                                 Stop Sign/Light Violation                    3",
-        "                                 Other Moving Violation                       2",
+        {
+          "table": true,
+          "caption": "Periods of Suspension",
+          "headers": [
+            "Suspension",
+            "Period"
+          ],
+          "rows": [
+            [
+              "First Suspension",
+              "60 days"
+            ],
+            [
+              "Second Suspension",
+              "6 months"
+            ],
+            [
+              "Subsequent Suspension",
+              "1 year"
+            ]
+          ]
+        },
+        {
+          "table": true,
+          "caption": "Points are assessed as follows",
+          "headers": [
+            "Conviction",
+            "Points"
+          ],
+          "rows": [
+            [
+              "Driving While Intoxicated (DWI/DUI)",
+              "10*"
+            ],
+            [
+              "Reckless Driving",
+              "8"
+            ],
+            [
+              "Eluding/Attempting to Elude",
+              "6"
+            ],
+            [
+              "Drag Racing",
+              "6"
+            ],
+            [
+              "Failure to Yield Right-of-Way",
+              "4"
+            ],
+            [
+              "Improper Passing",
+              "4"
+            ],
+            [
+              "Driving on the Wrong Side of the Roadway",
+              "4"
+            ],
+            [
+              "Stop Sign/Light Violation",
+              "3"
+            ],
+            [
+              "Other Moving Violation",
+              "2"
+            ]
+          ]
+        },
         "*State law requires a mandatory revocation of driver license for Driving While Intoxicated convictions."
       ]
     },

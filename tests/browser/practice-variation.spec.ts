@@ -40,9 +40,9 @@ test('challenge answer placement varies while canonical scores and feedback stay
   await page.goto('/#practice/intersections')
   const answers = page.locator('.answers .answer')
   const choices = [
-    'At an all-way stop, yield to the driver on your right when you arrive at the same time',
-    'The driver on the right always goes first, even if you arrived earlier',
-    'Whoever begins moving first has the right-of-way',
+    'The car on your right',
+    'The car on the left',
+    'The car that arrived first',
   ]
   const first = shuffled([0, 1, 2], 'attempt-0:choices:0').map(index => choices[index])
   await expect(answers).toHaveText(first)

@@ -695,7 +695,7 @@
       "asset": "merging-traffic-sign",
       "concept": "merging-traffic-sign",
       "item": "practice",
-      "panel": "Yellow diamond warning sign with a black vertical arrow and a curved arrow joining it from the left."
+      "panel": "Yellow diamond warning sign with a black vertical arrow and a shorter arrow joining it from the right."
     },
     {
       "id": "33.11",
@@ -711,7 +711,7 @@
       "asset": "added-lane-sign",
       "concept": "added-lane-sign",
       "item": "practice",
-      "panel": "Yellow diamond warning sign with a black arrow curving in from the left to join a straight vertical arrow."
+      "panel": "Yellow diamond warning sign with a black arrow curving in from the left beside a straight vertical arrow, separated by a dashed lane line."
     },
     {
       "id": "33.12",
@@ -1308,7 +1308,7 @@
       "asset": "no-parking-sign",
       "concept": "no-parking-sign",
       "item": "practice",
-      "equivalent": "The same No Parking sign is printed on p. 35 and p. 43.",
+      "equivalent": "The same No Parking rule is printed with the words NO PARKING on p. 35 and as a slashed P on p. 43.",
       "panel": "White rectangular sign with a black letter P under a red circle and slash."
     },
     {
@@ -1859,10 +1859,10 @@
         379.95
       ],
       "status": "instructional",
-      "asset": "no-parking-sign",
+      "asset": "no-parking-slashed",
       "concept": "no-parking-sign",
       "item": "practice",
-      "equivalent": "The same No Parking sign is printed on p. 35 and p. 43.",
+      "equivalent": "The same No Parking rule is printed with the words NO PARKING on p. 35 and as a slashed P on p. 43.",
       "panel": "White rectangular sign with a black letter P under a red circle and slash."
     },
     {
