@@ -240,6 +240,8 @@ test.describe('with the picture held back', () => {
       await watchTops(page, buttons)
       list.release()
       await expect(page.locator(pictures).first()).toBeAttached()
+      // Positions are read once per frame, so wait for one before the picture lands.
+      await expect.poll(() => seenTops(page)).not.toEqual([])
       picture.release()
       await expect.poll(() => loaded(page.locator(pictures))).toBe(true)
       expect(await seenTops(page)).toEqual([(await tops(page.locator(buttons)))[0]])
@@ -287,6 +289,7 @@ test.describe('reopened offline', () => {
     await page.reload()
     const picture = page.locator('.scene-figure img')
     await expect.poll(() => loaded(picture)).toBe(true)
+    await expect.poll(() => seenTops(page)).not.toEqual([])
     expect(await seenTops(page)).toEqual([(await tops(page.locator('.answers .answer')))[0]])
     await page.getByRole('button', { name: 'Stop and let the pedestrian cross', exact: true }).click()
     await expect(page.getByRole('heading', { name: 'Correct!', exact: true })).toBeVisible()
