@@ -3,7 +3,7 @@ import type { Scene } from '../study/Challenges'
 import type { StudyFeature, Tools } from '../study/types'
 import './hazards.css'
 
-const hotspots = [['Standing water across your lane', 57, 71], ['Dry shoulder', 88, 75], ['Clear section of opposing lane', 31, 56]]
+const hotspots = [['Water pooled across your lane', 57, 71], ['Dry shoulder', 88, 75], ['Clear section of opposing lane', 31, 56]]
 
 function WaterArt({ choose, answered }: { choose: (index: number) => void; answered: boolean }) {
   return <div className="hazard-stage">
@@ -26,7 +26,7 @@ const scenes: Scene[] = [
     prompt: 'The figure shows marked and unmarked crossings. A pedestrian is entering the crossing ahead of you. What must you do?',
     choices: ['Stop and let the pedestrian cross', 'Continue because the crossing is unmarked', 'Pass the pedestrian in the next lane'],
   },
-  { conceptId: 'hydroplaning', prompt: 'What could make your tires lose traction?', choices: ['Standing water across your lane', 'Dry shoulder', 'Clear section of opposing lane'], visual: (choose, a) => <WaterArt choose={choose} answered={a !== null} /> },
+  { conceptId: 'hydroplaning', prompt: 'What could make your tires lose traction on this wet road?', choices: ['Water pooled across your lane', 'Dry shoulder', 'Clear section of opposing lane'], visual: (choose, a) => <WaterArt choose={choose} answered={a !== null} /> },
   {
     conceptId: 'school-bus',
     figure: 'school-bus',

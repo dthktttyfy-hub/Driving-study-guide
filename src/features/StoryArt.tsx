@@ -69,7 +69,7 @@ function MapleStreet({ answered }: { answered: boolean }) {
 
 function SecondMain({ answer, answered }: { answer: number | null; answered: boolean }) {
   return <svg className="story-scene story-junction" role="img" data-play={answered} data-correct={answered && answer === 0}
-    viewBox="0 0 400 220" aria-label="Top-down four-way stop at Second Avenue and Main Street with your lime car, a violet car on your right, and a third car across the intersection.">
+    viewBox="0 0 400 220" aria-label="Top-down four-way stop at Second Avenue and Main Street with your lime car and a violet car on your right stopped at the same time, and a third car across the intersection just now arriving.">
     <rect width="400" height="220" fill="#31454a"/>
     <path d="M0 110h400M200 0v220" stroke="#252a3c" strokeWidth="76"/>
     <path d="M0 110h160m80 0h160M200 0v70m0 80v70" stroke="#ebc271" strokeWidth="2" strokeDasharray="8 5"/>
@@ -98,7 +98,7 @@ function SecondMain({ answer, answered }: { answer: number | null; answered: boo
 }
 
 function LibraryLot({ answered }: { answered: boolean }) {
-  return <svg className="story-scene" role="img" viewBox="0 0 400 220" aria-label="Library parking lot with parked cars, the library entrance, a child walking behind your car, and reverse lights.">
+  return <svg className="story-scene" role="img" viewBox="0 0 400 220" aria-label="Library parking lot with parked cars and the library entrance. A child walks behind your parked car while you stand at the driver door before getting in.">
     <rect width="400" height="220" fill="#546d8c"/>
     <path d="M0 71h400v149H0Z" fill="#5f607c"/>
     <path d="M0 62h400" stroke="#b9b7c7" strokeWidth="5"/>
@@ -119,8 +119,10 @@ function LibraryLot({ answered }: { answered: boolean }) {
       <rect x="-36" y="-22" width="72" height="40" rx="8" fill="#e5ff71"/>
       <path d="M-25-14h18v10h-18zM2-14h18v10H2z" fill="#283024"/>
       <circle cx="-23" cy="20" r="7" fill="#151022"/><circle cx="23" cy="20" r="7" fill="#151022"/>
-      <rect className="story-reverse-light" x="-32" y="-2" width="7" height="8" rx="2" fill="#fff4dc" data-on={answered}/>
-      <rect className="story-reverse-light" x="25" y="-2" width="7" height="8" rx="2" fill="#fff4dc" data-on={answered}/>
+    </g>
+    <g transform="translate(192 150)">
+      <circle cy="-16" r="5" fill="#e5ff71"/>
+      <path d="M0-10v10m-6-5 6-5 6 5M0 0l-4 7m4-7 4 7" stroke="#e5ff71" strokeWidth="3" strokeLinecap="round"/>
     </g>
     <g className="story-child" data-highlight={answered} transform="translate(277 185)">
       <circle cy="-12" r="5" fill="#ffe2a7"/>
@@ -256,7 +258,7 @@ function BadlandsFog({ answer, answered }: { answer: number | null; answered: bo
 }
 
 function BadlandsWet({ answered }: { answered: boolean }) {
-  return <svg className="story-scene" role="img" viewBox="0 0 400 220" aria-label="Rain-slick road with standing water in the lane, wet rock walls, and a dry shoulder on the right.">
+  return <svg className="story-scene" role="img" viewBox="0 0 400 220" aria-label="Rain-slick road with a shallow puddle of standing water in your lane, wet rock walls, and a dry shoulder on the right.">
     <rect width="400" height="220" fill="#4a5568"/>
     <path d="M0 70 26 56 52 68 78 58 96 66v60H0Z" fill="#8a5f47"/>
     <path d="M4 82h88M4 94h76M4 106h62" stroke="#e2b08f" strokeWidth="2" opacity=".5"/>

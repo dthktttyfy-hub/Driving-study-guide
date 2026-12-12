@@ -7,7 +7,8 @@ test('review explanations stay hidden until an answer and explain the outcome', 
   await expect(page.getByText('0 of 10 answered')).toBeVisible()
 
   await first.getByRole('button', { name: 'decrease your reaction time.' }).click()
-  await expect(first.locator('.review-explanation')).toContainText('reduce your judgment first')
+  await expect(first.locator('.review-explanation')).toContainText('reduce judgment, vision and color distinction')
+  await expect(first.locator('.review-explanation')).toContainText('they slow reaction time')
   await expect(first.getByText('The manual answers a.')).toBeVisible()
   await expect(first.getByText('You chose b: decrease your reaction time.')).toBeVisible()
   await expect(first.getByRole('link', { name: 'read the passage' })).toHaveAttribute('href', '#learn/manual/20')
