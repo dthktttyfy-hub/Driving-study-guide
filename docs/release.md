@@ -28,7 +28,7 @@ CI uploads its tested build as an Actions artifact. The release workflow builds 
 
 When upgrading the preview from the worker deployed before #30, keep an existing preview tab open with a saved answer, deploy the new verified build, and trigger an update by focusing the tab or reopening online. Verify reload works while the update waits, apply the update between activities, then relaunch offline and resume the saved answer. Record the old and new SHAs and both browser results. The automated redirect-host regression reproduces that old worker, but does not replace this real-preview upgrade check or the physical iPhone sessions.
 
-Record checks and the tested SHA in issue #14. Keep production gated on those checks.
+Record checks and the tested SHA in issue #14. Keep production gated on those checks unless the owner decides to launch without them.
 
 ## Dependency updates
 
@@ -36,7 +36,7 @@ Dependabot opens weekly grouped pull requests for npm packages and GitHub Action
 
 ## Publish or roll back
 
-Run the workflow manually with the approved SHA and version, and select `production`. Confirm the iPhone and content checks in the workflow input. CI builds and tests the exact commit, uploads an artifact, and deploys to the project's production alias. Verify the run summary, public URL, no-index header, and Home Screen launch. Export the learner's backup from the preview before switching to the production URL. Restore it from Settings on production so the learner can continue with the same progress.
+Run the workflow manually with the approved SHA and version, and select `production`. Set the workflow's checks input to `completed` when the iPhone and content checks were done for this commit. Choose `skipped by owner` only when the owner has decided to launch without them. The run summary records the choice, and production stops on `not recorded`. CI builds and tests the exact commit, uploads an artifact, and deploys to the project's production alias. Verify the run summary, public URL, no-index header, and Home Screen launch. Export the learner's backup from the preview before switching to the production URL. Restore it from Settings on production so the learner can continue with the same progress.
 
 For a rollback, use the last verified production deployment in the Cloudflare dashboard or rerun the release workflow with that commit SHA and its recorded version when the build includes version metadata. Retain its GitHub Actions build artifact and record which commit is live. A rollback keeps the same production origin.
 
