@@ -14,6 +14,9 @@ export type Chapter = { id: string; title: string; pages: readonly number[] }
 /** The printed pages of the pinned manual that carry instructional text. */
 export const manualWindow = { first: 1, last: 68, pageCount: 72 } as const
 
+/** Pixel size of every bundled page scan. */
+export const manualPageScan = { width: 1275, height: 1650 }
+
 /** Printed pages whose original layout must be visible: image-only pages and
  * pages whose questions or sign lists depend on the printed figures. */
 export const manualPageImages: Readonly<Record<number, string>> = {

@@ -1,4 +1,4 @@
-import { ManualFigure } from './ManualFigure'
+import { FigureGate, ManualFigure } from './ManualFigure'
 import { ManualSource } from './ManualSource'
 import { useLayoutEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
@@ -25,7 +25,13 @@ export type Scene = {
   demo?: ReactNode
 }
 
-export function Challenge({ title, scenes, tools }: { title: string; scenes: Scene[]; tools: Tools }) {
+type ChallengeProps = { title: string; scenes: Scene[]; tools: Tools }
+
+export function Challenge(props: ChallengeProps) {
+  return <FigureGate><ChallengeRounds {...props} /></FigureGate>
+}
+
+function ChallengeRounds({ title, scenes, tools }: ChallengeProps) {
   const key = 'challenge:' + title
   const items = scenes.map(scene => ({ conceptId: scene.conceptId, revision: conceptsById.get(scene.conceptId)!.revision, kind: 'practice' as const }))
   const { activity, saving, error, commit, restart } = useActivity(tools, key, 'challenge', items, scenes.length)

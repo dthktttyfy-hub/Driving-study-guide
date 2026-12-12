@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { conceptsById, curriculum } from '../curriculum'
 import check from '../curriculum/knowledge-check.json'
+import { figureSize } from './figure-size'
 
 const letters = ['a', 'b', 'c']
 const manualImages = import.meta.env.BASE_URL + 'manual/'
@@ -18,13 +19,13 @@ function ReviewQuestion({ question, selected, choose }: { question: Question; se
   const answered = selected !== null
   return <li className="panel stack review-question">
     <div><p className="eyebrow">QUESTION {question.n} · MANUAL p. {check.page}</p><h2>{question.prompt}</h2></div>
-    {question.figure && <img className="manual-figure" src={manualImages + question.figure.file} alt={question.figure.alt} />}
+    {question.figure && <img className="manual-figure" src={manualImages + question.figure.file} alt={question.figure.alt} {...figureSize(question.figure)} />}
     <div className="answers">{question.options.map((option, index) =>
       <button key={option} className={'answer ' + (answered ? (index === question.answer ? 'correct' : index === selected ? 'incorrect' : '') : '')}
         disabled={answered} onClick={() => choose(index)}>
         <span className="answer-letter" aria-hidden="true">{letters[index].toUpperCase()}</span>
         {question.optionFigures
-          ? <img className="review-sign" src={manualImages + question.optionFigures[index]} alt={option} />
+          ? <img className="review-sign" src={manualImages + question.optionFigures[index]} alt={option} {...question.optionFigureSize} />
           : <span>{option}</span>}
       </button>)}</div>
     {answered && <div className={'feedback ' + (selected === question.answer ? 'positive' : 'negative')} role="status">

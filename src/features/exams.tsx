@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { parseRoute } from '../routing'
-import { ConceptFigures } from '../study/ManualFigure'
+import { ConceptFigures, FigureGate } from '../study/ManualFigure'
 import { ManualSource } from '../study/ManualSource'
 import { AnswerCorrection, AnswerOutcome } from '../study/AnswerFeedback'
 import { conceptsById, curriculum, itemContent } from '../curriculum'
@@ -120,7 +120,7 @@ function SectionBreakdown ({ completion, attempts }: { completion: Completion; a
 function AttemptQuestions ({ completion, attempts }: { completion: Completion; attempts: Progress['attempts'] }) {
   const rows = attempts.filter(attempt => attempt.sessionId === completion.id)
   if (!rows.length) return <p className="muted">The questions for this attempt are not stored.</p>
-  return <ol className="exam-questions">{rows.map(attempt => {
+  return <FigureGate><ol className="exam-questions">{rows.map(attempt => {
     const concept = conceptsById.get(attempt.conceptId)
     // The scored item is the reserved variant or the source-backed practice
     // question; both resolve and route their manual figure here.
@@ -136,7 +136,7 @@ function AttemptQuestions ({ completion, attempts }: { completion: Completion; a
         <AnswerCorrection selected={question.options[attempt.selected]} correct={question.options[0]} />
       </div>
       <p>{concept.lesson}</p><ManualSource concept={concept} /></li>
-  })}</ol>
+  })}</ol></FigureGate>
 }
 
 const filterLabel = (filter: HistoryFilter) => {
