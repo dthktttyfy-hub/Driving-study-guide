@@ -290,9 +290,9 @@ function buildRoundabout (): IntersectionDemoData {
     frames,
     steps: [
       { frame: 0, caption: 'Your car waits at the entry while a pickup is already circulating through the roundabout.' },
-      { frame: PICKUP_HOLD, caption: 'Traffic already in the roundabout has priority. The pickup keeps moving as your car waits at the yield line.' },
+      { frame: PICKUP_HOLD + 4, caption: 'Traffic already in the roundabout has priority. The pickup keeps moving as your car waits at the yield line.' },
       { frame: passingFrame, caption: 'The pickup passes in front of your entry, counterclockwise. Your car still waits for a safe gap.' },
-      { frame: learnerStart, caption: 'The pickup has cleared the ring and exits right, signaling. A safe gap has opened, so your car enters to the right of the island.' },
+      { frame: learnerStart + 4, caption: 'The pickup has cleared the ring and exits right, signaling. A safe gap has opened, so your car enters to the right of the island.' },
       { frame: circulatingFrame, caption: 'Your car circulates counterclockwise up the east side, keeping the island on the left.' },
       { frame: signalFrame, caption: 'Approaching its exit, your car signals right and checks for pedestrians and cyclists at the crossings.' },
       { frame: clearedFrame, caption: 'The whole car is past the crossing, clear of pedestrians and cyclists, and leaves the walkthrough northbound.' },
@@ -341,9 +341,9 @@ function buildCrossroads (): IntersectionDemoData {
     steps: [
       { frame: 0, caption: 'Your car and the pickup arrive at the four-way stop at the same time.' },
       { frame: stopFrame, caption: 'Both vehicles ease to a full stop together, behind their stop lines.' },
-      { frame: pickupStart, caption: 'The pickup is on your right, so it moves first.' },
+      { frame: pickupStart + 6, caption: 'The pickup is on your right, so it moves first.' },
       { frame: learnerStart - 1, caption: 'Your car stays stopped until the entire pickup has cleared the intersection.' },
-      { frame: learnerStart, caption: 'The way is clear. Your car goes next, straight north.' },
+      { frame: learnerStart + 6, caption: 'The way is clear. Your car goes next, straight north.' },
       { frame: frames.length - 3, caption: 'Both cars have passed through in the right order.' },
     ],
   }

@@ -109,7 +109,7 @@ test('the four-way prediction keeps its manual figure and replays the right-hand
   await expect(demo.locator('.demo-caption')).toContainText('on your right, so it moves first')
   await expect(learner).toHaveAttribute('data-y', '277.0')
   const crossing = await pose(other)
-  expect(crossing.x).toBeLessThan(357)
+  expect(crossing.x).toBeLessThan(353)
   expect(crossing.x).toBeGreaterThan(100)
 
   // The learner keeps waiting until the pickup has fully cleared the intersection.
@@ -124,7 +124,7 @@ test('the four-way prediction keeps its manual figure and replays the right-hand
   await expect(demo.locator('.demo-caption')).toContainText('Your car goes next')
   const departing = await pose(learner)
   expect(departing.x).toBe(296)
-  expect(departing.y).toBeLessThan(277)
+  expect(departing.y).toBeLessThan(273)
   await demo.getByRole('button', { name: 'Next step', exact: true }).click()
   await expect(demo.locator('.demo-stepcount')).toHaveText('Step 6 of 6')
   expect((await pose(learner)).y).toBeLessThan(0)

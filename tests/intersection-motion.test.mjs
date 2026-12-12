@@ -174,13 +174,13 @@ test('every roundabout caption matches the frame it stands on', () => {
   assert.deepEqual({ x: waiting.learner.x, y: waiting.learner.y }, { x: 296, y: 331 })
   const priority = roundabout.frames[steps[1].frame]
   const priorityStart = { x: 201.07, y: 228.73 }
-  assert.ok(Math.hypot(priority.other.x - priorityStart.x, priority.other.y - priorityStart.y) < 1.5, 'the priority caption stands just as the pickup starts moving')
+  assert.ok(Math.hypot(priority.other.x - priorityStart.x, priority.other.y - priorityStart.y) < 16, 'the priority caption stands as the pickup starts moving')
   const passing = roundabout.frames[steps[2].frame]
   assert.ok(passing.other.y >= 280 && passing.other.x > 240 && passing.other.x < 320, 'the pickup stands in front of the entry')
   assert.equal(passing.learner.y, 331, 'the learner still waits while the pickup passes')
   const gap = roundabout.frames[steps[3].frame]
   assert.ok(cornerRadius(gap.other) > GEOMETRY.ringOuter, 'the pickup has cleared the ring at the safe-gap caption')
-  assert.ok(gap.learner.y < 331, 'the learner has started to enter at the safe-gap caption')
+  assert.ok(gap.learner.y < 328, 'the learner has visibly started to enter at the safe-gap caption')
   const circulating = roundabout.frames[steps[4].frame]
   assert.ok(circulating.learner.x > 355 && circulating.learner.y < 210, 'the learner stands on the east side of the ring')
   const signal = roundabout.frames[steps[5].frame]
@@ -200,14 +200,14 @@ test('the four-way stop gives the right-hand pickup the first move', () => {
 
   // Both approaches stop together: same distance, same easing, same frame.
   const stopFrame = crossroads.steps[1].frame
-  for (let index = stopFrame; index <= crossroads.steps[2].frame - 1; index++) {
+  const pickupStart = crossroads.frames.findIndex((frame, index) => index > stopFrame && frame.other.x !== 357)
+  const learnerStart = crossroads.frames.findIndex((frame, index) => index > stopFrame && frame.learner.y !== 277)
+  for (let index = stopFrame; index < pickupStart; index++) {
     assert.equal(crossroads.frames[index].learner.y, 277, 'the learner waits at its bar')
     assert.equal(crossroads.frames[index].other.x, 357, 'the pickup waits at its bar')
   }
 
   // The pickup on the right crosses first, while the learner stays still.
-  const pickupStart = crossroads.steps[2].frame
-  const learnerStart = crossroads.steps[4].frame
   assert.ok(pickupStart < learnerStart, 'the pickup moves before the learner')
   for (let index = pickupStart; index < learnerStart; index++) {
     assert.equal(crossroads.frames[index].learner.y, 277, 'the learner waits during the crossing')
@@ -217,6 +217,10 @@ test('the four-way stop gives the right-hand pickup the first move', () => {
     const rear = crossroads.frames[index].other.x + GEOMETRY.carLength / 2
     if (index >= learnerStart - 3) assert.ok(rear < GEOMETRY.roadWest, 'the pickup is fully clear before the learner moves at frame ' + index)
   }
+  // The captions stand where the movement is visible.
+  assert.ok(crossroads.steps[2].frame > pickupStart && crossroads.frames[crossroads.steps[2].frame].other.x < 357 - 4, 'the moves-first caption shows visible movement')
+  assert.equal(crossroads.frames[crossroads.steps[3].frame].learner.y, 277, 'the wait caption stands while the learner is still')
+  assert.ok(crossroads.steps[4].frame > learnerStart && crossroads.frames[crossroads.steps[4].frame].learner.y < 277 - 4, 'the goes-next caption shows visible movement')
 
   // Both keep their lanes and leave the board.
   for (const frame of crossroads.frames) {
