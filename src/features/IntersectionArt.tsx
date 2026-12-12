@@ -80,9 +80,13 @@ export default function IntersectionDemo ({ kind }: { kind: 'roundabout' | 'cros
     if (!motion.playing || reduced) return
     let raf = 0
     let progress = motion.from
-    let previous = performance.now()
+    // The clock starts at the first frame's own timestamp. That timestamp is
+    // the frame's start and can predate this effect, so measuring from
+    // performance.now() here could step back to a frame before the first one.
+    let previous: number | null = null
     const tick = (now: number) => {
-      progress += Math.min(now - previous, MAX_FRAME_GAP_MS) / demo.frameMs
+      const elapsed = previous === null ? 0 : Math.max(0, now - previous)
+      progress += Math.min(elapsed, MAX_FRAME_GAP_MS) / demo.frameMs
       previous = now
       if (progress >= lastFrame) {
         setCursor(lastFrame)
@@ -127,7 +131,9 @@ export default function IntersectionDemo ({ kind }: { kind: 'roundabout' | 'cros
     setCursor(demo.steps[at].frame)
   }
 
-  return <section className="demo" data-demo={demo.kind}>
+  // The feedback around this section is a live region. Only the caption may
+  // announce, and only while still: the counter and buttons stay quiet.
+  return <section className="demo" data-demo={demo.kind} aria-live="off">
     <p className="eyebrow">PRACTICE ILLUSTRATION</p>
     <h2 className="demo-title">{demo.title}</h2>
     <p className="demo-legend source">{demo.legend}</p>

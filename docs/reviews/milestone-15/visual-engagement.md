@@ -76,7 +76,7 @@ Rendered captures under `docs/reviews/milestone-15/renders/` (regenerable with t
 ## Tests
 
 - Unit (`tests/intersection-motion.test.mjs`, 8 tests): full-footprint asphalt check including between-frame blends, speed/rotation/jerk limits, the v1-snapshot proof that the limits catch the reviewed data, order of movement (learner waits until the pickup is fully clear), counterclockwise ring geometry, exits, signals, lane discipline, car separation, caption-to-frame agreement, lookup mapping.
-- Browser (`tests/browser/intersection-demos.spec.ts`, 15 tests, desktop + iPhone profiles): real UI flow for both scored questions, incorrect-answer path on both scenes, Play through at normal speed, Replay, keyboard stepping with focus retained at the ends, full stored-progress record equality across walkthrough interactions, reduced motion (still steps, back to step 1, motion stops when reduced is switched on mid-play), backgrounded-tab jump cap, 320px layout for both scenes, offline relaunch for both scenes from fresh full navigations with `naturalWidth` checks on board and sprites, the continue button not moving while the chunk and images are delayed, the Learn invite (open, collapse, continue) and its reset between concepts, and an update from a previously installed release with the walkthrough then loading offline.
+- Browser (`tests/browser/intersection-demos.spec.ts`, 16 tests, desktop + iPhone profiles): real UI flow for both scored questions, incorrect-answer path on both scenes, Play through at normal speed, Replay, keyboard stepping with focus retained at the ends, full stored-progress record equality across walkthrough interactions, reduced motion (still steps, back to step 1, motion stops when reduced is switched on mid-play), backgrounded-tab jump cap, a first animation frame that predates the Play tap, 320px layout for both scenes, offline relaunch for both scenes from fresh full navigations with `naturalWidth` checks on board and sprites, the continue button not moving while the chunk and images are delayed, the Learn invite (open, collapse, continue) and its reset between concepts, and an update from a previously installed release with the walkthrough then loading offline.
 - Updated `tests/browser/intersections.spec.ts` reduced-motion test for the still-step walkthrough.
 - Local suite on the final tree: `check`, `lint`, 225 unit tests, `validate` (273 concepts / 694 prompts), placements 147/147, `build`, `size` all pass; full browser suite results are recorded in the pull request.
 
@@ -105,3 +105,11 @@ Rendered captures under `docs/reviews/milestone-15/renders/` (regenerable with t
 - iPhone results are emulation only; the physical-device production gate (#14) stays open, and the hosted iOS Simulator stays disabled.
 - Local Windows runs of the full iPhone-profile suite have a known, pre-existing flakiness in unrelated timing-sensitive flows; the hosted runners are the source of truth. This run: see the PR.
 - The neighboring hazard-layout fix (#149) is separate and untouched.
+
+## Final validation by the senior engineer
+
+Watching the replays repeatedly on `2115923` turned up three more items, all fixed before merge:
+
+- Play or Replay could drop the learner to "This screen couldn't load" (2 of 16 repeat runs on desktop). The first animation frame's timestamp can predate the tap handler, so playback stepped back to frame -1. The clock now starts at the first frame's own timestamp and never runs backwards. The new browser test shifts every frame timestamp back; it fails on the old code and passes now.
+- `tests/manual-artwork.test.mjs` failed on Windows checkouts because the recorded list was split on LF only. The list is now pinned to LF and the test accepts either ending.
+- The step counter and button changes sat inside the feedback's live region and could be announced throughout playback. The walkthrough section now opts out; its caption still announces while the walkthrough is still.

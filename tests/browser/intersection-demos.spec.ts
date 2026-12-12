@@ -285,6 +285,27 @@ test('keyboard focus is kept when Previous and Next reach their ends', async ({ 
   await expect(previous).toBeFocused()
 })
 
+test('a first animation frame that predates the Play tap never breaks the walkthrough', async ({ page }) => {
+  // A frame's timestamp is the frame's start, which can fall before the tap
+  // was handled. Shift every timestamp back so that always happens here.
+  await page.addInitScript(() => {
+    const request = window.requestAnimationFrame.bind(window)
+    window.requestAnimationFrame = callback => request(now => callback(now - 60))
+  })
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('/#practice/intersections')
+  await page.getByRole('button', { name: stopChoice, exact: true }).click()
+  const demo = page.locator('[data-demo="crossroads"]')
+  await demo.getByRole('button', { name: 'Play the demonstration', exact: true }).click()
+  await expect.poll(async () => Number(await demo.locator('.demo-stage').getAttribute('data-frame'))).toBeGreaterThan(3)
+  await demo.getByRole('button', { name: 'Replay the demonstration', exact: true }).click()
+  await expect(demo.locator('.demo-stage')).toHaveAttribute('data-playing', 'true')
+  await expect.poll(async () => Number(await demo.locator('.demo-stage').getAttribute('data-frame'))).toBeGreaterThan(3)
+  await expect(page.getByText(/This screen couldn.t load/)).toHaveCount(0)
+  expect(errors).toEqual([])
+})
+
 test('a backgrounded tab cannot jump the playback to the end', async ({ page }) => {
   await openRoundabout(page)
   const demo = page.locator('[data-demo="roundabout"]')

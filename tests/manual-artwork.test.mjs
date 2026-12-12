@@ -19,7 +19,7 @@ const manifestUrl = new URL('./fixtures/manual-assets.sha256.txt', import.meta.u
 const manualDirectory = new URL('../public/manual/', import.meta.url)
 
 const manifest = new Map(
-  readFileSync(manifestUrl, 'utf8').trim().split('\n')
+  readFileSync(manifestUrl, 'utf8').trim().split(/\r?\n/)
     .map(line => line.split(' *'))
     .map(([hash, file]) => [file, hash]),
 )

@@ -1,3 +1,5 @@
 # The checked text derivative of the pinned manual is hashed and split on
 # page markers (#139); keep LF endings on every platform.
 src/curriculum/manual-source.txt text eol=lf
+# The recorded manual asset list (#152) is split on lines by its test.
+tests/fixtures/manual-assets.sha256.txt text eol=lf
