@@ -114,7 +114,7 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
 
   return <>
     {!online && <p className="notice offline-notice" role="status">Offline · {ready ? 'Study activities are available.' : 'Reconnect to finish downloading the app.'}</p>}
-    {waiting && !busy && <div className="notice" role="status">An update is ready. <button className="action secondary" onClick={() => waiting.postMessage('ACTIVATE_READY_UPDATE')}>Apply update</button></div>}
+    {waiting && !busy && <div className="notice toast" role="status">An update is ready. <button className="action secondary" onClick={() => waiting.postMessage('ACTIVATE_READY_UPDATE')}>Apply update</button></div>}
     {settings && <section className="panel"><h2>Install and use offline</h2>
       <p>In Safari, use Share, then Add to Home Screen. Turn on Open as Web App if the option appears.</p>
       <p className="offline-status" role="status">{ready ? 'Ready for offline study on this installation.' : issue ? 'Offline download is incomplete. Connect to download the missing files.' : 'Checking and downloading files for offline study.'}</p>

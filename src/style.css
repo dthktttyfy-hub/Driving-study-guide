@@ -71,6 +71,9 @@ p{line-height:1.55}
    swap cannot reflow the page under an in-flight tap or click (#147). */
 .offline-notice{min-block-size:4.75rem}
 .offline-status{min-block-size:3.125rem}
+/* An update notice can appear while the learner is tapping. Float it above the
+   bottom navigation so its arrival never reflows the page (#147). */
+.toast{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(4.5rem + env(safe-area-inset-bottom));width:min(100% - 2rem,40rem);margin:0}
 .session{max-width:43rem;margin-inline:auto}
 .session-top{display:flex;align-items:center;justify-content:space-between}
 .lesson-card h1{font-size:clamp(1.75rem,5vw,3rem);margin-bottom:0}
