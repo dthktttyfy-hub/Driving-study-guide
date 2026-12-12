@@ -6,6 +6,7 @@ import type { Locator, Page, Route } from '@playwright/test'
 import { emptyProgress } from '../../src/state/model'
 import type { Progress } from '../../src/state/model'
 import { seedProgress } from './progress-store'
+import { tapBelowFigure } from './scene'
 
 /**
  * The supplemental intersection walkthroughs (#150, #151). These tests drive
@@ -20,11 +21,11 @@ const roundaboutChoice = 'After the circulating car passes and there is a safe g
 
 async function openRoundabout (page: Page, answer = roundaboutChoice) {
   await page.goto('/#practice/intersections')
-  await page.getByRole('button', { name: stopChoice, exact: true }).click()
+  await tapBelowFigure(page, stopChoice)
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
   await page.getByRole('button', { name: turnChoice, exact: true }).click()
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
-  await page.getByRole('button', { name: answer, exact: true }).click()
+  await tapBelowFigure(page, answer)
   await expect(page.getByRole('heading', { name: /Correct!|Incorrect/ })).toBeVisible()
 }
 
@@ -79,7 +80,7 @@ test('the four-way prediction keeps its manual figure and replays the right-hand
   await expect(figure).toHaveAttribute('src', /manual\/equal-arrival\.png$/)
   await expect(page.locator('[data-demo="crossroads"]')).toHaveCount(0)
 
-  await page.getByRole('button', { name: stopChoice, exact: true }).click()
+  await tapBelowFigure(page, stopChoice)
   await expect(page.getByRole('heading', { name: 'Correct!', exact: true })).toBeVisible()
   await expect(figure).toBeVisible()
 
@@ -183,7 +184,7 @@ test('the roundabout prediction keeps its manual figure and plays through at nor
 test('an incorrect answer on either scene still gets its walkthrough and grading never moves', async ({ page }) => {
   await page.goto('/#practice/intersections')
   // Wrong answer on the four-way scene.
-  await page.getByRole('button', { name: 'The car on the left', exact: true }).click()
+  await tapBelowFigure(page, 'The car on the left')
   await expect(page.getByRole('heading', { name: 'Incorrect', exact: true })).toBeVisible()
   await expect(page.locator('.answer-correction')).toBeVisible()
   await expect(page.locator('[data-demo="crossroads"]')).toBeVisible()
@@ -192,7 +193,7 @@ test('an incorrect answer on either scene still gets its walkthrough and grading
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
   await page.getByRole('button', { name: turnChoice, exact: true }).click()
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
-  await page.getByRole('button', { name: 'Immediately because the other car is on your left', exact: true }).click()
+  await tapBelowFigure(page, 'Immediately because the other car is on your left')
   await expect(page.getByRole('heading', { name: 'Incorrect', exact: true })).toBeVisible()
 
   const demo = page.locator('[data-demo="roundabout"]')
@@ -263,7 +264,7 @@ test('reduced motion switched on mid-playback stops the motion', async ({ page }
 
 test('keyboard focus is kept when Previous and Next reach their ends', async ({ page }) => {
   await page.goto('/#practice/intersections')
-  await page.getByRole('button', { name: stopChoice, exact: true }).click()
+  await tapBelowFigure(page, stopChoice)
   const demo = page.locator('[data-demo="crossroads"]')
   const next = demo.getByRole('button', { name: 'Next step', exact: true })
   await next.focus()
@@ -295,7 +296,7 @@ test('a first animation frame that predates the Play tap never breaks the walkth
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.goto('/#practice/intersections')
-  await page.getByRole('button', { name: stopChoice, exact: true }).click()
+  await tapBelowFigure(page, stopChoice)
   const demo = page.locator('[data-demo="crossroads"]')
   await demo.getByRole('button', { name: 'Play the demonstration', exact: true }).click()
   await expect.poll(async () => Number(await demo.locator('.demo-stage').getAttribute('data-frame'))).toBeGreaterThan(3)
@@ -333,7 +334,7 @@ test('the walkthrough works on a 320px phone and in an offline relaunch for both
   // A fresh, full navigation while offline: the four-way scene first.
   await context.setOffline(true)
   await page.goto('/?fresh=' + Date.now() + '#practice/intersections')
-  await page.getByRole('button', { name: stopChoice, exact: true }).click()
+  await tapBelowFigure(page, stopChoice)
   const fourway = page.locator('[data-demo="crossroads"]')
   await expect(fourway).toBeVisible()
   const fourwayBoard = fourway.locator('.demo-board')
@@ -349,7 +350,7 @@ test('the walkthrough works on a 320px phone and in an offline relaunch for both
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
   await page.getByRole('button', { name: turnChoice, exact: true }).click()
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
-  await page.getByRole('button', { name: roundaboutChoice, exact: true }).click()
+  await tapBelowFigure(page, roundaboutChoice)
   const round = page.locator('[data-demo="roundabout"]')
   await expect(round).toBeVisible()
   const roundBoard = round.locator('.demo-board')
@@ -392,9 +393,7 @@ test('the roundabout walkthrough opens from the matching Learn lesson in place',
   await expect(page.locator('.scene-figure')).toHaveCount(0)
   await expect(page.locator('[data-demo="roundabout"]')).toHaveCount(0)
 
-  const invite = page.getByRole('button', { name: 'See how it works', exact: true })
-  await expect(invite).toBeVisible()
-  await invite.click()
+  await tapBelowFigure(page, 'See how it works')
   const demo = page.locator('[data-demo="roundabout"]')
   await expect(demo).toBeVisible()
   await expect(demo.locator('.demo-stepcount')).toHaveText('Step 1 of 7')
@@ -418,7 +417,7 @@ test('the invite resets between concepts instead of carrying its state over', as
     { conceptId: 'equal-arrival', phase: 'teach' },
   ]))
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Roundabout entries')
-  await page.getByRole('button', { name: 'See how it works', exact: true }).click()
+  await tapBelowFigure(page, 'See how it works')
   const demo = page.locator('[data-demo="roundabout"]')
   await demo.getByRole('button', { name: 'Next step', exact: true }).click()
   await expect(demo.locator('.demo-stepcount')).toHaveText('Step 2 of 7')
@@ -427,14 +426,14 @@ test('the invite resets between concepts instead of carrying its state over', as
   await page.getByRole('button', { name: 'Next concept', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Signal when exiting')
   await expect(page.locator('[data-demo="roundabout"]')).toHaveCount(0)
-  await page.getByRole('button', { name: 'See how it works', exact: true }).click()
+  await tapBelowFigure(page, 'See how it works')
   await expect(demo.locator('.demo-stepcount')).toHaveText('Step 1 of 7')
 
   // A concept with the other walkthrough gets its own, closed as well.
   await page.getByRole('button', { name: 'Next concept', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('At the same time')
   await expect(page.locator('[data-demo]')).toHaveCount(0)
-  await page.getByRole('button', { name: 'See how it works', exact: true }).click()
+  await tapBelowFigure(page, 'See how it works')
   await expect(page.locator('[data-demo="crossroads"] .demo-stepcount')).toHaveText('Step 1 of 6')
 })
 
@@ -446,7 +445,7 @@ test('the equal-arrival lesson offers the four-way walkthrough for free', async 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('At the same time')
 
   const before = await readStoredProgress(page)
-  await page.getByRole('button', { name: 'See how it works', exact: true }).click()
+  await tapBelowFigure(page, 'See how it works')
   const demo = page.locator('[data-demo="crossroads"]')
   await expect(demo).toBeVisible()
   await demo.getByRole('button', { name: 'Next step', exact: true }).click()
@@ -485,7 +484,7 @@ test.describe('with the service worker blocked and the walkthrough delayed', () 
     await page.route(/\.svg(\?|$)/, delay)
 
     await page.goto('/#practice/intersections')
-    await page.getByRole('button', { name: stopChoice, exact: true }).click()
+    await tapBelowFigure(page, stopChoice)
     const button = page.getByRole('button', { name: 'Next challenge', exact: true })
     await expect(button).toBeVisible()
     const before = await button.boundingBox()
@@ -525,7 +524,7 @@ test('an installed release updates and the walkthrough then works offline', asyn
     // The installed release serves the walkthrough online.
     await page.goto(base + '/#practice/intersections')
     await page.waitForFunction(() => !!navigator.serviceWorker.controller)
-    await page.getByRole('button', { name: stopChoice, exact: true }).click()
+    await tapBelowFigure(page, stopChoice)
     const firstBoard = page.locator('[data-demo="crossroads"] .demo-board')
     await expect.poll(() => firstBoard.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
 
