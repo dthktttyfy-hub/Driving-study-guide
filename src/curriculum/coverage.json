@@ -15,12 +15,12 @@
   "notes": "Baseline taken from the v0.2.0 dataset before the v0.3.0 expansion. The 117 concepts covered 54 of the 63 printed subsections; nine had no lesson."
  },
  "totals": {
-  "concepts": 267,
+  "concepts": 273,
   "subsectionsTotal": 63,
   "subsectionsWithLesson": 62,
   "subsectionsReference": 1,
   "subsectionsMissing": 0,
-  "figures": 143
+  "figures": 144
  },
  "chapters": [
   {
@@ -359,6 +359,18 @@
        "figure": null,
        "evidence": 1,
        "recall": true
+      },
+      {
+       "id": "points-thresholds",
+       "title": "Points that suspend a license",
+       "page": "14",
+       "status": "covered",
+       "concept": "points-thresholds",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
       }
      ]
     }
@@ -532,6 +544,18 @@
        "instruction": "lesson",
        "practice": "practice and recall",
        "figure": "think-sign",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "implied-consent",
+       "title": "Implied consent to a BAC test",
+       "page": "20",
+       "status": "covered",
+       "concept": "implied-consent",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
        "evidence": 1,
        "recall": true
       }
@@ -2477,10 +2501,22 @@
       },
       {
        "id": "school-bus-barrier",
-       "title": "The physical barrier exception",
+       "title": "The lane-count exception",
        "page": "43",
        "status": "covered",
        "concept": "school-bus-barrier",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "school-bus-amber",
+       "title": "Amber lights: slow to 15 mph",
+       "page": "43",
+       "status": "covered",
+       "concept": "school-bus-amber",
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
        "figure": null,
@@ -2812,6 +2848,18 @@
        "page": "50",
        "status": "covered",
        "concept": "curve-entry",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "flooded-road",
+       "title": "Flooded road versus a puddle",
+       "page": "50",
+       "status": "covered",
+       "concept": "flooded-road",
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
        "figure": null,
@@ -3174,6 +3222,18 @@
        "instruction": "lesson",
        "practice": "practice and recall",
        "figure": "warning-triangle",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "engine-power-loss",
+       "title": "When the engine shuts off",
+       "page": "58",
+       "status": "covered",
+       "concept": "engine-power-loss",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
        "evidence": 1,
        "recall": true
       }
@@ -3748,6 +3808,18 @@
        "instruction": "lesson",
        "practice": "practice, recall and exam variant",
        "figure": "snowplow",
+       "evidence": 1,
+       "recall": true
+      },
+      {
+       "id": "postpone-travel",
+       "title": "Postpone travel and respect closed roads",
+       "page": "67",
+       "status": "covered",
+       "concept": "postpone-travel",
+       "instruction": "lesson",
+       "practice": "practice, recall and exam variant",
+       "figure": null,
        "evidence": 1,
        "recall": true
       }

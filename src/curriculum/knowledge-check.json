@@ -9,7 +9,7 @@
       "prompt": "Alcohol and other impairing drugs:",
       "options": ["reduce your judgment.", "decrease your reaction time.", "improve your ability to focus."],
       "answer": 0,
-      "explanation": "Alcohol and other impairing drugs reduce your judgment first; they do not improve your ability to focus, and impairing drugs slow, rather than sharpen, the driving decisions you make.",
+      "explanation": "Alcohol and other impairing drugs reduce judgment, vision and color distinction, and they slow reaction time. The printed key is the judgment option; the other choices are wrong because impairing drugs slow, rather than sharpen, the decisions you make while driving.",
       "concepts": ["alcohol"]
     },
     {

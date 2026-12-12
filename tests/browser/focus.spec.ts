@@ -68,7 +68,7 @@ test('exam next, previous and jump controls focus the current question', async (
 
 test('visual challenge feedback and next round keep keyboard focus in the activity', async ({ page, browserName }) => {
   await page.goto('/#practice/intersections')
-  await page.getByRole('button', { name: 'At an all-way stop, yield to the driver on your right when you arrive at the same time' }).focus()
+  await page.getByRole('button', { name: 'The car on your right' }).focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('.feedback')).toBeFocused()
   await expect(page.getByRole('button', { name: 'Next challenge' })).toBeEnabled()

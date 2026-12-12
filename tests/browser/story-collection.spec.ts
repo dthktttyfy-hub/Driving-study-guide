@@ -141,7 +141,7 @@ test('the Badlands trip revisits notebook clues and keeps an equipped patch afte
 
   await page.getByRole('button', { name: 'Low beams', exact: true }).click()
   await page.getByRole('button', { name: 'Next decision', exact: true }).click()
-  await page.getByRole('button', { name: 'Tap Standing water in your lane', exact: true }).click()
+  await page.getByRole('button', { name: 'Tap Shallow water pooled in your lane', exact: true }).click()
   await page.getByRole('button', { name: 'Next decision', exact: true }).click()
   await page.getByRole('button', { name: 'Slow down and look toward the right edge of your lane', exact: true }).click()
   await page.getByRole('button', { name: 'Finish trip', exact: true }).click()

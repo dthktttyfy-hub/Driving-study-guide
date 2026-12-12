@@ -5,7 +5,8 @@
     "filename": "driver-license-manual-2025-english.pdf",
     "edition": "Revised November 2024",
     "sha256": "bd7897cddb86a4956d579c1c3b38664437a8fe3c126815496eae4ab6abc440ea",
-    "url": "https://www.sd.gov/sys_attachment.do?sys_id=d8e0b08e47bd0390a497127ba26d4348"
+    "url": "https://www.sd.gov/sys_attachment.do?sys_id=d8e0b08e47bd0390a497127ba26d4348",
+    "textSha256": "c05129287172c545df9cd63e43fdf2c3696a80945a5ceaa578d0179882e88523"
   },
   "sections": [
     {
@@ -139,24 +140,24 @@
       "id": "permit-adult",
       "section": "license",
       "subsection": "types-of-drivers-licenses-and-drivers-permits",
-      "revision": 1,
+      "revision": 2,
       "pages": "8",
       "title": "Supervised driving",
-      "lesson": "An adult with a valid license and at least a year of driving experience must sit beside the instruction permit holder.",
+      "lesson": "A minor on an instruction permit may drive from 6 a.m. to 10 p.m. only with a person holding a valid operator’s license who is at least 18 years old, has at least one year of driving experience, and rides in the seat beside the holder. From 10 p.m. to 6 a.m. the person beside the holder must be the parent or legal guardian.",
       "practice": {
-        "prompt": "Where should the supervising adult sit?",
+        "prompt": "At 11 p.m., who must sit beside a minor driving on an instruction permit?",
         "options": [
-          "Beside the driver",
-          "Directly behind the driver",
-          "Anywhere in the vehicle"
+          "The parent or legal guardian",
+          "Any licensed adult at least 18 years old",
+          "Any adult passenger"
         ]
       },
       "variant": {
-        "prompt": "Which passenger meets both supervision requirements?",
+        "prompt": "At 8 p.m., who may supervise a minor driving on an instruction permit?",
         "options": [
-          "A licensed adult with two years of experience beside the driver",
-          "A licensed adult with two months of experience beside the driver",
-          "A licensed adult with two years of experience in the back seat"
+          "A licensed adult at least 18 with one year of driving experience",
+          "Only the parent or legal guardian",
+          "Any passenger at least 16 years old"
         ]
       }
     },
@@ -239,10 +240,10 @@
       "id": "restricted-passengers",
       "section": "license",
       "subsection": "types-of-drivers-licenses-and-drivers-permits",
-      "revision": 1,
+      "revision": 2,
       "pages": "8",
       "title": "Initial passenger limits",
-      "lesson": "For the first six months on a restricted minor’s permit, passengers must be immediate family or members of the household.",
+      "lesson": "For the first six months on a restricted minor’s permit, the only passengers allowed are immediate family or household members. After the first six months, the holder may carry no more than one passenger under 18 who is not immediate family or a household member. A parent or guardian, or a passenger at least 18 with one year of driving experience from the same household, may ride without the limit.",
       "practice": {
         "prompt": "Who may ride during the first six months of a restricted minor’s permit?",
         "options": [
@@ -252,11 +253,11 @@
         ]
       },
       "variant": {
-        "prompt": "A driver has held a restricted permit for two months. Which passenger is allowed under the initial passenger limit?",
+        "prompt": "A driver has held a restricted minor’s permit for eight months. How many passengers under 18 who are not family or household members may ride?",
         "options": [
-          "A sibling",
-          "A classmate who lives elsewhere",
-          "A friend from another household"
+          "One",
+          "Two",
+          "None"
         ]
       }
     },
@@ -1214,24 +1215,24 @@
       "id": "school-bus",
       "section": "general",
       "subsection": "rules-for-school-buses",
-      "revision": 2,
+      "revision": 3,
       "pages": "43",
       "title": "Stopped school bus",
-      "lesson": "You must stop for a school bus that is flashing its red lights or has its stop arm extended. Wait until both warning conditions have ended, then proceed slowly and watch for children. A bus ahead of you in your own direction is a stop even on a divided highway; a physical barrier only releases oncoming traffic.",
+      "lesson": "You must stop for a school bus with its red lights flashing or its stop arm extended. On a road with fewer than two travel lanes in each direction, traffic in both directions must stop at least 15 feet from the bus and wait until the red lights go out. On a highway with two or more travel lanes in each direction, only traffic moving the same direction as the bus must stop; oncoming traffic may continue. A lane used only for turning does not count as a travel lane. After the lights stop and the arm is no longer visible, proceed slowly and watch for children.",
       "practice": {
-        "prompt": "A school bus ahead in your lane switches on its red lights but has not extended its stop arm. What must you do?",
+        "prompt": "A school bus ahead in your lane on a two-lane road turns on its red lights but has not extended its stop arm. What must you do?",
         "options": [
-          "Stop and wait",
-          "Continue if the stop arm is not out",
-          "Pass only on the left"
+          "Stop at least 15 feet away and wait for the red lights to go out",
+          "Continue if the stop arm is not extended",
+          "Pass on the left once the children are clear"
         ]
       },
       "variant": {
-        "prompt": "A school bus on the opposite side of a road divided only by a painted centerline has its stop arm out. What do you do?",
+        "prompt": "A school bus traveling the opposite direction on a highway with two travel lanes in each direction has its red lights flashing. What must you do?",
         "options": [
-          "Stop, because a painted line is not a physical barrier",
-          "Continue because the roadways are separated",
-          "Slow down and pass with caution"
+          "Continue, because oncoming traffic is not required to stop on that highway",
+          "Stop, because any flashing school-bus red light requires a stop",
+          "Stop only if the bus extends its stop arm"
         ]
       }
     },
@@ -1439,10 +1440,10 @@
       "id": "hydroplaning",
       "section": "safe",
       "subsection": "speed-management",
-      "revision": 1,
+      "revision": 2,
       "pages": "50",
       "title": "Standing water",
-      "lesson": "Tires can ride up on pooled water and lose traction. Reduce speed in wet conditions to lower the risk of hydroplaning.",
+      "lesson": "Tires can ride up on pooled water and lose traction. Reduce speed before wet pavement and shallow puddles to lower the risk of hydroplaning. A flooded roadway is different: do not drive through large standing water; find another route.",
       "practice": {
         "prompt": "What lowers the risk of hydroplaning?",
         "options": [
@@ -1514,10 +1515,10 @@
       "id": "signal-distance",
       "section": "safe",
       "subsection": "communicating",
-      "revision": 1,
+      "revision": 3,
       "pages": "56",
       "title": "Signal before turning",
-      "lesson": "Signal 100 feet before the intended turn. Watch for an intervening street or driveway where an early signal could mislead others.",
+      "lesson": "Signal continuously during at least the last 100 feet before the turn. Watch for an intervening street or driveway where an early signal could mislead others.",
       "practice": {
         "prompt": "How far ahead should you signal an intended turn?",
         "options": [
@@ -1527,9 +1528,9 @@
         ]
       },
       "variant": {
-        "prompt": "Drivers will use your signal to judge where you are turning. Which plan follows the manual?",
+        "prompt": "Which plan follows the manual’s stated signaling distance?",
         "options": [
-          "Signal about 100 feet ahead without misleading others about an earlier opening",
+          "Signal continuously during at least the last 100 feet before the turn, unless an intervening street makes an earlier signal misleading",
           "Wait until your wheels are already turning",
           "Signal several blocks early regardless of intervening driveways"
         ]
@@ -1864,24 +1865,24 @@
       "id": "emergency-moving",
       "section": "sharing",
       "subsection": "emergency-vehicles",
-      "revision": 1,
+      "revision": 2,
       "pages": "64",
       "title": "Moving emergency vehicle",
-      "lesson": "Yield to moving emergency vehicles using lights and sirens. Pull toward the edge safely and avoid blocking intersections.",
+      "lesson": "When an authorized emergency vehicle approaches with its siren or flashing lights (an audible or visual signal), drive as near as possible and parallel to the right-hand edge or curb, or to the nearest edge on a one-way road, clear of any intersection, and stop. Remain stopped unless a police or traffic officer directs you otherwise, until the emergency vehicle has passed.",
       "practice": {
-        "prompt": "What should you do for a moving emergency vehicle using lights and siren?",
+        "prompt": "An authorized emergency vehicle approaches with its siren and flashing lights. What must you do?",
         "options": [
-          "Pull over safely and let it pass",
-          "Accelerate ahead of it",
-          "Stop in the middle of an intersection"
+          "Pull to the right edge, clear of intersections, and stop until it passes",
+          "Speed up to stay ahead of it",
+          "Stop in the middle of the next intersection"
         ]
       },
       "variant": {
-        "prompt": "An ambulance comes up behind with its lights and siren on. How should you make room?",
+        "prompt": "A police car approaches with only its flashing lights on, no siren. What does South Dakota law require?",
         "options": [
-          "Move safely to the edge without blocking an intersection",
-          "Drive behind it through traffic",
-          "Continue without changing speed or position"
+          "Pull to the right edge, clear of intersections, and stop until it passes",
+          "Continue, because a siren is required",
+          "Move to the left edge and stop"
         ]
       }
     },
@@ -2360,7 +2361,7 @@
       "id": "one-way",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 2,
       "pages": "35",
       "title": "One-way signs",
       "lesson": "A one-way sign allows travel in the direction shown by its arrow. Never go against the arrow.",
@@ -2691,11 +2692,19 @@
       "id": "bicycle-gap",
       "section": "sharing",
       "subsection": "bicyclists",
-      "revision": 1,
+      "revision": 2,
       "pages": "46,62",
       "title": "Know the minimum bicycle gap",
-      "lesson": "When overtaking a bicyclist traveling in the same direction, allow at least three feet at posted limits of 35 mph or less and six feet at higher limits. Count projections such as your mirror.",
+      "lesson": "When overtaking a bicyclist traveling the same direction, allow at least three feet at posted limits of 35 mph or less and six feet at higher limits, counting projections such as your mirror. You may cross the centerline to keep that gap only when it is safe to do so.",
       "practice": {
+        "prompt": "At a posted limit of exactly 35 mph, what minimum gap must you leave when overtaking a bicyclist?",
+        "options": [
+          "At least three feet",
+          "At least six feet",
+          "At least one foot"
+        ]
+      },
+      "variant": {
         "prompt": "At a posted limit of 45 mph, what minimum gap must you leave when overtaking a bicyclist?",
         "options": [
           "At least six feet",
@@ -2825,12 +2834,12 @@
       "id": "yield-first-arrival",
       "section": "rules",
       "subsection": "yielding-right-of-way",
-      "revision": 1,
+      "revision": 2,
       "pages": "31",
       "title": "Who arrived first",
       "lesson": "You must yield to the driver who is at the intersection or who arrives before you. Yielding rules only decide who goes first, and no driver should assume they automatically have the right-of-way. When two vehicles do reach an all-way stop at the same moment, the driver on the left yields to the driver on the right.",
       "practice": {
-        "prompt": "You reach an intersection a moment after another vehicle got there. Who must yield?",
+        "prompt": "You and another car are both stopped at a four-way stop. You reach it a moment after the other car. Who must yield?",
         "options": [
           "You, because the other driver arrived first",
           "The other driver, because you are on the right",
@@ -2838,10 +2847,10 @@
         ]
       },
       "variant": {
-        "prompt": "A car is already waiting at the intersection when you arrive. How do the right-of-way rules apply?",
+        "prompt": "You and another car are both stopped at a four-way stop, and you arrived first. What do the right-of-way rules say?",
         "options": [
-          "You yield to the driver already at the intersection",
-          "You go first because you are still moving",
+          "The other driver yields to you because you arrived first",
+          "You yield because the other driver is on your right",
           "The driver who signals first goes first"
         ]
       }
@@ -2850,24 +2859,24 @@
       "id": "pedestrian-hybrid-beacon",
       "section": "rules",
       "subsection": "traffic-control-devices",
-      "revision": 2,
+      "revision": 4,
       "pages": "31",
       "title": "Pedestrian hybrid beacon",
-      "lesson": "A pedestrian hybrid beacon has two red lenses above a single yellow lens and stays dark until a pedestrian pushes the call button. It then runs a yellow-to-red sequence of steady and flashing lights that directs motorists to slow and come to a stop while the pedestrian signal shows WALK. Once the pedestrian has safely crossed, the beacon goes dark again.",
+      "lesson": "A pedestrian hybrid beacon has two red lenses above a single yellow lens and stays dark until a pedestrian pushes the call button. It then runs a yellow-to-red sequence: a steady yellow that means slow and prepare to come to a stop; a steady red that means stop and remain stopped while the pedestrian crosses; and alternating flashing red, where you first stop and then proceed once the crosswalk is clear. Once the pedestrian has safely crossed, the beacon goes dark again.",
       "practice": {
-        "prompt": "A pedestrian has pressed the call button and the hybrid beacon is running its yellow-to-red sequence. What must you do?",
+        "prompt": "A pedestrian hybrid beacon over the crosswalk shows a steady red light as you approach. What must you do?",
         "options": [
-          "Slow down and come to a stop",
-          "Continue through at the same speed",
-          "Stop only if the pedestrian is already in your lane"
+          "Come to a stop and wait",
+          "Continue if no pedestrian is visible",
+          "Treat it as a flashing yellow"
         ]
       },
       "variant": {
-        "prompt": "The pedestrian has safely finished crossing at a hybrid beacon. What does the beacon do next?",
+        "prompt": "A pedestrian hybrid beacon shows a steady yellow light during its sequence. What does the yellow direct you to do?",
         "options": [
-          "It goes dark again",
-          "It holds a steady red until a car arrives",
-          "It flashes yellow until the next pedestrian"
+          "Slow down and prepare to come to a stop",
+          "Speed up to clear the crossing",
+          "Stop only if a pedestrian is in your lane"
         ]
       }
     },
@@ -2900,7 +2909,7 @@
       "id": "work-zone-orange",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 2,
       "pages": "34",
       "title": "Orange means work zone",
       "lesson": "Work zone signs are generally diamond or rectangular and orange with black letters or symbols. They warn of construction, maintenance, or emergency operations ahead such as workers, reduced speed, detours, slow-moving equipment, or poor pavement, and fines for speeding in a work zone may be doubled.",
@@ -2913,11 +2922,11 @@
         ]
       },
       "variant": {
-        "prompt": "A work zone warning sign shows a symbol of a traffic signal, and a white line is painted across your lane. What should you do?",
+        "prompt": "A temporary work-zone traffic signal turns red, and a white line is painted across your lane. Where must you stop?",
         "options": [
-          "Stop at the white line",
-          "Ignore the sign because the signal is temporary",
-          "Follow the car ahead without stopping"
+          "At the white line, if present",
+          "At the orange warning sign ahead of it",
+          "Only once your bumper reaches the intersection"
         ]
       }
     },
@@ -3050,10 +3059,10 @@
       "id": "u-turn-limits",
       "section": "general",
       "subsection": "turning-and-turnabouts",
-      "revision": 1,
+      "revision": 2,
       "pages": "39",
       "title": "Where U-turns are banned",
-      "lesson": "A U-turn is one smooth U-shaped turn that sends you in the opposite direction, and the manual bans it where signs prohibit it, mid-block in a business district or on a residential through highway, at an officer-controlled intersection unless the officer directs it, and on a curve or near a grade crest where you cannot be seen for 500 feet on an undivided highway. It is also prohibited anywhere it cannot be made safely without interfering with other traffic.",
+      "lesson": "A U-turn is one smooth U-shaped turn that sends you in the opposite direction, and the manual bans it where signs prohibit it, mid-block in a business district or on a residential through highway (except where the street or highway is divided and the turn is made at a legal opening or crossover), at an officer-controlled intersection unless the officer directs it, and on a curve or near a grade crest where you cannot be seen for 500 feet on an undivided highway. It is also prohibited anywhere it cannot be made safely without interfering with other traffic.",
       "practice": {
         "prompt": "Where does the manual prohibit a U-turn even when the road looks clear?",
         "options": [
@@ -3125,24 +3134,49 @@
       "id": "school-bus-barrier",
       "section": "general",
       "subsection": "rules-for-school-buses",
-      "revision": 2,
+      "revision": 4,
       "pages": "43",
-      "title": "The physical barrier exception",
-      "lesson": "You must stop for a school bus with its red lights flashing or its stop arm extended unless the roadway is separated by a physical barrier. A physical barrier releases oncoming traffic from the stop, but a bus ahead of you in your own direction still requires you to stop and wait. Wait for the red lights to stop flashing and the stop arm to be no longer visible before you proceed.",
+      "title": "The lane-count exception",
+      "lesson": "Oncoming traffic is released from the school-bus stop by the number of travel lanes, not by a barrier or median. If the road you share with the bus has fewer than two travel lanes in each direction, every driver must stop, even where a median or physical barrier separates the roadways. Oncoming traffic does not need to stop only on a highway that provides two or more travel lanes in each direction. A painted centerline or a lane designated only for turning does not count as a travel lane. A bus ahead of you in your own direction always requires you to stop.",
       "practice": {
-        "prompt": "A school bus on the far side of a divided highway behind a physical barrier flashes its red lights. Must you stop?",
+        "prompt": "A school bus traveling in the opposite direction on a divided highway separated by a physical barrier flashes its red lights. The road has one travel lane in each direction. Must you stop?",
         "options": [
+          "Yes, because the road has fewer than two travel lanes in each direction",
           "No, because a physical barrier separates the roadways",
-          "Yes, at all times",
-          "Only if children are visible near the bus"
+          "No, because the bus is traveling in the opposite direction"
         ]
       },
       "variant": {
-        "prompt": "A school bus ahead of you in your own lane extends its stop arm on a divided highway. What do you do?",
+        "prompt": "A school bus traveling in the opposite direction stops with its red lights flashing on a road with one travel lane in each direction and a center lane designated only for turning. Must you stop?",
         "options": [
-          "Stop and wait for the red lights and stop arm to end",
-          "Pass slowly using the left lane",
-          "Continue because the highway is divided"
+          "Yes, because a turning lane is not a travel lane",
+          "No, because the center lane gives the road two lanes in each direction",
+          "No, because the bus is traveling in the opposite direction"
+        ]
+      }
+    },
+    {
+      "id": "school-bus-amber",
+      "section": "general",
+      "subsection": "rules-for-school-buses",
+      "revision": 1,
+      "pages": "43",
+      "title": "Amber lights: slow to 15 mph",
+      "lesson": "When a school bus ahead of you turns on its amber warning lights to prepare for a stop, South Dakota law requires a driver on a road with fewer than two travel lanes in each direction (or a private road) to reduce speed to 15 mph or less and pass the bus with caution. On a highway with two or more travel lanes in each direction, the same 15 mph reduction applies to traffic moving in the same direction as the bus; oncoming traffic does not need to slow for amber lights. The caution speed applies only while the amber lights flash: once the bus shows red lights or extends its stop arm, you stop and wait.",
+      "practice": {
+        "prompt": "A school bus ahead of you in your lane on a road with one travel lane in each direction turns on its amber warning lights as it prepares to stop. What must you do?",
+        "options": [
+          "Reduce speed to 15 mph or less and proceed past with caution",
+          "Stop at least 15 feet behind the bus",
+          "Keep the posted speed until the red lights come on"
+        ]
+      },
+      "variant": {
+        "prompt": "A school bus traveling in the opposite direction on a highway with two travel lanes in each direction turns on its amber warning lights. What does South Dakota law say about your speed?",
+        "options": [
+          "No speed reduction is required for oncoming traffic on that highway",
+          "Reduce speed to 15 mph or less",
+          "Stop until the amber lights go out"
         ]
       }
     },
@@ -3375,12 +3409,12 @@
       "id": "renewal-five-year-term",
       "section": "license",
       "subsection": "driver-license-renewal",
-      "revision": 1,
+      "revision": 3,
       "pages": "12",
       "title": "License term and renewal tests",
-      "lesson": "A South Dakota driver license is valid for 5 years and expires on your birthday, or 30 days after it if you are turning 21. A vision test is required at renewal, and a surrendered expired license also requires a knowledge test.",
+      "lesson": "A South Dakota driver license is valid for 5 years and expires on your birthday, or 30 days after it if you are turning 21. A license may also be renewed online or by mail under Skip the Trip; an in-person renewal at an exam station includes a vision test. A knowledge test is added only when the license is renewed 31 or more days after it expired; a license renewed within 30 days of expiration does not need one.",
       "practice": {
-        "prompt": "Which test is required of every driver license renewal applicant?",
+        "prompt": "An applicant renews a driver license in person at an exam station. Which test is required?",
         "options": [
           "Vision test",
           "Knowledge test",
@@ -3388,7 +3422,7 @@
         ]
       },
       "variant": {
-        "prompt": "An applicant renews a license that has already expired. Which extra test does the manual require?",
+        "prompt": "An applicant renews a license 31 days after it expired. Which test does South Dakota require?",
         "options": [
           "Knowledge test",
           "Driving test",
@@ -3425,14 +3459,14 @@
       "id": "revocation-reinstatement-tests",
       "section": "license",
       "subsection": "loss-of-driving-privileges",
-      "revision": 1,
+      "revision": 2,
       "pages": "12",
       "title": "Reinstatement after revocation or suspension",
-      "lesson": "After a revocation, all applicable tests are required again along with the application fee and a $50-$225 reinstatement fee. After a suspension, no testing is required unless the license has expired, and a $50 reinstatement fee applies.",
+      "lesson": "A revocation cancels the license and the privilege to drive; all applicable tests are required again, along with the application fee and a reinstatement fee of $75 to $225 depending on the offense. A suspension is a temporary loss of driving privileges; no testing is required unless the license has expired, and an application fee plus a $50 reinstatement fee apply.",
       "practice": {
         "prompt": "After a revocation, which requirements apply before a driver may be licensed again?",
         "options": [
-          "All applicable tests plus the application fee and a $50-$225 reinstatement fee",
+          "All applicable tests plus the application fee and a $75 to $225 reinstatement fee",
           "Only a $50 fee, with no tests",
           "Only a vision test"
         ]
@@ -3450,12 +3484,12 @@
       "id": "minor-suspension-30-days",
       "section": "license",
       "subsection": "loss-of-driving-privileges",
-      "revision": 1,
+      "revision": 3,
       "pages": "13",
       "title": "Suspension for drivers under 16",
-      "lesson": "A minor under 16 convicted of a traffic violation, or of violating permit restrictions, has driving privileges suspended for thirty days. A second such violation brings a suspension of 180 days or until the driver's 16th birthday, whichever is longer.",
+      "lesson": "A first conviction for a traffic violation, or a violation of permit restrictions, by a minor under 16 brings a 30-day suspension. A second traffic violation, a restricted-permit violation, or a Class 1 misdemeanor or felony while driving on a permit brings 180 days or the driver’s 16th birthday, whichever is longer. A Class 1 misdemeanor or felony conviction alone also brings 180 days or the 16th birthday.",
       "practice": {
-        "prompt": "A minor under 16 is convicted of a traffic violation. What suspension period does the manual state?",
+        "prompt": "A minor under 16 is convicted of a first traffic violation. What suspension period does South Dakota law state?",
         "options": [
           "Thirty days",
           "Sixty days",
@@ -3625,10 +3659,10 @@
       "id": "under-five-restraint",
       "section": "before",
       "subsection": "child-passenger-safety-laws",
-      "revision": 1,
+      "revision": 2,
       "pages": "27",
       "title": "Restraints for children under five",
-      "lesson": "An operator transporting a child under five must properly secure the child in a child passenger restraint system according to its manufacturer's instructions. A child under five who weighs at least forty pounds satisfies the requirement by being secured in a seatbelt.",
+      "lesson": "An operator transporting a child under five must properly secure the child in a child passenger restraint system according to its manufacturer’s instructions. A child under five who weighs at least forty pounds satisfies the law by being secured in a seatbelt, but the manual still recommends the rear seat and a child restraint for children age 12 and younger.",
       "practice": {
         "prompt": "For a child under five, what weight allows the restraint requirement to be met with a seatbelt?",
         "options": [
@@ -3700,7 +3734,7 @@
       "id": "parking-brake-start",
       "section": "basic",
       "subsection": "starting-the-engine",
-      "revision": 2,
+      "revision": 3,
       "pages": "29",
       "title": "Setting up before starting",
       "lesson": "Put your right foot on the brake, confirm the gear selector is in park, and check that the parking brake is on before starting. A manual transmission must not be in gear, and some vehicles require the clutch to be depressed.",
@@ -3825,7 +3859,7 @@
       "id": "blocked-view-creep",
       "section": "safe",
       "subsection": "visual-search",
-      "revision": 1,
+      "revision": 2,
       "pages": "48",
       "title": "Creep forward for a blocked view",
       "lesson": "A stopped position with a blocked cross street hides crossing traffic. Edge forward slowly until you can see, because that also lets crossing drivers see the front of your vehicle.",
@@ -3900,7 +3934,7 @@
       "id": "incline-gap",
       "section": "safe",
       "subsection": "cushion-of-space-space-management",
-      "revision": 1,
+      "revision": 2,
       "pages": "51",
       "title": "Extra room on an incline",
       "lesson": "When you stop on a hill or incline, the vehicle ahead may roll back as it starts moving. Leave extra space so that rollback does not reach your bumper.",
@@ -3950,10 +3984,10 @@
       "id": "stop-hand-signal",
       "section": "safe",
       "subsection": "communicating",
-      "revision": 2,
+      "revision": 3,
       "pages": "56",
       "title": "Arm signal for stopping",
-      "lesson": "The standard arm signals are hand straight out for a left turn, hand up for a right turn, and hand down for stopping or slowing. Hand signals supplement turn signals, for example in bright sun or in an antique vehicle without them.",
+      "lesson": "The standard arm signals are hand straight out for a left turn, hand up for a right turn, and hand down for stopping or slowing. Hand signals supplement turn signals, for example in bright sun, and are used alone on an antique vehicle (built before July 1, 1958) that has no turn signals.",
       "practice": {
         "prompt": "What does the standard arm signal for stopping or slowing look like?",
         "options": [
@@ -4727,16 +4761,16 @@
       "id": "added-lane-sign",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 3,
       "pages": "33",
       "title": "Added lane ahead",
-      "lesson": "The added lane sign shows a new lane joining from the right without a merge: you keep your lane and the new lane traffic adjusts.",
+      "lesson": "The added lane sign shows a new lane joining from the left without a merge. The new lane continues separately, so you keep your lane and neither lane has to merge.",
       "practice": {
         "prompt": "What does this sign show joining the road?",
         "options": [
-          "A new lane that does not require merging",
-          "A lane that merges into yours",
-          "A one-way street"
+          "A new lane that joins from the left without a merge",
+          "A new lane that joins from the right without a merge",
+          "A lane that merges into yours"
         ]
       }
     },
@@ -5152,16 +5186,16 @@
       "id": "no-parking-sign",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 2,
       "pages": "35,43",
       "title": "No parking",
-      "lesson": "The white sign with a red circle and slash over a P means no parking. Do not leave the vehicle there, even briefly, where the sign applies.",
+      "lesson": "A no-parking sign tells drivers not to leave the vehicle there, even briefly. The manual prints two forms: a white rectangle with the words NO PARKING on p. 35, and a red circle and slash over a black P on p. 43. Both mean the same prohibition.",
       "practice": {
-        "prompt": "What does the sign in the panel tell drivers not to do?",
+        "prompt": "A white rectangular sign reads NO PARKING. What does it tell drivers not to do?",
         "options": [
-          "Parking",
-          "Passing",
-          "U-turns"
+          "Leave the vehicle parked there",
+          "Pass another vehicle",
+          "Make a U-turn"
         ]
       }
     },
@@ -5186,10 +5220,10 @@
       "id": "fines-double-sign",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 2,
       "pages": "35",
       "title": "Fines double in work zones",
-      "lesson": "The Fines Double sign in a work zone means the penalty for a traffic violation is doubled there. Slow down and obey the signs.",
+      "lesson": "The Fines Double sign stands in advance of a work-zone speed limit. It means the fine for speeding in that zone is doubled while workers are present, up to the maximum for a Class 2 misdemeanor. Slow down and obey the posted limit and the signs.",
       "practice": {
         "prompt": "What does the sign in the panel warn about?",
         "options": [
@@ -5220,10 +5254,10 @@
       "id": "speed-limit-signs",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 2,
       "pages": "35",
       "title": "Maximum and minimum speeds",
-      "lesson": "Black-and-white speed signs show the maximum safe speed in ideal conditions or the minimum speed required. Drive the maximum only when conditions allow, and reduce speed when the road is wet, icy or foggy.",
+      "lesson": "Speed limit signs are black and white. One sign can show both a maximum and a minimum on the same post: here, a maximum of 65 and a minimum of 55. The other shows a single maximum of 50. Drive the maximum only in ideal conditions and reduce speed when conditions require; travel at least the posted minimum so you are not a hazard.",
       "practice": {
         "prompt": "What do the two signs in the panel show?",
         "options": [
@@ -5305,10 +5339,10 @@
       "id": "rest-area-sign",
       "section": "rules",
       "subsection": "traffic-signs",
-      "revision": 1,
+      "revision": 2,
       "pages": "36",
       "title": "Rest area ahead",
-      "lesson": "The blue service sign with a rest area symbol tells you that a rest area is ahead where you can stop, park and rest.",
+      "lesson": "The blue REST AREA 1 MILE sign tells you a rest area is one mile ahead, where you can stop, park and rest.",
       "practice": {
         "prompt": "What does the sign in the panel tell you?",
         "options": [
@@ -5339,14 +5373,14 @@
       "id": "u-turn-path",
       "section": "general",
       "subsection": "turning-and-turnabouts",
-      "revision": 1,
+      "revision": 2,
       "pages": "39",
       "title": "The U-turn path",
-      "lesson": "A U-turn is a smooth U-shaped turn that ends with the vehicle traveling the opposite way. Do not make one where signs prohibit it, where you cannot be seen for 500 feet, or any place it cannot be done safely.",
+      "lesson": "A U-turn is a smooth U-shaped turn that ends with the vehicle traveling the opposite way. Do not make one where signs prohibit it, on a curve or near a grade crest on an undivided highway where you cannot be seen for 500 feet, or any place it cannot be done safely. A legal opening or crossover in a divided highway is an exception.",
       "practice": {
         "prompt": "When may a driver make the U-turn shown in the panel?",
         "options": [
-          "When it is seen for 500 feet and is safe",
+          "On an undivided highway where the vehicle can be seen for 500 feet and the turn is safe",
           "At any intersection with a green light",
           "When the road is wide enough for two cars"
         ]
@@ -5679,15 +5713,15 @@
       "id": "sight-distance",
       "section": "safe",
       "subsection": "cushion-of-space-space-management",
-      "revision": 1,
+      "revision": 2,
       "pages": "51",
-      "title": "Four-second sight distance",
-      "lesson": "The four-second sight distance is the space a driver should see ahead. Following closely limits that view and the time to react.",
+      "title": "Four-second following distance",
+      "lesson": "The four-second diagram measures following distance: the gap between your car and the vehicle ahead. Keep at least a four-second following interval. This is separate from looking ahead: the visual-search chapter says to scan 20 to 30 seconds down the road.",
       "practice": {
-        "prompt": "What does the diagram measure in front of the car?",
+        "prompt": "What does the four-second diagram in the panel measure?",
         "options": [
+          "The following distance to the car ahead",
           "The distance the driver can see ahead",
-          "The distance to the car ahead",
           "The time to brake to a stop"
         ]
       }
@@ -5774,6 +5808,131 @@
           "A left turn",
           "A right turn",
           "A U-turn"
+        ]
+      }
+    },
+    {
+      "id": "points-thresholds",
+      "section": "license",
+      "subsection": "financial-responsibility",
+      "revision": 1,
+      "pages": "14",
+      "title": "Points that suspend a license",
+      "lesson": "South Dakota suspends a driver who accumulates 15 points in any 12 consecutive months, or 22 points in any 24 consecutive months. Points are assessed for moving convictions, including out-of-state convictions.",
+      "practice": {
+        "prompt": "How many points in 12 consecutive months bring a driver license suspension in South Dakota?",
+        "options": [
+          "15 points",
+          "12 points",
+          "22 points"
+        ]
+      },
+      "variant": {
+        "prompt": "How many points in 24 consecutive months bring a driver license suspension in South Dakota?",
+        "options": [
+          "22 points",
+          "15 points",
+          "30 points"
+        ]
+      }
+    },
+    {
+      "id": "implied-consent",
+      "section": "fitness",
+      "subsection": "alcohol-other-drugs-and-driving",
+      "revision": 1,
+      "pages": "20",
+      "title": "Implied consent to a BAC test",
+      "lesson": "Under South Dakota’s implied consent law, when you get a driver license you consent in advance to a lawfully requested test of your blood, breath, urine or other bodily substance if an officer suspects impaired driving. Refusing the test can cost your license.",
+      "practice": {
+        "prompt": "Under South Dakota’s implied consent law, what do you agree to when you get a driver license?",
+        "options": [
+          "A lawfully requested test of your blood, breath or urine if suspected of impaired driving",
+          "A search of your vehicle without a warrant",
+          "A test only after a first DWI conviction"
+        ]
+      },
+      "variant": {
+        "prompt": "An officer lawfully asks you to take a BAC test under implied consent. What does South Dakota law expect?",
+        "options": [
+          "Take the test; refusing can cost your driver license",
+          "Refuse, because consent must be given at the stop",
+          "Take the test only if you are over 21"
+        ]
+      }
+    },
+    {
+      "id": "flooded-road",
+      "section": "safe",
+      "subsection": "speed-management",
+      "revision": 1,
+      "pages": "50",
+      "title": "Flooded road versus a puddle",
+      "lesson": "A shallow puddle on wet pavement calls for slowing down. A flooded roadway is different: do not drive through large bodies of standing water. If you see a flooded roadway, find another route.",
+      "practice": {
+        "prompt": "You reach a road covered by a large body of standing water. What should you do?",
+        "options": [
+          "Find another route",
+          "Drive through it slowly",
+          "Speed up to cross quickly"
+        ]
+      },
+      "variant": {
+        "prompt": "How does a flooded roadway differ from a shallow puddle on wet pavement?",
+        "options": [
+          "A flooded roadway calls for another route; a shallow puddle calls for slowing down",
+          "Both should be crossed at speed",
+          "A shallow puddle is more dangerous than a flooded roadway"
+        ]
+      }
+    },
+    {
+      "id": "engine-power-loss",
+      "section": "emergencies",
+      "subsection": "vehicle-malfunctions",
+      "revision": 1,
+      "pages": "58",
+      "title": "When the engine shuts off",
+      "lesson": "If the engine shuts off while you are driving, keep a strong grip on the steering wheel; it may be hard to turn but still works. Do not brake hard: brake with steady pressure, then pull off the roadway. Stop and try to restart the engine; if it will not restart, raise the hood, turn on the emergency flashers and call for help.",
+      "practice": {
+        "prompt": "The engine shuts off while you are driving. What should you do first?",
+        "options": [
+          "Keep a strong grip and brake with steady pressure while you look for an escape path",
+          "Brake as hard as you can",
+          "Shift to park while the vehicle is moving"
+        ]
+      },
+      "variant": {
+        "prompt": "The engine will not restart after it shuts off on the road. What should you do?",
+        "options": [
+          "Raise the hood, turn on the emergency flashers and call for help",
+          "Keep driving on the shoulder",
+          "Coast in the travel lane until it restarts"
+        ]
+      }
+    },
+    {
+      "id": "postpone-travel",
+      "section": "special",
+      "subsection": "winter-driving-safety-tips",
+      "revision": 1,
+      "pages": "67",
+      "title": "Postpone travel and respect closed roads",
+      "lesson": "In severe winter weather, plan ahead and consider postponing the trip; stay home if conditions are too bad. Pay attention to closed roads: if you get stuck on a closed road, emergency services may not reach you and you could be ticketed and charged for the rescue.",
+      "practice": {
+        "prompt": "A severe winter storm is closing in. What does the manual say to do?",
+        "options": [
+          "Consider postponing the trip and stay home if conditions are too bad",
+          "Drive faster to arrive before the storm",
+          "Follow the car ahead closely"
+        ]
+      },
+      "variant": {
+        "prompt": "You are travelling on a road that is closed for the storm. What does the manual warn?",
+        "options": [
+          "If you get stuck, help may not reach you and you could be ticketed and charged for the rescue",
+          "The road is safe if you drive slowly",
+          "You may drive around the closure at your own risk"
         ]
       }
     }

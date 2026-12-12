@@ -1,6 +1,6 @@
 import { ConceptFigures } from './ManualFigure'
 import { ManualSource } from './ManualSource'
-import { useLayoutEffect, useRef, useState, useEffect } from 'react'
+import { useLayoutEffect, useRef, useState, useEffect, lazy, Suspense } from 'react'
 import { citation, displayOptions, itemContent } from '../curriculum'
 import { preloadManualContent } from '../curriculum/manual-preload'
 import { advance, advanceTeaching, recordAnswer } from '../state/model'
@@ -10,6 +10,26 @@ import { AnswerCorrection, AnswerOutcome } from './AnswerFeedback'
 import { answerHighlight, answerOutcome } from './answer-feedback'
 import { phaseInfo } from './grouping'
 import { currentConcept } from './session'
+import { demoKindFor } from '../features/intersection-links'
+
+// The supplemental intersection walkthroughs load on demand (#151).
+const IntersectionDemo = lazy(() => import('../features/IntersectionArt'))
+
+/**
+ * A user-initiated view of the supplemental walkthrough for this concept,
+ * offered from the matching Learn material without a graded attempt (#151).
+ * It expands in place, so the lesson position, return path and saved progress
+ * are untouched.
+ */
+function WalkthroughInvite ({ conceptId }: { conceptId: string }) {
+  const kind = demoKindFor(conceptId)
+  const [open, setOpen] = useState(false)
+  if (!kind) return null
+  return <div className="learn-walkthrough">
+    <button type="button" className="action secondary" aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? 'Hide the walkthrough' : 'See how it works'}</button>
+    {open && <Suspense fallback={<div className="demo-loading" role="status">Loading the walkthrough…</div>}><IntersectionDemo kind={kind} /></Suspense>}
+  </div>
+}
 
 export function SessionView({ run, update, close, finished }: { run: StudyRun; update: Update; close: () => void; finished: () => void }) {
   const [showPrompt, setShowPrompt] = useState(run.mode !== 'lesson')
@@ -53,6 +73,7 @@ export function SessionView({ run, update, close, finished }: { run: StudyRun; u
       <p>{concept.lesson}</p>
       <ConceptFigures concept={concept} teaching />
       <p className="source">{citation(concept)}</p>
+      <WalkthroughInvite key={concept.id} conceptId={concept.id} />
       <button className="action" disabled={saving} onClick={() => void save(async () => {
         if (info) {
           await update(previous => advanceTeaching(previous, run.id, run.cursor, Date.now()))

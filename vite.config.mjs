@@ -55,6 +55,12 @@ export default defineConfig(() => {
   const info = JSON.stringify(buildInfo(version, new Date(), randomUUID()))
   return {
     define: { __ROAD_READY_BUILD__: info },
+    build: {
+      // The intersection walkthrough artwork ships as standalone vector files
+      // (#152): the service worker precaches the real files, and the browser
+      // tests read the loaded assets instead of inlined data URLs.
+      assetsInlineLimit: file => (file.endsWith('.svg') ? false : undefined),
+    },
     plugins: [previewHeadersPlugin(), {
       name: 'road-ready-build-info',
       generateBundle() {
