@@ -51,7 +51,7 @@ test('the school-bus evidence card keeps the printed quote and states the lane-c
   await page.locator('.feedback').getByText('Read the manual passage', { exact: true }).click()
   const card = page.locator('.feedback .manual-source blockquote')
   await expect(card).toContainText('You must always stop for a school bus that has its red lights flashing or its stop arm extended at all times unless the roadway is separated by a physical barrier.')
-  await expect(card).toContainText('App explanation: SDCL 32-32-6 as amended in 2025: drivers traveling in the same direction as the bus must always stop.')
+  await expect(card).toContainText('App explanation: SDCL 32-32-6 as amended in 2025: drivers approaching a stopped school bus from behind must stop when its red lights are flashing.')
   await expect(card).toContainText('only on a highway providing two or more lanes of travel in each direction; a physical barrier alone does not create this exception.')
   await expect(card).toContainText('at least 15 feet from the school bus')
   await expect(card).toContainText('a lane designated only for turning is not a lane of travel')
