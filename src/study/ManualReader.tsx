@@ -3,7 +3,7 @@ import { parseRoute } from '../routing'
 import { curriculum } from '../curriculum'
 import type { Progress } from '../state/model'
 import { canResume } from './session'
-import { chapterForPage, clampPage, manualPageImages, manualWindow, type ManualText } from './manual'
+import { chapterForPage, clampPage, manualPageImages, manualPageScan, manualWindow, type ManualText } from './manual'
 
 const chapters = curriculum.sections
 
@@ -94,7 +94,7 @@ export function ManualReader({ progress, resume }: { progress: Progress; resume:
             <button className="action secondary" onClick={() => go(page + 1)} disabled={page >= total}>Next page</button>
           </div>
           <article className="manual-page" aria-label={`Manual page ${page}`}>
-            {pageImage && <img className="manual-page-scan" src={import.meta.env.BASE_URL + 'manual/pages/page-' + page + '.jpg'} alt={pageImage} />}
+            {pageImage && <img className="manual-page-scan" {...manualPageScan} src={import.meta.env.BASE_URL + 'manual/pages/page-' + page + '.jpg'} alt={pageImage} />}
             {lines.length ? lines.map((line, index) => typeof line === 'string'
               ? <p key={index}>{line}</p>
               : <table className="manual-table" key={index}>

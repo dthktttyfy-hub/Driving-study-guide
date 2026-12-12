@@ -5,6 +5,9 @@ import type { ItemKind } from './resolve'
 export type Figure = {
   page: number
   alt: string
+  /** Pixel size of the image file, so a screen can reserve its room (#149). */
+  width: number
+  height: number
   file?: string
   format?: 'jpeg'
   crop?: readonly number[]

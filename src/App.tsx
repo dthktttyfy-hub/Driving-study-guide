@@ -10,6 +10,7 @@ import { ProfileSettings } from './profile/LearnerProfile'
 import { AboutBuild } from './study/AboutBuild'
 import { Learn, Today } from './study/Screens'
 import { ExamRunView } from './study/ExamRunView'
+import { FigureGate } from './study/ManualFigure'
 import { ExamResults } from './features/exams'
 import { storyMeta } from './features/story.meta'
 import { signsMeta } from './features/signs.meta'
@@ -190,14 +191,14 @@ export function App() {
       <p>Return to Today to choose what to study next.</p>
       <button className="action" onClick={() => { setPlaying(null); setStartChanged(false); setFinished(''); location.hash = 'today'; focusMain() }}>Back to Today</button>
     </section>
-    if (displayedRun) return <ActiveSession key={displayedRun.id + '/' + displayedRun.cursor} run={displayedRun} update={sessionUpdate}
+    if (displayedRun) return <FigureGate><ActiveSession key={displayedRun.id + '/' + displayedRun.cursor} run={displayedRun} update={sessionUpdate}
       close={() => { setPlaying(null); focusMain() }}
       finished={(resultId?: string) => {
         setPlaying(null)
         if (displayedRun.mode === 'exam') setFinished(resultId ?? displayedRun.id)
         else setFinished(displayedRun.title)
         focusMain()
-      }} />
+      }} /></FigureGate>
     if (finishedExam) return <ExamResults progress={progress} completion={finishedExam} start={start} open={openSection}
       back={() => { setFinished(''); location.hash = 'test'; focusMain() }} />
     if (finished) return <section className="hero"><p className="eyebrow">SESSION COMPLETE</p><h1>Nice work!</h1><p>{finished} is saved to your progress.</p><button className="action" onClick={() => { setFinished(''); location.hash = 'today'; focusMain() }}>Back to Today</button></section>

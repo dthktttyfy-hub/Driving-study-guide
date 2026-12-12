@@ -4,7 +4,7 @@ import { figuresFor } from '../curriculum/figure-catalog'
 import { signsMeta } from './signs.meta'
 import { Challenge } from '../study/Challenges'
 import type { Scene } from '../study/Challenges'
-import { ManualFigure } from '../study/ManualFigure'
+import { FigureGate, ManualFigure } from '../study/ManualFigure'
 import { Matching } from '../study/Matching'
 import type { StudyFeature, Tools } from '../study/types'
 import './signs.css'
@@ -96,4 +96,6 @@ function Signs(tools: Tools) {
   </section>
 }
 
-export default { ...signsMeta, View: Signs } satisfies StudyFeature
+const View = (tools: Tools) => <FigureGate><Signs {...tools} /></FigureGate>
+
+export default { ...signsMeta, View } satisfies StudyFeature

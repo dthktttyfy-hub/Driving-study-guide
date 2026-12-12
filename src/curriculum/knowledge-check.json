@@ -37,6 +37,7 @@
         "Yellow diamond with a straight left line and a right line that bends inward"
       ],
       "optionFigures": ["review-divided-begins.png", "review-divided-ends.png", "review-road-narrows.png"],
+      "optionFigureSize": {"width": 119, "height": 119},
       "answer": 0,
       "explanation": "The Divided Highway Begins sign shows two arrows bending around a divider that starts near the top. The Divided Highway Ends sign shows the divider near the bottom, where the two directions come back together. The third sign is Lane Ends. Its right line bends toward the straight left line because the right lane ends ahead.",
       "concepts": ["divided-highway-begins"]
@@ -47,7 +48,7 @@
       "options": ["right curve.", "curvy road ahead.", "sharp curve ahead."],
       "answer": 2,
       "concepts": ["sharp-curve-sign"],
-      "figure": {"file": "review-chevron.png", "alt": "Yellow rectangle with a black chevron pointing right"},
+      "figure": {"file": "review-chevron.png", "width": 64, "height": 86, "alt": "Yellow rectangle with a black chevron pointing right"},
       "explanation": "A black chevron on a yellow rectangle marks a sharp curve and directs you around it. A right-curve warning is a yellow diamond with a bent arrow, and a curvy-road sign warns of a series of curves."
     },
     {

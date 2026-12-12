@@ -2,85 +2,119 @@
   "stop-sign": {
     "page": 35,
     "alt": "Red octagon with white STOP lettering",
+    "width": 87,
+    "height": 87,
     "placement": "35.15"
   },
   "yield-sign": {
     "page": 35,
     "alt": "Downward-pointing red-and-white triangle",
+    "width": 86,
+    "height": 73,
     "placement": "35.16"
   },
   "warn-sign": {
     "page": 33,
     "alt": "Yellow diamond with a black cross",
+    "width": 86,
+    "height": 86,
     "placement": "33.1"
   },
   "rr-sign": {
     "page": 33,
     "alt": "Round yellow sign marked with an X and two Rs",
+    "width": 110,
+    "height": 108,
     "placement": "33.26"
   },
   "slow-triangle": {
     "page": 65,
     "alt": "An orange triangle bordered in red on the back of a vehicle",
+    "width": 71,
+    "height": 62,
     "placement": "36.8"
   },
   "divided-highway-begins": {
     "page": 33,
     "alt": "Yellow diamond with two black arrows curving away from a black divider near the top of the sign",
+    "width": 86,
+    "height": 85,
     "placement": "33.7"
   },
   "sharp-curve-sign": {
     "page": 33,
     "alt": "Yellow rectangle with a single black chevron pointing right",
+    "width": 60,
+    "height": 86,
     "placement": "33.14"
   },
   "regulatory-signs": {
     "page": 35,
     "alt": "White square with a black left arrow crossed out by a red circle and slash",
+    "width": 76,
+    "height": 79,
     "placement": "35.1"
   },
   "flash-red": {
     "page": 32,
     "alt": "Traffic signal with a flashing round red light",
+    "width": 102,
+    "height": 142,
     "placement": "32.3"
   },
   "flash-yellow": {
     "page": 32,
     "alt": "Traffic signal with a flashing round yellow light",
+    "width": 117,
+    "height": 132,
     "placement": "32.6"
   },
   "steady-yellow": {
     "page": 32,
     "alt": "Three-light traffic signal with the middle yellow lens lit",
+    "width": 49,
+    "height": 127,
     "placement": "32.5"
   },
   "red-arrow": {
     "page": 32,
     "alt": "Traffic signal displaying a steady red arrow pointing right",
+    "width": 57,
+    "height": 60,
     "placement": "32.4"
   },
   "yellow-turn": {
     "page": 32,
     "alt": "Traffic signal with a flashing yellow left arrow",
+    "width": 132,
+    "height": 70,
     "placement": "32.8"
   },
   "green-arrow": {
     "page": 32,
     "alt": "Traffic signal displaying a steady green arrow pointing left",
+    "width": 62,
+    "height": 60,
     "placement": "32.10"
   },
   "center-lines": {
     "page": 36,
-    "alt": "Two-way road with one solid and one broken yellow center marking"
+    "alt": "Two-way road with one solid and one broken yellow center marking",
+    "width": 187,
+    "height": 115
   },
   "white-lines": {
     "page": 36,
     "alt": "One white arrow points up in each lane, with a broken white line between the lanes.",
+    "width": 153,
+    "height": 115,
     "placement": "36.6"
   },
   "center-turn": {
     "page": 37,
     "alt": "A shared center lane with opposing left-turn arrows and solid and broken yellow borders",
+    "width": 293,
+    "height": 200,
     "review": true,
     "question": true,
     "placement": "37.3"
@@ -88,6 +122,8 @@
   "crosswalk": {
     "page": 37,
     "alt": "Overhead views of three marked crossings with stopped cars and a stop sign beside each crossing",
+    "width": 407,
+    "height": 168,
     "review": true,
     "question": true,
     "placement": "37.1"
@@ -95,12 +131,16 @@
   "stop-line": {
     "page": 37,
     "alt": "Overhead views of three marked crossings with stopped cars and a stop sign beside each crossing",
+    "width": 407,
+    "height": 168,
     "review": true,
     "file": "crosswalk"
   },
   "equal-arrival": {
     "page": 31,
     "alt": "Overhead four-way stop, with cars on the approaches and arrows marking the example movement",
+    "width": 187,
+    "height": 191,
     "review": true,
     "question": true,
     "placement": "31.2"
@@ -108,6 +148,8 @@
   "roundabout": {
     "page": 39,
     "alt": "Overhead view of a roundabout with yield markings at the entries, counterclockwise circulating arrows, circulating and entering cars, and the truck apron labeled",
+    "width": 523,
+    "height": 510,
     "file": "roundabout-entry",
     "format": "jpeg",
     "review": true,
@@ -117,17 +159,23 @@
   "roundabout-exit": {
     "page": 39,
     "alt": "A single-lane roundabout with counterclockwise travel, entry yield markings, pedestrian crossings and a truck apron",
+    "width": 477,
+    "height": 465,
     "review": true,
     "file": "roundabout"
   },
   "school-bus": {
     "page": 43,
     "alt": "Two views of a school bus on an undivided road, from behind and from the opposing approach",
+    "width": 539,
+    "height": 130,
     "placement": "43.1"
   },
   "parking-hill": {
     "page": 43,
     "alt": "Three cars showing how their front wheels face for uphill and downhill curb parking",
+    "width": 625,
+    "height": 136,
     "review": true,
     "question": true,
     "placements": [
@@ -138,6 +186,8 @@
   "downhill-parking": {
     "page": 43,
     "alt": "Three cars showing how their front wheels face for uphill and downhill curb parking",
+    "width": 625,
+    "height": 136,
     "review": true,
     "file": "parking-hill",
     "question": true,
@@ -146,16 +196,22 @@
   "tire-tread": {
     "page": 23,
     "alt": "Penny held at the tire tread for a depth check",
+    "width": 110,
+    "height": 110,
     "placement": "23.3"
   },
   "hand-right": {
     "page": 56,
     "alt": "Three drawings showing a driver holding their hand straight out, up and down",
+    "width": 318,
+    "height": 119,
     "placement": "56.2"
   },
   "truck-blind": {
     "page": 56,
     "alt": "Diagram of the blind areas ahead of, beside and behind a large truck",
+    "width": 316,
+    "height": 191,
     "review": true,
     "question": true,
     "placement": "56.1"
@@ -163,11 +219,15 @@
   "deer": {
     "page": 50,
     "alt": "Yellow diamond warning sign with the silhouette of a deer",
+    "width": 127,
+    "height": 130,
     "placement": "33.21"
   },
   "skid": {
     "page": 57,
     "alt": "Two illustrations of a car skidding and its steering-wheel direction",
+    "width": 314,
+    "height": 214,
     "review": true,
     "question": true,
     "placement": "57.1"
@@ -175,16 +235,22 @@
   "emergency-moving": {
     "page": 64,
     "alt": "Illustrations of a fire vehicle, police vehicle and ambulance",
+    "width": 352,
+    "height": 79,
     "placement": "64.1"
   },
   "snowplow": {
     "page": 67,
     "alt": "Driver’s view of a snowplow ahead on a snowy roadway",
+    "width": 310,
+    "height": 204,
     "placement": "67.1"
   },
   "seat-position": {
     "page": 25,
     "alt": "A driver’s right foot on the brake pedal with the heel resting on the floor.",
+    "width": 520,
+    "height": 349,
     "file": "seat-position",
     "format": "jpeg",
     "crop": [
@@ -198,6 +264,8 @@
   "mirrors": {
     "page": 25,
     "alt": "Diagram titled Enhanced Mirror Settings showing the rear view area and the wider left and right mirror views, with blind spots marked.",
+    "width": 561,
+    "height": 456,
     "file": "mirror-settings",
     "format": "jpeg",
     "crop": [
@@ -211,6 +279,8 @@
   "seat-belt": {
     "page": 25,
     "alt": "Two photos of a driver wearing a seat belt: the shoulder harness crossing the chest and the lap belt.",
+    "width": 561,
+    "height": 250,
     "file": "seatbelt",
     "format": "jpeg",
     "crop": [
@@ -224,6 +294,8 @@
   "child-rear": {
     "page": 27,
     "alt": "An infant buckled into a rear-facing child passenger seat.",
+    "width": 461,
+    "height": 538,
     "file": "child-seat",
     "format": "jpeg",
     "crop": [
@@ -237,6 +309,8 @@
   "steering": {
     "page": 29,
     "alt": "A driver holding the steering wheel with hands at the nine and three o’clock positions.",
+    "width": 481,
+    "height": 328,
     "file": "hand-position",
     "format": "jpeg",
     "crop": [
@@ -250,6 +324,8 @@
   "back-up": {
     "page": 30,
     "alt": "A driver turned to look rearward through the back window while the vehicle reverses.",
+    "width": 402,
+    "height": 745,
     "file": "backing-up",
     "format": "jpeg",
     "crop": [
@@ -263,6 +339,8 @@
   "bicycle-gap": {
     "page": 52,
     "alt": "A car moving around a bicyclist with clear space left between them on a two-way road.",
+    "width": 501,
+    "height": 683,
     "file": "passing-cyclist",
     "format": "jpeg",
     "crop": [
@@ -276,6 +354,8 @@
   "tailgater": {
     "page": 52,
     "alt": "A car holding a steady speed with another vehicle following behind it.",
+    "width": 541,
+    "height": 381,
     "file": "space-behind",
     "format": "jpeg",
     "crop": [
@@ -289,6 +369,8 @@
   "work-zone": {
     "page": 66,
     "alt": "Construction equipment used in work zones: an excavator, a dump truck and a backhoe.",
+    "width": 620,
+    "height": 144,
     "file": "work-zone",
     "format": "jpeg",
     "crop": [
@@ -302,6 +384,8 @@
   "work-zone-orange": {
     "page": 34,
     "alt": "Row of orange work-zone signs: Flagger Ahead, Workers Ahead, Road Construction 500 FT, One Lane Road 1000 FT and a Detour arrow.",
+    "width": 624,
+    "height": 124,
     "file": "work-zone-signs",
     "format": "jpeg",
     "crop": [
@@ -314,6 +398,8 @@
   "guide-signs": {
     "page": 36,
     "alt": "Green destination signs reading Spearfish 10 / Rapid City 59, 41st Street 1 Mile and Custer State Park 3 Miles.",
+    "width": 618,
+    "height": 112,
     "file": "guide-signs",
     "format": "jpeg",
     "crop": [
@@ -327,6 +413,8 @@
   "marking-purpose": {
     "page": 36,
     "alt": "Four road diagrams: a double yellow line with passing prohibited in both directions, a dashed yellow line with passing permitted on your side, a dashed yellow line with passing permitted for the other direction, and a one-way road with a dashed white line.",
+    "width": 621,
+    "height": 129,
     "file": "marking-passing",
     "format": "jpeg",
     "crop": [
@@ -339,6 +427,8 @@
   "multi-lane-turn": {
     "page": 38,
     "alt": "Overhead intersection with parallel dotted turn paths for cars in adjacent lanes",
+    "width": 184,
+    "height": 107,
     "crop": [
       367,
       183,
@@ -352,6 +442,8 @@
   "two-point-turnabout": {
     "page": 38,
     "alt": "Overhead sequence of a car backing right from a road into a driveway",
+    "width": 61,
+    "height": 115,
     "crop": [
       36,
       332,
@@ -364,6 +456,8 @@
   "three-point-turnabout": {
     "page": 38,
     "alt": "Overhead sequence of four vehicle positions and curved paths across a two-lane road",
+    "width": 200,
+    "height": 105,
     "crop": [
       375,
       628,
@@ -376,6 +470,8 @@
   "roundabout-lane-choice": {
     "page": 40,
     "alt": "Two-lane roundabout with blue and red vehicle paths and a black-and-white lane diagram",
+    "width": 447,
+    "height": 450,
     "crop": [
       83,
       300,
@@ -389,6 +485,8 @@
   "roundabout-truck-apron": {
     "page": 39,
     "alt": "Roundabout with an inner paved ring and travel paths around it",
+    "width": 311,
+    "height": 308,
     "crop": [
       265,
       443,
@@ -400,6 +498,8 @@
   "cloverleaf-weaving": {
     "page": 41,
     "alt": "Aerial view of Interstate 90 and Interstate 29 crossing with four looping ramps",
+    "width": 540,
+    "height": 275,
     "crop": [
       36,
       87,
@@ -411,6 +511,8 @@
   "back-out-of-parking": {
     "page": 44,
     "alt": "Overhead view of cars in parking stalls and a car backing out at an angle",
+    "width": 133,
+    "height": 71,
     "crop": [
       443,
       150,
@@ -422,6 +524,8 @@
   "parallel-park-position": {
     "page": 44,
     "alt": "Four overhead stages showing a green car backing between two parked cars",
+    "width": 337,
+    "height": 178,
     "crop": [
       137,
       436,
@@ -433,18 +537,24 @@
   "divided-highway-ends": {
     "page": 33,
     "alt": "Yellow diamond warning sign with two black arrows bending around a divider near the bottom.",
+    "width": 119,
+    "height": 119,
     "file": "review-divided-ends",
     "placement": "33.8"
   },
   "lane-ends-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign with a straight left line and a right line bending toward it.",
+    "width": 119,
+    "height": 119,
     "file": "review-road-narrows",
     "placement": "33.9"
   },
   "move-over-lane": {
     "page": 2,
     "alt": "Two lanes run in the same direction. An amber-lit vehicle occupies the right lane, and the gray driving path bends to pass it.",
+    "width": 1410,
+    "height": 999,
     "crop": [
       35,
       35,
@@ -456,6 +566,8 @@
   "driver-phone": {
     "page": 19,
     "alt": "Photograph of a driver holding a phone to the ear with one hand while the other hand is on the wheel.",
+    "width": 343,
+    "height": 232,
     "crop": [
       386.75,
       244.75,
@@ -468,6 +580,8 @@
   "drink-equivalents": {
     "page": 21,
     "alt": "Chart of four drinks in a row: a glass of beer, a glass of malt liquor, a glass of wine and a glass of distilled spirits, each labeled with its alcohol percentage.",
+    "width": 742,
+    "height": 418,
     "crop": [
       163.25,
       169.81,
@@ -480,6 +594,8 @@
   "think-sign": {
     "page": 21,
     "alt": "Photograph of a white diamond-shaped sign on a post beside a rural highway with a red X symbol and the word THINK.",
+    "width": 174,
+    "height": 258,
     "crop": [
       522.5,
       360.77,
@@ -492,6 +608,8 @@
   "vehicle-check": {
     "page": 23,
     "alt": "Illustration of a family standing beside a car, with one person looking down at a wheel.",
+    "width": 614,
+    "height": 261,
     "crop": [
       35,
       166.84,
@@ -504,6 +622,8 @@
   "pressure-gauge": {
     "page": 23,
     "alt": "Illustration of a tire pressure gauge attached to a tire valve, with a dial showing the reading.",
+    "width": 180,
+    "height": 179,
     "crop": [
       481.8,
       329.24,
@@ -516,6 +636,8 @@
   "occupant-motion": {
     "page": 26,
     "alt": "Drawing of a car in a collision, with the impact marked and an occupant shown moving forward inside the car.",
+    "width": 853,
+    "height": 489,
     "crop": [
       142.25,
       208.34,
@@ -527,6 +649,8 @@
   "pedestrian-beacon": {
     "page": 31,
     "alt": "Photograph of a pedestrian hybrid beacon over a crosswalk, with a red signal and a sign reading Crosswalk Stop on Red.",
+    "width": 730,
+    "height": 347,
     "crop": [
       165.5,
       536.24,
@@ -539,6 +663,8 @@
   "four-way-vertical": {
     "page": 31,
     "alt": "Overhead four-way stop. A red arrow marks the vertical movement of the car approaching from the bottom of the diagram.",
+    "width": 316,
+    "height": 326,
     "crop": [
       455,
       229.25,
@@ -551,6 +677,8 @@
   "signal-heads": {
     "page": 32,
     "alt": "Three traffic signal heads side by side, each with one lens lit.",
+    "width": 282,
+    "height": 173,
     "crop": [
       468.5,
       61.13,
@@ -563,6 +691,8 @@
   "steady-red": {
     "page": 32,
     "alt": "Traffic signal head with a round red lens lit.",
+    "width": 83,
+    "height": 220,
     "crop": [
       35,
       167.59,
@@ -574,6 +704,8 @@
   "steady-yellow-arrow": {
     "page": 32,
     "alt": "Traffic signal head showing a steady yellow arrow pointing left.",
+    "width": 95,
+    "height": 99,
     "crop": [
       35,
       432.85,
@@ -585,6 +717,8 @@
   "steady-green": {
     "page": 32,
     "alt": "Traffic signal head with a round green lens lit.",
+    "width": 82,
+    "height": 228,
     "crop": [
       35,
       537.76,
@@ -596,6 +730,8 @@
   "side-road-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign with a black vertical line and a branch line to the right.",
+    "width": 185,
+    "height": 158,
     "crop": [
       162.6,
       172.94,
@@ -607,6 +743,8 @@
   "t-intersection-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign with a black letter T.",
+    "width": 195,
+    "height": 156,
     "crop": [
       268.25,
       172.94,
@@ -618,6 +756,8 @@
   "y-intersection-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign with a black letter Y.",
+    "width": 194,
+    "height": 158,
     "crop": [
       376.9,
       172.94,
@@ -629,6 +769,8 @@
   "curvy-road-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign with a black S-shaped arrow.",
+    "width": 193,
+    "height": 156,
     "crop": [
       484.8,
       173.69,
@@ -640,6 +782,8 @@
   "right-curve-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign with a black arrow bending to the right.",
+    "width": 183,
+    "height": 151,
     "crop": [
       54.7,
       244.2,
@@ -651,6 +795,8 @@
   "merging-traffic-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign with a black vertical arrow and a shorter arrow joining it from the right.",
+    "width": 195,
+    "height": 158,
     "crop": [
       484.05,
       241.2,
@@ -662,6 +808,8 @@
   "added-lane-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign with a black arrow curving in from the left beside a straight vertical arrow, separated by a dashed lane line.",
+    "width": 191,
+    "height": 156,
     "crop": [
       53.2,
       309.47,
@@ -673,6 +821,8 @@
   "signal-ahead-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign with a black signal face showing three lenses.",
+    "width": 196,
+    "height": 156,
     "crop": [
       160.35,
       309.47,
@@ -684,6 +834,8 @@
   "stop-ahead-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign with a black upward arrow above a red octagon.",
+    "width": 193,
+    "height": 158,
     "crop": [
       269,
       309.47,
@@ -695,6 +847,8 @@
   "curve-advisory-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign for a curve with a smaller rectangular plate reading 35 MPH below it.",
+    "width": 185,
+    "height": 146,
     "crop": [
       486.3,
       313.97,
@@ -706,6 +860,8 @@
   "school-crossing-sign": {
     "page": 33,
     "alt": "Fluorescent yellow-green diamond sign showing two walking children.",
+    "width": 191,
+    "height": 154,
     "crop": [
       53.2,
       378.09,
@@ -717,6 +873,8 @@
   "pedestrian-crossing-sign": {
     "page": 33,
     "alt": "Fluorescent yellow-green diamond sign showing a person walking.",
+    "width": 188,
+    "height": 152,
     "crop": [
       161.85,
       378.09,
@@ -728,6 +886,8 @@
   "share-road-bicycles-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign showing a bicycle beside the words Share the Road.",
+    "width": 215,
+    "height": 155,
     "crop": [
       264.95,
       377.74,
@@ -739,6 +899,8 @@
   "bicycle-crossing-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign showing a bicycle.",
+    "width": 190,
+    "height": 152,
     "crop": [
       377.65,
       378.09,
@@ -750,6 +912,8 @@
   "slippery-when-wet-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign showing a car above wavy skid marks.",
+    "width": 185,
+    "height": 149,
     "crop": [
       486.3,
       379.59,
@@ -761,6 +925,8 @@
   "steep-hill-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign showing a truck on a steep slope.",
+    "width": 157,
+    "height": 154,
     "crop": [
       167.85,
       444.85,
@@ -772,6 +938,8 @@
   "roundabout-ahead-sign": {
     "page": 33,
     "alt": "Yellow diamond warning sign showing three arrows in a circle.",
+    "width": 107,
+    "height": 154,
     "crop": [
       285.5,
       444.85,
@@ -783,6 +951,8 @@
   "low-clearance-sign": {
     "page": 33,
     "alt": "Yellow diamond sign reading 12 feet 6 inches above a downward arrow.",
+    "width": 150,
+    "height": 154,
     "crop": [
       385.12,
       444.86,
@@ -794,6 +964,8 @@
   "advisory-speed-plate": {
     "page": 33,
     "alt": "Small yellow rectangular plate reading 35 M.P.H.",
+    "width": 174,
+    "height": 154,
     "crop": [
       488.48,
       444.85,
@@ -805,6 +977,8 @@
   "crossbuck-sign": {
     "page": 33,
     "alt": "White X-shaped sign with black lettering mounted on a post.",
+    "width": 181,
+    "height": 170,
     "crop": [
       35,
       624.23,
@@ -817,6 +991,8 @@
   "rail-emergency-sign": {
     "page": 34,
     "alt": "Blue rectangular sign with a phone number and a crossing identification code.",
+    "width": 235,
+    "height": 142,
     "crop": [
       261.13,
       256.32,
@@ -829,6 +1005,8 @@
   "drum": {
     "page": 34,
     "alt": "Orange and white striped work-zone drum.",
+    "width": 177,
+    "height": 193,
     "crop": [
       52.92,
       502.89,
@@ -840,6 +1018,8 @@
   "cone": {
     "page": 34,
     "alt": "Orange and white striped traffic cone.",
+    "width": 113,
+    "height": 193,
     "crop": [
       166.65,
       502.9,
@@ -851,6 +1031,8 @@
   "tube": {
     "page": 34,
     "alt": "Orange and white striped flexible traffic tube on a base.",
+    "width": 96,
+    "height": 193,
     "crop": [
       271.17,
       502.9,
@@ -862,6 +1044,8 @@
   "barricade": {
     "page": 34,
     "alt": "Orange and white striped barricade with a light on top.",
+    "width": 360,
+    "height": 193,
     "crop": [
       344.05,
       502.89,
@@ -873,6 +1057,8 @@
   "road-closed-sign": {
     "page": 34,
     "alt": "White rectangular sign reading Road Closed above an orange and white striped barricade.",
+    "width": 217,
+    "height": 193,
     "crop": [
       483.37,
       502.89,
@@ -884,6 +1070,8 @@
   "rail-crossing-tracks": {
     "page": 34,
     "alt": "White crossbuck sign with a small panel below it showing a number.",
+    "width": 192,
+    "height": 227,
     "crop": [
       503,
       35.7,
@@ -895,6 +1083,8 @@
   "active-crossing-lights": {
     "page": 34,
     "alt": "Railroad crossing signal with two round red lights below a crossbuck sign.",
+    "width": 175,
+    "height": 248,
     "crop": [
       35,
       35.9,
@@ -906,6 +1096,8 @@
   "flagger-paddles": {
     "page": 34,
     "alt": "Two flaggers beside an intersection, each holding an octagonal paddle. The flagger on the left holds a SLOW paddle and the flagger on the right holds a STOP paddle.",
+    "width": 413,
+    "height": 270,
     "crop": [
       418.5,
       591.56,
@@ -918,6 +1110,8 @@
   "no-right-turn-sign": {
     "page": 35,
     "alt": "White square sign with a black arrow turning right, covered by a red circle and slash.",
+    "width": 191,
+    "height": 141,
     "crop": [
       179.37,
       116.79,
@@ -929,6 +1123,8 @@
   "no-u-turn-sign": {
     "page": 35,
     "alt": "White square sign with a black U-shaped arrow, covered by a red circle and slash.",
+    "width": 191,
+    "height": 143,
     "crop": [
       269,
       116.79,
@@ -940,6 +1136,8 @@
   "straight-only-sign": {
     "page": 35,
     "alt": "White square sign with a single black upward arrow.",
+    "width": 179,
+    "height": 141,
     "crop": [
       361.62,
       116.79,
@@ -951,6 +1149,8 @@
   "left-turn-only-sign": {
     "page": 35,
     "alt": "White square sign with a single black arrow pointing left.",
+    "width": 189,
+    "height": 139,
     "crop": [
       449.75,
       118.29,
@@ -962,6 +1162,8 @@
   "straight-or-right-sign": {
     "page": 35,
     "alt": "White square sign with a black arrow that branches straight and to the right.",
+    "width": 189,
+    "height": 137,
     "crop": [
       89.75,
       179.4,
@@ -973,6 +1175,8 @@
   "no-parking-sign": {
     "page": 35,
     "alt": "White rectangular sign with the printed words NO PARKING.",
+    "width": 104,
+    "height": 140,
     "crop": [
       196.2,
       179.05,
@@ -984,6 +1188,8 @@
   "do-not-enter-sign": {
     "page": 35,
     "alt": "Red square sign with a white bar and the words Do Not Enter.",
+    "width": 139,
+    "height": 139,
     "crop": [
       279.5,
       179.4,
@@ -995,6 +1201,8 @@
   "fines-double-sign": {
     "page": 35,
     "alt": "White rectangular sign with the words Fines Double in black letters.",
+    "width": 179,
+    "height": 137,
     "crop": [
       361.67,
       179.4,
@@ -1006,6 +1214,8 @@
   "left-turn-yield-sign": {
     "page": 35,
     "alt": "White rectangular sign reading Left Turn Yield on Green with a green circle below.",
+    "width": 115,
+    "height": 138,
     "crop": [
       464,
       179.4,
@@ -1017,6 +1227,8 @@
   "speed-limit-signs": {
     "page": 35,
     "alt": "Two black-and-white speed limit signs side by side. The left reads SPEED LIMIT 65 with MINIMUM 55; the right reads SPEED LIMIT 50.",
+    "width": 365,
+    "height": 288,
     "crop": [
       236,
       334.16,
@@ -1029,6 +1241,8 @@
   "do-not-pass-sign": {
     "page": 35,
     "alt": "Vertical white sign with the black words Do Not Pass and a black border.",
+    "width": 137,
+    "height": 198,
     "crop": [
       524,
       635.58,
@@ -1040,6 +1254,8 @@
   "no-passing-pennant": {
     "page": 35,
     "alt": "Yellow pennant-shaped sign with black lettering, mounted on a post.",
+    "width": 238,
+    "height": 168,
     "crop": [
       35,
       635.53,
@@ -1051,6 +1267,8 @@
   "one-way": {
     "page": 35,
     "alt": "Horizontal black sign with a white arrow pointing right and the words One Way.",
+    "width": 184,
+    "height": 71,
     "crop": [
       474.5,
       584.91,
@@ -1062,6 +1280,8 @@
   "route-markers": {
     "page": 36,
     "alt": "Four route marker signs in a row: an interstate shield, a U.S. route shield, a state route marker and a county route marker.",
+    "width": 906,
+    "height": 162,
     "crop": [
       131.75,
       198.57,
@@ -1074,6 +1294,8 @@
   "rest-area-sign": {
     "page": 36,
     "alt": "Blue rectangular sign reading REST AREA 1 MILE.",
+    "width": 330,
+    "height": 166,
     "crop": [
       428.35,
       271.93,
@@ -1085,6 +1307,8 @@
   "center-lane-only-sign": {
     "page": 37,
     "alt": "Vertical white sign reading Center Lane and Only above and below two black arrows curving in opposite directions.",
+    "width": 133,
+    "height": 194,
     "crop": [
       35,
       293.24,
@@ -1096,6 +1320,8 @@
   "forward-two-point-turnabout": {
     "page": 38,
     "alt": "Overhead diagram of a car driving forward into a driveway and backing out to the opposite direction.",
+    "width": 164,
+    "height": 303,
     "crop": [
       514.5,
       409.17,
@@ -1108,6 +1334,8 @@
   "u-turn-path": {
     "page": 39,
     "alt": "Overhead diagram of a two-lane road with a car following a U-shaped path across the center line to face the other way.",
+    "width": 527,
+    "height": 352,
     "crop": [
       374,
       35.75,
@@ -1120,6 +1348,8 @@
     "page": 42,
     "enlarge": true,
     "alt": "Overhead diagram of a diverging diamond interchange with colored paths crossing between two signalized intersections.",
+    "width": 1324,
+    "height": 923,
     "crop": [
       51.5,
       110.69,
@@ -1131,6 +1361,8 @@
   "back-out-angled": {
     "page": 44,
     "alt": "Overhead view of cars in angled parking stalls and one car backing out.",
+    "width": 348,
+    "height": 184,
     "crop": [
       443.45,
       50.75,
@@ -1142,6 +1374,8 @@
   "arm-signals": {
     "page": 49,
     "alt": "Three drawings of a driver showing left-arm signals in three positions.",
+    "width": 657,
+    "height": 236,
     "crop": [
       179.75,
       371.07,
@@ -1154,6 +1388,8 @@
   "curve-entry": {
     "page": 50,
     "alt": "Diagram of a curved road with a car on the curve and arrows marked in the roadway.",
+    "width": 277,
+    "height": 354,
     "crop": [
       470,
       330.32,
@@ -1166,6 +1402,8 @@
   "deer-scene": {
     "page": 50,
     "alt": "A deer warning sign beside a windshield view of a deer standing on the road shoulder ahead.",
+    "width": 533,
+    "height": 244,
     "crop": [
       372.5,
       74.56,
@@ -1177,6 +1415,8 @@
   "sight-distance": {
     "page": 51,
     "alt": "A green car and four numbered positions along the lane toward a fixed roadside point. A bracket below the road marks four seconds of sight distance.",
+    "width": 408,
+    "height": 229,
     "crop": [
       420.5,
       315.49,
@@ -1188,6 +1428,8 @@
   "space-cushion": {
     "page": 51,
     "alt": "Overhead diagram of a car with arrows pointing forward and outward on every side.",
+    "width": 501,
+    "height": 286,
     "crop": [
       384.5,
       35.5,
@@ -1199,6 +1441,8 @@
   "following-gap": {
     "page": 51,
     "alt": "Driver view of a car ahead with the gap between the two vehicles marked as four seconds.",
+    "width": 379,
+    "height": 283,
     "crop": [
       431,
       199.04,
@@ -1210,6 +1454,8 @@
   "headlight-500": {
     "page": 54,
     "alt": "Two panels mark 500 feet between cars. In the upper panel their front ends face one another. In the lower panel the cars face the same way.",
+    "width": 539,
+    "height": 209,
     "crop": [
       369.5,
       516.73,
@@ -1221,6 +1467,8 @@
   "warning-triangle": {
     "page": 55,
     "alt": "A stalled car sits on the shoulder. A warning flare is on the shoulder 200 to 300 feet back, and a green car moves over before passing.",
+    "width": 521,
+    "height": 352,
     "crop": [
       375,
       509.31,
@@ -1232,6 +1480,8 @@
   "side-collision": {
     "page": 59,
     "alt": "Overhead drawing of a car being struck from the side with the impact marked.",
+    "width": 481,
+    "height": 282,
     "crop": [
       391.55,
       72.84,
@@ -1243,6 +1493,8 @@
   "school-speed-flashing": {
     "page": 61,
     "alt": "School zone sign reading School Speed 20 with the words when flashing at the bottom.",
+    "width": 119,
+    "height": 277,
     "crop": [
       531.5,
       257.82,
@@ -1255,6 +1507,8 @@
   "yield-pedestrian-sign": {
     "page": 61,
     "alt": "Yellow and white sign with a yield symbol and a pedestrian figure, reading within crosswalk.",
+    "width": 122,
+    "height": 333,
     "crop": [
       530,
       93.92,
@@ -1267,6 +1521,8 @@
   "passing-bicyclist": {
     "page": 61,
     "alt": "A bicyclist riding on the road with a car approaching from the opposite direction.",
+    "width": 287,
+    "height": 271,
     "crop": [
       467,
       597.76,
@@ -1279,6 +1535,8 @@
   "motorcycle-intersection": {
     "page": 62,
     "alt": "Overhead diagram of an intersection with a car and a motorcycle approaching from different directions.",
+    "width": 286,
+    "height": 295,
     "crop": [
       467,
       375.36,
@@ -1291,6 +1549,8 @@
   "motorcycle-blindspot": {
     "page": 62,
     "alt": "Two mirror-view diagrams marking the areas beside a car, with a motorcycle shown in one of them.",
+    "width": 351,
+    "height": 249,
     "crop": [
       442.45,
       244.72,
@@ -1303,6 +1563,8 @@
   "truck-bus-band": {
     "page": 62,
     "alt": "Three large vehicles in a row: a semi-truck, a motor coach and a school bus.",
+    "width": 629,
+    "height": 116,
     "crop": [
       320.75,
       555.58,
@@ -1315,6 +1577,8 @@
   "truck-following": {
     "page": 63,
     "alt": "Driver view from close behind a truck, showing the back of the trailer ahead of the car dashboard.",
+    "width": 297,
+    "height": 277,
     "crop": [
       462.5,
       221.15,
@@ -1327,6 +1591,8 @@
   "truck-turn": {
     "page": 63,
     "alt": "Overhead drawing of a truck swinging wide as it turns right at a corner.",
+    "width": 293,
+    "height": 280,
     "crop": [
       464,
       357.97,
@@ -1339,6 +1605,8 @@
   "slow-tractor": {
     "page": 65,
     "alt": "An orange and red triangle emblem on a post above a yellow diamond sign showing a farm tractor.",
+    "width": 116,
+    "height": 230,
     "crop": [
       530.15,
       142.33,
@@ -1351,6 +1619,8 @@
   "buggy-horse": {
     "page": 65,
     "alt": "Two yellow diamond warning signs, one showing a horse-drawn buggy and one showing a horseback rider.",
+    "width": 126,
+    "height": 263,
     "crop": [
       528.5,
       239.98,
@@ -1363,6 +1633,8 @@
   "flagger-ahead-sign": {
     "page": 34,
     "alt": "Orange diamond sign showing a worker holding a flag.",
+    "width": 268,
+    "height": 194,
     "crop": [
       40.4,
       421.13,
@@ -1374,6 +1646,8 @@
   "workers-ahead-sign": {
     "page": 34,
     "alt": "Orange diamond sign showing a worker using a shovel.",
+    "width": 268,
+    "height": 194,
     "crop": [
       142.25,
       421.12,
@@ -1385,6 +1659,8 @@
   "road-construction-sign": {
     "page": 34,
     "alt": "Orange diamond sign reading Road Construction 500 FT.",
+    "width": 262,
+    "height": 194,
     "crop": [
       243.85,
       421.13,
@@ -1396,6 +1672,8 @@
   "one-lane-road-sign": {
     "page": 34,
     "alt": "Orange diamond sign reading One Lane Road 1000 FT.",
+    "width": 270,
+    "height": 194,
     "crop": [
       354.7,
       421.13,
@@ -1407,6 +1685,8 @@
   "detour-sign": {
     "page": 34,
     "alt": "Orange and black detour sign with an arrow pointing right.",
+    "width": 269,
+    "height": 124,
     "crop": [
       478.15,
       447.78,
@@ -1418,6 +1698,8 @@
   "marking-double-solid": {
     "page": 36,
     "alt": "Overhead diagram of a two-way road with a double solid yellow center line.",
+    "width": 312,
+    "height": 193,
     "crop": [
       46.85,
       546.17,
@@ -1429,6 +1711,8 @@
   "marking-solid-broken": {
     "page": 36,
     "alt": "Overhead diagram of a two-way road with one solid and one dashed yellow center line.",
+    "width": 312,
+    "height": 193,
     "crop": [
       187.77,
       546.16,
@@ -1440,6 +1724,8 @@
   "marking-broken-yellow": {
     "page": 36,
     "alt": "Overhead diagram of a two-way road with a dashed yellow center line.",
+    "width": 313,
+    "height": 193,
     "crop": [
       328.95,
       546.17,
@@ -1451,6 +1737,8 @@
   "no-parking-slashed": {
     "page": 43,
     "alt": "White rectangular sign with a black letter P under a red circle and slash.",
+    "width": 231,
+    "height": 230,
     "crop": [
       488,
       292.7,
