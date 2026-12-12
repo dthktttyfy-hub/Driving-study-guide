@@ -1,7 +1,16 @@
+import { Suspense, lazy } from 'react'
 import { Challenge } from '../study/Challenges'
 import type { Scene } from '../study/Challenges'
 import type { StudyFeature, Tools } from '../study/types'
+import approachArt from '../assets/intersection/prairie-approach.webp'
 import './intersections.css'
+
+// The walkthrough board loads on demand; the service worker precaches its
+// chunk and artwork, so it works offline (#128, #150, #151).
+const IntersectionDemo = lazy(() => import('./IntersectionArt'))
+
+const demo = (kind: 'roundabout' | 'crossroads') =>
+  <Suspense fallback={<div className="demo-loading" role="status">Loading the walkthrough…</div>}><IntersectionDemo kind={kind} /></Suspense>
 
 function TurnScene({ answered }: { answered: boolean }) {
   const label = 'Your lime car approaches headed north for a left turn. A violet car approaches straight from the opposite direction.'
@@ -30,6 +39,7 @@ const scenes: Scene[] = [
       'The car on the left',
       'The car that arrived first',
     ],
+    demo: demo('crossroads'),
   },
   {
     conceptId: 'turn-left',
@@ -42,10 +52,11 @@ const scenes: Scene[] = [
     figure: 'roundabout',
     prompt: 'A car is already circulating as you wait at the roundabout entry. When may your car enter?',
     choices: ['After the circulating car passes and there is a safe gap', 'Immediately because the other car is on your left', 'When the other car stops to let you enter'],
+    demo: demo('roundabout'),
   },
 ]
 
 function Intersections(tools: Tools) {
   return <Challenge title="Intersection decisions" scenes={scenes} tools={tools} />
 }
-export default { id: 'intersections', section: 'practice', title: 'Intersection decisions', description: 'Decide who goes first and use the manual’s own intersection figures.', symbol: '✚', View: Intersections } satisfies StudyFeature
+export default { id: 'intersections', section: 'practice', title: 'Intersection decisions', description: 'Decide who goes first, then watch how it plays out.', symbol: '✚', art: approachArt, View: Intersections } satisfies StudyFeature

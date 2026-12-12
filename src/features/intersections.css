@@ -3,3 +3,31 @@
 .junction[data-play=true] .junction-turn{animation:cross-turn 1.4s ease-out both}
 @keyframes cross-stop{to{transform:translateX(245px)}}
 @keyframes cross-turn{to{transform:translateX(165px)}}
+
+/* Supplemental intersection walkthroughs (#150, #151). The manual's printed
+   figures stay in place above; this block is an original practice illustration
+   with user-run playback and discrete still steps. */
+.demo{display:grid;gap:.6rem;margin-block:.9rem;padding:.85rem;border:1px solid var(--border);border-radius:.85rem;background:#2a2140}
+.demo-title{margin:0;font-size:1.08rem}
+.demo-legend{margin:0}
+.demo-stage{position:relative;width:100%;max-width:34rem;margin-inline:auto;aspect-ratio:560/400;border-radius:.75rem;border:1px solid var(--border);overflow:hidden;background:#c9d2a6}
+.demo-board{display:block;width:100%;height:100%}
+.demo-car{position:absolute;width:6.4286%;aspect-ratio:36/21;transform-origin:center}
+.demo-car img{display:block;width:100%;height:100%}
+.demo-signal{position:absolute;left:33%;top:89%;width:15%;aspect-ratio:1;border-radius:50%;background:#ffd75e;box-shadow:0 0 6px 2px rgba(255,215,94,.75);transform:translate(-50%,-50%)}
+.demo-caption{margin:0;min-height:3.2em}
+.demo-stepcount{margin:0}
+.demo-controls{display:flex;flex-wrap:wrap;gap:.5rem}
+.demo-controls .action{flex:1 1 auto;min-width:8.5rem}
+.demo-controls .action[aria-disabled=true]{opacity:.55;cursor:default}
+/* The loading placeholder reserves the stage box, so nothing below the
+   walkthrough shifts when the chunk and artwork arrive (#151). */
+.demo-loading{display:grid;place-items:center;width:100%;max-width:34rem;margin-inline:auto;aspect-ratio:560/400;border:1px dashed var(--border);border-radius:.75rem;color:var(--muted);text-align:center}
+
+/* The illustrated Practice entry for Intersection Decisions (#151). */
+.practice-row-art{display:block;width:5.25rem;aspect-ratio:19/12;object-fit:cover;border-radius:.7rem;border:1px solid var(--border)}
+@media(max-width:355px){.practice-row-art{width:3.4rem;border-radius:.55rem}}
+
+/* The Learn invite expands the same walkthrough in place (#151). */
+.learn-walkthrough{display:grid;gap:.6rem;justify-items:start}
+.learn-walkthrough .demo{width:100%}

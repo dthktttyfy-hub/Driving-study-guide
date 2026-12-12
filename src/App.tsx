@@ -92,7 +92,7 @@ export function useRoute (resetView: () => void): Route {
   return route
 }
 
-const eagerFeatures = Object.values(import.meta.glob<StudyFeature>(['./features/*.tsx', '!./features/StoryArt.tsx', '!./features/KitArt.tsx', '!./features/FieldKit.tsx', '!./features/story.tsx', '!./features/signs.tsx'], { eager: true, import: 'default' }))
+const eagerFeatures = Object.values(import.meta.glob<StudyFeature>(['./features/*.tsx', '!./features/StoryArt.tsx', '!./features/KitArt.tsx', '!./features/FieldKit.tsx', '!./features/IntersectionArt.tsx', '!./features/story.tsx', '!./features/signs.tsx'], { eager: true, import: 'default' }))
 
 /** A feature view that loads on demand, while its registry metadata stays eager (#128). */
 function lazyView (load: () => Promise<{ default: StudyFeature }>) {
@@ -220,7 +220,7 @@ export function App() {
           <h2 id={'practice-group-' + group.id}>{group.title}</h2>
           <ul className="practice-rows">{members.map(feature => <li key={feature.id}>
             <a className="panel practice-row" href={'#' + screen + '/' + feature.id}>
-              {feature.symbol && <span className="activity-icon" aria-hidden="true">{feature.symbol}</span>}
+              {feature.art ? <img className="practice-row-art" src={feature.art} alt="" draggable={false} /> : feature.symbol && <span className="activity-icon" aria-hidden="true">{feature.symbol}</span>}
               <span className="practice-row-copy"><strong>{feature.title}</strong><span className="muted">{feature.description}</span></span>
               <span className="activity-open" aria-hidden="true">Open</span>
             </a>
