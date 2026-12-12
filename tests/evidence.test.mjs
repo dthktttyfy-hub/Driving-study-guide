@@ -94,3 +94,17 @@ test('the bus passages keep the printed p. 43 quotation with a dated clarificati
   const printed = evidence['school-bus'][0].excerpts[0]
   assert(printed.startsWith('You must always stop for a school bus that has its red lights flashing'), 'the printed quotation is unchanged')
 })
+
+test('the school-bus card itself limits the oncoming exception by lane count, not by barrier', () => {
+  const [passage] = evidence['school-bus']
+  assert.equal(passage.excerpts[0], 'You must always stop for a school bus that has its red lights flashing or its stop arm extended at all times unless the roadway is separated by a physical barrier. After the school bus’s red lights have stopped flashing and the stop arm is no longer visible, proceed slowly watching for children.', 'the printed p. 43 quotation is kept verbatim')
+  const explanation = passage.excerpts.find(excerpt => typeof excerpt === 'object' && excerpt.kind === 'explanation')
+  assert(explanation, 'the school-bus card carries its own clarification')
+  assert.match(explanation.text, /^SDCL 32-32-6 as amended in 2025:/)
+  assert.match(explanation.text, /same direction as the bus must always stop/)
+  assert.match(explanation.text, /Oncoming drivers .* only on a highway providing two or more lanes of travel in each direction/)
+  assert.match(explanation.text, /physical barrier alone does not create this exception/)
+  assert.match(explanation.text, /at least 15 feet from the school bus/)
+  assert.match(explanation.text, /lane designated only for turning is not a lane of travel/)
+  assert.equal(passage.source, 'https://sdlegislature.gov/Statutes/32-32-6')
+})

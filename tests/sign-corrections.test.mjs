@@ -21,6 +21,15 @@ test('the added-lane sign joins from the printed left side', () => {
   assert.match(byId.get('added-lane-sign').lesson, /neither lane has to merge/)
 })
 
+test('the added-lane recall describes a separate lane beginning on the left and keeps its key', () => {
+  const item = resolveItem(byId.get('added-lane-sign'), recall, 'recall')
+  assert.equal(item.prompt, 'The added lane sign shows a new travel lane beginning on the left and continuing beside your lane. What should drivers in your lane do?')
+  assert(!/join|merge/i.test(item.prompt), 'the prompt does not suggest the lanes join or merge')
+  assert.deepEqual(item.options, ['Stay in their lane', 'Merge left immediately', 'Stop and yield'])
+  assert.equal(item.options[0], 'Stay in their lane', 'the scored key is unchanged')
+  assert.equal(byId.get('added-lane-sign').revision, 3, 'saved progress keeps the same concept revision')
+})
+
 test('the merging-traffic crop joins from the printed right side', () => {
   assert.match(figures['merging-traffic-sign'].alt, /from the right/)
 })

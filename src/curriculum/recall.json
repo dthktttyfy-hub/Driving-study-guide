@@ -562,7 +562,7 @@
     ]
   },
   "added-lane-sign": {
-    "prompt": "The added lane sign means a new lane joins and drivers in your lane should do what?",
+    "prompt": "The added lane sign shows a new travel lane beginning on the left and continuing beside your lane. What should drivers in your lane do?",
     "options": [
       "Stay in their lane",
       "Merge left immediately",
