@@ -48,8 +48,10 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
       const current = ++request
       const worker = workers.controller ?? registration?.active
       if (!worker) return
-      setReady(false)
-      setIssue(false)
+      // Keep the last verified result on screen while this check runs. Resetting
+      // it first flips the status copy back to "Checking…", which reflows the
+      // page and can move a control out from under a tap or click that is
+      // already in flight (#147).
       const complete = await cachedInstallation(worker, navigator.onLine).catch(() => false)
       if (open && current === request) { setReady(complete); setIssue(!complete) }
       // A large offline download can outlast the first verification. Re-check while the
@@ -111,11 +113,11 @@ export function OfflineStatus({ busy, settings }: { busy: boolean; settings: boo
   }, [reload, busy])
 
   return <>
-    {!online && <p className="notice" role="status">Offline · {ready ? 'Study activities are available.' : 'Reconnect to finish downloading the app.'}</p>}
+    {!online && <p className="notice offline-notice" role="status">Offline · {ready ? 'Study activities are available.' : 'Reconnect to finish downloading the app.'}</p>}
     {waiting && !busy && <div className="notice" role="status">An update is ready. <button className="action secondary" onClick={() => waiting.postMessage('ACTIVATE_READY_UPDATE')}>Apply update</button></div>}
     {settings && <section className="panel"><h2>Install and use offline</h2>
       <p>In Safari, use Share, then Add to Home Screen. Turn on Open as Web App if the option appears.</p>
-      <p role="status">{ready ? 'Ready for offline study on this installation.' : issue ? 'Offline download is incomplete. Connect to download the missing files.' : 'Checking and downloading files for offline study.'}</p>
+      <p className="offline-status" role="status">{ready ? 'Ready for offline study on this installation.' : issue ? 'Offline download is incomplete. Connect to download the missing files.' : 'Checking and downloading files for offline study.'}</p>
       {issue && online && <button className="action secondary" onClick={() => verify.current()}>Retry offline download</button>}
     </section>}
   </>

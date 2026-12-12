@@ -67,6 +67,10 @@ p{line-height:1.55}
 .route-number,.activity-icon{display:grid;place-items:center;border-radius:.8rem;background:#3d2a67;color:var(--accent);font-weight:900;width:2.65rem;height:2.65rem}
 .source{color:var(--muted);font-size:.88rem}
 .notice{background:#482546;border:1px solid #86536e;padding:.75rem 1rem;border-radius:.85rem;margin-bottom:1rem}
+/* The offline copy swaps as checks finish. Reserve its tallest variant so a
+   swap cannot reflow the page under an in-flight tap or click (#147). */
+.offline-notice{min-block-size:4.75rem}
+.offline-status{min-block-size:3.125rem}
 .session{max-width:43rem;margin-inline:auto}
 .session-top{display:flex;align-items:center;justify-content:space-between}
 .lesson-card h1{font-size:clamp(1.75rem,5vw,3rem);margin-bottom:0}
