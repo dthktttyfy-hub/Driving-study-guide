@@ -95,15 +95,20 @@ printed rule but had no scored decision.
   the Intersection Decisions stem asks the decision instead of naming it.
 - **Follow-up wording (#144).** The `school-bus` evidence card keeps the
   printed p. 43 quotation and its own dated SDCL 32-32-6 clarification now
-  states the lane-count rule: same-direction traffic always stops, oncoming
-  traffic is excused only on a highway with two or more lanes of travel in each
-  direction, and a physical barrier alone does not create the exception (plus
-  the 15-foot distance and the turn-lane exclusion). The `added-lane-sign`
+  states the lane-count rule: drivers approaching the stopped bus from behind
+  stop when its red lights are flashing, oncoming traffic is excused only on a
+  highway with two or more lanes of travel in each direction, and a physical
+  barrier alone does not create the exception (plus the 15-foot distance and
+  the turn-lane exclusion). The `added-lane-sign`
   recall prompt describes a new travel lane beginning on the left and
   continuing beside your lane (p. 33) instead of saying it "joins"; the key,
   distractors, artwork, IDs and concept revision are unchanged. Rendered views:
   [added-lane recall](renders/issue-144-added-lane-recall.png) (iPhone) and
   [school-bus evidence card](renders/issue-144-school-bus-card.png) (desktop).
+  **Qualification (#146).** The same-direction duty now names the red signal in
+  the same sentence ("must stop when its red lights are flashing") so the card
+  cannot be read as an unconditional stop, which the amber case scores
+  differently.
 
 ## Source conflicts and dated resolutions
 
