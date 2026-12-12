@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { tapBelowFigure } from './scene'
 
 const stopChoice = 'The car on your right'
 
@@ -9,7 +10,7 @@ test('the four-way stop figure is the first presentation and returns with the re
   await expect(figure).toHaveAttribute('src', /manual\/equal-arrival\.png$/)
   await expect.poll(() => figure.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
 
-  await page.getByRole('button', { name: stopChoice, exact: true }).click()
+  await tapBelowFigure(page, stopChoice)
   await expect(page.getByRole('heading', { name: 'Correct!', exact: true })).toBeVisible()
   await expect(figure).toBeVisible()
   await expect(page.locator('.feedback')).toContainText('South Dakota Driver’s License Manual, p. 31')
@@ -17,7 +18,7 @@ test('the four-way stop figure is the first presentation and returns with the re
 
 test('the roundabout figure shows the entry decision and the unlabeled manual crop', async ({ page }) => {
   await page.goto('/#practice/intersections')
-  await page.getByRole('button', { name: stopChoice, exact: true }).click()
+  await tapBelowFigure(page, stopChoice)
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
   await page.getByRole('button', { name: 'Let the oncoming car clear, then turn when safe', exact: true }).click()
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
@@ -28,14 +29,14 @@ test('the roundabout figure shows the entry decision and the unlabeled manual cr
   await expect(figure).toHaveAttribute('src', /manual\/roundabout-entry\.jpg$/)
   await expect.poll(() => figure.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
 
-  await page.getByRole('button', { name: 'After the circulating car passes and there is a safe gap', exact: true }).click()
+  await tapBelowFigure(page, 'After the circulating car passes and there is a safe gap')
   await expect(page.getByRole('heading', { name: 'Correct!', exact: true })).toBeVisible()
   await expect(page.locator('.feedback')).toContainText('South Dakota Driver’s License Manual, pp. 39-40')
 })
 
 test('the turn-left scene keeps its app-drawn simulation with no manual figure', async ({ page }) => {
   await page.goto('/#practice/intersections')
-  await page.getByRole('button', { name: stopChoice, exact: true }).click()
+  await tapBelowFigure(page, stopChoice)
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('You want to turn left on steady green. What do you do?')
@@ -59,13 +60,21 @@ test('the cited scenes keep their figures offline on a phone-width reload', asyn
   await context.setOffline(false)
 })
 
-test('reduced motion leaves the manual figure still and the decision usable', async ({ page }) => {
+test('reduced motion leaves the manual figure still and the walkthrough as steps', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#practice/intersections')
   const figure = page.locator('.scene-figure img').first()
   await expect(figure).toBeVisible()
-  await page.getByRole('button', { name: stopChoice, exact: true }).click()
+  await tapBelowFigure(page, stopChoice)
   await expect(page.getByRole('heading', { name: 'Correct!', exact: true })).toBeVisible()
   await expect(figure).toBeVisible()
-  await expect(page.locator('.road-scene')).toHaveCount(0)
+
+  // The supplemental walkthrough offers still steps and the same captions.
+  const demo = page.locator('[data-demo="crossroads"]')
+  await expect(demo).toBeVisible()
+  await expect(demo.locator('.demo-stepcount')).toHaveText('Step 1 of 6')
+  await expect(page.getByRole('button', { name: 'Play the demonstration', exact: true })).toHaveCount(0)
+  await demo.getByRole('button', { name: 'Next step', exact: true }).click()
+  await expect(demo.locator('.demo-stepcount')).toHaveText('Step 2 of 6')
+  await expect(demo.locator('[data-role="learner"]')).toHaveAttribute('data-y', '277.0')
 })

@@ -29,5 +29,7 @@ export type StudyFeature = {
   title: string
   description?: string
   symbol?: string
+  /** An illustrative entry image for the practice directory (#151). */
+  art?: string
   View: ComponentType<Tools>
 }

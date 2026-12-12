@@ -1,0 +1,1882 @@
+{
+ "roundabout": [
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 201.07,
+    "y": 228.73,
+    "rot": 70,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 201.07,
+    "y": 228.73,
+    "rot": 70,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 201.07,
+    "y": 228.73,
+    "rot": 70,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 201.07,
+    "y": 228.73,
+    "rot": 70,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 201.07,
+    "y": 228.73,
+    "rot": 70,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 201.07,
+    "y": 228.73,
+    "rot": 70,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 201.07,
+    "y": 228.73,
+    "rot": 70,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 201.07,
+    "y": 228.73,
+    "rot": 70,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 203.87,
+    "y": 235.5,
+    "rot": 65,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 207.25,
+    "y": 242,
+    "rot": 60,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 211.19,
+    "y": 248.18,
+    "rot": 55,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 215.65,
+    "y": 253.99,
+    "rot": 50,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 220.6,
+    "y": 259.4,
+    "rot": 45,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 226.01,
+    "y": 264.35,
+    "rot": 40,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 231.82,
+    "y": 268.81,
+    "rot": 35,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 238,
+    "y": 272.75,
+    "rot": 30,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 244.5,
+    "y": 276.13,
+    "rot": 25,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 251.27,
+    "y": 278.93,
+    "rot": 20,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 258.26,
+    "y": 281.14,
+    "rot": 15,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 265.41,
+    "y": 282.72,
+    "rot": 10,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 272.68,
+    "y": 283.68,
+    "rot": 5,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 280,
+    "y": 284,
+    "rot": 0,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 287.32,
+    "y": 283.68,
+    "rot": -5,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 294.59,
+    "y": 282.72,
+    "rot": -10,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 301.74,
+    "y": 281.14,
+    "rot": -15,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 308.73,
+    "y": 278.93,
+    "rot": -20,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 315.5,
+    "y": 276.13,
+    "rot": -25,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 322,
+    "y": 272.75,
+    "rot": -30,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 328.18,
+    "y": 268.81,
+    "rot": -35,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 333.99,
+    "y": 264.35,
+    "rot": -40,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 339.4,
+    "y": 259.4,
+    "rot": -45,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 344.35,
+    "y": 253.99,
+    "rot": -50,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 348.81,
+    "y": 248.18,
+    "rot": -55,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 352.75,
+    "y": 242,
+    "rot": -60,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 357.24,
+    "y": 235.91,
+    "rot": -41.49,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 363.21,
+    "y": 230.63,
+    "rot": -31,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 370.65,
+    "y": 226.16,
+    "rot": -22.31,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 331,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 379.57,
+    "y": 222.5,
+    "rot": -15.29,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 321.33,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 389.96,
+    "y": 219.66,
+    "rot": -9.7,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 311.67,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 401.83,
+    "y": 217.63,
+    "rot": -5.22,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 302,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 415.18,
+    "y": 216.41,
+    "rot": -1.58,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 296.3,
+    "y": 297.92,
+    "rot": -76.53,
+    "signal": false
+   },
+   "other": {
+    "x": 430,
+    "y": 216,
+    "rot": -1.58,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 297.22,
+    "y": 294.08,
+    "rot": -67.05,
+    "signal": false
+   },
+   "other": {
+    "x": 460,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 298.74,
+    "y": 290.49,
+    "rot": -57.51,
+    "signal": false
+   },
+   "other": {
+    "x": 490,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 300.88,
+    "y": 287.13,
+    "rot": -48.62,
+    "signal": false
+   },
+   "other": {
+    "x": 520,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 303.62,
+    "y": 284.02,
+    "rot": -40.59,
+    "signal": false
+   },
+   "other": {
+    "x": 550,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 306.97,
+    "y": 281.15,
+    "rot": -33.59,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 310.93,
+    "y": 278.52,
+    "rot": -27.61,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 315.5,
+    "y": 276.13,
+    "rot": -27.61,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 320.72,
+    "y": 273.47,
+    "rot": -29,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 325.75,
+    "y": 270.45,
+    "rot": -33,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 330.55,
+    "y": 267.09,
+    "rot": -37,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 335.11,
+    "y": 263.4,
+    "rot": -41,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 339.4,
+    "y": 259.4,
+    "rot": -45,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 343.4,
+    "y": 255.11,
+    "rot": -49,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 347.09,
+    "y": 250.55,
+    "rot": -53,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 350.45,
+    "y": 245.75,
+    "rot": -57,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 353.47,
+    "y": 240.72,
+    "rot": -61,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 356.13,
+    "y": 235.5,
+    "rot": -65,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 358.42,
+    "y": 230.1,
+    "rot": -69,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 360.33,
+    "y": 224.56,
+    "rot": -73,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 361.85,
+    "y": 218.9,
+    "rot": -77,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 362.97,
+    "y": 213.14,
+    "rot": -81,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 363.68,
+    "y": 207.32,
+    "rot": -85,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 363.99,
+    "y": 201.47,
+    "rot": -89,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 363.88,
+    "y": 195.6,
+    "rot": -93,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 363.37,
+    "y": 189.76,
+    "rot": -97,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 362.46,
+    "y": 183.97,
+    "rot": -101,
+    "signal": false
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 361.14,
+    "y": 178.26,
+    "rot": -105,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 359.42,
+    "y": 172.65,
+    "rot": -109,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 357.32,
+    "y": 167.18,
+    "rot": -113,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 354.84,
+    "y": 161.86,
+    "rot": -117,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 352,
+    "y": 156.74,
+    "rot": -121,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 348.81,
+    "y": 151.82,
+    "rot": -125,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 345.28,
+    "y": 147.14,
+    "rot": -129,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 344.35,
+    "y": 146.01,
+    "rot": -130,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 333.02,
+    "y": 132.38,
+    "rot": -129.06,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 323.2,
+    "y": 120.28,
+    "rot": -128.2,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 314.89,
+    "y": 109.72,
+    "rot": -127.01,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 308.09,
+    "y": 100.7,
+    "rot": -125.27,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 302.8,
+    "y": 93.22,
+    "rot": -122.47,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 299.02,
+    "y": 87.28,
+    "rot": -117.13,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 296.76,
+    "y": 82.87,
+    "rot": -104.83,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 80,
+    "rot": -104.83,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 53.75,
+    "rot": -90,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 27.5,
+    "rot": -90,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 1.25,
+    "rot": -90,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": -25,
+    "rot": -90,
+    "signal": true
+   },
+   "other": {
+    "x": 580,
+    "y": 216,
+    "rot": 0,
+    "signal": true
+   }
+  }
+ ],
+ "crossroads": [
+  {
+   "learner": {
+    "x": 296,
+    "y": 382.43,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 453.86,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 364.86,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 437.71,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 347.29,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 421.57,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 329.71,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 405.43,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 312.14,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 389.29,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 294.57,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 373.14,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 357,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 357,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 357,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 357,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 357,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 357,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 337.15,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 317.3,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 297.45,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 277.6,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 257.75,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 237.9,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 218.05,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 198.2,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 178.35,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 158.5,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 138.65,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 277,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 118.8,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 263.27,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 98.95,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 249.55,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 79.1,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 235.82,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 59.25,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 222.09,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 39.4,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 208.36,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": 19.55,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 194.64,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -0.3,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 180.91,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -20.15,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 167.18,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 153.45,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 139.73,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 126,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 112.27,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 98.55,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 84.82,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 71.09,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 57.36,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 43.64,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 29.91,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 16.18,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": 2.45,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": -11.27,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  },
+  {
+   "learner": {
+    "x": 296,
+    "y": -25,
+    "rot": -90,
+    "signal": false
+   },
+   "other": {
+    "x": -40,
+    "y": 184,
+    "rot": 180,
+    "signal": false
+   }
+  }
+ ]
+}

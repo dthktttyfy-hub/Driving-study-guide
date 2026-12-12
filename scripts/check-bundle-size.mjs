@@ -9,6 +9,10 @@
  * from 267 to 273 objectives with corrected wording: measured after this
  * milestone at 613.9 kB / 180.3 kB gzip. The typed manual evidence stays in
  * its lazy chunk, so only the curriculum bank affects the entry budget.
+ *
+ * Measured before v0.13.0: 615.1 kB / 180.7 kB gzip. The intersection
+ * walkthroughs (#150–#152) ship as a lazy chunk plus artwork files, so the
+ * v0.12.0 limit still holds with the walkthroughs included.
  */
 import { readFileSync, readdirSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
