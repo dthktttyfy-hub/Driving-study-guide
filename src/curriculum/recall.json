@@ -105,7 +105,7 @@
   "fog": "Fog is reflecting your lights back toward you. Which beam setting limits the glare?",
   "work-zone": "Even without visible workers, how do you adjust to a work zone?",
   "winter-cruise": "Should you use cruise control on slick pavement?",
-  "snowplow": "A plow ahead displays an active amber light and the posted limit is at least 35. What distance is required?",
+  "snowplow": "A snowplow ahead has its amber light on and the posted limit is at least 35 mph. What distance does the driver’s manual require?",
   "rural-gravel": "How should you adjust speed and space after turning onto loose gravel?",
   "rural-visibility": "Crops or terrain hide part of the road ahead. What approach prepares you for the unseen area?",
   "financial-proof": "An officer requests financial responsibility records. Where does the manual say these records belong?",
@@ -242,7 +242,7 @@
   "renewal-180-day-window": "A driver wants to renew early. How far ahead of expiration may the renewal be completed?",
   "revocation-reinstatement-tests": "What must a driver complete after a revocation before driving again?",
   "minor-suspension-30-days": {
-    "prompt": "A minor under 16 is convicted for the first time of violating the instruction permit. What suspension applies?",
+    "prompt": "A 15-year-old is convicted for the first time of violating the conditions of an instruction permit. What suspension applies?",
     "options": [
       "Thirty days",
       "180 days or the 16th birthday, whichever is longer",

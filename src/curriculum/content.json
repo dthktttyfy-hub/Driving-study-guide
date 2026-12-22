@@ -2068,9 +2068,9 @@
       "revision": 1,
       "pages": "67",
       "title": "Snowplow space",
-      "lesson": "On a road posted at 35 mph or more, stay at least 200 feet behind a snowplow when its red or amber lights are on.",
+      "lesson": "The driver’s manual says to stay at least 200 feet behind a snowplow when its red or amber lights are on and the road is posted at 35 mph or more (p. 67). Slow down and give plows as much room as possible.",
       "practice": {
-        "prompt": "How far back must you stay behind a lit snowplow on a road posted at 35 mph or more?",
+        "prompt": "According to the driver’s manual, how far back must you stay behind a snowplow with its red or amber lights on when the road is posted at 35 mph or more?",
         "options": [
           "At least 200 feet",
           "At least 100 feet",
@@ -2078,7 +2078,7 @@
         ]
       },
       "variant": {
-        "prompt": "You are on a road posted at 45 mph behind a snowplow flashing amber. What gap must you leave?",
+        "prompt": "You are on a road posted at 45 mph behind a snowplow flashing amber. What gap does the driver’s manual require?",
         "options": [
           "At least 200 feet",
           "One car length",
@@ -3484,12 +3484,12 @@
       "id": "minor-suspension-30-days",
       "section": "license",
       "subsection": "loss-of-driving-privileges",
-      "revision": 3,
+      "revision": 4,
       "pages": "13",
       "title": "Suspension for drivers under 16",
-      "lesson": "A first conviction for a traffic violation, or a violation of permit restrictions, by a minor under 16 brings a 30-day suspension. A second traffic violation, a second violation of the permit’s restrictions, or a Class 1 misdemeanor or felony while driving on a permit brings 180 days or the driver’s 16th birthday, whichever is longer. A Class 1 misdemeanor or felony conviction alone also brings 180 days or the 16th birthday.",
+      "lesson": "These rules cover offenses committed before age 16 while driving on an instruction or restricted minor’s permit, including the motorcycle permits. A first conviction for a Class 2 misdemeanor traffic offense, a moving violation of a local ordinance, or breaking the permit’s conditions normally brings a 30-day suspension. A second conviction of the same kind, or any felony or Class 1 misdemeanor traffic conviction, brings 180 days or until the 16th birthday, whichever is longer. State law lists a few offenses, such as littering, that do not suspend a permit the first time.",
       "practice": {
-        "prompt": "A minor under 16 is convicted of a first traffic violation. What suspension period does South Dakota law state?",
+        "prompt": "What suspension does state law normally set for a first Class 2 misdemeanor traffic conviction while driving on a permit before age 16?",
         "options": [
           "Thirty days",
           "Sixty days",
@@ -3497,7 +3497,7 @@
         ]
       },
       "variant": {
-        "prompt": "What suspension applies to a second traffic violation while driving on an instruction or restricted minor's permit?",
+        "prompt": "A 15-year-old driving on a permit gets a second Class 2 misdemeanor traffic conviction. What suspension does state law set?",
         "options": [
           "180 days or the 16th birthday, whichever is longer",
           "30 days",

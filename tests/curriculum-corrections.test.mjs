@@ -70,21 +70,44 @@ test('corrections 2 and 3: the steering and seat questions ask only what their p
   assert.equal(placementById.get('25.1').panel, figures['seat-position'].alt)
 })
 
-test('correction 4: the minor suspension lesson no longer gives two periods for one violation, and cites SDCL 32-12-15', () => {
+test('correction 4: the minor suspension rule names the conviction types, permits, ages and periods in SDCL 32-12-15', () => {
   const item = concept('minor-suspension-30-days')
-  assert.match(item.lesson, /first conviction for a traffic violation, or a violation of permit restrictions, by a minor under 16 brings a 30-day suspension/)
-  assert.match(item.lesson, /a second violation of the permit’s restrictions/)
-  assert.doesNotMatch(item.lesson, /restricted-permit violation/)
-  assert.equal(item.practice.options[0], 'Thirty days', 'the key is unchanged')
+  assert.match(item.lesson, /offenses committed before age 16 while driving on an instruction or restricted minor’s permit, including the motorcycle permits/)
+  assert.match(item.lesson, /first conviction for a Class 2 misdemeanor traffic offense, a moving violation of a local ordinance, or breaking the permit’s conditions normally brings a 30-day suspension/)
+  assert.match(item.lesson, /second conviction of the same kind, or any felony or Class 1 misdemeanor traffic conviction, brings 180 days or until the 16th birthday, whichever is longer/)
+  assert.match(item.lesson, /do not suspend a permit the first time/)
+  const recalled = resolveItem(item, recall, 'recall')
+  const learnerText = [item.lesson, item.practice.prompt, item.variant.prompt, recalled.prompt].join(' ')
+  assert.doesNotMatch(learnerText, /(first|second) traffic violation|conviction for a traffic violation|restricted-permit violation/, 'no text applies one period to every traffic violation')
+  assert.match(item.practice.prompt, /normally set for a first Class 2 misdemeanor traffic conviction while driving on a permit before age 16/)
+  assert.equal(item.practice.options[0], 'Thirty days')
+  assert.match(item.variant.prompt, /15-year-old driving on a permit gets a second Class 2 misdemeanor traffic conviction/)
+  assert.equal(item.variant.options[0], '180 days or the 16th birthday, whichever is longer')
+  assert.match(recalled.prompt, /first time of violating the conditions of an instruction permit/)
+  assert.equal(recalled.options[0], 'Thirty days')
   const page13 = passageOn('minor-suspension-30-days', 13)
-  assert(page13.excerpts.filter(entry => typeof entry === 'string').length >= 2, 'the manual quotations stay as printed')
-  assert(page13.excerpts.filter(entry => typeof entry === 'string').some(entry => /Restricted Permit, or a Felony\/Class 1 Misdemeanor/.test(entry)))
+  const quoted = page13.excerpts.filter(entry => typeof entry === 'string')
+  assert(quoted.length >= 2, 'the manual quotations stay as printed')
+  assert(quoted.some(entry => /Restricted Permit, or a Felony\/Class 1 Misdemeanor/.test(entry)))
   assert.equal(page13.source, 'https://sdlegislature.gov/Statutes/32-12-15')
   assert.equal(page13.updated, '2026-12-22')
   const update = page13.excerpts.find(entry => typeof entry === 'object')
   assert.equal(update.kind, 'explanation', 'the statute is labelled as an app explanation, not a manual quotation')
   assert.match(update.text, /SDCL 32-12-15/)
   assert.match(update.text, /second conviction for violating the permit’s conditions/)
+  assert.match(update.text, /A first violation does not suspend the permit for/)
+})
+
+test('snowplow: every prompt attributes the 200-foot rule to the driver’s manual, and none claims a statute', () => {
+  const item = concept('snowplow')
+  const recalled = resolveItem(item, recall, 'recall')
+  for (const text of [item.lesson, item.practice.prompt, item.variant.prompt, recalled.prompt]) {
+    assert.match(text, /driver’s manual/)
+    assert.doesNotMatch(text, /\blaw\b|SDCL/)
+  }
+  assert.match(item.lesson, /p\. 67/)
+  for (const options of [item.practice.options, item.variant.options, recalled.options]) assert.equal(options[0], 'At least 200 feet')
+  assert(passageOn('snowplow', 67).excerpts.some(entry => /the law requires drivers to stay at least 200 feet behind a snowplow/.test(excerptText(entry))), 'the printed sentence stays as printed')
 })
 
 test('correction 5: the SR22 lesson states the current Class 2 misdemeanor penalty and notes the manual’s $100', () => {
@@ -202,9 +225,10 @@ test('the p. 68 review pictures stay linked to their concepts; their labels stay
   for (const id of ['divided-highway-begins', 'sharp-curve-sign']) assert(!concept(id).pages.split(',').includes('68'), id + ' keeps its numbered-page label')
 })
 
-test('revisions: only the two questions whose keyed meaning changed were revised', () => {
+test('revisions: only the questions whose teaching meaning changed were revised', () => {
   const changed = Object.entries(revisionAt0140).filter(([id, revision]) => concept(id).revision !== revision).map(([id]) => id).sort()
-  assert.deepEqual(changed, ['occupant-motion', 'sight-distance'])
+  assert.deepEqual(changed, ['minor-suspension-30-days', 'occupant-motion', 'sight-distance'])
+  assert.equal(concept('minor-suspension-30-days').revision, 4)
   assert.equal(concept('occupant-motion').revision, 2)
   assert.equal(concept('sight-distance').revision, 3)
 })
@@ -232,7 +256,8 @@ test('saved attempts keep their original grade: a changed question is not re-gra
   const counted = id => saved.attempts.filter(attempt => attempt.conceptId === id && attempt.revision === concept(id).revision).length
   assert.equal(counted('occupant-motion'), 0)
   assert.equal(counted('sight-distance'), 0)
-  for (const id of ['steering', 'seat-position', 'minor-suspension-30-days', 'sr22-penalty', 'crosswalk', 'do-not-enter-sign', 'motorcycle-blindspot', 'hydroplaning']) {
+  assert.equal(counted('minor-suspension-30-days'), 0)
+  for (const id of ['steering', 'seat-position', 'sr22-penalty', 'crosswalk', 'do-not-enter-sign', 'motorcycle-blindspot', 'hydroplaning']) {
     assert.equal(counted(id), 1, id + ' progress is preserved')
   }
   const distinct = section => new Set(saved.attempts.filter(attempt => sectionOf(attempt.conceptId) === section && attempt.revision === concept(attempt.conceptId).revision).map(attempt => attempt.conceptId)).size
@@ -267,7 +292,10 @@ test('restoring a backup drops a paused run holding a revised question and keeps
   const sight = { ...stale, items: [item('sight-distance', 2)], answers: [null] }
   assert.equal(restoreCompatible({ ...saved, run: sight }, revisionFor).progress.run, null, 'the old sight-distance revision is replaced too')
 
-  const unchanged = { ...stale, items: [item('steering', 1), item('crosswalk', 1), item('minor-suspension-30-days', 3)], answers: [null, null, null] }
+  const minor = { ...stale, items: [item('minor-suspension-30-days', 3)], answers: [null] }
+  assert.equal(restoreCompatible({ ...saved, run: minor }, revisionFor).progress.run, null, 'the old minor-suspension revision is replaced too')
+
+  const unchanged = { ...stale, items: [item('steering', 1), item('crosswalk', 1), item('sr22-penalty', 1)], answers: [null, null, null] }
   const kept = restoreCompatible({ ...saved, run: unchanged }, revisionFor)
   assert.equal(kept.pausedActivityUpdated, false, 'a run whose questions kept their revision resumes')
   assert.deepEqual(kept.progress.run, unchanged)
