@@ -14,13 +14,44 @@ const navigationResponse = response => {
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
 }
 
+// While a deployment spreads, an edge can still answer with the previous
+// index.html, or with index.html and status 200 for a file it does not have yet.
+// Saving either leaves a blank app, so accept only files that fit this release.
+async function downloadAsset(url) {
+  const response = await fetch(new Request(url, { cache: 'reload' }))
+  if (!response.ok) throw new Error('Offline asset download failed')
+  if (url === shellURL) {
+    // Every script and stylesheet the shell loads must be precached here.
+    // Lazy chunks load on demand and need not be in the HTML.
+    const html = await response.clone().text()
+    const linked = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)]
+      .map(match => match[1].replace(/^\.?\//, '').split('?')[0])
+    if (!linked.length || !linked.every(path => PRECACHE.includes(path))) throw new Error('The app shell belongs to another release')
+    return navigationResponse(response)
+  }
+  if (!url.endsWith('.html') && response.headers.get('content-type')?.includes('text/html')) throw new Error('The host answered with a page instead of the file')
+  return response
+}
+
+async function installAsset(cache, url) {
+  // A deployment settles within seconds. If it does not, the install fails, the
+  // app keeps working online, and the next visit tries again.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await cache.put(url, await downloadAsset(url))
+      return
+    } catch (error) {
+      if (attempt === 5) throw error
+      await new Promise(resolve => setTimeout(resolve, 2000))
+    }
+  }
+}
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE)
-    await cache.addAll(PRECACHE.filter(path => path !== 'index.html').map(path => new Request(resolveAsset(path), { cache: 'reload' })))
-    const shell = await fetch(new Request(shellURL, { cache: 'reload' }))
-    if (!shell.ok) throw new Error('App shell download failed')
-    await cache.put(shellURL, navigationResponse(shell))
+    await Promise.all([...offlineAssets].filter(url => url !== shellURL).map(url => installAsset(cache, url)))
+    await installAsset(cache, shellURL)
     // An installed older worker may still control tabs while this update waits.
     // Repair its existing shell in place, preserving that release's HTML/assets,
     // so even a failed reload can recover before the student applies the update.
@@ -63,19 +94,8 @@ async function verifyOfflineCache(download) {
   if (!missing.length) return true
   if (!download) return false
   repair = Promise.all(missing.map(async url => {
-    const response = await fetch(new Request(url, { cache: 'reload' }))
-    if (!response.ok) throw new Error('Offline asset download failed')
-    if (url === shellURL) {
-      const html = await response.clone().text()
-      // An older worker must not cache a newer release's HTML while an update
-      // waits. That shell may reference assets absent from this release, so check
-      // the reverse direction: every script and stylesheet the shell loads must be
-      // precached here. Lazy chunks load on demand and need not be in the HTML.
-      const linked = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)]
-        .map(match => match[1].replace(/^\.?\//, '').split('?')[0])
-      if (!linked.length || !linked.every(path => PRECACHE.includes(path))) throw new Error('An app update is needed to restore offline study')
-      await cache.put(url, navigationResponse(response))
-    } else await cache.put(url, response)
+    // An older worker must not cache a newer release's HTML while an update waits.
+    await cache.put(url, await downloadAsset(url))
   }))
   try { await repair } finally { repair = undefined }
   return verifyOfflineCache(false)

@@ -26,11 +26,18 @@ for (const [name, type, device] of [['Chromium', chromium, devices['Desktop Chro
     await page.getByRole('button', { name: 'Stop completely and yield before proceeding' }).click()
     await page.getByText('Correct!', { exact: true }).waitFor()
     await page.reload()
-    assert.ok(await page.getByRole('heading', { level: 1 }).isVisible())
+    // Wait for the saved activity, not the heading: the placeholder shown while
+    // progress loads has a heading too, and going offline then tests nothing.
+    await page.getByRole('button', { name: 'Resume activity' }).waitFor()
     await context.setOffline(true)
     const relaunched = await context.newPage()
     await relaunched.goto(url.href)
-    await relaunched.getByRole('button', { name: 'Resume activity' }).click()
+    try {
+      await relaunched.getByRole('button', { name: 'Resume activity' }).click()
+    } catch (error) {
+      console.error(`${name}: the offline page shows ${JSON.stringify((await relaunched.locator('body').innerText()).slice(0, 300))}`)
+      throw error
+    }
     await relaunched.getByText('Correct!', { exact: true }).waitFor()
     console.log(`${name}: hosted controlled reload and offline relaunch preserved the saved answer at ${url.origin}`)
   } finally {
