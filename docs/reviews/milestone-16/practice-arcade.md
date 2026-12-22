@@ -69,3 +69,9 @@ Desktop (1280px) and phone (320px) captures are in [renders](renders/).
 ## Not checked
 
 No real phone or screen reader was used; phone results come from browser emulation.
+
+## Test runs
+
+- **Local checks:** audit, type check, lint, unit tests (251 of 251), content validation, manual placements, build and size pass.
+- **Local browser suite:** 428 passed, 2 skipped, 10 iPhone profile tests timed out on a Windows machine at full CPU. All 10 passed when run one at a time.
+- **First CI run:** 438 passed, 1 skipped, 1 failed. The failing test (`practice-variation.spec.ts`, memory cards, iPhone) is not part of this change. Its trace shows the request for the page got no response for 30 seconds, so no app code had run. It passed 10 of 10 repeats locally.
