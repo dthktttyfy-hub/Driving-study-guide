@@ -3,13 +3,13 @@ import { expect, test } from '@playwright/test'
 test('hazard figures and the water hotspot all grade their decision', async ({ page }) => {
   await page.goto('/#practice/hazards')
 
-  const crosswalk = page.locator('.scene-figure').getByRole('img', { name: /Overhead views of three marked crossings/ })
+  const crosswalk = page.locator('.scene-figure').getByRole('img', { name: /Three overhead views of a car approaching a pedestrian crossing/ })
   await expect(crosswalk).toBeVisible()
   await expect(crosswalk).toHaveAttribute('src', /manual\/crosswalk\.png$/)
   await expect.poll(() => crosswalk.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   await page.getByRole('button', { name: 'Stop and let the pedestrian cross', exact: true }).click()
   await expect(page.getByText('Correct!', { exact: true })).toBeVisible()
-  await expect(page.locator('.feedback')).toContainText('South Dakota Driver’s License Manual, pp. 31,61')
+  await expect(page.locator('.feedback')).toContainText('South Dakota Driver’s License Manual, pp. 31,37,61')
 
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
   await page.getByRole('button', { name: 'Tap Water pooled across your lane', exact: true }).click()

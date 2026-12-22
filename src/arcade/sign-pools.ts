@@ -20,7 +20,7 @@ export const meaningOf = (id: string): string => signs.find(sign => sign.id === 
 /** Signs with a specific meaning of their own; "A rule you must obey" fits every regulatory sign. */
 export const meaningPool: readonly string[] = signs.map(sign => sign.id).filter(id => id !== 'regulatory-signs')
 
-/** The yellow and fluorescent yellow-green diamonds in the manual's Warning Signs section (p. 33). */
+/** The yellow and fluorescent yellow-green warning signs in the manual's Warning Signs section (p. 33); the school crossing sign is five-sided, the rest are diamonds. */
 export const warningSigns: readonly string[] = [
   'warn-sign', 'divided-highway-begins', 'side-road-sign', 't-intersection-sign', 'y-intersection-sign',
   'curvy-road-sign', 'right-curve-sign', 'divided-highway-ends', 'lane-ends-sign', 'merging-traffic-sign',

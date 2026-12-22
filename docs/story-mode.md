@@ -30,7 +30,7 @@ Completing it awards the observation notebook.
 
 The Badlands chapter is the multi-scene finale and brings earlier clues back: it has four stops, two spots and two predictions.
 
-1. `badlands-storm` — **Badlands overlook road** — spot the rain crossing the road before the pavement turns slick; areas of reduced vision need reduced speed (p. 67).
+1. `badlands-storm` — **Badlands overlook road** — spot the rain crossing the road before the pavement turns slick; reduce speed at the first sign of rain, because slippery roads take longer to stop on (p. 50). Its explanation and source come from the same p. 50 passage as the wet-switchbacks scene.
 2. `badlands-fog` — **Fog bank below the pass** — predict the lights; in fog, rain or snow, low beams keep the road readable while high beams reflect (p. 66).
 3. `badlands-wet` — **Wet switchbacks below the wall** — spot the standing water; hydroplaning starts when tires ride up on pooled water, so the learner slows before it (p. 50).
 4. `badlands-finale` — **Badlands night road, past the wall** — the finale: oncoming headlights glare across a wet windshield in deer country. The learner slows, looks toward the right edge of the lane (p. 66), and keeps scanning the shoulder for the deer clue from the prairie trip.
@@ -71,10 +71,10 @@ Every scene carries `evidence` entries with a printed manual page and the exact 
 - p. 61 — pedestrians can walk out between parked or stopped vehicles.
 - p. 31 — at an all-way stop, yield to the driver on your right when arriving together.
 - p. 30 — check behind the vehicle before backing; children and small objects cannot be seen from the driver's seat.
-- p. 50 — deer are most active at dusk and dawn; scan the sides of the road; hydroplaning starts on pooled water.
+- p. 50 — deer are most active at dusk and dawn; scan the sides of the road; reduce speed at the first sign of rain; hydroplaning starts on pooled water.
 - p. 53 — a pass at 55 mph needs about 10 seconds and one-third of a mile of sight distance.
 - p. 66 — in fog, rain or snow use low beams; look toward the right side of the road at oncoming high beams.
-- p. 67 — gravel reduces traction; in areas of reduced vision reduce speed and be ready to stop.
+- p. 67 — gravel reduces traction and the road edge may drop away; reduce speed and increase following distance.
 
 ## Route map
 

@@ -121,7 +121,7 @@
   },
   "crosswalk": {
     "page": 37,
-    "alt": "Overhead views of three marked crossings with stopped cars and a stop sign beside each crossing",
+    "alt": "Three overhead views of a car approaching a pedestrian crossing, with a stop sign beside each. Left: a crossing between two parallel white lines with a short stop line before the car. Middle: a dashed box printed UNMARKED CROSSWALK. Right: a crossing made of wide white stripes.",
     "width": 407,
     "height": 168,
     "review": true,
@@ -130,7 +130,7 @@
   },
   "stop-line": {
     "page": 37,
-    "alt": "Overhead views of three marked crossings with stopped cars and a stop sign beside each crossing",
+    "alt": "Three overhead views of a car approaching a pedestrian crossing, with a stop sign beside each. Left: a crossing between two parallel white lines with a short stop line before the car. Middle: a dashed box printed UNMARKED CROSSWALK. Right: a crossing made of wide white stripes.",
     "width": 407,
     "height": 168,
     "review": true,
@@ -248,7 +248,7 @@
   },
   "seat-position": {
     "page": 25,
-    "alt": "A driver’s right foot on the brake pedal with the heel resting on the floor.",
+    "alt": "A seated, belted driver reaching down to the seat adjustment control.",
     "width": 520,
     "height": 349,
     "file": "seat-position",
@@ -308,7 +308,7 @@
   },
   "steering": {
     "page": 29,
-    "alt": "A driver holding the steering wheel with hands at the nine and three o’clock positions.",
+    "alt": "A steering wheel, dashboard and gear selector, with no driver.",
     "width": 481,
     "height": 328,
     "file": "hand-position",
@@ -412,7 +412,7 @@
   },
   "marking-purpose": {
     "page": 36,
-    "alt": "Four road diagrams: a double yellow line with passing prohibited in both directions, a dashed yellow line with passing permitted on your side, a dashed yellow line with passing permitted for the other direction, and a one-way road with a dashed white line.",
+    "alt": "Four road diagrams: a double solid yellow line with passing prohibited in both directions; a solid and a dashed yellow line with passing permitted when the dashed line is on your side; a single dashed yellow line with passing permitted; and a one-direction road with a dashed white line with passing permitted.",
     "width": 621,
     "height": 129,
     "file": "marking-passing",
@@ -635,7 +635,7 @@
   },
   "occupant-motion": {
     "page": 26,
-    "alt": "Drawing of a car in a collision, with the impact marked and an occupant shown moving forward inside the car.",
+    "alt": "Drawing of a side-impact crash: a green car strikes the side of a lime-green car at a starburst. Inside the struck car, a dark figure is closer to the starburst than a gray outline of the same figure, and the orange arrows beside them point at the starburst.",
     "width": 853,
     "height": 489,
     "crop": [
@@ -859,7 +859,7 @@
   },
   "school-crossing-sign": {
     "page": 33,
-    "alt": "Fluorescent yellow-green diamond sign showing two walking children.",
+    "alt": "Fluorescent yellow-green five-sided sign showing two walking children.",
     "width": 191,
     "height": 154,
     "crop": [
@@ -950,7 +950,7 @@
   },
   "low-clearance-sign": {
     "page": 33,
-    "alt": "Yellow diamond sign reading 12 feet 6 inches above a downward arrow.",
+    "alt": "Yellow diamond sign reading 12’-6” with an arrow pointing up above the numbers and an arrow pointing down below them.",
     "width": 150,
     "height": 154,
     "crop": [
@@ -1095,7 +1095,7 @@
   },
   "flagger-paddles": {
     "page": 34,
-    "alt": "Two flaggers beside an intersection, each holding an octagonal paddle. The flagger on the left holds a SLOW paddle and the flagger on the right holds a STOP paddle.",
+    "alt": "Two flaggers, each holding an octagonal paddle. The flagger on the left holds a SLOW paddle and the flagger on the right holds a STOP paddle.",
     "width": 413,
     "height": 270,
     "crop": [
@@ -1187,7 +1187,7 @@
   },
   "do-not-enter-sign": {
     "page": 35,
-    "alt": "Red square sign with a white bar and the words Do Not Enter.",
+    "alt": "Red circle on a white square with a white bar across it and the words DO NOT ENTER.",
     "width": 139,
     "height": 139,
     "crop": [
@@ -1279,7 +1279,7 @@
   },
   "route-markers": {
     "page": 36,
-    "alt": "Four route marker signs in a row: an interstate shield, a U.S. route shield, a state route marker and a county route marker.",
+    "alt": "Four route marker signs in a row, in this order: a red and blue Interstate 90 shield, a black and white U.S. 14 shield, a blue and yellow county marker reading Hyde 45 County, and a white state route square reading 34 with a green base.",
     "width": 906,
     "height": 162,
     "crop": [
@@ -1401,7 +1401,7 @@
   },
   "deer-scene": {
     "page": 50,
-    "alt": "A deer warning sign beside a windshield view of a deer standing on the road shoulder ahead.",
+    "alt": "A deer warning sign beside a windshield view of a deer leaping across the road ahead.",
     "width": 533,
     "height": 244,
     "crop": [
@@ -1520,7 +1520,7 @@
   },
   "passing-bicyclist": {
     "page": 61,
-    "alt": "A bicyclist riding on the road with a car approaching from the opposite direction.",
+    "alt": "A bicyclist riding on the road with a car behind the bicyclist, travelling in the same direction.",
     "width": 287,
     "height": 271,
     "crop": [
@@ -1548,7 +1548,7 @@
   },
   "motorcycle-blindspot": {
     "page": 62,
-    "alt": "Two mirror-view diagrams marking the areas beside a car, with a motorcycle shown in one of them.",
+    "alt": "One overhead diagram of a car with its mirror-vision zones labelled Right Mirror Vision, Rear View Mirror Vision and Left Mirror Vision, and a Blind Spot on each side with a motorcycle in each blind spot.",
     "width": 351,
     "height": 249,
     "crop": [

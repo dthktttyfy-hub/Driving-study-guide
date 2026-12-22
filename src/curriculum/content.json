@@ -570,7 +570,7 @@
       "title": "Sit for control",
       "lesson": "Sit upright with your back supported and adjust the seat so you can operate the pedals and controls comfortably.",
       "practice": {
-        "prompt": "Which seating posture lets the driver use the pedal as shown and keep good control?",
+        "prompt": "Which seating posture lets the driver use the pedals and keep good control?",
         "options": [
           "Sit upright with your back against the seat",
           "Recline and stretch forward",
@@ -793,9 +793,9 @@
       "revision": 1,
       "pages": "29",
       "title": "Steady hand position",
-      "lesson": "Use both hands and keep a steady grip. The manual illustrates balanced hand positions for steering control.",
+      "lesson": "Place both hands on opposite sides of the wheel, at the 3 and 9 o’clock positions. Keep a firm but gentle grip.",
       "practice": {
-        "prompt": "Which grip does the photo illustrate for ordinary steering control?",
+        "prompt": "Which grip does the manual recommend for ordinary steering control?",
         "options": [
           "Both hands in a balanced position",
           "One finger at the bottom of the wheel",
@@ -1741,7 +1741,7 @@
       "section": "sharing",
       "subsection": "pedestrians",
       "revision": 1,
-      "pages": "31,61",
+      "pages": "31,37,61",
       "title": "People crossing",
       "lesson": "Yield to pedestrians crossing in crosswalks. Slow and be prepared to stop where a pedestrian could enter your path.",
       "practice": {
@@ -1816,7 +1816,7 @@
       "section": "sharing",
       "subsection": "large-trucks-and-buses",
       "revision": 1,
-      "pages": "63",
+      "pages": "56,63",
       "title": "Truck blind areas",
       "lesson": "Large trucks have sizable blind areas. If you cannot see the truck driver in the side mirror, the driver may be unable to see you.",
       "practice": {
@@ -1941,7 +1941,7 @@
       "section": "sharing",
       "subsection": "slow-moving-vehicles",
       "revision": 1,
-      "pages": "65",
+      "pages": "36,65",
       "title": "Slow-moving vehicle emblem",
       "lesson": "An orange and red triangle on the back of a vehicle warns that it is traveling below 25 mph. Slow and pass cautiously only when safe.",
       "practice": {
@@ -2068,9 +2068,9 @@
       "revision": 1,
       "pages": "67",
       "title": "Snowplow space",
-      "lesson": "On a road posted at 35 mph or more, stay at least 200 feet behind a snowplow when its red or amber lights are on.",
+      "lesson": "The driver’s manual says to stay at least 200 feet behind a snowplow when its red or amber lights are on and the road is posted at 35 mph or more (p. 67). Slow down and give plows as much room as possible.",
       "practice": {
-        "prompt": "How far back must you stay behind a lit snowplow on a road posted at 35 mph or more?",
+        "prompt": "According to the driver’s manual, how far back must you stay behind a snowplow with its red or amber lights on when the road is posted at 35 mph or more?",
         "options": [
           "At least 200 feet",
           "At least 100 feet",
@@ -2078,7 +2078,7 @@
         ]
       },
       "variant": {
-        "prompt": "You are on a road posted at 45 mph behind a snowplow flashing amber. What gap must you leave?",
+        "prompt": "You are on a road posted at 45 mph behind a snowplow flashing amber. What gap does the driver’s manual require?",
         "options": [
           "At least 200 feet",
           "One car length",
@@ -2430,7 +2430,7 @@
       "section": "general",
       "subsection": "intersections",
       "revision": 1,
-      "pages": "40",
+      "pages": "39,40",
       "title": "Signal when exiting",
       "lesson": "As you approach your roundabout exit, use the right turn signal and yield to pedestrians and bicyclists when leaving.",
       "practice": {
@@ -2464,7 +2464,7 @@
       "section": "safe",
       "subsection": "visual-search",
       "revision": 1,
-      "pages": "50",
+      "pages": "33,50",
       "title": "Watch for more deer",
       "lesson": "Be alert around dawn and dusk. If you see signs of deer near the road, slow, prepare to stop, and watch for more deer.",
       "practice": {
@@ -2693,7 +2693,7 @@
       "section": "sharing",
       "subsection": "bicyclists",
       "revision": 2,
-      "pages": "46,62",
+      "pages": "46,52,62",
       "title": "Know the minimum bicycle gap",
       "lesson": "When overtaking a bicyclist traveling the same direction, allow at least three feet at posted limits of 35 mph or less and six feet at higher limits, counting projections such as your mirror. You may cross the centerline to keep that gap only when it is safe to do so.",
       "practice": {
@@ -3484,12 +3484,12 @@
       "id": "minor-suspension-30-days",
       "section": "license",
       "subsection": "loss-of-driving-privileges",
-      "revision": 3,
+      "revision": 4,
       "pages": "13",
       "title": "Suspension for drivers under 16",
-      "lesson": "A first conviction for a traffic violation, or a violation of permit restrictions, by a minor under 16 brings a 30-day suspension. A second traffic violation, a restricted-permit violation, or a Class 1 misdemeanor or felony while driving on a permit brings 180 days or the driver’s 16th birthday, whichever is longer. A Class 1 misdemeanor or felony conviction alone also brings 180 days or the 16th birthday.",
+      "lesson": "These rules cover offenses committed before age 16 while driving on an instruction or restricted minor’s permit, including the motorcycle permits. A first conviction for a Class 2 misdemeanor traffic offense, a moving violation of a local ordinance, or breaking the permit’s conditions normally brings a 30-day suspension. A second conviction of the same kind, or any felony or Class 1 misdemeanor traffic conviction, brings 180 days or until the 16th birthday, whichever is longer. State law lists a few offenses, such as littering, that do not suspend a permit the first time.",
       "practice": {
-        "prompt": "A minor under 16 is convicted of a first traffic violation. What suspension period does South Dakota law state?",
+        "prompt": "What suspension does state law normally set for a first Class 2 misdemeanor traffic conviction while driving on a permit before age 16?",
         "options": [
           "Thirty days",
           "Sixty days",
@@ -3497,7 +3497,7 @@
         ]
       },
       "variant": {
-        "prompt": "What suspension applies to a second traffic violation while driving on an instruction or restricted minor's permit?",
+        "prompt": "A 15-year-old driving on a permit gets a second Class 2 misdemeanor traffic conviction. What suspension does state law set?",
         "options": [
           "180 days or the 16th birthday, whichever is longer",
           "30 days",
@@ -3537,7 +3537,7 @@
       "revision": 1,
       "pages": "14",
       "title": "Penalty for no proof of insurance",
-      "lesson": "Failure to maintain proof of financial responsibility is a Class 2 misdemeanor carrying 30 days in jail, a $100 fine, or both. It also brings a license suspension of 30 days to one year and requires an SR22 filing for 3 years from the eligibility date.",
+      "lesson": "Failure to maintain proof of financial responsibility is a Class 2 misdemeanor. Current state law sets that penalty at up to 30 days in jail, a fine of up to $500, or both; the manual still prints $100. It also brings a license suspension of 30 days to one year and requires an SR22 filing for 3 years from the eligibility date.",
       "practice": {
         "prompt": "What penalty does a conviction for failing to maintain proof of financial responsibility carry?",
         "options": [
@@ -4591,15 +4591,15 @@
       "id": "occupant-motion",
       "section": "before",
       "subsection": "air-bags",
-      "revision": 1,
-      "pages": "26",
+      "revision": 2,
+      "pages": "26,59",
       "title": "Restraints hold you in place",
-      "lesson": "A safety belt holds an occupant in the seat so an air bag can protect the head and chest. An unrestrained occupant keeps moving forward when the vehicle stops suddenly, and the air bag alone cannot hold anyone in place.",
+      "lesson": "Air bags are supplemental restraints that work best together with seat belts. The drawing shows a side impact. When a vehicle is hit from the side, your body is thrown toward the side that is hit. Front air bags will not help in that situation, so the lap and shoulder belts are needed to keep you in place.",
       "practice": {
         "prompt": "What does the drawing show the occupant doing?",
         "options": [
-          "Moving forward in the collision",
-          "Staying against the seat back",
+          "Being thrown toward the side that was hit",
+          "Staying in place against the seat back",
           "Sliding down below the seat"
         ]
       }
@@ -5206,7 +5206,7 @@
       "revision": 1,
       "pages": "35",
       "title": "Do not enter",
-      "lesson": "The red-and-white Do Not Enter sign marks a road that must not be entered, often because it is one-way in the other direction. Stop and back out safely if you have entered by mistake.",
+      "lesson": "The red-and-white Do Not Enter sign marks a road that must not be entered, often because it is one-way in the other direction.",
       "practice": {
         "prompt": "What does the sign in the panel tell drivers?",
         "options": [
@@ -5548,7 +5548,7 @@
       "title": "Motorcycles in the blind spot",
       "lesson": "A motorcycle can disappear into a blind spot beside your vehicle. Check the blind spot with a head check, not the mirrors alone, before you change lanes.",
       "practice": {
-        "prompt": "What do the mirror diagrams show beside the car?",
+        "prompt": "What does the mirror diagram show beside the car?",
         "options": [
           "A motorcycle in a blind spot",
           "A bicycle in the mirror",
@@ -5713,7 +5713,7 @@
       "id": "sight-distance",
       "section": "safe",
       "subsection": "cushion-of-space-space-management",
-      "revision": 2,
+      "revision": 3,
       "pages": "51",
       "title": "Four-second following distance",
       "lesson": "The four-second diagram measures following distance: the gap between your car and the vehicle ahead. Keep at least a four-second following interval. This is separate from looking ahead: the visual-search chapter says to scan 20 to 30 seconds down the road.",
@@ -5721,7 +5721,7 @@
         "prompt": "What does the four-second diagram in the panel measure?",
         "options": [
           "The following distance to the car ahead",
-          "The distance the driver can see ahead",
+          "The space beside the car in the next lane",
           "The time to brake to a stop"
         ]
       }

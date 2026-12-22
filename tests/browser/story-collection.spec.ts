@@ -137,7 +137,7 @@ test('the Badlands trip revisits notebook clues and keeps an equipped patch afte
   await expect(page.getByRole('heading', { name: 'The fog thickens below the pass. Which lights do you use?' })).toBeVisible()
   await page.getByRole('button', { name: 'Open notebook' }).click()
   await expect(notebook.locator('.story-notebook-clues li')).toHaveCount(7)
-  await expect(notebook.getByText(/Hills and curves hide what is ahead/)).toBeVisible()
+  await expect(notebook.getByText(/Reduce speed at the first sign of rain/)).toBeVisible()
 
   await page.getByRole('button', { name: 'Low beams', exact: true }).click()
   await page.getByRole('button', { name: 'Next decision', exact: true }).click()
