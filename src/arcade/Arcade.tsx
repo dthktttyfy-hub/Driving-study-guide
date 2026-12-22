@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentType } from 'react'
+import { useEffect, useRef, useState, type ComponentType, type MouseEvent, type ReactNode } from 'react'
 import { arcadeMeta } from '../features/arcade.meta'
 import { FigureGate } from '../study/ManualFigure'
 import type { StudyFeature, Tools } from '../study/types'
@@ -75,7 +75,30 @@ function Arcade({ leave }: Tools) {
   return <Menu returned={returned} leave={leave} play={id => setPlaying({ id, seed: newSeed(), run: 0 })} />
 }
 
+/**
+ * Drops the second half of a double tap when the first half already changed what
+ * is under the finger, so it cannot answer the next round or leave the game.
+ * A button that stays put but acts on a new card marks each card with data-turn.
+ */
+function DoubleTapGuard({ children }: { children: ReactNode }) {
+  const touch = useRef(false)
+  const last = useRef<{ at: number; x: number; y: number; button: Element | null; turn?: string }>(undefined)
+  function check(event: MouseEvent) {
+    if (event.detail === 0) return // keyboard and assistive technology
+    const button = (event.target as Element).closest('button')
+    const tap = { at: event.timeStamp, x: event.clientX, y: event.clientY, button, turn: button?.dataset.turn }
+    const before = last.current
+    // A mouse reports its own double clicks; a touch screen reports two single ones.
+    const repeat = before && (touch.current
+      ? tap.at - before.at < 400 && Math.hypot(tap.x - before.x, tap.y - before.y) < 30
+      : event.detail > 1)
+    if (repeat && (before.button !== button || before.turn !== tap.turn)) event.stopPropagation()
+    else last.current = tap
+  }
+  return <div onPointerDownCapture={event => { touch.current = event.pointerType !== 'mouse' }} onClickCapture={check}>{children}</div>
+}
+
 // The catalog loads before any game draws, so answers never move when pictures arrive (#149).
-const View = (tools: Tools) => <FigureGate><Arcade {...tools} /></FigureGate>
+const View = (tools: Tools) => <FigureGate><DoubleTapGuard><Arcade {...tools} /></DoubleTapGuard></FigureGate>
 
 export default { ...arcadeMeta, View } satisfies StudyFeature

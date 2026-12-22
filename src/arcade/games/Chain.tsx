@@ -31,8 +31,8 @@ export function ChainGame({ seed, exit, replay, leave }: GameProps) {
       {state.palette.map(id => <button key={id} className="arcade-tile" disabled={checked} onClick={() => setState(current => tapSign(current, id))}><SignPicture id={id} /></button>)}
     </div>
     <div className="arcade-choice">
-      <button className="action secondary" disabled={checked || state.entry.length === 0} onClick={() => setState(undoTap)}>Undo</button>
-      <button className="action secondary" disabled={checked || state.entry.length === 0} onClick={() => setState(clearEntry)}>Clear</button>
+      <button className="action secondary" aria-disabled={checked || state.entry.length === 0} onClick={() => setState(undoTap)}>Undo</button>
+      <button className="action secondary" aria-disabled={checked || state.entry.length === 0} onClick={() => setState(clearEntry)}>Clear</button>
     </div>
     {checked && <Feedback good={state.phase === 'right'}>
       <p>{state.phase === 'right' ? 'Correct chain!' : 'Not quite. Look at the chain once more.'}</p>

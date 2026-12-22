@@ -126,6 +126,12 @@ test('detective cases hold distinct targets, both categories and clash-free choi
   assert.deepEqual(dealCases('detective-deal'), cases)
 })
 
+test('detective never deals the same sign twice in a case', () => {
+  for (let game = 0; game < 500; game++) {
+    for (const item of dealCases('detective-' + game)) assert.equal(new Set(item.choices).size, 3, 'game ' + game)
+  }
+})
+
 test('detective uses every hint level, scores once and advances between cases', () => {
   for (const hints of [0, 1, 2]) {
     let state = startDetective('detective-stars')
@@ -397,6 +403,23 @@ test('duel ignores wrong-phase actions and isolates a tie, win, loss and rematch
     matchScenes(rematched),
     Array.from({ length: 6 }, (_, index) => rematched.order[(rematched.match * 6 + index) % rematched.order.length]),
   )
+})
+
+test('duel gives each player prompts new to them for four matches in a row', () => {
+  const twelve = Array.from({ length: 12 }, (_, index) => 'scene-' + index)
+  let state = startDuel(twelve, 'duel-unseen')
+  const seen = [new Set(), new Set()]
+  for (let match = 0; match < 4; match++) {
+    const scenes = matchScenes(state)
+    assert.equal(new Set(scenes).size, 6)
+    scenes.forEach((id, index) => {
+      const player = currentPlayer({ ...state, step: index })
+      assert.equal(seen[player].has(id), false, 'match ' + match)
+      seen[player].add(id)
+    })
+    state = rematch(playDuel(state, [0, 0, 0, 0, 0, 0]))
+  }
+  assert.deepEqual(seen.map(ids => ids.size), [12, 12])
 })
 
 test('wager locks once, doubles bold stakes, floors stars and ignores repeats', () => {

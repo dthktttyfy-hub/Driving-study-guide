@@ -28,7 +28,7 @@ Unit tests are in `tests/arcade.test.mjs`. Browser tests are in `tests/browser/a
 | #161 Road Rule Sort | Mistake goes back to the pile; all six filed exactly once | Pass |
 | #162 Signal Chain | Lengths 2 to 5; repeated signs; undo, clear, retry; perfect run | Pass |
 | #163 Route Builder | Two of three stops in either order; no duplicate scenes; route map and stamps | Pass |
-| #164 Prediction Duel | Handover hides prompts; tie, win, rematch with starter swapped; separate scores; no repeated scene across the two matches | Pass |
+| #164 Prediction Duel | Handover hides prompts; tie, win, rematch with starter swapped; separate scores; each player gets prompts new to them for four matches | Pass |
 | #165 Confidence Wager | Stake locks before answers open; double tap; bold loss floors at zero | Pass |
 | #166 Rescue Rally | Miss unlocks a clue and re-queues; repeated misses; early stop; exactly three rescues | Pass |
 | #167 Beat Your Ghost | Ghost revealed only after each decision; chart and table; tie, win, loss, reset | Pass |
@@ -40,7 +40,7 @@ Shared checks, all ten games:
 | Fits 320px, controls do not move after input | Browser test measures every control before and after | Pass |
 | Reduced motion | No animation left running on any game screen | Pass |
 | Offline | Menu, sign images, a scene answer and its manual passage with the network off | Pass |
-| Keyboard | Tab, Enter and Space play; focus lands on headings and feedback | Pass on desktop. Skipped on the WebKit profile, which does not Tab to buttons by default |
+| Keyboard | Tab, Enter and Space play; focus lands on headings and feedback | Pass on both. WebKit only needed focus on the page before the first Tab |
 | No speed rewards | No timers in any game | Pass |
 | Study record unchanged | Full stored record compared after each game | Pass |
 
@@ -66,12 +66,24 @@ Desktop (1280px) and phone (320px) captures are in [renders](renders/).
 |---|---|---|---|
 | ![Arcade menu on a phone](renders/menu-phone.jpg) | ![Bingo board with stamps](renders/bingo-phone.jpg) | ![Route map with two stops](renders/route-choose-phone.jpg) | ![Ghost result chart and table](renders/ghost-result-phone.jpg) |
 
+## Senior review fixes
+
+The review reproduced each of these on `8645edd` before fixing it. Each has a regression test.
+
+| Found | Fix |
+|---|---|
+| Sign Detective could deal the answer twice, leaving two identical tiles. It happened in 1,605 of 5,000 simulated games | The three choices are always different signs |
+| A double tap on a game, a Next button or a sort bin also acted on the next screen: it filed the next card, answered the next round or locked a stake | The second half of a double tap is dropped when the first half changed what is under the finger |
+| The hint, stake, Undo and Clear buttons lost keyboard focus when they switched off | They stay focusable and report as disabled, like the walkthrough controls |
+| The second rematch in Prediction Duel gave each player the same three prompts again | The players swap decks, so prompts stay new to each player for four matches |
+| The keyboard test was skipped on the iPhone profile | It runs on both profiles |
+
 ## Not checked
 
 No real phone or screen reader was used; phone results come from browser emulation.
 
 ## Test runs
 
-- **Local checks:** audit, type check, lint, unit tests (251 of 251), content validation, manual placements, build and size pass.
+- **Local checks:** audit, type check, lint, unit tests (253 of 253), content validation, manual placements, build and size pass.
 - **Local browser suite:** 428 passed, 2 skipped, 10 iPhone profile tests timed out on a Windows machine at full CPU. All 10 passed when run one at a time.
 - **First CI run:** 438 passed, 1 skipped, 1 failed. The failing test (`practice-variation.spec.ts`, memory cards, iPhone) is not part of this change. Its trace shows the request for the page got no response for 30 seconds, so no app code had run. It passed 10 of 10 repeats locally.

@@ -21,8 +21,9 @@
 .arcade-chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(3.2rem,1fr));gap:.4rem;padding:0;margin:0;list-style:none}
 .arcade-chain li{display:grid;justify-items:center;align-content:center;gap:.25rem;min-height:5rem;padding:.3rem;border:1px dashed var(--border);border-radius:.6rem}
 .arcade-chain .sign-art{width:min(100%,4rem);max-height:4rem;object-fit:contain}
+.arcade .action[aria-disabled=true]{opacity:.55;cursor:default}
 .arcade-choice{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr))}
-.arcade-choice .action[aria-pressed=true]{outline:3px solid var(--aqua);outline-offset:1px;opacity:1}
+.arcade .arcade-choice .action[aria-pressed=true]{outline:3px solid var(--aqua);outline-offset:1px;opacity:1}
 .arcade-stars{font-size:1.4rem;color:var(--accent)}
 .arcade-figure{width:100%;height:auto;max-height:14rem}
 .arcade-table{width:100%;border-collapse:collapse;text-align:center}

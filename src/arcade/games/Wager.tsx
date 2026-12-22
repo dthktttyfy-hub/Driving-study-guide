@@ -26,7 +26,7 @@ export function WagerGame({ seed, exit, replay, leave }: GameProps) {
     <SceneArt scene={scene} answer={answer} />
     <p className="arcade-note muted" role="status">{stake ? 'Stake locked: ' + stake + '. Now answer.' : 'Choose your stake first. It locks before you answer.'}</p>
     <div className="arcade-choice" role="group" aria-label="Stake">
-      {stakes.map(([id, label]) => <button key={id} className="action secondary" aria-pressed={stake === id} disabled={stake !== null}
+      {stakes.map(([id, label]) => <button key={id} className="action secondary" aria-pressed={stake === id} aria-disabled={stake !== null}
         onClick={() => setState(current => lockStake(current, id))}>{label}</button>)}
     </div>
     <SceneAnswers scene={scene} seed={seed} answer={answer} disabled={stake === null} choose={choice => setState(current => answerWager(current, choice))} />

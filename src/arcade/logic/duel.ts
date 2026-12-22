@@ -20,9 +20,12 @@ export function startDuel(sceneIds: readonly string[], seed: string): Duel {
   }
 }
 
+/** Six prompts a match. Once the deck runs out the halves swap, so each player gets the other player's old prompts. */
 export function matchScenes(state: Duel): string[] {
   if (state.order.length === 0) return []
-  return Array.from({ length: 6 }, (_, index) => state.order[(state.match * 6 + index) % state.order.length])
+  const first = state.match * 6
+  const swap = Math.floor(first / state.order.length) % 2 ? 3 : 0
+  return Array.from({ length: 6 }, (_, index) => state.order[(first + (index + swap) % 6) % state.order.length])
 }
 
 const otherPlayer = (player: 0 | 1): 0 | 1 => (player === 0 ? 1 : 0)

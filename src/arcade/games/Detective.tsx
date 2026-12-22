@@ -33,7 +33,7 @@ export function DetectiveGame({ seed, exit, replay, leave }: GameProps) {
         </button>
       })}
     </div>
-    <button className="action secondary" disabled={answered || state.hints === 2} onClick={() => setState(takeHint(state))}>
+    <button className="action secondary" aria-disabled={answered || state.hints === 2} onClick={() => setState(takeHint)}>
       {state.hints === 2 ? 'No more hints' : 'Show a hint'} · worth {stars(3 - state.hints)} now
     </button>
     <div aria-live="polite">

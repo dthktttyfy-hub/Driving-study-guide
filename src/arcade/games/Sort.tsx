@@ -19,7 +19,7 @@ export function SortGame({ seed, exit, replay, leave }: GameProps) {
     {card && <>
       <div className="arcade-card"><SignPicture id={card} /></div>
       <div className="arcade-choice" role="group" aria-label="Category bins">
-        {bins.map(bin => <button key={bin} className="action" onClick={() => setState(current => fileCard(current, bin))}>{categoryName[bin]}</button>)}
+        {bins.map(bin => <button key={bin} className="action" data-turn={state.filed.length + state.misses} onClick={() => setState(current => fileCard(current, bin))}>{categoryName[bin]}</button>)}
       </div>
     </>}
     <p className="arcade-message" role="status">{message}</p>

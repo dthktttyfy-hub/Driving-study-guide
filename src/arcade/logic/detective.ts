@@ -22,7 +22,7 @@ const otherCategory = (category: Category): Category =>
   category === 'warning' ? 'regulatory' : 'warning'
 
 const findSign = (pool: readonly string[], seed: string, avoid: string[]): string =>
-  shuffled(pool, seed).find(id => avoid.every(other => !clashes(id, other)))!
+  shuffled(pool, seed).find(id => avoid.every(other => id !== other && !clashes(id, other)))!
 
 export function dealCases(seed: string): Case[] {
   const categories = shuffled(['warning', 'warning', 'warning', 'regulatory', 'regulatory'] as const, seed + ':categories')

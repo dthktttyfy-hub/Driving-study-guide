@@ -314,16 +314,18 @@ test('Beat Your Ghost reveals the earlier run one decision at a time, then reset
 })
 
 test('the arcade is fully playable with the keyboard', async ({ page, browserName }) => {
-  test.skip(browserName === 'webkit', 'WebKit does not Tab to buttons without the macOS full keyboard setting')
+  const next = process.platform === 'darwin' && browserName === 'webkit' ? 'Alt+Tab' : 'Tab'
   await page.addInitScript(() => { Math.random = () => 0.5 })
   await page.goto('/#practice/arcade')
   const tabTo = async (target: Locator) => {
     for (let press = 0; press < 40; press++) {
       if (await target.evaluate(element => element === document.activeElement)) return
-      await page.keyboard.press('Tab')
+      await page.keyboard.press(next)
     }
     await expect(target).toBeFocused()
   }
+  // WebKit ignores Tab until something on the page has focus.
+  await heading(page).focus()
   await tabTo(button(page, /^Sign Bingo/))
   await page.keyboard.press('Enter')
   await expect(heading(page)).toBeFocused()
@@ -333,6 +335,62 @@ test('the arcade is fully playable with the keyboard', async ({ page, browserNam
   await page.keyboard.press('Space')
   await expect(tile).toHaveAttribute('aria-pressed', 'true')
   await expect(tile).toBeFocused()
+
+  // Controls that run out stay focused, so the keyboard keeps its place.
+  const open = async (title: string) => {
+    await tabTo(button(page, 'All arcade games'))
+    await page.keyboard.press('Enter')
+    await tabTo(button(page, new RegExp('^' + title)))
+    await page.keyboard.press('Enter')
+    await expect(heading(page)).toBeFocused()
+  }
+  await heading(page).focus()
+  await page.keyboard.press('Shift+' + next)
+  await page.keyboard.press('Shift+' + next)
+  await open('Sign Detective')
+  const hint = button(page, /hint/)
+  await tabTo(hint)
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('Full hint:')).toBeVisible()
+  await expect(hint).toBeDisabled()
+  await expect(hint).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('worth 1 star now')).toBeVisible()
+})
+
+test('a double tap never files the next card, answers the next round or leaves the game', async ({ page, hasTouch }) => {
+  const doubleTap = async (target: Locator) => {
+    await page.waitForTimeout(450) // so the tap before this one is not part of the pair
+    // Centered, because the bottom navigation covers the end of the screen.
+    await target.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    const box = (await target.boundingBox())!
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
+    if (!hasTouch) return page.mouse.dblclick(x, y)
+    await page.touchscreen.tap(x, y)
+    await page.touchscreen.tap(x, y)
+  }
+  await openGame(page, 'Road Rule Sort')
+  const { queue } = dealSort(seed)
+  await doubleTap(button(page, categoryOf(queue[0]) === 'warning' ? 'Warning signs' : 'Regulatory signs'))
+  await expect(page.getByText(/1 of 6 filed/)).toBeVisible()
+  await expect(page.getByText(/^Filed!/)).toBeVisible()
+  await expect(page.locator('.arcade-card').getByRole('img', { name: alt(queue[1]) })).toBeVisible()
+
+  await button(page, 'All arcade games').click()
+  await doubleTap(button(page, /^Beat Your Ghost/))
+  await expect(page.getByText(/First run/)).toBeVisible()
+  await expect(page.locator('.feedback')).toHaveCount(0)
+  await button(page, 'All arcade games').click()
+  await doubleTap(button(page, /^Rescue Rally/))
+  await expect(page.getByText(/Helping Sam/)).toBeVisible()
+  await expect(page.locator('.feedback')).toHaveCount(0)
+  for (let turn = 0; turn < 2; turn++) {
+    await page.locator('.answers button').last().click()
+    await doubleTap(button(page, 'Next traveler'))
+    await expect(page.getByText(turn ? /Helping Jo/ : /Helping Alex/)).toBeVisible()
+    await expect(page.locator('.feedback')).toHaveCount(0)
+  }
 })
 
 const games = ['Sign Bingo', 'Odd Sign Out', 'Sign Detective', 'Road Rule Sort', 'Signal Chain', 'Route Builder', 'Prediction Duel', 'Confidence Wager', 'Rescue Rally', 'Beat Your Ghost']
