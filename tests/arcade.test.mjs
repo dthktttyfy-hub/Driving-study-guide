@@ -541,7 +541,8 @@ test('ghost reports tie, win, loss, and reset clears both runs', () => {
 test('sign pools match the manual evidence and figure descriptions', () => {
   for (const id of warningSigns) {
     assert.ok((evidence[id] ?? []).some(entry => entry.section === 'Warning Signs'), id)
-    assert.match(figures[id].alt, /yellow(-green)? diamond/i, id)
+    // The school crossing sign is the manual's five-sided (pentagon) sign, not a diamond.
+    assert.match(figures[id].alt, id === 'school-crossing-sign' ? /yellow-green five-sided/i : /yellow(-green)? diamond/i, id)
   }
   for (const id of regulatorySigns) {
     assert.ok((evidence[id] ?? []).some(entry => entry.section === 'Regulatory Signs'), id)

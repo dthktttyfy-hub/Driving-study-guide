@@ -482,7 +482,7 @@
     ]
   },
   "occupant-motion": {
-    "prompt": "The manual's crash drawing shows an unrestrained occupant. What should everyone in the vehicle use?",
+    "prompt": "Air bags are supplemental restraints. What should everyone in the vehicle use?",
     "options": [
       "A safety belt",
       "Only an air bag",
@@ -1013,7 +1013,7 @@
     "prompt": "The diagram marks a four-second interval. What does it measure?",
     "options": [
       "The following distance to the car ahead",
-      "The space the driver can see ahead",
+      "The space beside the car in the next lane",
       "The braking distance"
     ]
   },

@@ -825,7 +825,7 @@
       {
        "id": "occupant-motion",
        "title": "Restraints hold you in place",
-       "page": "26",
+       "page": "26,59",
        "status": "covered",
        "concept": "occupant-motion",
        "instruction": "lesson",
@@ -2386,7 +2386,7 @@
       {
        "id": "roundabout-exit",
        "title": "Signal when exiting",
-       "page": "40",
+       "page": "39,40",
        "status": "covered",
        "concept": "roundabout-exit",
        "instruction": "lesson",
@@ -2789,7 +2789,7 @@
       {
        "id": "deer",
        "title": "Watch for more deer",
-       "page": "50",
+       "page": "33,50",
        "status": "covered",
        "concept": "deer",
        "instruction": "lesson",
@@ -3323,7 +3323,7 @@
       {
        "id": "crosswalk",
        "title": "People crossing",
-       "page": "31,61",
+       "page": "31,37,61",
        "status": "covered",
        "concept": "crosswalk",
        "instruction": "lesson",
@@ -3427,7 +3427,7 @@
       {
        "id": "bicycle-gap",
        "title": "Know the minimum bicycle gap",
-       "page": "46,62",
+       "page": "46,52,62",
        "status": "covered",
        "concept": "bicycle-gap",
        "instruction": "lesson",
@@ -3503,7 +3503,7 @@
       {
        "id": "truck-blind",
        "title": "Truck blind areas",
-       "page": "63",
+       "page": "56,63",
        "status": "covered",
        "concept": "truck-blind",
        "instruction": "lesson",
@@ -3639,7 +3639,7 @@
       {
        "id": "slow-triangle",
        "title": "Slow-moving vehicle emblem",
-       "page": "65",
+       "page": "36,65",
        "status": "covered",
        "concept": "slow-triangle",
        "instruction": "lesson",

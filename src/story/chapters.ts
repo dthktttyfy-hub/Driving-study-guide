@@ -268,7 +268,7 @@ export const chapters: readonly StoryChapter[] = [
     scenes: [
       {
         id: 'badlands-storm',
-        conceptId: 'rural-visibility',
+        conceptId: 'hydroplaning',
         interaction: 'spot',
         location: {
           id: 'badlands-storm',
@@ -287,9 +287,9 @@ export const chapters: readonly StoryChapter[] = [
           'You read the park sign and hit the wet stretch at speed.',
           'You watch the buttes while the first rain sweeps across your lane.',
         ],
-        clue: 'Hills and curves hide what is ahead. In areas of reduced vision, slow down and be ready to stop (p. 67).',
+        clue: 'Reduce speed at the first sign of rain. Slippery roads take longer to stop on (p. 50).',
         evidence: [
-          { page: 67, excerpt: 'In areas with reduced vision always reduce speed and be prepared to stop.' },
+          { page: 50, excerpt: 'Reduce speed at the first sign of rain, snow, sleet, or ice.' },
         ],
       },
       {

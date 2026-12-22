@@ -605,6 +605,14 @@
   ],
   "roundabout-exit": [
     {
+      "page": 39,
+      "section": "Roundabouts",
+      "excerpts": [
+        "By keeping traffic moving one-way in a counterclockwise direction, there are fewer conflict points and traffic flows more smoothly.",
+        "When driving a roundabout, the same general rules apply as for maneuvering through any other type of intersection."
+      ]
+    },
+    {
       "page": 40,
       "section": "Steps for driving a roundabout",
       "excerpts": [
@@ -698,6 +706,14 @@
       "excerpts": [
         "32-26-26.1. Overtaking bicycle--Minimum separation--Violation as misdemeanor. The driver of any motor vehicle overtaking a bicycle proceeding in the same direction shall allow a minimum of a three-foot separation between the right side of the driver's vehicle, including any mirror or other projection, and the left side of the bicycle if the posted limit is thirty-five miles per hour or less and shall allow a minimum of six feet separation if the posted limit is greater than thirty-five miles per hour. Notwithstanding any other provision of law, a motor vehicle overtaking a bicycle proceeding in the same direction may partially cross the highway centerline or the dividing line between two lanes of travel in the same direction if it can be performed safely. The driver of the motor vehicle shall maintain that separation until safely past the overtaken bicycle. A violation of this section is a Class 2 misdemeanor."
       ]
+    },
+    {
+      "page": 52,
+      "section": "Space to the Side",
+      "excerpts": [
+        "Give extra space to bicyclists and pedestrians, especially children. They can move into your path quickly and without warning.",
+        "if overtaking a bicycle and an oncoming vehicle is approaching, slow down and let the vehicle pass first so that you can give extra room to the bicycle."
+      ]
     }
   ],
   "officer-stop": [
@@ -727,6 +743,14 @@
   ],
   "deer": [
     {
+      "page": 33,
+      "section": "Warning Signs",
+      "excerpts": [
+        "These signs tell a driver of possible danger that may be ahead",
+        "Deer/Animal Crossing"
+      ]
+    },
+    {
       "page": 50,
       "section": "Watch for Deer",
       "excerpts": [
@@ -739,6 +763,7 @@
       "page": 50,
       "section": "Speed Management",
       "excerpts": [
+        "Slippery roads--Reduce speed at the first sign of rain, snow, sleet, or ice. When the roadway is slippery, the tires do not grip as well. It will take longer to stop, and it will be harder to turn without skidding.",
         "Always reduce your speed if the road is wet or covered with snow and/or ice. Hydroplaning—Hydroplaning occurs when the steering tires start to ride up on any pooled water, like the action of water skis. The best way to avoid traction loss from hydroplaning is to slow down in the rain or when the road is wet with pooled water or water puddles. Flooded roadways—Do not drive through large bodies of standing water on a road. If you see a flooded roadway, find another route to get to your destination."
       ]
     }
@@ -899,6 +924,22 @@
   ],
   "crosswalk": [
     {
+      "page": 31,
+      "section": "Yielding Right-of-Way",
+      "excerpts": [
+        "You should yield the right-of-way to:",
+        "Pedestrians, bicyclists, and other drivers who are still in the intersection"
+      ]
+    },
+    {
+      "page": 37,
+      "section": "Crosswalks and Stop Lines",
+      "excerpts": [
+        "Crosswalks define the area where pedestrians may cross the roadway.",
+        "You must yield to pedestrians entering or in a crosswalk. Not all crosswalks are marked."
+      ]
+    },
+    {
       "page": 61,
       "section": "Pedestrians",
       "excerpts": [
@@ -961,6 +1002,14 @@
   ],
   "truck-blind": [
     {
+      "page": 56,
+      "section": "Stay out of blind spots",
+      "excerpts": [
+        "Never stay alongside or right behind a large vehicle such as a truck or bus.",
+        "A car can disappear from their view while it is up to 20 feet in front of the cab, on either side of the truck (especially alongside the cab), and up to 200 feet behind!"
+      ]
+    },
+    {
       "page": 63,
       "section": "The No-Zone",
       "excerpts": [
@@ -989,6 +1038,13 @@
     }
   ],
   "slow-triangle": [
+    {
+      "page": 36,
+      "section": "Slow Moving Vehicle",
+      "excerpts": [
+        "A reflective orange triangle on the rear of a vehicle means it is travelling less than 25 mph."
+      ]
+    },
     {
       "page": 65,
       "section": "Slow-Moving Vehicles",
@@ -1438,8 +1494,14 @@
       "section": "Instruction and Restricted Minor’s Permit",
       "excerpts": [
         "If the Department receives record of a conviction for a traffic violation or a violation of the Instruction Permit, Restricted Permit or Driver License for a minor under 16 years of age, the driving privileges shall be suspended for a period of thirty days or as otherwise required by law.",
-        "If convicted of a second traffic violation, a violation of a Restricted Permit, or a Felony/Class 1 Misdemeanor while driving on an Instruction or Restricted Minor’s Permit, the suspension period will be 180 days or the driver’s 16th birthday, whichever is longer."
-      ]
+        "If convicted of a second traffic violation, a violation of a Restricted Permit, or a Felony/Class 1 Misdemeanor while driving on an Instruction or Restricted Minor’s Permit, the suspension period will be 180 days or the driver’s 16th birthday, whichever is longer.",
+        {
+          "text": "SDCL 32-12-15, checked 2026-12-22: a minor under 16 on an instruction or restricted minor’s permit is suspended for 30 days after a first Class 2 misdemeanor or moving traffic conviction, or a first conviction for violating the permit’s conditions. A second such traffic conviction, a second conviction for violating the permit’s conditions, or a felony or Class 1 misdemeanor traffic conviction brings suspension until the 16th birthday or for 180 days, whichever is longer. The manual’s sentence on p. 13 lists a Restricted Permit violation with the 180-day period; the statute applies that period to a second violation.",
+          "kind": "explanation"
+        }
+      ],
+      "source": "https://sdlegislature.gov/Statutes/32-12-15",
+      "updated": "2026-12-22"
     }
   ],
   "registration-90-days": [
@@ -1459,8 +1521,14 @@
       "section": "Penalty",
       "excerpts": [
         "A conviction for failure to maintain proof of financial responsibility is a Class 2 Misdemeanor (30 days imprisonment in a county jail, $100 fine or both), driver license suspension for a period of not less than 30 days or more than one year and filing proof of insurance (SR22) with the State of South Dakota for 3 years from the date of eligibility.",
-        "Failure to file proof will result in suspension of vehicle registration, license plates and driver license."
-      ]
+        "Failure to file proof will result in suspension of vehicle registration, license plates and driver license.",
+        {
+          "text": "SDCL 22-6-2, checked 2026-12-22: the penalty for a Class 2 misdemeanor is up to 30 days in a county jail, a fine of up to $500, or both. The manual’s p. 14 text prints a $100 fine, which is out of date.",
+          "kind": "explanation"
+        }
+      ],
+      "source": "https://sdlegislature.gov/Statutes/22-6-2",
+      "updated": "2026-12-22"
     }
   ],
   "hearing-loss-records": [
@@ -1971,6 +2039,15 @@
       "excerpts": [
         "Air bags are supplemental restraints and are designed to work best in combination with seatbelts.",
         "Seatbelts help to properly position your body to maximize the air bag’s benefits and help restrain you during the initial and any after crashes."
+      ]
+    },
+    {
+      "page": 59,
+      "section": "Protect Yourself in Collisions",
+      "excerpts": [
+        "Hit from the Side--If the vehicle is hit from the side, your body will be thrown towards the side that is hit.",
+        "Front air bags will not help in this situation.",
+        "The lap and shoulder belts are needed to help keep you behind the wheel."
       ]
     }
   ],
