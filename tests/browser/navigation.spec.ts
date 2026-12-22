@@ -45,21 +45,24 @@ const activities = [
   ['road-scenes', 'Road scene replay'],
   ['signs', 'Road sign arcade'],
   ['story', 'Story Mode'],
+  ['arcade', 'Practice Arcade'],
 ] as const
 
 test('Practice groups every activity under a learner goal in one visual order', async ({ page }) => {
   await page.goto('/#practice')
   const groups = page.locator('section.practice-group')
-  await expect(groups).toHaveCount(3)
+  await expect(groups).toHaveCount(4)
   await expect(groups.nth(0).getByRole('heading', { level: 2 })).toHaveText('Recall and review')
   await expect(groups.nth(1).getByRole('heading', { level: 2 })).toHaveText('Read the road')
   await expect(groups.nth(2).getByRole('heading', { level: 2 })).toHaveText('Take a trip')
+  await expect(groups.nth(3).getByRole('heading', { level: 2 })).toHaveText('Just for fun')
   await expect(groups.nth(0).locator('.practice-row')).toHaveCount(2)
   await expect(groups.nth(1).locator('.practice-row')).toHaveCount(4)
   await expect(groups.nth(2).locator('.practice-row')).toHaveCount(1)
+  await expect(groups.nth(3).locator('.practice-row')).toHaveCount(1)
 
   const rows = page.locator('.practice-row')
-  await expect(rows).toHaveCount(7)
+  await expect(rows).toHaveCount(8)
   for (const [index, [, title]] of activities.entries()) {
     await expect(rows.nth(index).getByText(title, { exact: true })).toBeVisible()
   }
@@ -76,14 +79,14 @@ test('Practice groups every activity under a learner goal in one visual order', 
   await page.goto('/#practice/hazards')
   await expect(page).toHaveURL(/#practice\/hazards$/)
   await page.goBack()
-  await expect(page.locator('.practice-row')).toHaveCount(7)
+  await expect(page.locator('.practice-row')).toHaveCount(8)
 })
 
 test('the Practice directory stays reachable and readable at 320px and desktop widths', async ({ page, isMobile }) => {
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 720 })
     await page.goto('/#practice')
-    await expect(page.locator('.practice-row')).toHaveCount(7)
+    await expect(page.locator('.practice-row')).toHaveCount(8)
     await expect.poll(() => page.evaluate(() => document.scrollingElement!.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
     for (const row of await page.locator('.practice-row').all()) {
       await expect.poll(() => row.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(0)

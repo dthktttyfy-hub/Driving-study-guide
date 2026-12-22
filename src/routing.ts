@@ -19,7 +19,7 @@ export const screenIds = ['today', 'learn', 'practice', 'test', 'progress', 'set
 export type Screen = typeof screenIds[number]
 
 /** The practice features reachable through `#practice/<id>`. */
-export const practiceFeatureIds = ['cards', 'quiz', 'hazards', 'intersections', 'road-scenes', 'signs', 'story'] as const
+export const practiceFeatureIds = ['cards', 'quiz', 'hazards', 'intersections', 'road-scenes', 'signs', 'story', 'arcade'] as const
 
 /** The printed sections a chapter link or a section test may point at. */
 export const sectionIds: readonly string[] = outline.chapters.map(chapter => chapter.id)
