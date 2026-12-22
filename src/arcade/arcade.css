@@ -1,0 +1,30 @@
+.arcade-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.arcade-menu{display:grid;gap:.65rem;padding:0;margin:0;list-style:none}
+.arcade-menu .answer{width:100%}
+.arcade-menu strong,.arcade-menu .muted{display:block}
+.arcade-grid{display:grid;gap:.5rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.arcade-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.arcade-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.arcade-tile{position:relative;display:grid;justify-items:center;align-content:center;gap:.25rem;min-width:0;min-height:6rem;padding:.45rem;border-radius:.75rem;border:2px solid var(--border);background:#1d1530;color:var(--ink);font-weight:800}
+.arcade-tile .sign-art{width:min(100%,6rem);max-height:6rem;object-fit:contain}
+.arcade-tile[aria-pressed=true],.arcade-tile.correct{border-color:var(--aqua);background:#14333a}
+.arcade-tile.incorrect-choice{border-color:#ff9d9b;background:#49202b}
+.arcade-tile[aria-disabled=true],.arcade-tile:disabled{cursor:default}
+.arcade-mark{min-height:1.3rem;font-size:.85rem;line-height:1.3}
+@media (max-width:420px){.arcade-mark{min-height:2.6em}}
+.arcade-stamp{position:absolute;top:.2rem;right:.35rem;color:var(--aqua);font-size:1.3rem}
+.arcade-clue{margin:0;min-height:6rem;font-size:1.15rem;font-weight:800}
+.arcade-message{margin:0;min-height:4.5rem}
+.arcade-note{margin:0;min-height:3.2rem}
+.arcade-card{display:flex;justify-content:center;align-items:center;height:10.75rem;padding:.75rem;border:1px solid var(--border);border-radius:1rem;background:#1d1530}
+.arcade-card .sign-art{width:min(100%,9rem);max-height:9rem;object-fit:contain}
+.arcade-chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(3.2rem,1fr));gap:.4rem;padding:0;margin:0;list-style:none}
+.arcade-chain li{display:grid;justify-items:center;align-content:center;gap:.25rem;min-height:5rem;padding:.3rem;border:1px dashed var(--border);border-radius:.6rem}
+.arcade-chain .sign-art{width:min(100%,4rem);max-height:4rem;object-fit:contain}
+.arcade-choice{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.arcade-choice .action[aria-pressed=true]{outline:3px solid var(--aqua);outline-offset:1px;opacity:1}
+.arcade-stars{font-size:1.4rem;color:var(--accent)}
+.arcade-figure{width:100%;height:auto;max-height:14rem}
+.arcade-table{width:100%;border-collapse:collapse;text-align:center}
+.arcade-table th,.arcade-table td{padding:.3rem;border-bottom:1px solid var(--border)}
+.arcade-chain[aria-label="Chain to remember"] li{align-content:start}
