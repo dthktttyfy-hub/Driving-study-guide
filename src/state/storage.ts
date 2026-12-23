@@ -112,7 +112,7 @@ export function useProgress() {
       setProgress(record === undefined ? emptyProgress() : record)
       setProblem('')
     }).catch(() => setProblem('Progress storage could not be opened. Check Safari storage settings and try again.'))
-    readRecord('meta').then(value => setMeta((value ?? {}) as StorageMeta)).catch(() => undefined)
+    readRecord('meta').then(value => setMeta(value ?? {})).catch(() => undefined)
   }, [])
   useEffect(() => {
     refresh()
