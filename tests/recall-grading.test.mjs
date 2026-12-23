@@ -76,7 +76,7 @@ test('recalls whose keyed fact changed carry a content revision bump', () => {
   // The v0.9.0 manual-image concepts are new, with their keyed facts written
   // once, so they start at revision 1 as well.
   const addedInV090 = [
-    'move-over-lane', 'driver-phone', 'drink-equivalents', 'think-sign', 'vehicle-check', 'tire-checks', 'occupant-motion',
+    'move-over-lane', 'driver-phone', 'drink-equivalents', 'think-sign', 'vehicle-check', 'tire-checks',
     'signal-order', 'side-road-sign', 't-intersection-sign', 'y-intersection-sign', 'curvy-road-sign', 'right-curve-sign',
     'divided-highway-ends', 'lane-ends-sign', 'merging-traffic-sign', 'signal-ahead-sign', 'stop-ahead-sign',
     'curve-advisory-sign', 'advisory-speed-plate', 'school-crossing-sign', 'pedestrian-crossing-sign', 'share-road-bicycles-sign',

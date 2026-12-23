@@ -1,6 +1,7 @@
 import { Challenge } from '../study/Challenges'
 import type { Scene } from '../study/Challenges'
 import type { StudyFeature, Tools } from '../study/types'
+import { schoolBusScene } from '../study/scene-data'
 import './hazards.css'
 
 const hotspots = [['Water pooled across your lane', 57, 71], ['Dry shoulder', 88, 75], ['Clear section of opposing lane', 31, 56]]
@@ -27,12 +28,7 @@ const scenes: Scene[] = [
     choices: ['Stop and let the pedestrian cross', 'Continue because the crossing is unmarked', 'Pass the pedestrian in the next lane'],
   },
   { conceptId: 'hydroplaning', prompt: 'What could make your tires lose traction on this wet road?', choices: ['Water pooled across your lane', 'Dry shoulder', 'Clear section of opposing lane'], visual: (choose, a) => <WaterArt choose={choose} answered={a !== null} /> },
-  {
-    conceptId: 'school-bus',
-    figure: 'school-bus',
-    prompt: 'The bus ahead is on an undivided road with its red lights flashing and stop arm out. When may you proceed?',
-    choices: ['After the red lights stop flashing and the stop arm is no longer visible', 'As soon as the children step off the bus', 'When the bus starts moving'],
-  },
+  schoolBusScene,
 ]
 
 function Hazards(tools: Tools) { return <Challenge title="Hazard hunt" scenes={scenes} tools={tools} /> }

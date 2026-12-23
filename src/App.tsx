@@ -14,6 +14,7 @@ import { FigureGate } from './study/ManualFigure'
 import { ExamResults } from './features/exams'
 import { storyMeta } from './features/story.meta'
 import { signsMeta } from './features/signs.meta'
+import { arcadeMeta } from './features/arcade.meta'
 import { ManualReader } from './study/ManualReader'
 import { KnowledgeCheck } from './study/KnowledgeCheck'
 import { SessionView } from './study/SessionView'
@@ -38,6 +39,7 @@ export const practiceGroups = [
   { id: 'recall', title: 'Recall and review', members: ['cards', 'quiz'] },
   { id: 'road', title: 'Read the road', members: ['hazards', 'intersections', 'road-scenes', 'signs'] },
   { id: 'trip', title: 'Take a trip', members: ['story'] },
+  { id: 'fun', title: 'Just for fun', members: ['arcade'] },
 ] as const
 
 export function Icon({ path }: { path: string }) {
@@ -108,6 +110,7 @@ const features: StudyFeature[] = [
   ...eagerFeatures,
   { ...storyMeta, View: lazyView(() => import('./features/story')) },
   { ...signsMeta, View: lazyView(() => import('./features/signs')) },
+  { ...arcadeMeta, View: lazyView(() => import('./arcade/Arcade')) },
 ]
 
 export function App() {

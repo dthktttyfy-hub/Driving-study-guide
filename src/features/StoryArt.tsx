@@ -315,19 +315,21 @@ const sceneDrawings: Record<string, ComponentType<{ answer: number | null; answe
   'badlands-night': BadlandsNight,
 }
 
-export function StoryArt({ scene, answer, choose, disabled, scan }: {
+export function StoryArt({ scene, answer, choose, disabled, scan, plain = false }: {
   scene: StoryScene
   answer: number | null
   choose: (index: number) => void
   disabled: boolean
   scan?: { revealed: number }
+  /** Draw the scene without tap targets, for screens that list the choices as buttons. */
+  plain?: boolean
 }) {
   const answered = answer !== null
   const positions = hotspotPosition[scene.id] ?? hotspotPosition['library-crosswalk']
   const Drawing = sceneDrawings[scene.location.id] ?? LibraryLot
   return <div className="story-stage" data-location={scene.location.id} data-scanning={scan ? 'true' : undefined}>
     <Drawing answer={answer} answered={answered} />
-    {scene.interaction === 'spot' && positions.map(([x, y], index) =>
+    {!plain && scene.interaction === 'spot' && positions.map(([x, y], index) =>
       <button key={scene.choices[index]} className={'answer hotspot story-hotspot ' + answerHighlight(answer, index)} style={{ left: x + '%', top: y + '%' }}
         disabled={disabled || answered} aria-pressed={answer === index} aria-label={'Tap ' + scene.choices[index]}
         onClick={() => choose(index)}>{index + 1}</button>

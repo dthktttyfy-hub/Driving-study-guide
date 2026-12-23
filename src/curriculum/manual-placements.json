@@ -231,7 +231,7 @@
       "asset": "seat-position",
       "concept": "seat-position",
       "item": "practice",
-      "panel": "A driver’s right foot on the brake pedal with the heel resting on the floor."
+      "panel": "A seated, belted driver reaching down to the seat adjustment control."
     },
     {
       "id": "25.2",
@@ -279,7 +279,7 @@
       "asset": "occupant-motion",
       "concept": "occupant-motion",
       "item": "practice",
-      "panel": "Drawing of a car in a collision, with the impact marked and an occupant shown moving forward inside the car."
+      "panel": "Drawing of a side-impact crash: a green car strikes the side of a lime-green car at a starburst. Inside the struck car, a dark figure is closer to the starburst than a gray outline of the same figure, and the orange arrows beside them point at the starburst."
     },
     {
       "id": "27.1",
@@ -311,7 +311,7 @@
       "asset": "steering",
       "concept": "steering",
       "item": "practice",
-      "panel": "A driver holding the steering wheel with hands at the nine and three o’clock positions."
+      "panel": "A steering wheel, dashboard and gear selector, with no driver."
     },
     {
       "id": "30.1",
@@ -791,7 +791,7 @@
       "asset": "school-crossing-sign",
       "concept": "school-crossing-sign",
       "item": "practice",
-      "panel": "Fluorescent yellow-green diamond sign showing two walking children."
+      "panel": "Fluorescent yellow-green five-sided sign showing two walking children."
     },
     {
       "id": "33.17",
@@ -920,7 +920,7 @@
       "asset": "low-clearance-sign",
       "concept": "low-clearance-sign",
       "item": "practice",
-      "panel": "Yellow diamond sign reading 12 feet 6 inches above a downward arrow."
+      "panel": "Yellow diamond sign reading 12’-6” with an arrow pointing up above the numbers and an arrow pointing down below them."
     },
     {
       "id": "33.25",
@@ -1196,7 +1196,7 @@
       "asset": "flagger-paddles",
       "concept": "flagger-paddles",
       "item": "practice",
-      "panel": "Two flaggers beside an intersection, one holding a round Stop paddle and one holding a round Slow paddle."
+      "panel": "Two flaggers, each holding an octagonal paddle. The flagger on the left holds a SLOW paddle and the flagger on the right holds a STOP paddle."
     },
     {
       "id": "35.1",
@@ -1325,7 +1325,7 @@
       "asset": "do-not-enter-sign",
       "concept": "do-not-enter-sign",
       "item": "practice",
-      "panel": "Red square sign with a white bar and the words Do Not Enter."
+      "panel": "Red circle on a white square with a white bar across it and the words DO NOT ENTER."
     },
     {
       "id": "35.9",
@@ -1389,7 +1389,7 @@
       "asset": "one-way",
       "concept": "one-way",
       "item": "practice",
-      "panel": "Horizontal black sign with a white arrow pointing left and the words One Way."
+      "panel": "Horizontal black sign with a white arrow pointing right and the words One Way."
     },
     {
       "id": "35.13",
@@ -1469,7 +1469,7 @@
       "asset": "route-markers",
       "concept": "route-markers",
       "item": "practice",
-      "panel": "Four route marker signs in a row: an interstate shield, a U.S. route shield, a state route marker and a county route marker."
+      "panel": "Four route marker signs in a row, in this order: a red and blue Interstate 90 shield, a black and white U.S. 14 shield, a blue and yellow county marker reading Hyde 45 County, and a white state route square reading 34 with a green base."
     },
     {
       "id": "36.2",
@@ -1565,7 +1565,7 @@
       "asset": "rest-area-sign",
       "concept": "rest-area-sign",
       "item": "practice",
-      "panel": "Blue rectangular service sign with a white rest area symbol and an arrow."
+      "panel": "Blue rectangular sign reading REST AREA 1 MILE."
     },
     {
       "id": "36.8",
@@ -1597,7 +1597,7 @@
       "asset": "crosswalk",
       "concept": "crosswalk",
       "item": "practice",
-      "panel": "Overhead views of three marked crossings with stopped cars and a stop sign beside each crossing"
+      "panel": "Three overhead views of a car approaching a pedestrian crossing, with a stop sign beside each. Left: a crossing between two parallel white lines with a short stop line before the car. Middle: a dashed box printed UNMARKED CROSSWALK. Right: a crossing made of wide white stripes."
     },
     {
       "id": "37.2",
@@ -1960,7 +1960,7 @@
       "concept": "deer",
       "item": "practice",
       "equivalent": "The deer sign and the deer scene teach the same watch-for-more-deer decision.",
-      "panel": "A deer warning sign beside a windshield view of a deer standing on the road shoulder ahead."
+      "panel": "A deer warning sign beside a windshield view of a deer leaping across the road ahead."
     },
     {
       "id": "51.1",
@@ -2184,7 +2184,7 @@
       "asset": "passing-bicyclist",
       "concept": "bicycle",
       "item": "practice",
-      "panel": "A bicyclist riding on the road with a car approaching from the opposite direction."
+      "panel": "A bicyclist riding on the road with a car behind the bicyclist, travelling in the same direction."
     },
     {
       "id": "62.1",
@@ -2216,7 +2216,7 @@
       "asset": "motorcycle-blindspot",
       "concept": "motorcycle-blindspot",
       "item": "practice",
-      "panel": "Two mirror-view diagrams marking the areas beside a car, with a motorcycle shown in one of them."
+      "panel": "One overhead diagram of a car with its mirror-vision zones labelled Right Mirror Vision, Rear View Mirror Vision and Left Mirror Vision, and a Blind Spot on each side with a motorcycle in each blind spot."
     },
     {
       "id": "62.3",

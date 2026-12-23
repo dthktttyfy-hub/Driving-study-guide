@@ -12,7 +12,7 @@ test('both replay scenes present the manual figure before the decision', async (
   await expect(page.locator('.feedback')).toContainText('p. 31')
 
   await page.getByRole('button', { name: 'Next challenge', exact: true }).click()
-  const crosswalk = page.locator('.scene-figure').getByRole('img', { name: /Overhead views of three marked crossings/ })
+  const crosswalk = page.locator('.scene-figure').getByRole('img', { name: /Three overhead views of a car approaching a pedestrian crossing/ })
   await expect(crosswalk).toHaveAttribute('src', /manual\/crosswalk\.png$/)
   await page.getByRole('button', { name: 'Stop and let the pedestrian cross', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Correct!', exact: true })).toBeVisible()

@@ -50,6 +50,15 @@ The extracted page text is precached with the rest of the app, so the in-app rea
 
 Confirm the supplied file hash. Compare the revised manual with the previous edition, keeping stable concept IDs. Update page references and the source edition. Increase a concept’s revision only when its teaching meaning changes. Add new concepts and retain distinct, balanced exam forms. Rerun content validation and review every changed lesson, option, illustration, and scenario against the manual. The structural validator checks mapping and integrity. A release review checks accuracy and remaining coverage gaps against the manual section by section.
 
+## v0.14.1 corrections (issue #14)
+
+The 0.14.0 curriculum audit found one wrong key (`occupant-motion`), two questions about things their photos do not show (`steering`, `seat-position`), a Story scene whose clue did not support its answer, a defensible wrong option (`sight-distance`), two explanations that differed from current law (`minor-suspension-30-days`, `sr22-penalty`) and thirteen wrong picture descriptions. [The correction record](reviews/v0.14.1/curriculum-corrections.md) lists each change with its manual page or law and its tests.
+
+- **Law updates are separate from the manual.** The manual's sentence stays quoted exactly. A current-law note is added as an `explanation` excerpt on the same passage, with a `source` on sdlegislature.gov or sd.gov and an `updated` date. Learners see it as "App explanation" and "Current source checked".
+- **Revisions.** `occupant-motion` (key changed), `sight-distance` (option replaced) and `minor-suspension-30-days` (prompts narrowed to the conviction types in SDCL 32-12-15) were revised. Their earlier answers stay in saved history but no longer count as current answers, and no saved answer is graded again against a new key. Prompt, lesson, picture-description and page-label edits that keep the key position and meaning did not change the revision, so other saved progress, reviews and paused lessons stay valid.
+- **Snowplow distance.** No statute with the 200-foot rule was found, so the lesson and questions attribute it to the driver's manual (p. 67).
+- **Picture descriptions** must describe only what the printed picture shows. The validator rejects a description that contains the correct option, and the unit tests pin the corrected wording and the matching placement panel text.
+
 ## Recall wording review (issue #31)
 
 Reviewed all 113 recall prompts with their three reused practice options for wording and polarity, and verified the changed concepts against the supplied manual. Alcohol’s negative question reversed the yes/no meaning; the corrected prompt and all three shared options now state the impairment claim directly (p. 20). The winter cruise-control recall prompt now asks a direct yes/no question to match its options (p. 67). The other yes/no option sets—medications, motorcycle lane sharing, and shoulder passing—retain the same polarity in practice and recall. No other polarity reversals were found. These wording edits preserve the correct answer index and teaching meaning, so concept revisions and saved progress remain valid.
